@@ -8,7 +8,7 @@ use App\Models\Blog;
 
 class BlogController extends Controller
 { 
-    /**
+    /** 
      * Display a listing of the resource.
      */
     public function index()
