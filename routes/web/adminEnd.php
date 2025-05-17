@@ -1,0 +1,57 @@
+<?php
+
+use App\Http\Controllers\Admin\BlogController;
+use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\AttributeController;
+use App\Http\Controllers\Admin\ProjectsController;
+use App\Http\Controllers\Admin\RecruitmentAdminController;
+use App\Http\Controllers\Admin\RecyclebinController;
+use App\Http\Controllers\Admin\PreviewController;
+
+
+Route::get('/' , function() {
+    return view('admin.index');
+})->name('admin');
+
+Route::get('/icons' , function() {
+    return view('admin.assets.icons');
+});
+Route::get('/buttons' , function() {
+    return view('admin.assets.buttons');
+});
+Route::get('/forms' , function() {
+    return view('admin.assets.forms');
+});
+Route::get('/cards' , function() {
+    return view('admin.assets.cards');
+});
+Route::get('/typography' , function() {
+    return view('admin.assets.typography');
+});
+
+Route::resource('blogs', BlogController::class);
+
+Route::resource('products', ProductController::class)->except(['show']);
+
+Route::resource('categories', CategoryController::class)->except(['show']);
+
+Route::resource('projects', ProjectsController::class)->except(['show']);
+
+Route::post('attribute/values' , [AttributeController::class , 'getValues']);
+
+Route::get('/recruitment' , [RecruitmentAdminController::class , 'all'])->name('recruitment.index');
+Route::get('/recruitment/{recruitment}' , [RecruitmentAdminController::class , 'details'])->name('recruitment.details');
+
+Route::get('/recyclebin' , [RecyclebinController::class , 'index']);
+Route::get('/recyclebin/blog/{blog}' , [RecyclebinController::class , 'blogsrestore']);
+Route::get('/recyclebin/product/{product}' , [RecyclebinController::class , 'productsrestore']);
+Route::get('/recyclebin/project/{project}' , [RecyclebinController::class , 'projectsrestore']);
+Route::get('/recyclebin/blogdelete/{blog}' , [RecyclebinController::class , 'blogsdelete']);
+Route::get('/recyclebin/productdelete/{product}' , [RecyclebinController::class , 'productsdelete']);
+Route::get('/recyclebin/projectdelete/{project}' , [RecyclebinController::class , 'projectsdelete']);
+
+Route::get('/preview' , [PreviewController::class , 'index'])->name('preview.index');
+Route::get('/preview/blog/{blog}' , [PreviewController::class , 'blogactivation']);
+Route::get('/preview/product/{product}' , [PreviewController::class , 'productactivation']);
+Route::get('/preview/project/{project}' , [PreviewController::class , 'projectactivation']);
