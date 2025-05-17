@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\Blog;
 
 class BlogController extends Controller
-{
+{ 
     /**
      * Display a listing of the resource.
      */
