@@ -3,8 +3,8 @@
 @section('content')
   <!-- ======= Hero Section ======= -->
     <section id="hero" class="hero">
-
-      <div class="info d-flex align-items-center">
+ 
+      <div class="info d-flex align-items-center justify-content-center">
         <div class="container">
           <div class="row justify-content-center">
             <div class="col-lg-7 text-center">
