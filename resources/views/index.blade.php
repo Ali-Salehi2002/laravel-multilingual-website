@@ -53,7 +53,7 @@
             </div>
 
             <div class="col-lg-5 d-flex justify-content-center" data-aos="fade">
-              <img src="./img/BYL.jpg" alt="" class="w-75">
+              <img src="./img/BYL.jpg" alt="">
             </div><!-- End Quote Form -->
 
           </div>
@@ -74,22 +74,25 @@
         <div class="row gy-4" id="imgremoval">
           @foreach($projects as $project)
             <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-              <div class="card-item">
-                <div class="row">
-                  <div class="col-xl-7 d-flex align-items-center">
-                    <div class="card-body">
-                      <h4 class="card-title">{{ $project->title }}</h4>
-                      <div class="projectMinifiedDescription removeal">{!! $project->description !!}</div>
+              <a href="/projects/{{ $project->id }}" class="card-link">
+                <div class="card-item">
+                  <div class="row">
+                    <div class="col-xl-7 d-flex align-items-center">
+                      <div class="card-body">
+                        <h4 class="card-title">{{ $project->title }}</h4>
+                        <div class="projectMinifiedDescription removeal">{!! $project->description !!}</div>
+                      </div>
+                    </div>
+                    <div class="col-xl-5">
+                      <div class="card-bg" style="background-image: url('{{$project->mainimg}}');"></div>
                     </div>
                   </div>
-                  <div class="col-xl-5">
-                    <a href="/projects/{{ $project->id }}"><div class="card-bg" style="background-image: url('{{$project->mainimg}}');"></div></a>
-                  </div>
                 </div>
-              </div>
-            </div><!-- End Card Item -->
+              </a>
+            </div>
           @endforeach
         </div>
+
 
       </div>
     </section>

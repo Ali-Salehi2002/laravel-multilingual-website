@@ -560,7 +560,9 @@ section {
 .get-started .content {
   padding: 30px 0;
 }
-
+.get-started img{
+  width: 60%;
+}
 .get-started .content h3 {
   font-size: 36px;
   color: var(--color-secondary);
@@ -740,7 +742,23 @@ section {
   margin: 0;
   text-align: right;
 }
+.card-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
 
+/* Hover effect */
+.card-link:hover .card-item {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  transform: translateY(-4px);
+  transition: all 0.3s ease;
+}
+
+/* Optional: Smooth default card transition */
+.card-item {
+  transition: all 0.3s ease;
+}
 /*--------------------------------------------------------------
 # Services Section
 --------------------------------------------------------------*/
@@ -2725,7 +2743,8 @@ section {
 }
 
 .footer .footer-legal .copyright {
-  padding-top: 30px;
+  padding-top: 10px;
+  padding-bottom: 10px;
   border-top: 1px solid rgba(255, 255, 255, 0.15);
 }
 

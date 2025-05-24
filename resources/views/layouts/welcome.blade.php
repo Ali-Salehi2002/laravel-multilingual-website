@@ -68,10 +68,7 @@
       <i class="mobile-nav-toggle mobile-nav-show bi bi-list"></i>
       <i class="mobile-nav-toggle mobile-nav-hide d-none bi bi-x"></i>
      
-      <a href="{{ url('/') }}" class="logo d-flex align-items-center">
-        <!-- <img src="./img/prss.png" alt=""> -->
-        <h1> پیشرو راه صنعت ساحل </h1>
-      </a>
+
       <nav id="navbar" class="navbar">
         <ul>
           <li><a href="{{ url('/') }}" class="{{url()->current() == 'http://127.0.0.1:8000' ? 'active' : ''}}">خانه</a></li>
@@ -105,7 +102,10 @@
         </ul>
       </nav><!-- .navbar -->
 
-     
+      <a href="{{ url('/') }}" class="logo d-flex align-items-center">
+        <!-- <img src="./img/prss.png" alt=""> -->
+        <h1> پیشرو راه صنعت ساحل </h1>
+      </a>
 
     </div>
   </header><!-- End Header -->
@@ -170,8 +170,8 @@
         <div class="copyright">
           &copy; تمامی حقوق برای شرکت <strong>پیشرو راه صنعت ساحل</strong> محفوظ می باشد
         </div>
-        <div class="copyright">
-          <a href="https://lordicon.com/">Icons by Lordicon.com</a>
+        <div>
+          <a href="https://lordicon.com/" class="text-light">Icons by Lordicon.com</a>
         </div>
         <div class="credits">
           <!-- All the links in the footer should remain intact. -->
