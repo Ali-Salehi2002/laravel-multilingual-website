@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\ProjectsController;
 use App\Http\Controllers\Admin\RecruitmentAdminController;
 use App\Http\Controllers\Admin\RecyclebinController;
 use App\Http\Controllers\Admin\PreviewController;
+use App\Http\Controllers\Admin\SalesController;
 
 
 Route::get('/' , function() {
@@ -37,6 +38,9 @@ Route::resource('products', ProductController::class)->except(['show']);
 Route::resource('categories', CategoryController::class)->except(['show']);
 
 Route::resource('projects', ProjectsController::class)->except(['show']);
+
+Route::resource('sales', SalesController::class)->except(['show']);
+
 
 Route::post('attribute/values' , [AttributeController::class , 'getValues']);
 
