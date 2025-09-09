@@ -16,10 +16,10 @@
     <div class="col-lg-12">
         <div class="card" dir="rtl">
             <div class="card-header">
-                <h3 class="card-title">ایجاد فروش جدید</h3>
+                <h3 class="card-title">فرصت فروش جدید</h3>
             </div>
 
-            <form id="multiStepForm" action="{{ route('projects.store') }}" method="POST" enctype="multipart/form-data">
+            <form id="multiStepForm" action="{{ route('sales.store') }}" method="POST" enctype="multipart/form-data">
                 @csrf
 
                 <!-- STEP 1 -->
@@ -29,83 +29,130 @@
 
                         <div class="form-group">
                             <label for="company_name" class="col-sm-2 control-label m-2">نام شرکت</label>
-                            <input type="text" name="company_name" id="company_name" class="form-control" placeholder="نام شرکت را وارد کنید" required>
+                            <input type="text" name="company_name" id="company_name" class="form-control" placeholder="نام شرکت را وارد کنید">
                         </div>
 
                         <div class="form-group">
                             <label for="responsible_name" class="col-sm-2 control-label m-2">نام مسئول</label>
-                            <input type="text" name="responsible_name" id="responsible_name" class="form-control" placeholder="نام مسئول پروژه را وارد کنید" required>
+                            <input type="text" name="responsible_name" id="responsible_name" class="form-control" placeholder="نام مسئول پروژه را وارد کنید">
                         </div>
 
                         <div class="form-group">
-                            <label for="final_info" class="col-sm-2 control-label m-2">اطلاعات نهایی</label>
-                            <input type="text" name="final_info" id="final_info" class="form-control" placeholder="اطلاعات نهایی قرارداد را وارد کنید" required>
+                            <label for="address" class="col-sm-2 control-label m-2">آدرس</label>
+                                <input type="text" name="address" id="address" class="form-control" placeholder="آدرس را وارد کنید">
                         </div>
+
+                        <div class="form-group">
+                            <label for="phone" class="col-sm-2 control-label m-2">شماره تماس</label>
+                                <input type="tel" name="phone" id="phone" class="form-control" placeholder="شماره تماس را وارد کنید">
+                        </div>
+
 
                     </div>
                 </div>
 
                 <!-- STEP 2 -->
-                <div class="step d-none" id="step-2">
-                    <div class="card-body">
-                        <h4 class="mb-3">جزئیات محصول</h4>
+               <div class="step d-none" id="step-2">
+                <div class="card-body">
+                    <h4 class="mb-3">جزئیات محصول</h4>
 
-                        <div class="form-group">
-                            <label class="col-form-label" for="requested_products">محصولات درخواستی</label>
-                            <input type="text" name="requested_products" id="requested_products" class="form-control" placeholder="نام محصول یا محصولات">
-                        </div>
+                    <!-- Container for multiple product forms -->
+                    <div id="productFormsContainer">
 
-                        <div class="form-group">
-                            <label class="col-form-label" for="estimated_volume">حجم برآوردی</label>
-                            <input type="number" name="estimated_volume" id="estimated_volume" class="form-control" placeholder="مقدار برآوردی (مثال: 500)">
-                        </div>
+                        <!-- Single product form template -->
+                        <div class="product-form border p-3 mb-3 rounded">
+                            <h5 class="product-number">محصول 1</h5>
 
-                        <div class="form-group">
-                            <label class="col-form-label" for="client_volume">حجم اعلامی مشتری</label>
-                            <input type="number" name="client_volume" id="client_volume" class="form-control" placeholder="مقدار اعلام شده توسط مشتری">
-                        </div>
-
-                        <div class="form-group">
-                            <label class="col-form-label" for="unit_price">قیمت واحد</label>
-                            <div class="input-group">
-                                <input type="number" name="unit_price" id="unit_price" class="form-control" 
-                                    value="{{ config('app.default_unit_price', 10000) }}" readonly >
-                                <button type="button" class="btn btn-warning" id="editUnitPriceBtn">تغییر قیمت</button>
+                            <div class="form-group">
+                                <label class="col-form-label" for="requested_products_1">محصول درخواستی</label>
+                                <select name="requested_products[]" id="requested_products_1" class="form-control">
+                                    <option value="">انتخاب محصول...</option>
+                                    <option value="product1">محصول ۱</option>
+                                    <option value="product2">محصول ۲</option>
+                                    <option value="product3">محصول ۳</option>
+                                    <!-- Add more products here -->
+                                </select>
                             </div>
-                            <small class="text-muted">برای تغییر قیمت روی دکمه بالا کلیک کنید</small>
+
+                            <div class="form-group">
+                                <label class="col-form-label" for="estimated_volume_1">حجم برآوردی</label>
+                                <input type="number" name="estimated_volume[]" id="estimated_volume_1" class="form-control" placeholder="مقدار برآوردی (مثال: 500)">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="col-form-label" for="client_volume_1">حجم اعلامی مشتری</label>
+                                <input type="number" name="client_volume[]" id="client_volume_1" class="form-control" placeholder="مقدار اعلام شده توسط مشتری">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="col-form-label" for="unit_price_1">قیمت واحد</label>
+                                <div class="input-group">
+                                    <input type="number" name="unit_price[]" id="unit_price_1" class="form-control"
+                                        value="{{ config('app.default_unit_price', 10000) }}" readonly>
+                                    <button type="button" class="btn btn-warning editUnitPriceBtn">تغییر قیمت</button>
+                                </div>
+                                <small class="text-muted">برای تغییر قیمت روی دکمه بالا کلیک کنید</small>
+                            </div>
                         </div>
+
                     </div>
+
+                    <!-- Button to add more products -->
+                    <button type="button" class="btn btn-success mt-3" id="addProductBtn">افزودن محصول جدید</button>
                 </div>
+            </div>
 
             <!-- STEP 3 -->
-                <div class="step d-none" id="step-3">
-                    <div class="card-body">
-                        <h4 class="mb-3">مرحله ۳: مذاکرات</h4>
+            <div class="step d-none" id="step-3">
+                <div class="card-body">
+                    <h4 class="mb-3">مرحله ۳: مذاکرات</h4>
 
-                        <div id="negotiations-wrapper">
-                            <div class="form-group negotiation-item">
-                                <label for="negotiation-1">مذاکره 1</label>
-                                <input type="text" name="negotiations[]" id="negotiation-1" class="form-control" placeholder="متن مذاکره">
-                            </div>
-                        </div>
-
-                        <button type="button" class="btn btn-outline-primary mt-2" id="addNegotiationBtn">➕ افزودن مذاکره</button>
+                    <!-- نحوه شروع مذاکره -->
+                    <div class="form-group">
+                        <label for="negotiation_start">نحوه شروع مذاکره</label>
+                        <input type="text" name="negotiation_start" id="negotiation_start" class="form-control" placeholder="نحوه شروع مذاکره را وارد کنید">
                     </div>
+
+                    <!-- مذاکره اصلی -->
+                    <div class="form-group">
+                        <label for="main_negotiation">مذاکره</label>
+                        <input type="text" name="main_negotiation" id="main_negotiation" class="form-control" placeholder="متن مذاکره">
+                    </div>
+
+                    <!-- پیگیری‌ها -->
+                    <div id="followups-wrapper">
+                        <div class="form-group followup-item">
+                            <label for="followup-1">پیگیری 1</label>
+                            <input type="text" name="followups[]" id="followup-1" class="form-control" placeholder="متن پیگیری">
+                        </div>
+                    </div>
+
+                    <!-- Add button -->
+                    <button type="button" class="btn btn-outline-primary mt-2" id="addFollowupBtn">➕ افزودن پیگیری</button>
                 </div>
+            </div>
 
                 <!-- STEP 4 -->
                 <div class="step d-none" id="step-4">
                     <div class="card-body">
-                        <h4 class="mb-3">مرحله ۴: توضیحات و نهایی‌سازی</h4>
+                        <h4 class="mb-3">مرحله ۴: نتیجه نهایی</h4>
 
+                        <!-- نتیجه نهایی -->
                         <div class="form-group">
-                            <label for="description" class="col-sm-2 control-label m-2">توضیحات</label>
-                            <textarea name="description" id="description" class="form-control" rows="6"></textarea>
+                            <label class="col-form-label">نتیجه</label>
+                            <select name="final_result" id="final_result" class="form-control">
+                                <option value="">انتخاب نتیجه...</option>
+                                <option value="lost">فرصت از دست رفته</option>
+                                <option value="sold">منجر به فروش</option>
+                            </select>
                         </div>
 
-                        <div class="form-group">
-                            <label for="metadesc" class="col-sm-2 control-label m-2">توضیحات SEO (حداکثر 160 کاراکتر)</label>
-                            <textarea name="metadesc" id="metadesc" maxlength="160" class="form-control" rows="3"></textarea>
+                        <!-- نمایش جمع کل -->
+                        <div class="form-group mt-3">
+                            <label class="col-form-label">جمع کل:</label>
+                            <div class="alert alert-info" id="totalPriceBox">
+                                0 تومان
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -153,38 +200,91 @@
     // init first step
     showStep(currentStep);
 </script>
-        <script>
-            document.getElementById('editUnitPriceBtn').addEventListener('click', function () {
-                const input = document.getElementById('unit_price');
-                input.readOnly = !input.readOnly;
-                if (!input.readOnly) {
-                    input.focus();
-                    this.textContent = 'قفل کن';
-                    this.classList.remove('btn-warning');
-                    this.classList.add('btn-success');
-                } else {
-                    this.textContent = 'تغییر قیمت';
-                    this.classList.remove('btn-success');
-                    this.classList.add('btn-warning');
-                }
-            });
-        </script>
-        <script>
-            document.addEventListener('DOMContentLoaded', function () {
-                let count = 1;
-                const wrapper = document.getElementById('negotiations-wrapper');
-                const addBtn = document.getElementById('addNegotiationBtn');
+<script>
+    // Handle edit unit price for ALL product blocks
+    document.addEventListener('click', function (e) {
+        if (e.target && e.target.classList.contains('editUnitPriceBtn')) {
+            const btn = e.target;
+            const input = btn.closest('.input-group').querySelector('input');
 
-                addBtn.addEventListener('click', function () {
-                    count++;
-                    const newDiv = document.createElement('div');
-                    newDiv.classList.add('form-group', 'negotiation-item', 'mt-2');
-                    newDiv.innerHTML = `
-                        <label for="negotiation-${count}">مذاکره ${count}</label>
-                        <input type="text" name="negotiations[]" id="negotiation-${count}" class="form-control" placeholder="متن مذاکره">
-                    `;
-                    wrapper.appendChild(newDiv);
-                });
-            });
-        </script>
+            input.readOnly = !input.readOnly;
+
+            if (!input.readOnly) {
+                input.focus();
+                btn.textContent = ' تایید ';
+                btn.classList.remove('btn-warning');
+                btn.classList.add('btn-success');
+            } else {
+                btn.textContent = 'تغییر قیمت';
+                btn.classList.remove('btn-success');
+                btn.classList.add('btn-warning');
+            }
+        }
+    });
+</script>
+
+<script>
+    let followupCount = 1;
+
+    document.getElementById('addFollowupBtn').addEventListener('click', function () {
+        followupCount++;
+
+        const wrapper = document.getElementById('followups-wrapper');
+        const newFollowup = document.createElement('div');
+        newFollowup.classList.add('form-group', 'followup-item');
+
+        newFollowup.innerHTML = `
+            <label for="followup-${followupCount}">پیگیری ${followupCount}</label>
+            <input type="text" name="followups[]" id="followup-${followupCount}" class="form-control" placeholder="متن پیگیری">
+        `;
+
+        wrapper.appendChild(newFollowup);
+    });
+</script>
+<script>
+    let productCount = 1;
+
+    document.getElementById('addProductBtn').addEventListener('click', function() {
+        productCount++;
+
+        let container = document.getElementById('productFormsContainer');
+        let newForm = container.querySelector('.product-form').cloneNode(true);
+
+        // Update form title
+        newForm.querySelector('.product-number').textContent = 'محصول ' + productCount;
+
+        // Update input IDs and clear values
+        newForm.querySelectorAll('input, select').forEach((input, index) => {
+            input.id = input.id.replace(/\d+$/, productCount); // update id number
+            input.value = ''; // reset value
+        });
+
+        container.appendChild(newForm);
+    });
+</script>
+
+<script>
+    function calculateTotalPrice() {
+        let total = 0;
+
+        // Loop through all product forms
+        document.querySelectorAll('.product-form').forEach((form, index) => {
+            const volume = parseFloat(form.querySelector('[name="estimated_volume[]"]').value) || 0;
+            const price = parseFloat(form.querySelector('[name="unit_price[]"]').value) || 0;
+            total += volume * price;
+        });
+
+        document.getElementById('totalPriceBox').textContent = total.toLocaleString() + ' تومان';
+    }
+
+    // Recalculate when values change
+    document.addEventListener('input', function (e) {
+        if (e.target.matches('[name="estimated_volume[]"], [name="unit_price[]"]')) {
+            calculateTotalPrice();
+        }
+    });
+
+    // Initial calc
+    calculateTotalPrice();
+</script>
 @endcomponent

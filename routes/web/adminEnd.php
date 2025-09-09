@@ -39,7 +39,7 @@ Route::resource('categories', CategoryController::class)->except(['show']);
 
 Route::resource('projects', ProjectsController::class)->except(['show']);
 
-Route::resource('sales', SalesController::class)->except(['show']);
+Route::resource('sales', SalesController::class);
 
 
 Route::post('attribute/values' , [AttributeController::class , 'getValues']);

@@ -8,7 +8,7 @@
 
                 <div class="card-tools d-flex">
                     <div class="btn-group-sm">
-                        <a href="#" class="btn btn-outline-dark m-2">ایجاد فروش جدید</a>                           
+                        <a href="{{ route('sales.create')}}" class="btn btn-outline-dark m-2">ایجاد فروش جدید</a>                           
                     </div>
                 </div>
             </div>
@@ -31,8 +31,8 @@
                             <td>250,000,000 تومان</td>
                             <td><span class="text-success">فروش</span></td>
                             <td>
-                                <a href="#" class="btn btn-sm btn-primary m-1">نمایش</a>
-                                <a href="#" class="btn btn-sm btn-secondary m-1">ویرایش</a>
+                                {{-- <a href="{{ route('sales.show')}}" class="btn btn-sm btn-primary m-1">نمایش</a>
+                                <a href="{{ route('sales.edit')}}" class="btn btn-sm btn-secondary m-1">ویرایش</a> --}}
                                 <button onclick="return confirm('آیا از حذف این فروش اطمینان دارید ؟')" class="btn btn-sm btn-danger m-1">حذف</button>
                             </td>
                         </tr>
