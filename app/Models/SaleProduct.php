@@ -15,7 +15,7 @@ class SaleProduct extends Model
         'estimated_volume',
         'client_volume',
         'unit_price',
-         'user_id',
+        'user_id',
     ];
 
     public function sale()

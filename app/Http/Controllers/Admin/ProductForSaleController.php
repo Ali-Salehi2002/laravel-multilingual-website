@@ -1,0 +1,58 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\ProductForSale;
+use Illuminate\Http\Request;
+
+class ProductForSaleController extends Controller
+{
+   public function index()
+    {
+        $products = ProductForSale::all();
+        return view('admin.productForSale.all', compact('products'));
+    }
+
+    public function create()
+    {
+        return view('admin.productForSale.create');
+    }
+
+    public function store(Request $request)
+    {
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'price' => 'required|numeric',
+        ]);
+
+        ProductForSale::create($request->all());
+        return redirect()->route('sale.products.index')->with('success', 'Product created successfully.');
+    }
+
+    public function edit(ProductForSale $product)
+    {
+        return view('admin.productForSale.edit', compact('product'));
+    }
+
+    public function update(Request $request, ProductForSale $product)
+    {
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'price' => 'required|numeric',
+        ]);
+
+        $product->update($request->all());
+
+        return redirect()->route('sale.products.index')->with('success', 'Product updated successfully.');
+    }
+
+
+  public function destroy(ProductForSale $product)
+    {
+        $product->delete();
+        return redirect()->route('sale.products.index')
+                        ->with('success', 'Product deleted successfully.');
+    }
+
+}

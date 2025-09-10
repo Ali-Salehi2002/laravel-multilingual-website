@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\BlogController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\AttributeController;
+use App\Http\Controllers\Admin\ProductForSaleController;
 use App\Http\Controllers\Admin\ProjectsController;
 use App\Http\Controllers\Admin\RecruitmentAdminController;
 use App\Http\Controllers\Admin\RecyclebinController;
@@ -38,6 +39,16 @@ Route::resource('products', ProductController::class)->except(['show']);
 Route::resource('categories', CategoryController::class)->except(['show']);
 
 Route::resource('projects', ProjectsController::class)->except(['show']);
+
+Route::resource('sale/products', ProductForSaleController::class)   ->names([
+            'index' => 'sale.products.index',
+            'create' => 'sale.products.create',
+            'store' => 'sale.products.store',
+            'edit' => 'sale.products.edit',
+            'update' => 'sale.products.update',
+            'destroy' => 'sale.products.destroy',
+        ])->except(['show']);;
+
 
 Route::resource('sales', SalesController::class);
 

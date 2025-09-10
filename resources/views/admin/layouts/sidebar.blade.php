@@ -20,12 +20,13 @@
 			</a>
 		</li>
 
-		<li class="sidebar-item {{ in_array(Route::currentRouteName(), ['products.index', 'products.create', 'products.edit']) ? 'active' : '' }}">
-			<a class="sidebar-link" href="{{ route('products.index') }}">
+		<li class="sidebar-item {{ in_array(Route::currentRouteName(), ['sale.products.index', 'sale.products.create', 'sale.products.edit']) ? 'active' : '' }}">
+			<a class="sidebar-link" href="{{ route('sale.products.index') }}">
 				<i class="align-middle" data-feather="package"></i> 
-				<span class="align-middle"> محصولات فرصت های فروش </span>
+				<span class="align-middle">محصولات فرصت‌های فروش</span>
 			</a>
 		</li>
+
 
 		<li class="sidebar-heade">محتوای سایت</li>
 
