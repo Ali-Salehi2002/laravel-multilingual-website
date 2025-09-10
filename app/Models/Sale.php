@@ -1,0 +1,32 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Sale extends Model
+{
+    use HasFactory;
+
+    protected $fillable = [
+        'company_name',
+        'responsible_name',
+        'address',
+        'phone',
+        'negotiation_start',
+        'main_negotiation',
+        'final_result',
+        'total_price',
+    ];
+
+    public function products()
+    {
+        return $this->hasMany(SaleProduct::class);
+    }
+
+    public function followups()
+    {
+        return $this->hasMany(SaleFollowup::class);
+    }
+}

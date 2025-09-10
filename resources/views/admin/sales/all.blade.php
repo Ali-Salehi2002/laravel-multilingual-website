@@ -14,8 +14,8 @@
             </div>
             <!-- /.card-header -->
             <div class="card-body table-responsive p-2">
-                <table class="table table-hover text-center">
-                    <tbody>
+               <table class="table table-hover text-center">
+                    <thead>
                         <tr>
                             <th>آیدی</th>
                             <th>نام شرکت</th>
@@ -23,35 +23,37 @@
                             <th>نتیجه</th>
                             <th>اقدامات</th>
                         </tr>
-                        
-                        {{-- نمونه داده شماره ۱ --}}
-                        <tr>
-                            <td>1</td>
-                            <td>شرکت توسعه ایرانیان</td>
-                            <td>250,000,000 تومان</td>
-                            <td><span class="text-success">فروش</span></td>
-                            <td>
-                                {{-- <a href="{{ route('sales.show')}}" class="btn btn-sm btn-primary m-1">نمایش</a>
-                                <a href="{{ route('sales.edit')}}" class="btn btn-sm btn-secondary m-1">ویرایش</a> --}}
-                                <button onclick="return confirm('آیا از حذف این فروش اطمینان دارید ؟')" class="btn btn-sm btn-danger m-1">حذف</button>
-                            </td>
-                        </tr>
-
-                        {{-- نمونه داده شماره ۲ --}}
-                        <tr>
-                            <td>2</td>
-                            <td>شرکت آسمان سازه</td>
-                            <td>480,000,000 تومان</td>
-                            <td><span class="text-danger"> از دست رفته </span></td>
-                            <td>
-                                <a href="#" class="btn btn-sm btn-primary m-1">نمایش</a>
-                                <a href="#" class="btn btn-sm btn-secondary m-1">ویرایش</a>
-                                <button onclick="return confirm('آیا از حذف این فروش اطمینان دارید ؟')" class="btn btn-sm btn-danger m-1">حذف</button>
-                            </td>
-                        </tr>
-
+                    </thead>
+                    <tbody>
+                        @foreach ($sales as $sale)
+                            <tr>
+                                <td>{{ $sale->id }}</td>
+                                <td>{{ $sale->company_name }}</td>
+                                <td>{{ number_format($sale->total_price) }} تومان</td>
+                                <td>
+                                @if($sale->final_result === 'sold')
+                                        <span class="text-success">فروش</span>
+                                    @elseif($sale->final_result === 'lost')
+                                        <span class="text-danger">از دست رفته</span>
+                                    @else
+                                        <span class="text-muted">نامشخص</span>
+                                    @endif
+                                </td>
+                                <td>
+                                    <a href="{{ route('sales.show', $sale->id) }}" class="btn btn-sm btn-primary m-1">نمایش</a>
+                                    <a href="{{ route('sales.edit', $sale->id) }}" class="btn btn-sm btn-secondary m-1">ویرایش</a>
+                                    
+                                    <form action="{{ route('sales.destroy', $sale->id) }}" method="POST" class="d-inline">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button onclick="return confirm('آیا از حذف این فروش اطمینان دارید ؟')" class="btn btn-sm btn-danger m-1">حذف</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        @endforeach
                     </tbody>
                 </table>
+
             </div>
             <!-- /.card-body -->
         </div>

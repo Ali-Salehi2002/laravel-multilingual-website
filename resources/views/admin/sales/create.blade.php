@@ -154,6 +154,7 @@
                                 0 تومان
                             </div>
                         </div>
+                        <input type="hidden" name="total_price" id="totalPriceInput">
                     </div>
                 </div>
 
@@ -264,27 +265,32 @@
 </script>
 
 <script>
-    function calculateTotalPrice() {
-        let total = 0;
+function calculateTotalPrice() {
+    let total = 0;
 
-        // Loop through all product forms
-        document.querySelectorAll('.product-form').forEach((form, index) => {
-            const volume = parseFloat(form.querySelector('[name="estimated_volume[]"]').value) || 0;
-            const price = parseFloat(form.querySelector('[name="unit_price[]"]').value) || 0;
-            total += volume * price;
-        });
-
-        document.getElementById('totalPriceBox').textContent = total.toLocaleString() + ' تومان';
-    }
-
-    // Recalculate when values change
-    document.addEventListener('input', function (e) {
-        if (e.target.matches('[name="estimated_volume[]"], [name="unit_price[]"]')) {
-            calculateTotalPrice();
-        }
+    // Loop through all product forms
+    document.querySelectorAll('.product-form').forEach((form, index) => {
+        const volume = parseFloat(form.querySelector('[name="estimated_volume[]"]').value) || 0;
+        const price = parseFloat(form.querySelector('[name="unit_price[]"]').value) || 0;
+        total += volume * price;
     });
 
-    // Initial calc
-    calculateTotalPrice();
+    // Update the visible total
+    document.getElementById('totalPriceBox').textContent = total.toLocaleString() + ' تومان';
+
+    // Update the hidden input for submission
+    document.getElementById('totalPriceInput').value = total;
+}
+
+// Recalculate when values change
+document.addEventListener('input', function (e) {
+    if (e.target.matches('[name="estimated_volume[]"], [name="unit_price[]"]')) {
+        calculateTotalPrice();
+    }
+});
+
+// Initial calc
+calculateTotalPrice();
 </script>
+
 @endcomponent

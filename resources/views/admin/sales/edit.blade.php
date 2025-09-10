@@ -1,0 +1,293 @@
+@component('admin.layouts.content')
+
+<div class="row">
+    <div class="col-lg-12" dir="rtl">
+        @if ($errors->any())
+            <div class="bg-danger text-light p-2 rounded">
+                <ul class="mb-0">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+    </div>
+
+    <div class="col-lg-12">
+        <div class="card" dir="rtl">
+            <div class="card-header">
+                <h3 class="card-title">ویرایش فرصت فروش</h3>
+            </div>
+
+            <form id="multiStepForm" action="{{ route('sales.update', $sale->id) }}" method="POST" enctype="multipart/form-data">
+                @csrf
+                @method('PUT')
+
+                <!-- STEP 1 -->
+                <div class="step" id="step-1">
+                    <div class="card-body">
+                        <h4 class="mb-3">مرحله ۱: اطلاعات اولیه</h4>
+
+                        <div class="form-group">
+                            <label for="company_name" class="col-sm-2 control-label m-2">نام شرکت</label>
+                            <input type="text" name="company_name" id="company_name" class="form-control" 
+                                value="{{ old('company_name', $sale->company_name) }}" placeholder="نام شرکت را وارد کنید">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="responsible_name" class="col-sm-2 control-label m-2">نام مسئول</label>
+                            <input type="text" name="responsible_name" id="responsible_name" class="form-control" 
+                                value="{{ old('responsible_name', $sale->responsible_name) }}" placeholder="نام مسئول پروژه را وارد کنید">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="address" class="col-sm-2 control-label m-2">آدرس</label>
+                            <input type="text" name="address" id="address" class="form-control" 
+                                value="{{ old('address', $sale->address) }}" placeholder="آدرس را وارد کنید">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone" class="col-sm-2 control-label m-2">شماره تماس</label>
+                            <input type="tel" name="phone" id="phone" class="form-control" 
+                                value="{{ old('phone', $sale->phone) }}" placeholder="شماره تماس را وارد کنید">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 2 -->
+                <div class="step d-none" id="step-2">
+                    <div class="card-body">
+                        <h4 class="mb-3">جزئیات محصول</h4>
+
+                        <div id="productFormsContainer">
+                       @foreach($sale->products as $index => $product)
+                            <div class="product-form border p-3 mb-3 rounded">
+                                <h5 class="product-number">محصول {{ $index + 1 }}</h5>
+
+                                <div class="form-group">
+                                    <label class="col-form-label">محصول درخواستی</label>
+                                    <select name="requested_products[]" class="form-control">
+                                        <option value="">انتخاب محصول...</option>
+                                        <option value="product1" {{ old('requested_products.'.$index, $product->requested_product) == 'product1' ? 'selected' : '' }}>محصول ۱</option>
+                                        <option value="product2" {{ old('requested_products.'.$index, $product->requested_product) == 'product2' ? 'selected' : '' }}>محصول ۲</option>
+                                        <option value="product3" {{ old('requested_products.'.$index, $product->requested_product) == 'product3' ? 'selected' : '' }}>محصول ۳</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="col-form-label">حجم برآوردی</label>
+                                    <input type="number" name="estimated_volume[]" class="form-control" value="{{ $product->estimated_volume }}">
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="col-form-label">حجم اعلامی مشتری</label>
+                                    <input type="number" name="client_volume[]" class="form-control" value="{{ $product->client_volume }}">
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="col-form-label">قیمت واحد</label>
+                                    <div class="input-group">
+                                        <input type="number" name="unit_price[]" class="form-control" value="{{ $product->unit_price }}" readonly>
+                                        <button type="button" class="btn btn-warning editUnitPriceBtn">تغییر قیمت</button>
+                                    </div>
+                                </div>
+                            </div>
+                        @endforeach
+
+                        </div>
+
+                        <button type="button" class="btn btn-success mt-3" id="addProductBtn">افزودن محصول جدید</button>
+                    </div>
+                </div>
+
+                <!-- STEP 3 -->
+                <div class="step d-none" id="step-3">
+                    <div class="card-body">
+                        <h4 class="mb-3">مرحله ۳: مذاکرات</h4>
+
+                        <div class="form-group">
+                            <label>نحوه شروع مذاکره</label>
+                            <input type="text" name="negotiation_start" class="form-control" 
+                                value="{{ old('negotiation_start', $sale->negotiation_start) }}">
+                        </div>
+
+                        <div class="form-group">
+                            <label>مذاکره</label>
+                            <input type="text" name="main_negotiation" class="form-control" 
+                                value="{{ old('main_negotiation', $sale->main_negotiation) }}">
+                        </div>
+
+                        <div id="followups-wrapper">
+                            @foreach(old('followups', $sale->followups->pluck('followup_text')->toArray()) as $i => $followup)
+                                <div class="form-group followup-item">
+                                    <label>پیگیری {{ $i + 1 }}</label>
+                                    <input type="text" name="followups[]" class="form-control" value="{{ $followup }}">
+                                </div>
+                            @endforeach
+                        </div>
+
+                        <button type="button" class="btn btn-outline-primary mt-2" id="addFollowupBtn">➕ افزودن پیگیری</button>
+
+                    </div>
+                </div>
+
+                <!-- STEP 4 -->
+                <div class="step d-none" id="step-4">
+                    <div class="card-body">
+                        <h4 class="mb-3">مرحله ۴: نتیجه نهایی</h4>
+
+                        <div class="form-group">
+                            <label>نتیجه</label>
+                            <select name="final_result" class="form-control">
+                                <option value="">انتخاب نتیجه...</option>
+                                <option value="lost" {{ old('final_result', $sale->final_result) == 'lost' ? 'selected' : '' }}>فرصت از دست رفته</option>
+                                <option value="sold" {{ old('final_result', $sale->final_result) == 'sold' ? 'selected' : '' }}>منجر به فروش</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group mt-3">
+                            <label>جمع کل:</label>
+                            <div class="alert alert-info" id="totalPriceBox">
+                                {{ number_format($sale->total_price) }} تومان
+                            </div>
+                        </div>
+                        <input type="hidden" name="total_price" id="totalPriceInput" value="{{ $sale->total_price ?? 0 }}">
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <div class="card-footer d-flex justify-content-between">
+                    <button type="button" class="btn btn-outline-secondary" id="prevBtn">قبلی</button>
+                    <button type="button" class="btn btn-primary" id="nextBtn">بعدی</button>
+                    <button type="submit" class="btn btn-success d-none" id="submitBtn">ثبت نهایی</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+{{-- Multi-step script --}}
+<script>
+    let currentStep = 1;
+    const totalSteps = 4;
+
+    function showStep(step) {
+        document.querySelectorAll('.step').forEach(el => el.classList.add('d-none'));
+        document.getElementById('step-' + step).classList.remove('d-none');
+
+        // control buttons
+        document.getElementById('prevBtn').style.display = step === 1 ? 'none' : 'inline-block';
+        document.getElementById('nextBtn').style.display = step === totalSteps ? 'none' : 'inline-block';
+        document.getElementById('submitBtn').classList.toggle('d-none', step !== totalSteps);
+    }
+
+    document.getElementById('nextBtn').addEventListener('click', function() {
+        if (currentStep < totalSteps) {
+            currentStep++;
+            showStep(currentStep);
+        }
+    });
+
+    document.getElementById('prevBtn').addEventListener('click', function() {
+        if (currentStep > 1) {
+            currentStep--;
+            showStep(currentStep);
+        }
+    });
+
+    // init first step
+    showStep(currentStep);
+</script>
+<script>
+    // Handle edit unit price for ALL product blocks
+    document.addEventListener('click', function (e) {
+        if (e.target && e.target.classList.contains('editUnitPriceBtn')) {
+            const btn = e.target;
+            const input = btn.closest('.input-group').querySelector('input');
+
+            input.readOnly = !input.readOnly;
+
+            if (!input.readOnly) {
+                input.focus();
+                btn.textContent = ' تایید ';
+                btn.classList.remove('btn-warning');
+                btn.classList.add('btn-success');
+            } else {
+                btn.textContent = 'تغییر قیمت';
+                btn.classList.remove('btn-success');
+                btn.classList.add('btn-warning');
+            }
+        }
+    });
+</script>
+
+<script>
+    let followupCount = 1;
+
+    document.getElementById('addFollowupBtn').addEventListener('click', function () {
+        followupCount++;
+
+        const wrapper = document.getElementById('followups-wrapper');
+        const newFollowup = document.createElement('div');
+        newFollowup.classList.add('form-group', 'followup-item');
+
+        newFollowup.innerHTML = `
+            <label for="followup-${followupCount}">پیگیری ${followupCount}</label>
+            <input type="text" name="followups[]" id="followup-${followupCount}" class="form-control" placeholder="متن پیگیری">
+        `;
+
+        wrapper.appendChild(newFollowup);
+    });
+</script>
+<script>
+    let productCount = 1;
+
+    document.getElementById('addProductBtn').addEventListener('click', function() {
+        productCount++;
+
+        let container = document.getElementById('productFormsContainer');
+        let newForm = container.querySelector('.product-form').cloneNode(true);
+
+        // Update form title
+        newForm.querySelector('.product-number').textContent = 'محصول ' + productCount;
+
+        // Update input IDs and clear values
+        newForm.querySelectorAll('input, select').forEach((input, index) => {
+            input.id = input.id.replace(/\d+$/, productCount); // update id number
+            input.value = ''; // reset value
+        });
+
+        container.appendChild(newForm);
+    });
+</script>
+
+<script>
+function calculateTotalPrice() {
+    let total = 0;
+
+    // Loop through all product forms
+    document.querySelectorAll('.product-form').forEach((form, index) => {
+        const volume = parseFloat(form.querySelector('[name="estimated_volume[]"]').value) || 0;
+        const price = parseFloat(form.querySelector('[name="unit_price[]"]').value) || 0;
+        total += volume * price;
+    });
+
+    // Update the visible total
+    document.getElementById('totalPriceBox').textContent = total.toLocaleString() + ' تومان';
+
+    // Update the hidden input for submission
+    document.getElementById('totalPriceInput').value = total;
+}
+
+// Recalculate when values change
+document.addEventListener('input', function (e) {
+    if (e.target.matches('[name="estimated_volume[]"], [name="unit_price[]"]')) {
+        calculateTotalPrice();
+    }
+});
+
+// Initial calc
+calculateTotalPrice();
+</script>
+
+@endcomponent
