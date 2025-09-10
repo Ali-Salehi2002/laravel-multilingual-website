@@ -1,110 +1,216 @@
 @component('admin.layouts.content')
 
-<div class="row">
-    <div class="col-lg-12" dir="rtl">
-        <div class="card">
-            <div class="card-header">
-                <h3 class="card-title">جزئیات فرصت فروش</h3>
-                <a href="{{ route('sales.index') }}" class="btn btn-sm btn-outline-secondary float-left">بازگشت</a>
-            </div>
+@push('styles')
+<link rel="stylesheet" href="{{ asset('css/sales-minimal.css') }}">
+@endpush
 
-            <div class="card-body">
-                <!-- Basic Information -->
-                <h4>اطلاعات اولیه</h4>
-                <table class="table table-bordered">
-                    <tr>
-                        <th>نام شرکت</th>
-                        <td>{{ $sale->company_name ?? '-' }}</td>
-                    </tr>
-                    <tr>
-                        <th>نام مسئول</th>
-                        <td>{{ $sale->responsible_name ?? '-' }}</td>
-                    </tr>
-                    <tr>
-                        <th>آدرس</th>
-                        <td>{{ $sale->address ?? '-' }}</td>
-                    </tr>
-                    <tr>
-                        <th>شماره تماس</th>
-                        <td>{{ $sale->phone ?? '-' }}</td>
-                    </tr>
-                </table>
+<div class="sales-root" dir="rtl" aria-labelledby="sales-title">
+  <div class="row justify-content-center">
+    <div class="col-lg-10">
+      <div class="card sales-card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h1 id="sales-title" class="sales-title mb-0">جزئیات فرصت فروش</h1>
+          <a href="{{ route('sales.index') }}" class="btn btn-sm btn-outline-secondary">بازگشت</a>
+        </div>
 
-                <!-- Products -->
-                <h4 class="mt-4">محصولات</h4>
-                <table class="table table-bordered table-striped">
-                    <thead class="thead-light">
-                        <tr>
-                            <th>#</th>
-                            <th>محصول درخواستی</th>
-                            <th>حجم برآوردی</th>
-                            <th>حجم اعلامی مشتری</th>
-                            <th>قیمت واحد</th>
-                            <th>مجموع</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach($sale->products as $index => $product)
-                            <tr>
-                                <td>{{ $index + 1 }}</td>
-                                <td>{{ $product->requested_product }}</td>
-                                <td>{{ $product->estimated_volume ?? '-' }}</td>
-                                <td>{{ $product->client_volume ?? '-' }}</td>
-                                <td>{{ number_format($product->unit_price) }} تومان</td>
-                                <td>{{ number_format(($product->estimated_volume ?? 0) * ($product->unit_price ?? 0)) }} تومان</td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-
-                <!-- Total Price -->
-                <div class="alert alert-info mt-3">
-                    <strong>جمع کل:</strong> {{ number_format($sale->products->sum(fn($p) => ($p->estimated_volume ?? 0) * ($p->unit_price ?? 0))) }} تومان
+        <div class="card-body">
+          <!-- Basic info -->
+          <div class="sales-section">
+            <h2 class="sales-section__title">اطلاعات اولیه</h2>
+            <div class="row gy-2">
+                <div class="row gy-1">
+                <div class="col-md-6">
+                    <div class="sales-kv">
+                    <span class="sales-kv__k">نام شرکت</span>
+                    <span class="sales-kv__dots" aria-hidden="true"></span>
+                    <span class="sales-kv__v">{{ $sale->company_name ?? '-' }}</span>
+                    </div>
                 </div>
 
-                <!-- Negotiation -->
-                <h4 class="mt-4">مذاکرات</h4>
-                <table class="table table-bordered">
-                    <tr>
-                        <th>نحوه شروع مذاکره</th>
-                        <td>{{ $sale->negotiation_start ?? '-' }}</td>
-                    </tr>
-                    <tr>
-                        <th>مذاکره اصلی</th>
-                        <td>{{ $sale->main_negotiation ?? '-' }}</td>
-                    </tr>
-                </table>
+                <div class="col-md-6">
+                    <div class="sales-kv">
+                    <span class="sales-kv__k">نام مسئول</span>
+                    <span class="sales-kv__dots" aria-hidden="true"></span>
+                    <span class="sales-kv__v">{{ $sale->responsible_name ?? '-' }}</span>
+                    </div>
+                </div>
 
-                <!-- Followups -->
-                <h4 class="mt-4">پیگیری‌ها</h4>
-                    @if($sale->followups->count())
-                        <ul class="list-group">
-                            @foreach($sale->followups as $index => $followup)
-                                <li class="list-group-item">
-                                    {{ $index + 1 }}. {{ $followup->followup_text }} 
-                                    <small class="text-muted">({{ $followup->created_at->format('Y-m-d H:i') }})</small>
-                                </li>
-                            @endforeach
-                        </ul>
-                    @else
-                        <p class="text-muted">پیگیری‌ای ثبت نشده است.</p>
-                    @endif
+                <div class="col-md-6">
+                    <div class="sales-kv">
+                    <span class="sales-kv__k">آدرس</span>
+                    <span class="sales-kv__dots" aria-hidden="true"></span>
+                    <span class="sales-kv__v">{{ $sale->address ?? '-' }}</span>
+                    </div>
+                </div>
 
+                <div class="col-md-6">
+                    <div class="sales-kv">
+                    <span class="sales-kv__k">شماره تماس</span>
+                    <span class="sales-kv__dots" aria-hidden="true"></span>
+                    <span class="sales-kv__v sales-num">{{ $sale->phone ?? '-' }}</span>
+                    </div>
+                </div>
+                </div>
 
-                <!-- Final Result -->
-                <h4 class="mt-4">نتیجه نهایی</h4>
-                @php
-                    $results = [
-                        'sold' => ['label' => 'فروش', 'class' => 'text-success'],
-                        'lost' => ['label' => 'از دست رفته', 'class' => 'text-danger'],
-                    ];
-                @endphp
-                <span class="{{ $results[$sale->final_result]['class'] ?? 'text-muted' }}">
-                    {{ $results[$sale->final_result]['label'] ?? 'نامشخص' }}
-                </span>
             </div>
+          </div>
+
+          <!-- Products -->
+          <div class="sales-section mt-4">
+            <h2 class="sales-section__title">محصولات</h2>
+            <div class="table-responsive">
+              <table class="table table-borderless sales-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>محصول</th>
+                    <th>حجم برآوردی</th>
+                    <th>حجم مشتری</th>
+                    <th>قیمت واحد</th>
+                    <th>مجموع</th>
+                  </tr>
+                </thead>  
+                <tbody>
+                  @foreach($sale->products as $i => $p)
+                    <tr>
+                      <td class="text-muted">{{ $i + 1 }}</td>
+                      <td>{{ $p->requested_product }}</td>
+                      <td class="sales-num">{{ $p->estimated_volume ?? '-' }}</td>
+                      <td class="sales-num">{{ $p->client_volume ?? '-' }}</td>
+                      <td class="sales-num">{{ number_format($p->unit_price) }} تومان</td>
+                      <td class="sales-num">{{ number_format(($p->estimated_volume ?? 0) * ($p->unit_price ?? 0)) }} تومان</td>
+                    </tr>
+                  @endforeach
+                </tbody>
+              </table>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <small class="text-muted">محاسبه بر اساس حجم برآوردی</small>
+              <div class="sales-total">
+                <span class="sales-total__label">جمع کل</span>
+                <span class="sales-total__value">
+                  {{ number_format($sale->products->sum(fn($p) => ($p->estimated_volume ?? 0) * ($p->unit_price ?? 0))) }} تومان
+                </span>
+              </div>
+            </div>
+          </div>
+
+     <!-- Followups -->
+        <div class="sales-section mt-4">
+        <h2 class="sales-section__title">پیگیری‌ها</h2>
+
+        @if($sale->followups->count())
+            <ul class="list-unstyled mb-0">
+            @foreach($sale->followups as $i => $f)
+                <li class="sales-followup" data-followup>
+                <span class="sales-followup__idx" aria-hidden="true">{{ $i + 1 }}</span>
+
+                <div class="sales-followup__body">
+                    <div class="sales-followup__text" data-followup-text>
+                    {{ $f->followup_text }}
+                    </div>
+
+                    <div class="d-flex align-items-center gap-2 mt-1">
+                    <!-- toggle button (JS will hide it when not needed) -->
+                    <button type="button"
+                            class="btn btn-link btn-sm p-0 sales-followup__toggle"
+                            aria-expanded="false"
+                            aria-label="نمایش بیشتر متن پیگیری"
+                            data-followup-toggle>
+                        نمایش بیشتر
+                    </button>
+
+                    <small class="text-muted sales-followup__time" aria-hidden="false">
+                        {{ $f->created_at->format('Y-m-d H:i') }}
+                    </small>
+                    </div>
+                </div>
+                </li>
+            @endforeach
+            </ul>
+        @else
+            <p class="text-muted mb-0">هیچ پیگیری‌ای ثبت نشده است.</p>
+        @endif
         </div>
+
+          <!-- Final result -->
+        <div class="sales-section mt-4">
+        <div class="d-flex justify-content-between align-items-center">
+            <h2 class="sales-section__title mb-0">نتیجه نهایی</h2>
+
+            @php
+            $results = [
+                'sold' => ['label' => 'فروش', 'cls' => 'sales-badge--success'],
+                'lost' => ['label' => 'فرصت از دست رفته', 'cls' => 'sales-badge--danger'],
+            ];
+            @endphp
+
+            <span class="sales-badge {{ $results[$sale->final_result]['cls'] ?? 'sales-badge--neutral' }}">
+            {{ $results[$sale->final_result]['label'] ?? 'نامشخص' }}
+            </span>
+        </div>
+        </div>
+
+
+        </div>
+      </div>
     </div>
-</div>
+  </div>
+</div><script>
+(function () {
+  // Utility: is element overflowing (vertical)
+  function isOverflowing(el) {
+    return el.scrollHeight > el.clientHeight + 1;
+  }
+
+  // Initialize: hide toggles for non-overflowing items
+  function initFollowups() {
+    document.querySelectorAll('[data-followup]').forEach(li => {
+      const text = li.querySelector('[data-followup-text]');
+      const btn  = li.querySelector('[data-followup-toggle]');
+      if (!text || !btn) return;
+
+      // measure after layout (rAF ensures styles applied)
+      requestAnimationFrame(() => {
+        if (isOverflowing(text)) {
+          btn.style.display = '';            // show
+          btn.setAttribute('aria-hidden', 'false');
+        } else {
+          btn.style.display = 'none';        // hide
+          btn.setAttribute('aria-hidden', 'true');
+          li.classList.remove('sales-followup--expanded');
+          btn.setAttribute('aria-expanded', 'false');
+          btn.textContent = 'نمایش بیشتر';
+        }
+      });
+    });
+  }
+
+  // Single delegated click handler for toggle buttons
+  document.addEventListener('click', function (e) {
+    const btn = e.target.closest('[data-followup-toggle]');
+    if (!btn) return;
+    const li = btn.closest('[data-followup]');
+    if (!li) return;
+
+    const text = li.querySelector('[data-followup-text]');
+    const expanded = li.classList.toggle('sales-followup--expanded');
+    btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    btn.textContent = expanded ? 'نمایش کمتر' : 'نمایش بیشتر';
+
+    if (expanded) li.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, false);
+
+  // Init on DOM ready and on resize (debounced)
+  let to;
+  window.addEventListener('DOMContentLoaded', initFollowups);
+  window.addEventListener('load', initFollowups);
+  window.addEventListener('resize', function () {
+    clearTimeout(to);
+    to = setTimeout(initFollowups, 120);
+  });
+})();
+</script>
 
 @endcomponent
