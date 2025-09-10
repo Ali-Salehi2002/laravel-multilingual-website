@@ -4,11 +4,11 @@
     <div class="col-12">
         <div class="card">
             <div class="card-header">
-                <h3 class="card-title">فروش‌ها</h3>
+                <h3 class="card-title">فرصت های فروش</h3>
 
                 <div class="card-tools d-flex">
                     <div class="btn-group-sm">
-                        <a href="{{ route('sales.create')}}" class="btn btn-outline-dark m-2">ایجاد فروش جدید</a>                           
+                        <a href="{{ route('sales.create')}}" class="btn btn-outline-dark m-2">ایجاد فرصت فروش جدید</a>                           
                     </div>
                 </div>
             </div>
