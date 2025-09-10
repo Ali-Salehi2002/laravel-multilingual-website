@@ -45,4 +45,8 @@ class User extends Authenticatable
     public function isAdmin(){
         return $this->is_admin;
     }
+       public function sales()
+    {
+        return $this->hasMany(Sale::class);
+    }
 }

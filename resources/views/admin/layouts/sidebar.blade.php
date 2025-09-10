@@ -5,12 +5,29 @@
     </a>
 
 	<ul class="sidebar-nav">
-		<li class="sidebar-header">	صفحه ها </li>
 		<li class="sidebar-item {{Route::currentRouteName() == 'admin' ? 'active' : ''}}">
 			<a class="sidebar-link" href="{{ url('admin') }}">
             	<i class="align-middle" data-feather="sliders"></i> <span class="align-middle">داشبورد</span>
             </a>
 		</li>
+
+		<li class="sidebar-heade">فروش</li>
+
+		<li class="sidebar-item {{ in_array(Route::currentRouteName(), ['sales.index', 'sales.create', 'sales.edit', 'sales.show']) ? 'active' : '' }}">
+			<a class="sidebar-link" href="{{ route('sales.index') }}">
+				<i class="align-middle" data-feather="dollar-sign"></i> 
+				<span class="align-middle"> فرصت های فروش </span>
+			</a>
+		</li>
+
+		<li class="sidebar-item {{ in_array(Route::currentRouteName(), ['products.index', 'products.create', 'products.edit']) ? 'active' : '' }}">
+			<a class="sidebar-link" href="{{ route('products.index') }}">
+				<i class="align-middle" data-feather="package"></i> 
+				<span class="align-middle"> محصولات فرصت های فروش </span>
+			</a>
+		</li>
+
+		<li class="sidebar-heade">محتوای سایت</li>
 
 		<li class="sidebar-item  {{in_array(Route::currentRouteName() , ['blogs.index' , 'blogs.create' , 'blogs.edit']) ? 'active' : ''}}">
 			<a class="sidebar-link" href="{{ url('admin/blogs') }}">

@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('sales', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->constrained()->onDelete('cascade'); 
             $table->string('company_name')->nullable();
             $table->string('responsible_name')->nullable();
             $table->string('address')->nullable();

@@ -21,6 +21,7 @@
                             <th>نام شرکت</th>
                             <th>مبلغ قرارداد</th>
                             <th>نتیجه</th>
+                            <th>ثبت کننده</th>
                             <th>اقدامات</th>
                         </tr>
                     </thead>
@@ -39,6 +40,7 @@
                                         <span class="text-muted">نامشخص</span>
                                     @endif
                                 </td>
+                                 <td>{{ $sale->user->name ?? 'نامشخص' }}</td> 
                                 <td>
                                     <a href="{{ route('sales.show', $sale->id) }}" class="btn btn-sm btn-primary m-1">نمایش</a>
                                     <a href="{{ route('sales.edit', $sale->id) }}" class="btn btn-sm btn-secondary m-1">ویرایش</a>

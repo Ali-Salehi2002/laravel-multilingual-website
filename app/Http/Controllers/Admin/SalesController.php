@@ -48,7 +48,7 @@ class SalesController extends Controller
         ]);
 
         // create sale
-        $sale = Sale::create($data);
+        $sale = auth()->user()->sales()->create($data);
 
         // store products
         foreach ($request->requested_products as $index => $product) {
@@ -119,8 +119,11 @@ class SalesController extends Controller
             'followups' => 'array',
         ]);
 
-        // update sale info
-        $sale->update($data);
+        // Add or overwrite user_id with current logged-in user
+            $data['user_id'] = auth()->id();
+
+            // Update the sale
+            $sale->update($data);
 
         // remove old products and re-insert (or update if you want)
         $sale->products()->delete();
