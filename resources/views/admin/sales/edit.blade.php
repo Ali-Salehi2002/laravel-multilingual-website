@@ -66,11 +66,15 @@
 
                                 <div class="form-group">
                                     <label class="col-form-label">محصول درخواستی</label>
-                                    <select name="requested_products[]" class="form-control">
+                                    <select name="requested_products[]" class="form-control product-select">
                                         <option value="">انتخاب محصول...</option>
-                                        <option value="product1" {{ old('requested_products.'.$index, $product->requested_product) == 'product1' ? 'selected' : '' }}>محصول ۱</option>
-                                        <option value="product2" {{ old('requested_products.'.$index, $product->requested_product) == 'product2' ? 'selected' : '' }}>محصول ۲</option>
-                                        <option value="product3" {{ old('requested_products.'.$index, $product->requested_product) == 'product3' ? 'selected' : '' }}>محصول ۳</option>
+                                        @foreach($products as $p)
+                                            <option value="{{ $p->id }}"
+                                                {{ (old('requested_products.'.$index, $product->requested_product) == $p->id) ? 'selected' : '' }}
+                                                data-price="{{ $p->price }}">
+                                                {{ $p->name }}
+                                            </option>
+                                        @endforeach
                                     </select>
                                 </div>
 
@@ -87,7 +91,8 @@
                                 <div class="form-group">
                                     <label class="col-form-label">قیمت واحد</label>
                                     <div class="input-group">
-                                        <input type="number" name="unit_price[]" class="form-control" value="{{ $product->unit_price }}" readonly>
+                                        <input type="number" name="unit_price[]" class="form-control unit-price"
+                                            value="{{ old('unit_price.'.$index, $product->unit_price) }}" readonly>
                                         <button type="button" class="btn btn-warning editUnitPriceBtn">تغییر قیمت</button>
                                     </div>
                                 </div>
@@ -288,6 +293,19 @@ document.addEventListener('input', function (e) {
 
 // Initial calc
 calculateTotalPrice();
+</script>
+<script>
+document.addEventListener('change', function(e) {
+    if (e.target.matches('.product-select')) {
+        const select = e.target;
+        const selectedOption = select.options[select.selectedIndex];
+        const price = selectedOption.getAttribute('data-price') || 0;
+
+        // find the related unit price input in the same product form
+        const unitPriceInput = select.closest('.product-form').querySelector('.unit-price');
+        unitPriceInput.value = price;
+    }
+});
 </script>
 
 @endcomponent

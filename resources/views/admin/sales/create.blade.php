@@ -65,12 +65,13 @@
 
                             <div class="form-group">
                                 <label class="col-form-label" for="requested_products_1">محصول درخواستی</label>
-                                <select name="requested_products[]" id="requested_products_1" class="form-control">
+                                <select name="requested_products[]" id="requested_products_1" class="form-control product-select">
                                     <option value="">انتخاب محصول...</option>
-                                    <option value="product1">محصول ۱</option>
-                                    <option value="product2">محصول ۲</option>
-                                    <option value="product3">محصول ۳</option>
-                                    <!-- Add more products here -->
+                                    @foreach($products as $product)
+                                        <option value="{{ $product->id }}" data-price="{{ $product->price }}">
+                                            {{ $product->name }}
+                                        </option>
+                                    @endforeach
                                 </select>
                             </div>
 
@@ -87,8 +88,7 @@
                             <div class="form-group">
                                 <label class="col-form-label" for="unit_price_1">قیمت واحد</label>
                                 <div class="input-group">
-                                    <input type="number" name="unit_price[]" id="unit_price_1" class="form-control"
-                                        value="{{ config('app.default_unit_price', 10000) }}" readonly>
+                                    <input type="number" name="unit_price[]" id="unit_price_1" class="form-control unit-price" readonly>
                                     <button type="button" class="btn btn-warning editUnitPriceBtn">تغییر قیمت</button>
                                 </div>
                                 <small class="text-muted">برای تغییر قیمت روی دکمه بالا کلیک کنید</small>
@@ -291,6 +291,20 @@ document.addEventListener('input', function (e) {
 
 // Initial calc
 calculateTotalPrice();
+</script>
+
+<script>
+document.addEventListener('change', function(e) {
+    if (e.target.matches('.product-select')) {
+        const select = e.target;
+        const selectedOption = select.options[select.selectedIndex];
+        const price = selectedOption.getAttribute('data-price') || 0;
+
+        // find the related unit price input in the same product form
+        const unitPriceInput = select.closest('.product-form').querySelector('.unit-price');
+        unitPriceInput.value = price;
+    }
+});
 </script>
 
 @endcomponent

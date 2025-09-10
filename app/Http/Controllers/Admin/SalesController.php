@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\ProductForSale;
 use App\Models\Sale;
 use Illuminate\Http\Request;
 
@@ -22,8 +23,8 @@ class SalesController extends Controller
      */
     public function create()
     {
-         return view('admin.sales.create');
-        
+        $products = ProductForSale::all(); 
+        return view('admin.sales.create', compact('products'));
     }
 
     /**
@@ -94,8 +95,8 @@ class SalesController extends Controller
     {
         // Load related products and followups
         $sale->load(['products', 'followups']);
-        
-        return view('admin.sales.edit', compact('sale'));
+        $products = ProductForSale::all();
+        return view('admin.sales.edit', compact('sale','products'));
     }
 
     /**
