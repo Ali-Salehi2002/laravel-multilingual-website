@@ -22,4 +22,9 @@ class SaleProduct extends Model
     {
         return $this->belongsTo(Sale::class);
     }
+    public function product()
+{
+    return $this->belongsTo(ProductForSale::class, 'requested_product');
+}
+
 }

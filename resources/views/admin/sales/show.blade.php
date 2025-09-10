@@ -74,7 +74,7 @@
                   @foreach($sale->products as $i => $p)
                     <tr>
                       <td class="text-muted">{{ $i + 1 }}</td>
-                      <td>{{ $p->requested_product }}</td>
+                      <td>{{ $p->product->name }}</td>
                       <td class="sales-num">{{ $p->estimated_volume ?? '-' }}</td>
                       <td class="sales-num">{{ $p->client_volume ?? '-' }}</td>
                       <td class="sales-num">{{ number_format($p->unit_price) }} تومان</td>
@@ -95,6 +95,22 @@
               </div>
             </div>
           </div>
+
+      <!-- Negotiation info -->
+      <div class="sales-section mt-4">
+          <h2 class="sales-section__title">مذاکره</h2>
+
+          <div class="sales-negotiation mb-3">
+              <h5 class="sales-negotiation__label">نحوه شروع مذاکره</h5>
+              <p class="sales-negotiation__text">{{ $sale->negotiation_start ?? '-' }}</p>
+          </div>
+
+          <div class="sales-negotiation">
+              <h5 class="sales-negotiation__label">مذاکره اصلی</h5>
+              <p class="sales-negotiation__text">{{ $sale->main_negotiation ?? '-' }}</p>
+          </div>
+      </div>
+
 
      <!-- Followups -->
         <div class="sales-section mt-4">
