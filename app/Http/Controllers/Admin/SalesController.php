@@ -225,4 +225,40 @@ class SalesController extends Controller
         return redirect()->route('sales.index')
             ->with('success', 'فروش با موفقیت حذف شد.');
     }
+    public function followupsCreate(Sale $sale)
+        {
+            return view('admin.sales.followups', compact('sale'));
+        }
+
+    // Store the follow-up
+    public function followupsStore(Request $request, Sale $sale)
+        {
+             if ($request->filled('followup_date')) {
+                $request->merge([
+                    'followup_date' => Jalalian::fromFormat('Y/m/d', $request->followup_date)
+                                                ->toCarbon()
+                                                ->format('Y-m-d'),
+                ]);
+            }
+
+            if ($request->filled('next_followup_date')) {
+                $request->merge([
+                    'next_followup_date' => Jalalian::fromFormat('Y/m/d', $request->next_followup_date)
+                                                    ->toCarbon()
+                                                    ->format('Y-m-d'),
+                ]);
+            }
+
+            // Validate request
+            $data = $request->validate([
+                'followup_date' => ['required', 'date', 'after_or_equal:' . now()->subDays(2)->toDateString(), 'before_or_equal:' . now()->toDateString()],
+                'next_followup_date' => ['nullable', 'date', 'after_or_equal:followup_date'],
+                'followup_text' => ['required', 'string', 'max:1000'],
+            ]);
+
+            // Save the follow-up
+            $sale->followUps()->create($data);
+
+            return redirect()->route('sales.show', $sale->id);
+        }
 }

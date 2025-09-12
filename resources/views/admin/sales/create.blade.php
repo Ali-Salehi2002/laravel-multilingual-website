@@ -144,25 +144,6 @@
                         <input type="text" name="main_negotiation" id="main_negotiation" class="form-control" placeholder="متن مذاکره">
                     </div>
 
-                    {{-- <div class="form-group">
-                        <label for="followup_date">تاریخ پیگیری</label>
-                        <input type="date" name="followup_date" id="followup_date"
-                            class="form-control"
-                            value="{{ old('followup_date', $followup->followup_date ?? '') }}">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="next_followup_date">تاریخ پیگیری بعدی</label>
-                        <input type="date" name="next_followup_date" id="next_followup_date"
-                            class="form-control"
-                            value="{{ old('next_followup_date', $followup->next_followup_date ?? '') }}">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="followup_text">یادداشت پیگیری</label>
-                        <textarea name="followup_text" id="followup_text"
-                                class="form-control">{{ old('followup_text', $followup->followup_text ?? '') }}</textarea>
-                    </div> --}}
                 </div>
             </div>
 

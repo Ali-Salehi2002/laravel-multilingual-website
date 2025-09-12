@@ -12,6 +12,8 @@ class SaleFollowup extends Model
     protected $fillable = [
         'sale_id',
         'followup_text',
+        'followup_date',
+        'next_followup_date',
     ];
 
     public function sale()
