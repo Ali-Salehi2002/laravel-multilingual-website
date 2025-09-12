@@ -31,8 +31,20 @@
                                 <td>{{ $sale->company_name }}</td>
                                 <td>{{ $sale->phone ?? '-' }}</td>
                                 <td>{{ $sale->user->name ?? 'نامشخص' }}</td>
-                                <td></td> 
-                                <td>{{ $sale->next_negotiation_date ? \Morilog\Jalali\Jalalian::fromDateTime($sale->next_negotiation_date)->format('Y/m/d') : '-' }}</td>
+                                <td>{{ $sale->followUps->count() === 0 ? 'مذاکره اولیه' : 'پیگیری ' . $sale->followUps->count() }}</td>
+                                <td>
+                                    @php
+                                        $nextFollowUp = $sale->followUps->sortByDesc('followup_date')->last();
+                                    @endphp
+
+                                    @if($nextFollowUp)
+                                        {{ \Morilog\Jalali\Jalalian::fromDateTime($nextFollowUp->next_followup_date)->format('Y/m/d') }}
+                                    @elseif($sale->next_negotiation_date)
+                                        {{ \Morilog\Jalali\Jalalian::fromDateTime($sale->next_negotiation_date)->format('Y/m/d') }}
+                                    @else
+                                        بیگیری
+                                    @endif
+                                </td>
                                 <td>
                                     <a href="{{ route('followups.create', ['sale' => $sale->id]) }}" class="btn btn-sm btn-info m-1">افزودن پیگیری</a>
                                     <a href="{{ route('sales.show', $sale->id) }}" class="btn btn-sm btn-primary m-1">نمایش</a>
