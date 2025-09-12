@@ -165,11 +165,23 @@
                         <h4 class="mb-3">مرحله ۴: نتیجه نهایی</h4>
 
                         <div class="form-group">
-                            <label>نتیجه</label>
-                            <select name="final_result" class="form-control">
+                            <label class="col-form-label">نتیجه</label>
+                            <select name="final_result" id="final_result" class="form-control">
                                 <option value="">انتخاب نتیجه...</option>
-                                <option value="lost" {{ old('final_result', $sale->final_result) == 'lost' ? 'selected' : '' }}>فرصت از دست رفته</option>
-                                <option value="sold" {{ old('final_result', $sale->final_result) == 'sold' ? 'selected' : '' }}>منجر به فروش</option>
+                                <option value="lost" {{ old('final_result', $sale->final_result ?? '') == 'lost' ? 'selected' : '' }}>فرصت از دست رفته</option>
+                                <option value="sold" {{ old('final_result', $sale->final_result ?? '') == 'sold' ? 'selected' : '' }}>منجر به فروش</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" id="reason_field">
+                            <label class="col-form-label">دلیل</label>
+                            <select name="reason" id="reason" style="width: 100%;">
+                                <option value="">انتخاب دلیل...</option>
+                                @foreach($reasons as $reason)
+                                    <option value="{{ $reason }}" {{ old('reason', $sale->reason ?? '') == $reason ? 'selected' : '' }}>
+                                        {{ $reason }}
+                                    </option>
+                                @endforeach
                             </select>
                         </div>
 
@@ -336,4 +348,46 @@ document.addEventListener('change', function(e) {
         maxDate: "attr",
     });
 </script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const finalResult = $('#final_result');
+    const reasonField = $('#reason_field');
+    const reasonSelect = $('#reason');
+
+    // Initialize Select2 first
+    reasonSelect.select2({
+        tags: true,
+        placeholder: "انتخاب یا وارد کردن دلیل...",
+        allowClear: true,
+    });
+
+    // Function to show/hide the reason field
+    function toggleReason() {
+        if (finalResult.val() === 'lost') {
+            reasonField.show();
+        } else {
+            reasonField.hide();
+        }
+    }
+
+    // Run on page load
+    toggleReason();
+
+    // Run on change
+    finalResult.on('change', function () {
+        toggleReason();
+        // Clear the reason value if not lost
+        if (finalResult.val() !== 'lost') {
+            reasonSelect.val(null).trigger('change');
+        }
+    });
+});
+</script>
+
+<style>
+/* Hide by default and let JS handle it */
+#reason_field {
+    display: none;
+}
+</style>
 @endcomponent

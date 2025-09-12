@@ -182,23 +182,7 @@
                         </div>
                         <div class="form-group" id="reason_field" style="display: none;">
                             <label class="col-form-label">دلیل</label>
-                            <select name="reason" id="reason"  style="    -webkit-appearance: none;
-                                    -moz-appearance: none;
-                                    appearance: none;
-                                    background-clip: padding-box;
-                                    background-color: #fff;
-                                    border: 1px solid #ced4da;
-                                    border-radius: .2rem;
-                                    color: #495057;
-                                    display: block;
-                                    font-size: .875rem;
-                                    font-weight: 400;
-                                    line-height: 1.5;
-                                    padding: .3rem .85rem;
-                                    transition: border-color .15s 
-                                ease-in-out, box-shadow .15s 
-                                ease-in-out;
-                                    width: 100%;">
+                            <select name="reason" id="reason" style="width: 100%;">
                                 <option value="">انتخاب دلیل...</option>
                                 @foreach($reasons as $reason)
                                     <option value="{{ $reason }}" 
@@ -206,7 +190,6 @@
                                         {{ $reason }}
                                     </option>
                                 @endforeach
-                           
                             </select>
                         </div>
 
@@ -379,5 +362,39 @@ document.addEventListener('change', function(e) {
                 allowClear: true,
             });
         });
+</script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const finalResult = $('#final_result');
+        const reasonField = $('#reason_field');
+        const reasonSelect = $('#reason');
+
+        function toggleReason() {
+            if (finalResult.val() === 'lost') {
+                reasonField.show();
+            } else {
+                reasonField.hide();
+            }
+        }
+
+        // Show/hide on page load
+        toggleReason();
+
+        // Show/hide on change
+        finalResult.on('change', toggleReason);
+
+        // Initialize Select2 with tagging
+        reasonSelect.select2({
+            tags: true,
+            placeholder: "انتخاب یا وارد کردن دلیل...",
+            allowClear: true,
+        });
+
+        // If editing and there is a pre-selected value, trigger Select2
+        const selectedReason = reasonSelect.val();
+        if (selectedReason) {
+            reasonSelect.val(selectedReason).trigger('change');
+        }
+    });
 </script>
 @endcomponent

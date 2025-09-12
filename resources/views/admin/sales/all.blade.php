@@ -16,31 +16,23 @@
             <div class="card-body table-responsive p-2">
                <table class="table table-hover text-center">
                     <thead>
-                        <tr>
-                            <th>آیدی</th>
-                            <th>نام شرکت</th>
-                            <th>مبلغ قرارداد</th>
-                            <th>نتیجه</th>
-                            <th>ثبت کننده</th>
-                            <th>اقدامات</th>
-                        </tr>
+                        <th>آیدی</th>
+                        <th>نام شرکت</th>
+                        <th>شماره تماس</th>
+                        <th>ثبت کننده</th>
+                        <th>مرحله مذاکره</th>
+                        <th>تاریخ اقدام بعدی</th>
+                        <th>اقدامات</th>
                     </thead>
                     <tbody>
                         @foreach ($sales as $sale)
                             <tr>
                                 <td>{{ $sale->id }}</td>
                                 <td>{{ $sale->company_name }}</td>
-                                <td>{{ number_format($sale->total_price) }} تومان</td>
-                                <td>
-                                @if($sale->final_result === 'sold')
-                                        <span class="text-success">فروش</span>
-                                    @elseif($sale->final_result === 'lost')
-                                        <span class="text-danger">از دست رفته</span>
-                                    @else
-                                        <span class="text-muted">نامشخص</span>
-                                    @endif
-                                </td>
-                                 <td>{{ $sale->user->name ?? 'نامشخص' }}</td> 
+                                <td>{{ $sale->phone ?? '-' }}</td>
+                                <td>{{ $sale->user->name ?? 'نامشخص' }}</td>
+                                <td></td> 
+                                <td>{{ $sale->next_negotiation_date ? \Morilog\Jalali\Jalalian::fromDateTime($sale->next_negotiation_date)->format('Y/m/d') : '-' }}</td>
                                 <td>
                                     <a href="{{ route('sales.show', $sale->id) }}" class="btn btn-sm btn-primary m-1">نمایش</a>
                                     <a href="{{ route('sales.edit', $sale->id) }}" class="btn btn-sm btn-secondary m-1">ویرایش</a>
