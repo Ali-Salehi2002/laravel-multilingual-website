@@ -107,10 +107,35 @@
                 <div class="card-body">
                     <h4 class="mb-3">مرحله ۳: مذاکرات</h4>
 
-                    <!-- نحوه شروع مذاکره -->
                     <div class="form-group">
                         <label for="negotiation_start">نحوه شروع مذاکره</label>
-                        <input type="text" name="negotiation_start" id="negotiation_start" class="form-control" placeholder="نحوه شروع مذاکره را وارد کنید">
+                        <select name="negotiation_start" id="negotiation_start" class="form-control">
+                            <option value="">انتخاب کنید...</option>
+                            <option value="تماس ورودی" {{ old('negotiation_start', $sale->negotiation_start ?? '') == 'تماس ورودی' ? 'selected' : '' }}>تماس ورودی</option>
+                            <option value="تماس خروجی" {{ old('negotiation_start', $sale->negotiation_start ?? '') == 'تماس خروجی' ? 'selected' : '' }}>تماس خروجی</option>
+                            <option value="حضوری" {{ old('negotiation_start', $sale->negotiation_start ?? '') == 'حضوری' ? 'selected' : '' }}>حضوری</option>
+                            <option value="سایت" {{ old('negotiation_start', $sale->negotiation_start ?? '') == 'سایت' ? 'selected' : '' }}>سایت</option>
+                            <option value="سایر" {{ old('negotiation_start', $sale->negotiation_start ?? '') == 'سایر' ? 'selected' : '' }}>سایر</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="negotiation_date">تاریخ مذاکره</label>
+                        <input data-jdp
+                            data-jdp-min-date="{{ \Morilog\Jalali\Jalalian::now()->subDays(2)->format('Y/m/d') }}"
+                            data-jdp-max-date="today"
+                            name="negotiation_date" id="negotiation_date" 
+                            class="form-control" 
+                            value="{{ old('negotiation_date', $sale->negotiation_date ?? '') }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="next_negotiation_date">تاریخ پیگیری بعدی</label>
+                        <input data-jdp
+                            data-jdp-min-date="{{ \Morilog\Jalali\Jalalian::now()->subDays(2)->format('Y/m/d') }}"
+                            name="next_negotiation_date" id="next_negotiation_date" 
+                            class="form-control" 
+                            value="{{ old('next_negotiation_date', $sale->next_negotiation_date ?? '') }}">
                     </div>
 
                     <!-- مذاکره اصلی -->
@@ -119,16 +144,25 @@
                         <input type="text" name="main_negotiation" id="main_negotiation" class="form-control" placeholder="متن مذاکره">
                     </div>
 
-                    <!-- پیگیری‌ها -->
-                    <div id="followups-wrapper">
-                        <div class="form-group followup-item">
-                            <label for="followup-1">پیگیری 1</label>
-                            <input type="text" name="followups[]" id="followup-1" class="form-control" placeholder="متن پیگیری">
-                        </div>
+                    {{-- <div class="form-group">
+                        <label for="followup_date">تاریخ پیگیری</label>
+                        <input type="date" name="followup_date" id="followup_date"
+                            class="form-control"
+                            value="{{ old('followup_date', $followup->followup_date ?? '') }}">
                     </div>
 
-                    <!-- Add button -->
-                    <button type="button" class="btn btn-outline-primary mt-2" id="addFollowupBtn">➕ افزودن پیگیری</button>
+                    <div class="form-group">
+                        <label for="next_followup_date">تاریخ پیگیری بعدی</label>
+                        <input type="date" name="next_followup_date" id="next_followup_date"
+                            class="form-control"
+                            value="{{ old('next_followup_date', $followup->next_followup_date ?? '') }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="followup_text">یادداشت پیگیری</label>
+                        <textarea name="followup_text" id="followup_text"
+                                class="form-control">{{ old('followup_text', $followup->followup_text ?? '') }}</textarea>
+                    </div> --}}
                 </div>
             </div>
 
@@ -223,25 +257,6 @@
         }
     });
 </script>
-
-<script>
-    let followupCount = 1;
-
-    document.getElementById('addFollowupBtn').addEventListener('click', function () {
-        followupCount++;
-
-        const wrapper = document.getElementById('followups-wrapper');
-        const newFollowup = document.createElement('div');
-        newFollowup.classList.add('form-group', 'followup-item');
-
-        newFollowup.innerHTML = `
-            <label for="followup-${followupCount}">پیگیری ${followupCount}</label>
-            <input type="text" name="followups[]" id="followup-${followupCount}" class="form-control" placeholder="متن پیگیری">
-        `;
-
-        wrapper.appendChild(newFollowup);
-    });
-</script>
 <script>
     let productCount = 1;
 
@@ -305,6 +320,12 @@ document.addEventListener('change', function(e) {
         unitPriceInput.value = price;
     }
 });
+</script>
+<script>
+    jalaliDatepicker.startWatch({
+        minDate: "attr",
+        maxDate: "attr",
+    });
 </script>
 
 @endcomponent

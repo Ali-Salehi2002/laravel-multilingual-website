@@ -28,6 +28,9 @@
 	<!-- file manager -->
 	<link rel="stylesheet" href="{{ asset('vendor/file-manager/css/file-manager.css') }}">
 	<script src="{{ asset('vendor/file-manager/js/file-manager.js') }}"></script>
+
+	<link rel="stylesheet" href="https://unpkg.com/@majidh1/jalalidatepicker/dist/jalalidatepicker.min.css">
+	<script type="text/javascript" src="https://unpkg.com/@majidh1/jalalidatepicker/dist/jalalidatepicker.min.js"></script>
 </head>
 
 <body>

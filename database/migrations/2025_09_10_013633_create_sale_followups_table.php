@@ -17,6 +17,9 @@ return new class extends Migration
 
             $table->text('followup_text');
 
+            $table->date('followup_date');          // تاریخ پیگیری فعلی
+            $table->date('next_followup_date')->nullable(); // تاریخ پیگیری بعدی
+
             $table->timestamps();
         });
     }

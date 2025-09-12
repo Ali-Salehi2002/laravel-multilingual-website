@@ -20,8 +20,18 @@ return new class extends Migration
             $table->string('phone')->nullable();
 
             // negotiations
-            $table->string('negotiation_start')->nullable();
+            $table->enum('negotiation_start', [
+                'تماس ورودی',
+                'تماس خروجی',
+                'حضوری',
+                'سایت',
+                'سایر'
+            ])->nullable();
             $table->text('main_negotiation')->nullable();
+
+            // dates
+            $table->date('negotiation_date')->nullable();   // تاریخ مذاکره
+            $table->date('next_negotiation_date')->nullable(); // تاریخ مذاکره بعدی
 
             // final step
             $table->enum('final_result', ['lost', 'sold'])->nullable();
