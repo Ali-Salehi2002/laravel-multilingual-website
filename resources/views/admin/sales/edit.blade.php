@@ -117,6 +117,29 @@
                         </div>
 
                         <div class="form-group">
+                            <label for="negotiation_date">تاریخ مذاکره</label>
+                            <input data-jdp
+                                data-jdp-min-date="{{ \Morilog\Jalali\Jalalian::now()->subDays(2)->format('Y/m/d') }}"
+                                data-jdp-max-date="today"
+                                data-jdp-only-date
+                                name="negotiation_date"
+                                id="negotiation_date"
+                                class="form-control"
+                                value="{{ old('negotiation_date', $sale->negotiation_date ? \Morilog\Jalali\Jalalian::fromDateTime($sale->negotiation_date)->format('Y/m/d') : '') }}">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="next_negotiation_date">تاریخ پیگیری بعدی</label>
+                            <input data-jdp
+                                data-jdp-min-date="{{ old('negotiation_date', $sale->negotiation_date ?? \Morilog\Jalali\Jalalian::now()->format('Y/m/d')) }}"
+                                data-jdp-only-date
+                                name="next_negotiation_date"
+                                id="next_negotiation_date"
+                                class="form-control"
+                              value="{{ old('next_negotiation_date', $sale->next_negotiation_date ? \Morilog\Jalali\Jalalian::fromDateTime($sale->next_negotiation_date)->format('Y/m/d') : '') }}">
+                        </div>
+
+                        <div class="form-group">
                             <label>مذاکره</label>
                             <input type="text" name="main_negotiation" class="form-control" 
                                 value="{{ old('main_negotiation', $sale->main_negotiation) }}">
@@ -307,5 +330,10 @@ document.addEventListener('change', function(e) {
     }
 });
 </script>
-
+<script>
+    jalaliDatepicker.startWatch({
+        minDate: "attr",
+        maxDate: "attr",
+    });
+</script>
 @endcomponent

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\ProductForSale;
 use App\Models\Sale;
 use Illuminate\Http\Request;
+use Morilog\Jalali\Jalalian;
 
 class SalesController extends Controller
 {
@@ -24,7 +25,11 @@ class SalesController extends Controller
     public function create()
     {
         $products = ProductForSale::all(); 
-        return view('admin.sales.create', compact('products'));
+        $reasons = \App\Models\Sale::whereNotNull('reason')
+            ->distinct()
+            ->pluck('reason');
+
+        return view('admin.sales.create', compact('products', 'reasons'));
     }
 
     /**
@@ -32,6 +37,22 @@ class SalesController extends Controller
      */
     public function store(Request $request)
     {
+        if ($request->filled('negotiation_date')) {
+            $request->merge([
+                'negotiation_date' => Jalalian::fromFormat('Y/m/d', $request->negotiation_date)
+                    ->toCarbon()
+                    ->format('Y-m-d')
+            ]);
+        }
+
+        if ($request->filled('next_negotiation_date')) {
+            $request->merge([
+                'next_negotiation_date' => Jalalian::fromFormat('Y/m/d', $request->next_negotiation_date)
+                    ->toCarbon()
+                    ->format('Y-m-d')
+            ]);
+        }
+
          $data = $request->validate([
             'company_name' => 'nullable|string|max:255',
             'responsible_name' => 'nullable|string|max:255',
@@ -39,7 +60,14 @@ class SalesController extends Controller
             'phone' => 'nullable|string|max:20',
             'negotiation_start' => 'nullable|string|max:500',
             'main_negotiation' => 'nullable|string',
+            'negotiation_date' => ['required', 'date', 'after_or_equal:' . now()->subDays(2)->toDateString(), 'before_or_equal:' . now()->toDateString()],
+            'next_negotiation_date' => ['nullable','date','after_or_equal:negotiation_date'],
             'final_result' => 'nullable|in:lost,sold',
+            'reason'                => ['nullable','string','max:500', function($attribute, $value, $fail) use ($request) {
+                if ($request->final_result === 'lost' && empty($value)) {
+                    $fail('لطفا دلیل را وارد کنید.');
+                }
+            }],
             'total_price' => 'nullable|numeric',
             'requested_products' => 'required|array',
             'estimated_volume' => 'array',
@@ -96,7 +124,10 @@ class SalesController extends Controller
         // Load related products and followups
         $sale->load(['products', 'followups']);
         $products = ProductForSale::all();
-        return view('admin.sales.edit', compact('sale','products'));
+         $reasons = Sale::whereNotNull('reason')
+        ->distinct()
+        ->pluck('reason');
+        return view('admin.sales.edit', compact('sale','products', 'reasons'));
     }
 
     /**
@@ -104,14 +135,37 @@ class SalesController extends Controller
      */
     public function update(Request $request, Sale $sale)
     {
+        if ($request->filled('negotiation_date')) {
+            $request->merge([
+                'negotiation_date' => Jalalian::fromFormat('Y/m/d', $request->negotiation_date)
+                    ->toCarbon()
+                    ->format('Y-m-d')
+            ]);
+        }
+
+        if ($request->filled('next_negotiation_date')) {
+            $request->merge([
+                'next_negotiation_date' => Jalalian::fromFormat('Y/m/d', $request->next_negotiation_date)
+                    ->toCarbon()
+                    ->format('Y-m-d')
+            ]);
+        }
+
         $data = $request->validate([
             'company_name' => 'nullable|string|max:255',
             'responsible_name' => 'nullable|string|max:255',
             'address' => 'nullable|string|max:500',
             'phone' => 'nullable|string|max:20',
             'negotiation_start' => 'nullable|string|max:500',
+            'negotiation_date' => ['required','date','after_or_equal:' . now()->subDays(3)->toDateString(),'before_or_equal:' . now()->toDateString()],
+            'next_negotiation_date' => ['nullable','date','after_or_equal:negotiation_date'],
             'main_negotiation' => 'nullable|string',
             'final_result' => 'nullable|in:lost,sold',
+            'reason'                => ['nullable','string','max:500', function($attribute, $value, $fail) use ($request) {
+                if ($request->final_result === 'lost' && empty($value)) {
+                    $fail('لطفا دلیل را وارد کنید.');
+                }
+            }],
             'total_price' => 'nullable|numeric',
             'requested_products' => 'required|array',
             'estimated_volume' => 'array',

@@ -35,6 +35,7 @@ return new class extends Migration
 
             // final step
             $table->enum('final_result', ['lost', 'sold'])->nullable();
+            $table->string('reason')->nullable();
             $table->decimal('total_price', 15, 2)->default(0);
 
             $table->timestamps();

@@ -16,6 +16,9 @@ class Sale extends Model
         'phone',
         'negotiation_start',
         'main_negotiation',
+        'negotiation_date',
+        'next_negotiation_date',
+        'reason',
         'final_result',
         'total_price',
     ];

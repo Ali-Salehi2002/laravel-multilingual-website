@@ -180,6 +180,35 @@
                                 <option value="sold">منجر به فروش</option>
                             </select>
                         </div>
+                        <div class="form-group" id="reason_field" style="display: none;">
+                            <label class="col-form-label">دلیل</label>
+                            <select name="reason" id="reason"  style="    -webkit-appearance: none;
+                                    -moz-appearance: none;
+                                    appearance: none;
+                                    background-clip: padding-box;
+                                    background-color: #fff;
+                                    border: 1px solid #ced4da;
+                                    border-radius: .2rem;
+                                    color: #495057;
+                                    display: block;
+                                    font-size: .875rem;
+                                    font-weight: 400;
+                                    line-height: 1.5;
+                                    padding: .3rem .85rem;
+                                    transition: border-color .15s 
+                                ease-in-out, box-shadow .15s 
+                                ease-in-out;
+                                    width: 100%;">
+                                <option value="">انتخاب دلیل...</option>
+                                @foreach($reasons as $reason)
+                                    <option value="{{ $reason }}" 
+                                        {{ old('reason', $sale->reason ?? '') == $reason ? 'selected' : '' }}>
+                                        {{ $reason }}
+                                    </option>
+                                @endforeach
+                           
+                            </select>
+                        </div>
 
                         <!-- نمایش جمع کل -->
                         <div class="form-group mt-3">
@@ -327,5 +356,28 @@ document.addEventListener('change', function(e) {
         maxDate: "attr",
     });
 </script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+            const finalResult = $('#final_result');
+            const reasonField = $('#reason_field');
 
+            function toggleReason() {
+                if (finalResult.val() === 'lost') {
+                    reasonField.show();
+                } else {
+                    reasonField.hide();
+                }
+            }
+
+            toggleReason();
+            finalResult.on('change', toggleReason);
+
+            // Initialize Select2 with tagging (custom input allowed)
+            $('#reason').select2({
+                tags: true,
+                placeholder: "انتخاب یا وارد کردن دلیل...",
+                allowClear: true,
+            });
+        });
+</script>
 @endcomponent

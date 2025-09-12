@@ -25,6 +25,7 @@
 	<!-- select2 -->
 	<link href="/vendor/select2/select2.min.css" rel="stylesheet" />
 	<script src="/vendor/select2/select2.min.js"></script>
+	
 	<!-- file manager -->
 	<link rel="stylesheet" href="{{ asset('vendor/file-manager/css/file-manager.css') }}">
 	<script src="{{ asset('vendor/file-manager/js/file-manager.js') }}"></script>
