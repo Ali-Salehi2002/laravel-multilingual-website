@@ -114,11 +114,15 @@ class SalesController extends Controller
                 }
             }
         }
+            
+        $processedName = !empty(trim($request->responsible_name)) 
+        ? preg_replace('/\s+/', '-', trim($request->responsible_name)) 
+        : 'نامشخص';
 
         if($request->phone){
             try{
                 $receptor = $request->phone;
-               $token = $request->responsible_name ?: 'نامشخص';
+                $token = $processedName;
                 $token2 = null;
                 $token3 = null;
                 $template="pishro";
