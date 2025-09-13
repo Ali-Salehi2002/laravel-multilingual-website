@@ -77,6 +77,9 @@
                     </tbody>
                 </table>
             </div>
+                 <div class="card-footer">
+                    {{ $sales->withQueryString()->render() }}
+                </div>
             <!-- /.card-body -->
         </div>
         <!-- /.card -->

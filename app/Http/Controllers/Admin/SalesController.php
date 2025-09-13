@@ -7,6 +7,7 @@ use App\Models\ProductForSale;
 use App\Models\Sale;
 use Illuminate\Http\Request;
 use Morilog\Jalali\Jalalian;
+use Kavenegar;
 
 class SalesController extends Controller
 {
@@ -26,7 +27,7 @@ class SalesController extends Controller
             $query->whereNull('final_result');
         }
 
-        $sales = $query->with(['products', 'followUps'])->latest()->paginate(10);
+        $sales = $query->with(['products', 'followUps'])->latest()->simplePaginate(10);
 
         return view('admin.sales.all' , compact('sales'));
     }
@@ -114,8 +115,30 @@ class SalesController extends Controller
             }
         }
 
-        return redirect()->route('sales.index')
-            ->with('success', 'فروش با موفقیت ثبت شد.');
+        if($request->phone){
+            try{
+                $receptor = $request->phone;
+               $token = $request->responsible_name ?: 'نامشخص';
+                $token2 = null;
+                $token3 = null;
+                $template="pishro";
+                
+                $result = Kavenegar::VerifyLookup($receptor, $token, $token2, $token3, $template, $type = null);
+                if($result){
+                    return redirect()->route('sales.index');
+                }
+            }
+            catch(\Kavenegar\Exceptions\ApiException $e){
+                // در صورتی که خروجی وب سرویس 200 نباشد این خطا رخ می دهد
+                dd($e);
+                return redirect()->back();
+            }
+            catch(\Kavenegar\Exceptions\HttpException $e){
+                // در زمانی که مشکلی در برقرای ارتباط با وب سرویس وجود داشته باشد این خطا رخ می دهد
+                dd($e);
+                return redirect()->back();
+            }
+        }
 
     }
 

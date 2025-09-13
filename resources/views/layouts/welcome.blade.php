@@ -13,9 +13,7 @@
         
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <!-- sms -->
-        <script src="https://cdn.kavenegar.com/sdk/page.js?appId=4710efad-b98c-4d50-b372-3b1707daa1cb" defer charset="utf-8"></script>
-        <!-- seo -->
+       <!-- seo -->
         {!! SEO::generate(true) !!}
 
         <!-- icon -->
