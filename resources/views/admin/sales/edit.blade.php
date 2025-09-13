@@ -145,16 +145,34 @@
                                 value="{{ old('main_negotiation', $sale->main_negotiation) }}">
                         </div>
 
-                        <div id="followups-wrapper">
-                            @foreach(old('followups', $sale->followups->pluck('followup_text')->toArray()) as $i => $followup)
-                                <div class="form-group followup-item">
-                                    <label>پیگیری {{ $i + 1 }}</label>
-                                    <input type="text" name="followups[]" class="form-control" value="{{ $followup }}">
-                                </div>
-                            @endforeach
-                        </div>
+                        <h5 class="mb-3">پیگیری‌های ثبت‌شده</h5>
 
-                        <button type="button" class="btn btn-outline-primary mt-2" id="addFollowupBtn">➕ افزودن پیگیری</button>
+                        @forelse($sale->followUps as $i => $followup)
+                            <div class="border rounded p-3 mb-3">
+                                <h6 class="text-muted">پیگیری {{ $i + 1 }}</h6>
+
+                                <div class="form-group">
+                                    <label for="followups[{{ $i }}][next_followup_date]">تاریخ پیگیری بعدی</label>
+                                    <input data-jdp
+                                        name="followups[{{ $i }}][next_followup_date]"
+                                        id="followups_{{ $i }}_next_followup_date"
+                                        class="form-control"
+                                        value="{{ old("followups.$i.next_followup_date", $followup->next_followup_date ? \Morilog\Jalali\Jalalian::fromDateTime($followup->next_followup_date)->format('Y/m/d') : '') }}">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="followups[{{ $i }}][followup_text]">یادداشت پیگیری</label>
+                                    <textarea name="followups[{{ $i }}][followup_text]"
+                                            id="followups_{{ $i }}_followup_text"
+                                            class="form-control"
+                                            rows="3">{{ old("followups.$i.followup_text", $followup->followup_text) }}</textarea>
+                                </div>
+
+                                <input type="hidden" name="followups[{{ $i }}][id]" value="{{ $followup->id }}">
+                            </div>
+                        @empty
+                            <div class="alert alert-info">هیچ پیگیری برای این فرصت ثبت نشده است.</div>
+                        @endforelse
 
                     </div>
                 </div>
@@ -261,24 +279,6 @@
     });
 </script>
 
-<script>
-    let followupCount = 1;
-
-    document.getElementById('addFollowupBtn').addEventListener('click', function () {
-        followupCount++;
-
-        const wrapper = document.getElementById('followups-wrapper');
-        const newFollowup = document.createElement('div');
-        newFollowup.classList.add('form-group', 'followup-item');
-
-        newFollowup.innerHTML = `
-            <label for="followup-${followupCount}">پیگیری ${followupCount}</label>
-            <input type="text" name="followups[]" id="followup-${followupCount}" class="form-control" placeholder="متن پیگیری">
-        `;
-
-        wrapper.appendChild(newFollowup);
-    });
-</script>
 <script>
     let productCount = 1;
 

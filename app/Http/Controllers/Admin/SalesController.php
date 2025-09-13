@@ -205,14 +205,32 @@ class SalesController extends Controller
             }
         }
 
-        // remove old followups and re-insert
-        $sale->followups()->delete();
-        if ($request->followups) {
-            foreach ($request->followups as $followup) {
-                if ($followup) {
-                    $sale->followups()->create([
-                        'followup_text' => $followup,
-                    ]);
+         if ($request->has('followups')) {
+            foreach ($request->followups as $f) {
+                if (!empty($f['id'])) {
+                    $followup = $sale->followUps()->find($f['id']);
+                    if ($followup) {
+                        $data = [];
+
+                        if (!empty($f['next_followup_date'])) {
+                            $data['next_followup_date'] = \Morilog\Jalali\Jalalian::fromFormat('Y/m/d', $f['next_followup_date'])
+                                ->toCarbon()
+                                ->format('Y-m-d');
+                        }
+
+                        if (!empty($f['followup_text'])) {
+                            $data['followup_text'] = $f['followup_text'];
+                        }
+
+                        // ✅ validate like followupsStore
+                        validator($data, [
+                            'next_followup_date' => ['nullable', 'date', 'after_or_equal:followup_date'],
+                            'followup_text' => ['required', 'string', 'max:1000'],
+                        ])->validate();
+
+                        // ✅ update followup
+                        $followup->update($data);
+                    }
                 }
             }
         }
