@@ -60,48 +60,146 @@
                         <h4 class="mb-3">جزئیات محصول</h4>
 
                         <div id="productFormsContainer">
-                       @foreach($sale->products as $index => $product)
-                            <div class="product-form border p-3 mb-3 rounded">
-                                <h5 class="product-number">محصول {{ $index + 1 }}</h5>
+                            @forelse($sale->products as $index => $product)
+                                <div class="product-form card shadow-sm mb-4 border-0 rounded-3">
+                                    <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                                        <h6 class="mb-0 product-number fw-bold text-primary">محصول {{ $index + 1 }}</h6>
+                                        <button type="button" class="btn btn-sm btn-outline-danger removeProductBtn">
+                                            <i class="fas fa-trash-alt"></i> حذف
+                                        </button>
+                                    </div>
 
-                                <div class="form-group">
-                                    <label class="col-form-label">محصول درخواستی</label>
-                                    <select name="requested_products[]" class="form-control product-select">
-                                        <option value="">انتخاب محصول...</option>
-                                        @foreach($products as $p)
-                                            <option value="{{ $p->id }}"
-                                                {{ (old('requested_products.'.$index, $product->requested_product) == $p->id) ? 'selected' : '' }}
-                                                data-price="{{ $p->price }}">
-                                                {{ $p->name }}
-                                            </option>
-                                        @endforeach
-                                    </select>
+                                    <div class="card-body">
+                                        <div class="row g-3">
+                                            <div class="col-md-6">
+                                                <label class="form-label">محصول درخواستی</label>
+                                                <select name="requested_products[]" class="form-select product-select">
+                                                    <option value="">انتخاب محصول...</option>
+                                                    @foreach($products as $p)
+                                                        <option value="{{ $p->id }}"
+                                                            {{ (old('requested_products.'.$index, $product->requested_product) == $p->id) ? 'selected' : '' }}
+                                                            data-price="{{ $p->price }}">
+                                                            {{ $p->name }}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
+                                            </div>
+
+                                            <div class="col-md-6">
+                                                <label class="form-label">حجم برآوردی</label>
+                                                <input type="number" name="estimated_volume[]" class="form-control" value="{{ $product->estimated_volume }}">
+                                            </div>
+
+                                            <div class="col-md-6">
+                                                <label class="form-label">حجم اعلامی مشتری</label>
+                                                <input type="number" name="client_volume[]" class="form-control" value="{{ $product->client_volume }}">
+                                            </div>
+
+                                            <div class="col-md-6">
+                                                <label class="form-label">قیمت واحد</label>
+                                                <div class="input-group">
+                                                    <input type="number" name="unit_price[]" class="form-control unit-price"
+                                                        value="{{ old('unit_price.'.$index, $product->unit_price) }}" readonly>
+                                                    <button type="button" class="btn btn-outline-warning editUnitPriceBtn">تغییر قیمت</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            @empty
+                                {{-- If no product exists, show one empty card --}}
+                                <div class="product-form card shadow-sm mb-4 border-0 rounded-3">
+                                    <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                                        <h6 class="mb-0 product-number fw-bold text-primary">محصول 1</h6>
+                                        <button type="button" class="btn btn-sm btn-outline-danger removeProductBtn">
+                                            <i class="fas fa-trash-alt"></i> حذف
+                                        </button>
+                                    </div>
+
+                                    <div class="card-body">
+                                        <div class="row g-3">
+                                            <div class="col-md-6">
+                                                <label class="form-label">محصول درخواستی</label>
+                                                <select name="requested_products[]" class="form-select product-select">
+                                                    <option value="">انتخاب محصول...</option>
+                                                    @foreach($products as $p)
+                                                        <option value="{{ $p->id }}" data-price="{{ $p->price }}">{{ $p->name }}</option>
+                                                    @endforeach
+                                                </select>
+                                            </div>
+
+                                            <div class="col-md-6">
+                                                <label class="form-label">حجم برآوردی</label>
+                                                <input type="number" name="estimated_volume[]" class="form-control" value="">
+                                            </div>
+
+                                            <div class="col-md-6">
+                                                <label class="form-label">حجم اعلامی مشتری</label>
+                                                <input type="number" name="client_volume[]" class="form-control" value="">
+                                            </div>
+
+                                            <div class="col-md-6">
+                                                <label class="form-label">قیمت واحد</label>
+                                                <div class="input-group">
+                                                    <input type="number" name="unit_price[]" class="form-control unit-price" value="" readonly>
+                                                    <button type="button" class="btn btn-outline-warning editUnitPriceBtn">تغییر قیمت</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            @endforelse
+                        </div>
+
+                        <button type="button" class="btn btn-success mt-3" id="addProductBtn">
+                            <i class="fas fa-plus"></i> افزودن محصول جدید
+                        </button>
+
+                        {{-- 🔹 Hidden template --}}
+                        <template id="productFormTemplate">
+                            <div class="product-form card shadow-sm mb-4 border-0 rounded-3">
+                                <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                                    <h6 class="mb-0 product-number fw-bold text-primary">محصول __INDEX__</h6>
+                                    <button type="button" class="btn btn-sm btn-outline-danger removeProductBtn">
+                                        <i class="fas fa-trash-alt"></i> حذف
+                                    </button>
                                 </div>
 
-                                <div class="form-group">
-                                    <label class="col-form-label">حجم برآوردی</label>
-                                    <input type="number" name="estimated_volume[]" class="form-control" value="{{ $product->estimated_volume }}">
-                                </div>
+                                <div class="card-body">
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label">محصول درخواستی</label>
+                                            <select name="requested_products[]" class="form-select product-select">
+                                                <option value="">انتخاب محصول...</option>
+                                                @foreach($products as $p)
+                                                    <option value="{{ $p->id }}" data-price="{{ $p->price }}">{{ $p->name }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
 
-                                <div class="form-group">
-                                    <label class="col-form-label">حجم اعلامی مشتری</label>
-                                    <input type="number" name="client_volume[]" class="form-control" value="{{ $product->client_volume }}">
-                                </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">حجم برآوردی</label>
+                                            <input type="number" name="estimated_volume[]" class="form-control" value="">
+                                        </div>
 
-                                <div class="form-group">
-                                    <label class="col-form-label">قیمت واحد</label>
-                                    <div class="input-group">
-                                        <input type="number" name="unit_price[]" class="form-control unit-price"
-                                            value="{{ old('unit_price.'.$index, $product->unit_price) }}" readonly>
-                                        <button type="button" class="btn btn-warning editUnitPriceBtn">تغییر قیمت</button>
+                                        <div class="col-md-6">
+                                            <label class="form-label">حجم اعلامی مشتری</label>
+                                            <input type="number" name="client_volume[]" class="form-control" value="">
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label class="form-label">قیمت واحد</label>
+                                            <div class="input-group">
+                                                <input type="number" name="unit_price[]" class="form-control unit-price" value="" readonly>
+                                                <button type="button" class="btn btn-outline-warning editUnitPriceBtn">تغییر قیمت</button>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                        @endforeach
+                        </template>
 
-                        </div>
 
-                        <button type="button" class="btn btn-success mt-3" id="addProductBtn">افزودن محصول جدید</button>
                     </div>
                 </div>
 
@@ -280,24 +378,16 @@
 </script>
 
 <script>
-    let productCount = 1;
+    let productCount = document.querySelectorAll('#productFormsContainer .product-form').length || 0;
 
     document.getElementById('addProductBtn').addEventListener('click', function() {
         productCount++;
 
+        let template = document.getElementById('productFormTemplate').innerHTML;
+        template = template.replace('__INDEX__', productCount);
+
         let container = document.getElementById('productFormsContainer');
-        let newForm = container.querySelector('.product-form').cloneNode(true);
-
-        // Update form title
-        newForm.querySelector('.product-number').textContent = 'محصول ' + productCount;
-
-        // Update input IDs and clear values
-        newForm.querySelectorAll('input, select').forEach((input, index) => {
-            input.id = input.id.replace(/\d+$/, productCount); // update id number
-            input.value = ''; // reset value
-        });
-
-        container.appendChild(newForm);
+        container.insertAdjacentHTML('beforeend', template);
     });
 </script>
 
