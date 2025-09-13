@@ -15,7 +15,10 @@
     <div class="col-lg-12">
         <div class="card" dir="rtl">
             <div class="card-header">
-                <h3 class="card-title">افزودن پیگیری برای فروش #{{ $sale->id }}</h3>
+                <h3 class="card-title">
+                    افزودن پیگیری #{{ $sale->followUps->count() + 1 }} برای فرصت فروش #{{ $sale->id }} 
+                </h3>
+
             </div>
 
             <form action="{{ route('followups.store', $sale->id) }}" method="POST">
