@@ -3,16 +3,33 @@
 <div class="row" dir="rtl"> 
     <div class="col-12">
         <div class="card">
-            <div class="card-header">
+            <div class="card-header d-flex justify-content-between align-items-center">
                 <h3 class="card-title">فرصت های فروش</h3>
 
-                <div class="card-tools d-flex">
+                <div class="btn-group btn-group-sm">
+                    <a href="{{ route('sales.index') }}" 
+                    class="mx-2 btn btn-outline-dark {{ request('final_result') == null ? 'active' : '' }}">
+                        درحال مذاکره
+                    </a>
+                    <a href="{{ route('sales.index', ['final_result' => 'lost']) }}" 
+                    class="mx-2 btn btn-outline-danger {{ request('final_result') == 'lost' ? 'active' : '' }}">
+                        فرصت از دست رفته
+                    </a>
+                    <a href="{{ route('sales.index', ['final_result' => 'sold']) }}" 
+                    class="mx-2 btn btn-outline-success {{ request('final_result') == 'sold' ? 'active' : '' }}">
+                        منجر به فروش
+                    </a>
+                </div>
+
+
+                    <!-- Create Sale Button -->
                     <div class="btn-group-sm">
-                        <a href="{{ route('sales.create')}}" class="btn btn-outline-dark m-2">ایجاد فرصت فروش جدید</a>                           
+                        <a href="{{ route('sales.create')}}" class="btn btn-primary m-2">ایجاد فرصت فروش جدید</a>                           
                     </div>
                 </div>
             </div>
             <!-- /.card-header -->
+
             <div class="card-body table-responsive p-2">
                <table class="table table-hover text-center">
                     <thead>
@@ -44,7 +61,7 @@
                                     @else
                                         بیگیری
                                     @endif
-                                </td>
+                                </td> 
                                 <td>
                                     <a href="{{ route('followups.create', ['sale' => $sale->id]) }}" class="btn btn-sm btn-info m-1">افزودن پیگیری</a>
                                     <a href="{{ route('sales.show', $sale->id) }}" class="btn btn-sm btn-primary m-1">نمایش</a>
@@ -59,7 +76,6 @@
                         @endforeach
                     </tbody>
                 </table>
-
             </div>
             <!-- /.card-body -->
         </div>

@@ -13,10 +13,22 @@ class SalesController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-         $sales = Sale::with(['products', 'followups'])->latest()->paginate(10);
-         return view('admin.sales.all' , compact('sales'));
+        $query = Sale::query();
+
+       if ($request->has('final_result') && $request->final_result !== null && $request->final_result !== '') {
+            if (in_array($request->final_result, ['lost', 'sold'])) {
+                $query->where('final_result', $request->final_result);
+            }
+        } else {
+            // Default: show only نامشخص (null)
+            $query->whereNull('final_result');
+        }
+
+        $sales = $query->with(['products', 'followUps'])->latest()->paginate(10);
+
+        return view('admin.sales.all' , compact('sales'));
     }
 
     /**
