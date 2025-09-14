@@ -3,31 +3,19 @@
 <div class="row" dir="rtl"> 
     <div class="col-12">
         <div class="card">
-            <div class="card-header d-flex justify-content-between align-items-center">
-                <h3 class="card-title">فرصت های فروش</h3>
+            <div class="card-header">
+                <div class="d-flex flex-column align-items-start">
+                    <!-- Title on top right -->
+                    <h3 class="card-title mb-2">فرصت های فروش</h3>
 
-                <div class="btn-group btn-group-sm">
-                    <a href="{{ route('sales.index') }}" 
-                    class="mx-2 btn btn-outline-dark {{ request('final_result') == null ? 'active' : '' }}">
-                        درحال مذاکره
-                    </a>
-                    <a href="{{ route('sales.index', ['final_result' => 'lost']) }}" 
-                    class="mx-2 btn btn-outline-danger {{ request('final_result') == 'lost' ? 'active' : '' }}">
-                        فرصت از دست رفته
-                    </a>
-                    <a href="{{ route('sales.index', ['final_result' => 'sold']) }}" 
-                    class="mx-2 btn btn-outline-success {{ request('final_result') == 'sold' ? 'active' : '' }}">
-                        منجر به فروش
-                    </a>
-                </div>
-
-
-                    <!-- Create Sale Button -->
+                    <!-- Button under it -->
                     <div class="btn-group-sm">
-                        <a href="{{ route('sales.create')}}" class="btn btn-primary m-2">ایجاد فرصت فروش جدید</a>                           
+                        <a href="{{ route('sales.create')}}" class="btn btn-primary">ایجاد فرصت فروش جدید</a>                           
                     </div>
                 </div>
             </div>
+        </div>
+
             <!-- /.card-header -->
 
             <div class="card-body table-responsive p-2">

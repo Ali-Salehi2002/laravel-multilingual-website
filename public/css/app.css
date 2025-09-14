@@ -608,3 +608,70 @@ a {
 
 /* accessibility */
 .sales-followup__toggle:focus { outline: 3px solid rgba(3,78,162,0.14); outline-offset: 2px; }
+
+/*--------------------------------------------------------------
+# Sales form
+--------------------------------------------------------------*/
+/* Floating label inputs for sales form */
+.group-sale {
+    position: relative;
+    margin-bottom: 20px;
+    width: 50%; 
+}
+.group-sale.mx-auto {
+    margin-left: auto;
+    margin-right: auto; /* center horizontally */
+}
+.group-sale input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    outline: 0;
+    background-color: transparent;
+    font-size: 14px;
+}
+.sale-card{
+  width: 50%;
+}
+@media (max-width: 768px) {
+    .group-sale {
+        width: 100%;
+    }
+    .sale-card{
+      width: 100%;
+    }
+}
+/* Label styling */
+.group-sale label {
+    position: absolute;
+    right: 10px; /* RTL alignment */
+    top: 10px;
+    font-size: 14px;
+    color: #666;
+    background-color: #fff;
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+/* When placeholder is showing */
+.group-sale input:placeholder-shown + label {
+    top: 10px;
+    background: transparent;
+}
+
+/* On focus or filled */
+.group-sale input:focus,
+.group-sale input:not(:placeholder-shown) {
+    border-color: #3366cc;
+}
+
+.group-sale input:focus + label,
+.group-sale input:not(:placeholder-shown) + label {
+    top: -10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #3366cc;
+    background: #fff;
+    padding: 0 5px;
+}

@@ -13,43 +13,47 @@
         @endif
     </div>
 
-    <div class="col-lg-12">
-        <div class="card" dir="rtl">
+    <div class="d-flex justify-content-center align-items-center">
+        <div class="card sale-card" dir="rtl">
             <div class="card-header">
                 <h3 class="card-title">فرصت فروش جدید</h3>
             </div>
 
-            <form id="multiStepForm" action="{{ route('sales.store') }}" method="POST" enctype="multipart/form-data">
+            <form id="multiStepForm" action="{{ route('sales.store') }}" method="POST" enctype="multipart/form-data" class="sales-form">
                 @csrf
 
                 <!-- STEP 1 -->
                 <div class="step" id="step-1">
-                    <div class="card-body">
-                        <h4 class="mb-3">مرحله ۱: اطلاعات اولیه</h4>
+                    <div class="card-body text-center">
+                        <h4 class="mb-5">مرحله ۱: اطلاعات اولیه</h4>
 
-                        <div class="form-group">
-                            <label for="company_name" class="col-sm-2 control-label m-2">نام شرکت</label>
-                            <input type="text" name="company_name" id="company_name" class="form-control" placeholder="نام شرکت را وارد کنید">
+                        <!-- نام شرکت -->
+                        <div class="group-sale mx-auto">
+                            <input type="text" name="company_name" id="company_name" placeholder="">
+                            <label for="company_name">نام شرکت</label>
                         </div>
 
-                        <div class="form-group">
-                            <label for="responsible_name" class="col-sm-2 control-label m-2">نام مسئول</label>
-                            <input type="text" name="responsible_name" id="responsible_name" class="form-control" placeholder="نام مسئول پروژه را وارد کنید">
+                        <!-- نام مسئول -->
+                        <div class="group-sale mx-auto">
+                            <input type="text" name="responsible_name" id="responsible_name" placeholder="">
+                            <label for="responsible_name">نام مسئول</label>
                         </div>
 
-                        <div class="form-group">
-                            <label for="address" class="col-sm-2 control-label m-2">آدرس</label>
-                                <input type="text" name="address" id="address" class="form-control" placeholder="آدرس را وارد کنید">
+                        <!-- آدرس -->
+                        <div class="group-sale mx-auto">
+                            <input type="text" name="address" id="address" placeholder="">
+                            <label for="address">آدرس</label>
                         </div>
 
-                        <div class="form-group">
-                            <label for="phone" class="col-sm-2 control-label m-2">شماره تماس</label>
-                                <input type="tel" name="phone" id="phone" class="form-control" placeholder="شماره تماس را وارد کنید">
+                        <!-- شماره تماس -->
+                        <div class="group-sale mx-auto">
+                            <input type="tel" name="phone" id="phone" placeholder="" dir="rtl">
+                            <label for="phone">شماره تماس</label>
                         </div>
-
 
                     </div>
                 </div>
+
 
                 <!-- STEP 2 -->
                <div class="step d-none" id="step-2">
