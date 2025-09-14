@@ -632,7 +632,7 @@ a {
     font-size: 14px;
 }
 .sale-card{
-  width: 50%;
+  width: 75%;
 }
 @media (max-width: 768px) {
     .group-sale {
@@ -674,4 +674,30 @@ a {
     color: #3366cc;
     background: #fff;
     padding: 0 5px;
+}
+@media (max-width: 768px) {
+    #productTable thead {
+        display: none; /* hide headers */
+    }
+    #productTable tbody tr {
+        display: block;
+        margin-bottom: 1rem;
+        border: 1px solid #dee2e6;
+        border-radius: 0.25rem;
+        padding: 0.5rem;
+    }
+    #productTable tbody td {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.25rem 0.5rem;
+        border: none;
+        border-bottom: 1px dashed #dee2e6;
+    }
+    #productTable tbody td:last-child {
+        border-bottom: none;
+    }
+    #productTable tbody td::before {
+        content: attr(data-label);
+        font-weight: bold;
+    }
 }

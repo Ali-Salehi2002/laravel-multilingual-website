@@ -12,8 +12,8 @@ class SaleProduct extends Model
     protected $fillable = [
         'sale_id',
         'requested_product',
-        'estimated_volume',
-        'client_volume',
+        'volume_type',
+        'volume',
         'unit_price',
         'user_id',
     ];

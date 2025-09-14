@@ -97,8 +97,8 @@ class SalesController extends Controller
             if ($product) {
                 $sale->products()->create([
                     'requested_product' => $product,
-                    'estimated_volume' => $request->estimated_volume[$index] ?? null,
-                    'client_volume' => $request->client_volume[$index] ?? null,
+                    'volume_type' => $request->volume_type[$index] ?? null,
+                    'volume' => $value ?? null,
                     'unit_price' => $request->unit_price[$index] ?? 0,
                 ]);
             }
@@ -225,8 +225,8 @@ class SalesController extends Controller
             if ($product) {
                 $sale->products()->create([
                     'requested_product' => $product,
-                    'estimated_volume' => $request->estimated_volume[$index] ?? null,
-                    'client_volume' => $request->client_volume[$index] ?? null,
+                    'volume_type' => $request->volume_type[$index] ?? null,
+                    'volume' => $value ?? null,
                     'unit_price' => $request->unit_price[$index] ?? 0,
                 ]);
             }

@@ -56,110 +56,101 @@
 
 
                 <!-- STEP 2 -->
-               <div class="step d-none" id="step-2">
-                <div class="card-body">
-                    <h4 class="mb-3">جزئیات محصول</h4>
- 
-                    <!-- Container for multiple product forms -->
-           <div id="productFormsContainer">
-
-                <!-- Single product form -->
-                <div class="product-form card shadow-sm mb-4 border-0 rounded-3">
-                    <div class="card-header bg-light d-flex justify-content-between align-items-center">
-                        <h6 class="mb-0 product-number fw-bold text-primary">محصول 1</h6>
-                        <button type="button" class="btn btn-sm btn-outline-danger removeProductBtn">
-                            <i class="fas fa-trash-alt"></i> حذف
-                        </button>
-                    </div>
-
+                <div class="step d-none" id="step-2">
                     <div class="card-body">
-                        <div class="row g-3">
-                            <div class="col-md-6">
-                                <label class="form-label" for="requested_products_1">محصول درخواستی</label>
-                                <select name="requested_products[]" id="requested_products_1" class="form-select product-select">
-                                    <option value="">انتخاب محصول...</option>
-                                    @foreach($products as $product)
-                                        <option value="{{ $product->id }}" data-price="{{ $product->price }}">
-                                            {{ $product->name }}
-                                        </option>
-                                    @endforeach
-                                </select>
-                            </div>
+                        <h4 class="mb-3">جزئیات محصول</h4>
 
-                            <div class="col-md-6">
-                                <label class="form-label" for="estimated_volume_1">حجم برآوردی</label>
-                                <input type="number" name="estimated_volume[]" id="estimated_volume_1" class="form-control" placeholder="مقدار برآوردی (مثال: 500)">
-                            </div>
-
-                            <div class="col-md-6">
-                                <label class="form-label" for="client_volume_1">حجم اعلامی مشتری</label>
-                                <input type="number" name="client_volume[]" id="client_volume_1" class="form-control" placeholder="مقدار اعلام شده توسط مشتری">
-                            </div>
-
-                            <div class="col-md-6">
-                                <label class="form-label" for="unit_price_1">قیمت واحد</label>
-                                <div class="input-group">
-                                    <input type="number" name="unit_price[]" id="unit_price_1" class="form-control unit-price" readonly>
-                                    <button type="button" class="btn btn-outline-warning editUnitPriceBtn">تغییر قیمت</button>
-                                </div>
-                            </div>
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped" id="productTable">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>ردیف</th>
+                                        <th>نام محصول</th>
+                                        <th>نوع حجم</th>
+                                        <th>مقدار</th>
+                                        <th>قیمت واحد</th>
+                                        <th>مبلغ کل</th>
+                                        <th>عملیات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="productFormsContainer">
+                                    <!-- Initial row -->
+                                    <tr class="product-form">
+                                        <td data-label="ردیف" class="product-number">1</td>
+                                        <td data-label="نام محصول">
+                                            <select name="requested_products[]" class="form-select product-select">
+                                                <option value="">انتخاب محصول...</option>
+                                                @foreach($products as $product)
+                                                    <option value="{{ $product->id }}" data-price="{{ $product->price }}">
+                                                        {{ $product->name }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                        </td>
+                                        <td data-label="نوع حجم">
+                                            <select name="volume_type[]" class="form-select">
+                                                <option value="estimated_volume">حجم برآوردی</option>
+                                                <option value="client_volume">حجم اعلامی مشتری</option>
+                                            </select>
+                                        </td>
+                                        <td data-label="مقدار">
+                                            <input type="number" name="volume[]" class="form-control volume-input" placeholder="مثال: 500">
+                                        </td>
+                                        <td data-label="قیمت واحد">
+                                            <div class="input-group">
+                                                <input type="number" name="unit_price[]" class="form-control unit-price" readonly>
+                                                <button type="button" class="btn btn-outline-warning editUnitPriceBtn">تغییر قیمت</button>
+                                            </div>
+                                        </td>
+                                        <td data-label="مبلغ کل" class="row-total">0</td>
+                                        <td data-label="حذف" class="text-center">
+                                            <button type="button" class="btn btn-sm removeProductBtn">
+                                                X 
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
                         </div>
+                        <button type="button" class="btn btn-success mt-3" id="addProductBtn">افزودن محصول جدید</button>
+
+                        {{-- 🔹 Hidden template --}}
+                        <template id="productFormTemplate">
+                            <tr class="product-form">
+                                <td class="product-number">__INDEX__</td>
+                                <td>
+                                    <select name="requested_products[]" class="form-select product-select">
+                                        <option value="">انتخاب محصول...</option>
+                                        @foreach($products as $product)
+                                            <option value="{{ $product->id }}" data-price="{{ $product->price }}">{{ $product->name }}</option>
+                                        @endforeach
+                                    </select>
+                                </td>
+                                <td>
+                                    <select name="volume_type[]" class="form-select">
+                                        <option value="estimated_volume">حجم برآوردی</option>
+                                        <option value="client_volume">حجم اعلامی مشتری</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <input type="number" name="volume[]" class="form-control volume-input" value="">
+                                </td>
+                                <td>
+                                    <div class="input-group">
+                                        <input type="number" name="unit_price[]" class="form-control unit-price" value="" readonly>
+                                        <button type="button" class="btn btn-outline-warning editUnitPriceBtn">تغییر قیمت</button>
+                                    </div>
+                                </td>
+                                <td class="row-total">0</td>
+                                <td class="text-center">
+                                    <button type="button" class="btn btn-sm removeProductBtn">
+                                         X 
+                                    </button>
+                                </td>
+                            </tr>
+                        </template>
                     </div>
                 </div>
-
-            </div>
-
-
-                    <!-- Button to add more products -->
-                    <button type="button" class="btn btn-success mt-3" id="addProductBtn">افزودن محصول جدید</button>
-                          {{-- 🔹 Hidden template --}}
-                    <template id="productFormTemplate">
-                        <div class="product-form card shadow-sm mb-4 border-0 rounded-3">
-                            <div class="card-header bg-light d-flex justify-content-between align-items-center">
-                                <h6 class="mb-0 product-number fw-bold text-primary">محصول __INDEX__</h6>
-                                <button type="button" class="btn btn-sm btn-outline-danger removeProductBtn">
-                                    <i class="fas fa-trash-alt"></i> حذف
-                                </button>
-                            </div>
-
-                            <div class="card-body">
-                                <div class="row g-3">
-                                    <div class="col-md-6">
-                                        <label class="form-label">محصول درخواستی</label>
-                                        <select name="requested_products[]" class="form-select product-select">
-                                            <option value="">انتخاب محصول...</option>
-                                            @foreach($products as $p)
-                                                <option value="{{ $p->id }}" data-price="{{ $p->price }}">{{ $p->name }}</option>
-                                            @endforeach
-                                        </select>
-                                    </div>
-
-                                    <div class="col-md-6">
-                                        <label class="form-label">حجم برآوردی</label>
-                                        <input type="number" name="estimated_volume[]" class="form-control" value="">
-                                    </div>
-
-                                    <div class="col-md-6">
-                                        <label class="form-label">حجم اعلامی مشتری</label>
-                                        <input type="number" name="client_volume[]" class="form-control" value="">
-                                    </div>
-
-                                    <div class="col-md-6">
-                                        <label class="form-label">قیمت واحد</label>
-                                        <div class="input-group">
-                                            <input type="number" name="unit_price[]" class="form-control unit-price" value="" readonly>
-                                            <button type="button" class="btn btn-outline-warning editUnitPriceBtn">
-                                                تغییر قیمت
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </template>
-
-                </div>
-            </div>
 
             <!-- STEP 3 -->
             <div class="step d-none" id="step-3">
@@ -309,104 +300,76 @@
         }
     });
 </script>
-<script>
-    let productCount = document.querySelectorAll('#productFormsContainer .product-form').length || 0;
-
-    document.getElementById('addProductBtn').addEventListener('click', function() {
-        productCount++;
-
-        let template = document.getElementById('productFormTemplate').innerHTML;
-        template = template.replace('__INDEX__', productCount);
-
-        let container = document.getElementById('productFormsContainer');
-        container.insertAdjacentHTML('beforeend', template);
-    });
-
-    // Delegate remove button clicks
-    document.getElementById('productFormsContainer').addEventListener('click', function(e) {
-        if (e.target.classList.contains('removeProductBtn')) {
-            let form = e.target.closest('.product-form');
-            form.remove();
-
-            // Re-number product titles after removal
-            document.querySelectorAll('#productFormsContainer .product-form').forEach((el, idx) => {
-                el.querySelector('.product-number').textContent = 'محصول ' + (idx + 1);
-            });
-        }
-    });
-</script>
 
 <script>
+function updateRowTotal(form) {
+    const volume = parseFloat(form.querySelector('[name="volume[]"]').value) || 0;
+    const price = parseFloat(form.querySelector('[name="unit_price[]"]').value) || 0;
+    form.querySelector('.row-total').textContent = (volume * price).toLocaleString();
+}
+
 function calculateTotalPrice() {
     let total = 0;
 
-    // Loop through all product forms
     document.querySelectorAll('.product-form').forEach((form, index) => {
-        const volume = parseFloat(form.querySelector('[name="estimated_volume[]"]').value) || 0;
+        const volume = parseFloat(form.querySelector('[name="volume[]"]').value) || 0;
         const price = parseFloat(form.querySelector('[name="unit_price[]"]').value) || 0;
-        total += volume * price;
+        const rowTotal = volume * price;
+        form.querySelector('.row-total').textContent = rowTotal.toLocaleString();
+        total += rowTotal;
+
+        // Update row number
+        form.querySelector('.product-number').textContent = index + 1;
     });
 
-    // Update the visible total
     document.getElementById('totalPriceBox').textContent = total.toLocaleString() + ' تومان';
-
-    // Update the hidden input for submission
     document.getElementById('totalPriceInput').value = total;
 }
 
-// Recalculate when values change
+// Handle changes in volume or unit price
 document.addEventListener('input', function (e) {
-    if (e.target.matches('[name="estimated_volume[]"], [name="unit_price[]"]')) {
+    if (e.target.matches('[name="volume[]"], [name="unit_price[]"]')) {
         calculateTotalPrice();
     }
 });
 
-// Initial calc
-calculateTotalPrice();
-</script>
-
-<script>
+// Handle product selection change
 document.addEventListener('change', function(e) {
     if (e.target.matches('.product-select')) {
         const select = e.target;
         const selectedOption = select.options[select.selectedIndex];
         const price = selectedOption.getAttribute('data-price') || 0;
-
-        // find the related unit price input in the same product form
-        const unitPriceInput = select.closest('.product-form').querySelector('.unit-price');
-        unitPriceInput.value = price;
+        select.closest('.product-form').querySelector('.unit-price').value = price;
+        calculateTotalPrice();
     }
 });
+
+// Add new product row
+document.getElementById('addProductBtn').addEventListener('click', function() {
+    const template = document.getElementById('productFormTemplate').content.cloneNode(true);
+    const index = document.querySelectorAll('.product-form').length + 1;
+    template.querySelector('.product-number').textContent = index;
+    document.getElementById('productFormsContainer').appendChild(template);
+});
+
+// Remove product row
+document.addEventListener('click', function(e) {
+    if (e.target.closest('.removeProductBtn')) {
+        const row = e.target.closest('.product-form');
+        row.remove();
+        calculateTotalPrice();
+    }
+});
+
+// Initial calculation
+calculateTotalPrice();
 </script>
+
 <script>
     jalaliDatepicker.startWatch({
         minDate: "attr",
         maxDate: "attr",
     });
-</script>
-<script>
-    document.addEventListener("DOMContentLoaded", function () {
-            const finalResult = $('#final_result');
-            const reasonField = $('#reason_field');
-
-            function toggleReason() {
-                if (finalResult.val() === 'lost') {
-                    reasonField.show();
-                } else {
-                    reasonField.hide();
-                }
-            }
-
-            toggleReason();
-            finalResult.on('change', toggleReason);
-
-            // Initialize Select2 with tagging (custom input allowed)
-            $('#reason').select2({
-                tags: true,
-                placeholder: "انتخاب یا وارد کردن دلیل...",
-                allowClear: true,
-            });
-        });
 </script>
 <script>
     document.addEventListener("DOMContentLoaded", function () {

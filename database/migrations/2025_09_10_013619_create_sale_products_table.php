@@ -16,8 +16,8 @@ return new class extends Migration
             $table->foreignId('sale_id')->constrained('sales')->onDelete('cascade');
 
             $table->string('requested_product');
-            $table->integer('estimated_volume')->nullable();
-            $table->integer('client_volume')->nullable();
+            $table->enum('volume_type', ['estimated_volume', 'client_volume']);
+            $table->integer('volume')->nullable();
             $table->decimal('unit_price', 15, 2)->default(0);
 
             $table->timestamps();
