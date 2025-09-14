@@ -772,3 +772,13 @@ input:-webkit-autofill:active {
     -webkit-text-fill-color: #444 !important; /* text color */
     transition: background-color 5000s ease-in-out 0s; /* prevent flash */
 }
+.reason-sale{
+    position: relative;
+    margin-bottom: 20px;
+    width: 50%; 
+}
+@media (max-width: 768px) {
+    .reason-sale {
+        width: 100%;
+    }
+}

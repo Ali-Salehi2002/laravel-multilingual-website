@@ -53,6 +53,7 @@
                                 <td>
                                     <a href="{{ route('followups.create', ['sale' => $sale->id]) }}" class="btn btn-sm btn-info m-1">افزودن پیگیری</a>
                                     <a href="{{ route('sales.show', $sale->id) }}" class="btn btn-sm btn-primary m-1">نمایش</a>
+                                    <a href="{{ route('sales.final', $sale->id) }}" class="btn btn-sm btn-success m-1"> ثبت نتیجه نهایی </a>
                                     <a href="{{ route('sales.edit', $sale->id) }}" class="btn btn-sm btn-secondary m-1">ویرایش</a>
                                     <form action="{{ route('sales.destroy', $sale->id) }}" method="POST" class="d-inline">
                                         @csrf

@@ -54,6 +54,8 @@ Route::resource('sales', SalesController::class);
 // Add follow-ups
 Route::get('sales/{sale}/followups/create', [SalesController::class, 'followupsCreate'])->name('followups.create');
 Route::post('sales/{sale}/followups', [SalesController::class, 'followupsStore'])->name('followups.store');
+Route::get('/sales/{sale}/final', [SalesController::class, 'finalResult'])->name('sales.final');
+Route::post('/sales/{sale}/final', [SalesController::class, 'updateFinalResult'])->name('sales.final.update');
 
 
 Route::post('attribute/values' , [AttributeController::class , 'getValues']);

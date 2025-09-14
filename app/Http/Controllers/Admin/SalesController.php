@@ -265,7 +265,7 @@ class SalesController extends Controller
 
         return redirect()->route('sales.index')
             ->with('success', 'فروش با موفقیت حذف شد.');
-    }
+        }
     public function followupsCreate(Sale $sale)
         {
             return view('admin.sales.followups', compact('sale'));
@@ -302,4 +302,31 @@ class SalesController extends Controller
 
             return redirect()->route('sales.show', $sale->id);
         }
+    public function finalResult(Sale $sale)
+        {
+            $reasons = \App\Models\Sale::whereNotNull('reason')
+            ->distinct()
+            ->pluck('reason');
+
+            return view('admin.sales.final', compact('sale', 'reasons'));
+        }
+
+    public function updateFinalResult(Request $request, Sale $sale)
+        {
+            $data = $request->validate([
+                'final_result' => 'required|in:lost,sold',
+                'reason' => ['nullable','string','max:255', function($attribute, $value, $fail) use ($request){
+                    if($request->final_result === 'lost' && empty($value)){
+                        $fail('لطفا دلیل را وارد کنید.');
+                    }
+                }],
+                'total_price' => 'nullable|numeric'
+            ]);
+
+            $sale->update($data);
+
+            return redirect()->route('sales.show', $sale->id)
+                ->with('success', 'نتیجه نهایی با موفقیت ثبت شد.');
+        }
+
 }
