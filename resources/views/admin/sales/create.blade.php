@@ -110,6 +110,14 @@
                                         </td>
                                     </tr>
                                 </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <td colspan="5" class="text-end fw-bold">جمع کل</td>
+                                        <td id="grandTotal" class="fw-bold">0</td>
+                                        <td></td>
+                                    </tr>
+                                    <input type="hidden" name="total_price" id="totalPriceInput" value="0">
+                                </tfoot>
                             </table>
                         </div>
                         <button type="button" class="btn btn-success mt-3" id="addProductBtn">افزودن محصول جدید</button>
@@ -152,52 +160,54 @@
                     </div>
                 </div>
 
-            <!-- STEP 3 -->
-            <div class="step d-none" id="step-3">
-                <div class="card-body">
-                    <h4 class="mb-3">مرحله ۳: مذاکرات</h4>
+                <!-- STEP 3 -->
+                <div class="step d-none" id="step-3">
+                    <div class="card-body text-center">
+                        <h4 class="mb-5"> مذاکرات</h4>
 
-                    <div class="form-group">
-                        <label for="negotiation_start">نحوه شروع مذاکره</label>
-                        <select name="negotiation_start" id="negotiation_start" class="form-control">
-                            <option value="">انتخاب کنید...</option>
-                            <option value="تماس ورودی" {{ old('negotiation_start', $sale->negotiation_start ?? '') == 'تماس ورودی' ? 'selected' : '' }}>تماس ورودی</option>
-                            <option value="تماس خروجی" {{ old('negotiation_start', $sale->negotiation_start ?? '') == 'تماس خروجی' ? 'selected' : '' }}>تماس خروجی</option>
-                            <option value="حضوری" {{ old('negotiation_start', $sale->negotiation_start ?? '') == 'حضوری' ? 'selected' : '' }}>حضوری</option>
-                            <option value="سایت" {{ old('negotiation_start', $sale->negotiation_start ?? '') == 'سایت' ? 'selected' : '' }}>سایت</option>
-                            <option value="سایر" {{ old('negotiation_start', $sale->negotiation_start ?? '') == 'سایر' ? 'selected' : '' }}>سایر</option>
-                        </select>
+                        <!-- نحوه شروع مذاکره -->
+                        <div class="group-sale mx-auto">
+                            <select name="negotiation_start" id="negotiation_start">
+                                <option value="">انتخاب کنید...</option>
+                                <option value="تماس ورودی" {{ old('negotiation_start', $sale->negotiation_start ?? '') == 'تماس ورودی' ? 'selected' : '' }}>تماس ورودی</option>
+                                <option value="تماس خروجی" {{ old('negotiation_start', $sale->negotiation_start ?? '') == 'تماس خروجی' ? 'selected' : '' }}>تماس خروجی</option>
+                                <option value="حضوری" {{ old('negotiation_start', $sale->negotiation_start ?? '') == 'حضوری' ? 'selected' : '' }}>حضوری</option>
+                                <option value="سایت" {{ old('negotiation_start', $sale->negotiation_start ?? '') == 'سایت' ? 'selected' : '' }}>سایت</option>
+                                <option value="سایر" {{ old('negotiation_start', $sale->negotiation_start ?? '') == 'سایر' ? 'selected' : '' }}>سایر</option>
+                            </select>
+                            <label for="negotiation_start">نحوه شروع مذاکره</label>
+                        </div>
+
+                        <!-- تاریخ مذاکره -->
+                        <div class="group-sale mx-auto">
+                            <input data-jdp
+                                data-jdp-min-date="{{ \Morilog\Jalali\Jalalian::now()->subDays(2)->format('Y/m/d') }}"
+                                data-jdp-max-date="today"
+                                name="negotiation_date" id="negotiation_date" 
+                                value="{{ old('negotiation_date', $sale->negotiation_date ?? '') }}">
+                            <label for="negotiation_date">تاریخ مذاکره</label>
+                        </div>
+
+                        <!-- تاریخ پیگیری بعدی -->
+                        <div class="group-sale mx-auto">
+                            <input data-jdp
+                                data-jdp-min-date="{{ \Morilog\Jalali\Jalalian::now()->subDays(2)->format('Y/m/d') }}"
+                                name="next_negotiation_date" id="next_negotiation_date" 
+                                value="{{ old('next_negotiation_date', $sale->next_negotiation_date ?? '') }}">
+                            <label for="next_negotiation_date">تاریخ پیگیری بعدی</label>
+                        </div>
+
+                        <!-- مذاکره اصلی -->
+                        <div class="group-sale mx-auto">
+                            <input type="text" name="main_negotiation" id="main_negotiation" placeholder=" " value="{{ old('main_negotiation', $sale->main_negotiation ?? '') }}">
+                            <label for="main_negotiation">مذاکره</label>
+                        </div>
+
                     </div>
-
-                    <div class="form-group">
-                        <label for="negotiation_date">تاریخ مذاکره</label>
-                        <input data-jdp
-                            data-jdp-min-date="{{ \Morilog\Jalali\Jalalian::now()->subDays(2)->format('Y/m/d') }}"
-                            data-jdp-max-date="today"
-                            name="negotiation_date" id="negotiation_date" 
-                            class="form-control" 
-                            value="{{ old('negotiation_date', $sale->negotiation_date ?? '') }}">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="next_negotiation_date">تاریخ پیگیری بعدی</label>
-                        <input data-jdp
-                            data-jdp-min-date="{{ \Morilog\Jalali\Jalalian::now()->subDays(2)->format('Y/m/d') }}"
-                            name="next_negotiation_date" id="next_negotiation_date" 
-                            class="form-control" 
-                            value="{{ old('next_negotiation_date', $sale->next_negotiation_date ?? '') }}">
-                    </div>
-
-                    <!-- مذاکره اصلی -->
-                    <div class="form-group">
-                        <label for="main_negotiation">مذاکره</label>
-                        <input type="text" name="main_negotiation" id="main_negotiation" class="form-control" placeholder="متن مذاکره">
-                    </div>
-
                 </div>
-            </div>
 
-                <!-- STEP 4 -->
+
+                {{-- <!-- STEP 4 -->
                 <div class="step d-none" id="step-4">
                     <div class="card-body">
                         <h4 class="mb-3">مرحله ۴: نتیجه نهایی</h4>
@@ -233,7 +243,7 @@
                         </div>
                         <input type="hidden" name="total_price" id="totalPriceInput">
                     </div>
-                </div>
+                </div> --}}
 
                 <!-- Navigation -->
                 <div class="card-footer d-flex justify-content-between">
@@ -249,7 +259,7 @@
 {{-- Multi-step script --}}
 <script>
     let currentStep = 1;
-    const totalSteps = 4;
+    const totalSteps = 3;
 
     function showStep(step) {
         document.querySelectorAll('.step').forEach(el => el.classList.add('d-none'));
@@ -302,12 +312,6 @@
 </script>
 
 <script>
-function updateRowTotal(form) {
-    const volume = parseFloat(form.querySelector('[name="volume[]"]').value) || 0;
-    const price = parseFloat(form.querySelector('[name="unit_price[]"]').value) || 0;
-    form.querySelector('.row-total').textContent = (volume * price).toLocaleString();
-}
-
 function calculateTotalPrice() {
     let total = 0;
 
@@ -322,8 +326,8 @@ function calculateTotalPrice() {
         form.querySelector('.product-number').textContent = index + 1;
     });
 
-    document.getElementById('totalPriceBox').textContent = total.toLocaleString() + ' تومان';
-    document.getElementById('totalPriceInput').value = total;
+    document.getElementById('grandTotal').textContent = total.toLocaleString();
+    document.getElementById('totalPriceInput').value = total; // submit this to backend
 }
 
 // Handle changes in volume or unit price
@@ -350,6 +354,7 @@ document.getElementById('addProductBtn').addEventListener('click', function() {
     const index = document.querySelectorAll('.product-form').length + 1;
     template.querySelector('.product-number').textContent = index;
     document.getElementById('productFormsContainer').appendChild(template);
+    calculateTotalPrice();
 });
 
 // Remove product row
@@ -363,6 +368,7 @@ document.addEventListener('click', function(e) {
 
 // Initial calculation
 calculateTotalPrice();
+
 </script>
 
 <script>

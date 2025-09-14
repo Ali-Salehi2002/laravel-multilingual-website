@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\ProductForSale;
 use App\Models\Sale;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Morilog\Jalali\Jalalian;
 use Kavenegar;
 
@@ -48,13 +50,14 @@ class SalesController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+  public function store(Request $request)
     {
+        // Format dates
         if ($request->filled('negotiation_date')) {
             $request->merge([
                 'negotiation_date' => Jalalian::fromFormat('Y/m/d', $request->negotiation_date)
                     ->toCarbon()
-                    ->format('Y-m-d')
+                    ->format('Y-m-d'),
             ]);
         }
 
@@ -62,89 +65,70 @@ class SalesController extends Controller
             $request->merge([
                 'next_negotiation_date' => Jalalian::fromFormat('Y/m/d', $request->next_negotiation_date)
                     ->toCarbon()
-                    ->format('Y-m-d')
+                    ->format('Y-m-d'),
             ]);
         }
 
-         $data = $request->validate([
+        // Filter out empty product rows
+        $requestedProducts = array_filter($request->requested_products);
+
+        // Validate
+        $data = $request->validate([
             'company_name' => 'nullable|string|max:255',
             'responsible_name' => 'nullable|string|max:255',
             'address' => 'nullable|string|max:500',
             'phone' => 'nullable|string|max:20',
             'negotiation_start' => 'nullable|string|max:500',
             'main_negotiation' => 'nullable|string',
-            'negotiation_date' => ['required', 'date', 'after_or_equal:' . now()->subDays(2)->toDateString(), 'before_or_equal:' . now()->toDateString()],
+            'negotiation_date' => ['required','date','after_or_equal:' . now()->subDays(2)->toDateString(),'before_or_equal:' . now()->toDateString()],
             'next_negotiation_date' => ['nullable','date','after_or_equal:negotiation_date'],
-            'final_result' => 'nullable|in:lost,sold',
-            'reason'                => ['nullable','string','max:500', function($attribute, $value, $fail) use ($request) {
-                if ($request->final_result === 'lost' && empty($value)) {
-                    $fail('لطفا دلیل را وارد کنید.');
-                }
-            }],
             'total_price' => 'nullable|numeric',
             'requested_products' => 'required|array',
-            'estimated_volume' => 'array',
-            'client_volume' => 'array',
+            'requested_products.*' => 'exists:sale_products,id',
+            'volume_type' => 'array',
+            'volume_type.*' => 'nullable|string',
+            'volume' => 'array',
+            'volume.*' => 'nullable|numeric',
             'unit_price' => 'array',
+            'unit_price.*' => 'nullable|numeric',
             'followups' => 'array',
         ]);
 
-        // create sale
+        // Create the sale
         $sale = auth()->user()->sales()->create($data);
 
-        // store products
-        foreach ($request->requested_products as $index => $product) {
-            if ($product) {
-                $sale->products()->create([
-                    'requested_product' => $product,
-                    'volume_type' => $request->volume_type[$index] ?? null,
-                    'volume' => $value ?? null,
-                    'unit_price' => $request->unit_price[$index] ?? 0,
+        // Attach products
+        foreach ($requestedProducts as $index => $productId) {
+            $sale->products()->create([
+                'requested_product' => $productId,
+                'volume_type' => $request->volume_type[$index] ?? null,
+                'volume' => $request->volume[$index] ?? 0,
+                'unit_price' => $request->unit_price[$index] ?? 0,
+            ]);
+        }
+
+        // Attach followups
+        foreach ($request->followups ?? [] as $followup) {
+            if ($followup) {
+                $sale->followups()->create([
+                    'followup_text' => $followup,
                 ]);
             }
         }
 
-        // store followups
-        if ($request->followups) {
-            foreach ($request->followups as $followup) {
-                if ($followup) {
-                    $sale->followups()->create([
-                        'followup_text' => $followup,
-                    ]);
-                }
-            }
-        }
-            
-        $processedName = !empty(trim($request->responsible_name)) 
-        ? preg_replace('/\s+/', '-', trim($request->responsible_name)) 
-        : 'نامشخص';
-
-        if($request->phone){
-            try{
-                $receptor = $request->phone;
-                $token = $processedName;
-                $token2 = null;
-                $token3 = null;
-                $template="pishro";
-                
-                $result = Kavenegar::VerifyLookup($receptor, $token, $token2, $token3, $template, $type = null);
-                if($result){
-                    return redirect()->route('sales.index');
-                }
-            }
-            catch(\Kavenegar\Exceptions\ApiException $e){
-                // در صورتی که خروجی وب سرویس 200 نباشد این خطا رخ می دهد
-                dd($e);
-                return redirect()->back();
-            }
-            catch(\Kavenegar\Exceptions\HttpException $e){
-                // در زمانی که مشکلی در برقرای ارتباط با وب سرویس وجود داشته باشد این خطا رخ می دهد
-                dd($e);
-                return redirect()->back();
+        // Optional: send SMS if phone is provided
+        if ($request->phone) {
+            try {
+                $token = !empty(trim($request->responsible_name)) ? preg_replace('/\s+/', '-', trim($request->responsible_name)) : 'نامشخص';
+                Kavenegar::VerifyLookup($request->phone, $token, null, null, "pishro");
+            } catch (\Exception $e) {
+                // just ignore or log the error
             }
         }
 
+        return redirect()->route('sales.index');
     }
+
 
     /**
      * Display the specified resource.

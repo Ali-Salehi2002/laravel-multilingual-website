@@ -701,3 +701,74 @@ a {
         font-weight: bold;
     }
 }
+/* Base styling for input & select */
+.group-sale input,
+.group-sale select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    outline: 0;
+    background-color: transparent;
+    font-size: 14px;
+    -webkit-appearance: none; /* Remove default arrow in some browsers */
+    -moz-appearance: none;
+    appearance: none;
+}
+
+/* Floating label for input & select */
+.group-sale label {
+    position: absolute;
+    right: 10px; /* RTL alignment */
+    top: 10px;
+    font-size: 14px;
+    color: #666;
+    background-color: #fff;
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+/* Placeholder / empty state for input & select */
+.group-sale input:placeholder-shown + label,
+.group-sale select:placeholder-shown + label {
+    top: 10px;
+    background: transparent;
+}
+
+/* Focused or filled state */
+.group-sale input:focus,
+.group-sale input:not(:placeholder-shown),
+.group-sale select:focus,
+.group-sale select:not([value=""]) {
+    border-color: #3366cc;
+}
+
+.group-sale input:focus + label,
+.group-sale input:not(:placeholder-shown) + label,
+.group-sale select:focus + label,
+.group-sale select:not([value=""]) + label {
+    top: -10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #3366cc;
+    background: #fff;
+    padding: 0 5px;
+}
+
+/* Optional: Add a custom arrow for select */
+.group-sale select {
+    background-image: url("data:image/svg+xml,%3Csvg fill='none' stroke='%23666' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: left 10px center;
+    background-size: 12px 12px;
+    padding-left: 30px; /* Leave space for arrow */
+}
+/* Chrome autofill fix */
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus, 
+input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0px 1000px #fff inset !important; /* background color */
+    -webkit-text-fill-color: #444 !important; /* text color */
+    transition: background-color 5000s ease-in-out 0s; /* prevent flash */
+}
