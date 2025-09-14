@@ -68,29 +68,35 @@
                     <tr>
                       <th>#</th>
                       <th>محصول</th>
-                      <th>حجم برآوردی</th>
-                      <th>حجم مشتری</th>
+                      <th>نوع برآوردی</th>
+                      <th>حجم </th>
                       <th>قیمت واحد</th>
                       <th>مجموع</th>
                     </tr>
                   </thead>
                   <tbody>
+                  @php
+                      $volumeTypes = [
+                          'estimated_volume' => 'برآوردی',
+                          'client_volume' => 'اعلامی مشتری'
+                      ];
+                  @endphp
                     @foreach($sale->products as $i => $p)
                       <tr>
                         <td class="text-muted">{{ $i + 1 }}</td>
                         <td>{{ $p->product->name }}</td>
-                        <td class="sales-num">{{ $p->estimated_volume ?? '-' }}</td>
-                        <td class="sales-num">{{ $p->client_volume ?? '-' }}</td>
+                        <td class="sales-num"> {{ $volumeTypes[$p->volume_type] ?? '-' }}</td>
+                        <td class="sales-num">{{ $p->volume ?? '-' }}</td>
                         <td class="sales-num">{{ $p->unit_price ? number_format($p->unit_price) . ' تومان' : '-' }}</td>
-                        <td class="sales-num">{{ number_format(($p->estimated_volume ?? 0) * ($p->unit_price ?? 0)) }} تومان</td>
+                        <td class="sales-num">{{ number_format(($p->volume ?? 0) * ($p->unit_price ?? 0)) }} تومان</td>
                       </tr>
                     @endforeach
                   </tbody>
                 </table>
 
                 <div class="sales-total-row d-flex justify-content-center align-items-center">
-                  <div class="sales-total__label mx-3 text-muted">جمع کل (تخمینی)</div>
-                  <div class="sales-total__value">{{ number_format($sale->products->sum(fn($p) => ($p->estimated_volume ?? 0) * ($p->unit_price ?? 0))) }} تومان</div>
+                  <div class="sales-total__label mx-3 text-muted">جمع کل </div>
+                  <div class="sales-total__value">{{ number_format($sale->products->sum(fn($p) => ($p->volume ?? 0) * ($p->unit_price ?? 0))) }} تومان</div>
                 </div>
 
               </div>
