@@ -85,7 +85,7 @@ class SalesController extends Controller
             'next_negotiation_date' => ['nullable','date','after_or_equal:negotiation_date'],
             'total_price' => 'nullable|numeric',
             'requested_products' => 'required|array',
-            'requested_products.*' => 'exists:sale_products,id',
+            'requested_products.*' => 'exists:product_for_sales,id',
             'volume_type' => 'array',
             'volume_type.*' => 'nullable|string',
             'volume' => 'array',

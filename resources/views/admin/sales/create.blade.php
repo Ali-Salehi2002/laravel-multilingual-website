@@ -206,45 +206,6 @@
                     </div>
                 </div>
 
-
-                {{-- <!-- STEP 4 -->
-                <div class="step d-none" id="step-4">
-                    <div class="card-body">
-                        <h4 class="mb-3">مرحله ۴: نتیجه نهایی</h4>
-
-                        <!-- نتیجه نهایی -->
-                        <div class="form-group">
-                            <label class="col-form-label">نتیجه</label>
-                            <select name="final_result" id="final_result" class="form-control">
-                                <option value="">انتخاب نتیجه...</option>
-                                <option value="lost">فرصت از دست رفته</option>
-                                <option value="sold">منجر به فروش</option>
-                            </select>
-                        </div>
-                        <div class="form-group" id="reason_field" style="display: none;">
-                            <label class="col-form-label">دلیل</label>
-                            <select name="reason" id="reason" style="width: 100%;">
-                                <option value="">انتخاب دلیل...</option>
-                                @foreach($reasons as $reason)
-                                    <option value="{{ $reason }}" 
-                                        {{ old('reason', $sale->reason ?? '') == $reason ? 'selected' : '' }}>
-                                        {{ $reason }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
-
-                        <!-- نمایش جمع کل -->
-                        <div class="form-group mt-3">
-                            <label class="col-form-label">جمع کل:</label>
-                            <div class="alert alert-info" id="totalPriceBox">
-                                0 تومان
-                            </div>
-                        </div>
-                        <input type="hidden" name="total_price" id="totalPriceInput">
-                    </div>
-                </div> --}}
-
                 <!-- Navigation -->
                 <div class="card-footer d-flex justify-content-between">
                     <button type="button" class="btn btn-outline-secondary" id="prevBtn">قبلی</button>
@@ -262,8 +223,21 @@
     const totalSteps = 3;
 
     function showStep(step) {
-        document.querySelectorAll('.step').forEach(el => el.classList.add('d-none'));
-        document.getElementById('step-' + step).classList.remove('d-none');
+        document.querySelectorAll('.step').forEach((el, index) => {
+            if (index + 1 < step) {
+                // 🔹 Previous steps = visible + disabled
+                el.classList.remove('d-none');
+                el.classList.add('disabled');
+            } else if (index + 1 === step) {
+                // 🔹 Current step = visible + active
+                el.classList.remove('d-none');
+                el.classList.remove('disabled');
+            } else {
+                // 🔹 Future steps = hidden
+                el.classList.add('d-none');
+                el.classList.remove('disabled');
+            }
+        });
 
         // control buttons
         document.getElementById('prevBtn').style.display = step === 1 ? 'none' : 'inline-block';
@@ -285,8 +259,9 @@
         }
     });
 
-    // init first step
+    // init
     showStep(currentStep);
+
 </script>
 <script>
     // Handle edit unit price for ALL product blocks

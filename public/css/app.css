@@ -815,3 +815,17 @@ input:-webkit-autofill:active {
     background-color: #f8f9fa;
     cursor: default;
 }
+/* 🔹 Dim previous steps */
+.step.disabled {
+    position: relative;
+    opacity: 0.6; /* dim effect */
+    pointer-events: none; /* block interactions */
+}
+
+.step.disabled::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.4); /* light overlay */
+    border-radius: 0.5rem;
+}
