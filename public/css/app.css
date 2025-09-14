@@ -777,8 +777,41 @@ input:-webkit-autofill:active {
     margin-bottom: 20px;
     width: 50%; 
 }
+
+.reason-sale label{
+ color: #003e99;
+}
 @media (max-width: 768px) {
     .reason-sale {
         width: 100%;
     }
+}
+.group-sale { position: relative; margin-bottom: 0.75rem; }
+.group-sale .form-control { width:100%; padding:10px 12px; border-radius:6px; }
+.group-sale label {
+    position: absolute;
+    right: 12px;
+    top: 10px;
+    font-size: 14px;
+    color: #666;
+    background: transparent;
+    transition: all .18s ease;
+    pointer-events: none;
+    padding: 0 6px;
+}
+
+/* floating state: when input/select/textarea has value OR focus-within */
+.group-sale:focus-within label,
+.group-sale.filled label {
+    top: -8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #034ea2;
+    background: #fff;
+}
+
+/* make readonly inputs look slightly muted but consistent */
+.group-sale .form-control[readonly] {
+    background-color: #f8f9fa;
+    cursor: default;
 }

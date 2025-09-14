@@ -8,6 +8,7 @@ use App\Models\Sale;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Validation\ValidationException;
 use Morilog\Jalali\Jalalian;
 use Kavenegar;
 
@@ -156,8 +157,9 @@ class SalesController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Sale $sale)
+   public function update(Request $request, Sale $sale)
     {
+        // --- Convert Jalali dates to Gregorian ---
         if ($request->filled('negotiation_date')) {
             $request->merge([
                 'negotiation_date' => Jalalian::fromFormat('Y/m/d', $request->negotiation_date)
@@ -174,81 +176,97 @@ class SalesController extends Controller
             ]);
         }
 
+        // --- Validation ---
         $data = $request->validate([
             'company_name' => 'nullable|string|max:255',
             'responsible_name' => 'nullable|string|max:255',
             'address' => 'nullable|string|max:500',
             'phone' => 'nullable|string|max:20',
             'negotiation_start' => 'nullable|string|max:500',
-            'negotiation_date' => ['required','date','after_or_equal:' . now()->subDays(3)->toDateString(),'before_or_equal:' . now()->toDateString()],
             'next_negotiation_date' => ['nullable','date','after_or_equal:negotiation_date'],
             'main_negotiation' => 'nullable|string',
             'final_result' => 'nullable|in:lost,sold',
-            'reason'                => ['nullable','string','max:500', function($attribute, $value, $fail) use ($request) {
+            'reason' => ['nullable','string','max:500', function($attribute, $value, $fail) use ($request) {
                 if ($request->final_result === 'lost' && empty($value)) {
                     $fail('لطفا دلیل را وارد کنید.');
                 }
             }],
             'total_price' => 'nullable|numeric',
             'requested_products' => 'required|array',
-            'estimated_volume' => 'array',
-            'client_volume' => 'array',
+            'volume_type' => 'array',
+            'volume' => 'array',
             'unit_price' => 'array',
-            'followups' => 'array',
+            'existing_followups' => 'array',
         ]);
 
-        // Add or overwrite user_id with current logged-in user
-            $data['user_id'] = auth()->id();
+        // --- Assign current user ---
+        $data['user_id'] = auth()->id();
 
-            // Update the sale
-            $sale->update($data);
+        // --- Update the main sale record ---
+        $sale->update($data);
 
-        // remove old products and re-insert (or update if you want)
+        // --- Update products ---
         $sale->products()->delete();
-        foreach ($request->requested_products as $index => $product) {
-            if ($product) {
+        foreach ($request->requested_products as $index => $productId) {
+            if ($productId) {
                 $sale->products()->create([
-                    'requested_product' => $product,
+                    'requested_product' => $productId,
                     'volume_type' => $request->volume_type[$index] ?? null,
-                    'volume' => $value ?? null,
+                    'volume' => $request->volume[$index] ?? null,
                     'unit_price' => $request->unit_price[$index] ?? 0,
                 ]);
             }
         }
 
-         if ($request->has('followups')) {
-            foreach ($request->followups as $f) {
-                if (!empty($f['id'])) {
-                    $followup = $sale->followUps()->find($f['id']);
-                    if ($followup) {
-                        $data = [];
+       // --- Update followups (existing ones only) ---
+        if ($request->has('existing_followups')) {
+            foreach ($request->existing_followups as $index => $f) {
 
-                        if (!empty($f['next_followup_date'])) {
-                            $data['next_followup_date'] = \Morilog\Jalali\Jalalian::fromFormat('Y/m/d', $f['next_followup_date'])
-                                ->toCarbon()
-                                ->format('Y-m-d');
-                        }
+                // find existing followup by id
+                $followup = $sale->followUps()->find($f['id'] ?? 0);
+                if (! $followup) {
+                    // skip rows without a matching DB followup
+                    continue;
+                }
 
-                        if (!empty($f['followup_text'])) {
-                            $data['followup_text'] = $f['followup_text'];
-                        }
+                $followupData = [];
 
-                        // ✅ validate like followupsStore
-                        validator($data, [
-                            'next_followup_date' => ['nullable', 'date', 'after_or_equal:followup_date'],
-                            'followup_text' => ['required', 'string', 'max:1000'],
-                        ])->validate();
-
-                        // ✅ update followup
-                        $followup->update($data);
+                // convert Jalali next_followup_date to Gregorian Y-m-d (if provided)
+                if (isset($f['next_followup_date']) && trim($f['next_followup_date']) !== '') {
+                    try {
+                        $nextCarbon = Jalalian::fromFormat('Y/m/d', $f['next_followup_date'])->toCarbon();
+                        $followupData['next_followup_date'] = $nextCarbon->format('Y-m-d');
+                    } catch (\Exception $e) {
+                        // invalid jalali date format => validation error for this field
+                        throw ValidationException::withMessages([
+                            "existing_followups.{$index}.next_followup_date" => 'فرمت تاریخ پیگیری بعدی نامعتبر است.'
+                        ]);
                     }
                 }
+
+                // followup text (required)
+                $followupData['followup_text'] = isset($f['followup_text']) ? trim($f['followup_text']) : '';
+
+                // Basic validation (format + required text)
+                $validator = validator($followupData, [
+                    'next_followup_date' => ['nullable','date'],
+                    'followup_text' => ['required','string','max:1000'],
+                ]);
+
+                if ($validator->fails()) {
+                    // Throw validation exception with field-specific keys so errors show next to inputs
+                    throw new ValidationException($validator);
+                }
+
+                // If all good — update the followup
+                $followup->update($followupData);
             }
         }
 
         return redirect()->route('sales.index')
             ->with('success', 'فروش با موفقیت بروزرسانی شد.');
     }
+
 
 
     /**
