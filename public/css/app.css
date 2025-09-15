@@ -905,7 +905,7 @@ input:-webkit-autofill:active {
 --------------------------------------------------------------*/
 /* ---------- component-scoped responsive table → card (mobile) ---------- */
 /* Targets only elements inside #step-2 to avoid collisions */
-@media (max-width: 768px) {
+@media (max-width: 1000px) {
   /* hide the header only for this component */
   #step-2 .product-table thead { display: none; }
 
@@ -920,7 +920,18 @@ input:-webkit-autofill:active {
     display: block;
     width: 100%;
   }
-
+  #step-2 .product-table tr td:first-child,
+  #step-2 .product-table tr td:nth-child(2) {
+    display: inline-block;
+    width: auto;
+    min-width: 70px; /* small but enough for button/number */
+    margin-inline-end: 12px; /* spacing in RTL */
+    vertical-align: middle;
+  }
+  #step-2 .product-table tr td:first-child::before,
+  #step-2 .product-table tr td:nth-child(2)::before {
+    display: none;
+  }
   /* card-like row */
   #step-2 .product-table tr {
     margin-bottom: 12px;
