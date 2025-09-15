@@ -2,15 +2,37 @@
 
 <div class="row">
     <div class="col-lg-12" dir="rtl">
-        @if ($errors->any())
-            <div class="bg-danger text-light p-2 rounded">
-                <ul class="mb-0">
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
+          <div class="card shadow-sm border-0 rounded-3">
+                <div class="card-header bg-white border-0 text-center">
+                    <div class="d-flex flex-column align-items-center gap-3">
+                        
+                        <!-- Title -->
+                        <h3 class="card-title fw-bold text-dark mb-0">فرصت‌های فروش</h3>
+
+                        <!-- Buttons -->
+                        <div class="d-flex flex-wrap justify-content-center gap-2">
+                            <a href="{{ route('sales.create') }}" 
+                            class="btn btn-primary btn-lg px-4 rounded-pill">
+                            ایجاد فرصت فروش جدید
+                            </a>
+                            <a href="{{ route('sales.index') }}" 
+                            class="btn btn-outline-primary btn-lg px-4 rounded-pill">
+                            لیست فرصت فروش
+                            </a>
+                        </div>
+                    </div>
+                </div>
             </div>
-        @endif
+
+            @if ($errors->any())
+                <div class="bg-danger text-light p-2 rounded">
+                    <ul class="mb-0">
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
     </div>
 
     <div class="d-flex justify-content-center align-items-center">
@@ -47,7 +69,7 @@
 
                         <!-- شماره تماس -->
                         <div class="group-sale mx-auto">
-                            <input type="tel" name="phone" id="phone" placeholder="" dir="rtl">
+                            <input type="tel" name="phone" id="phone" placeholder="" dir="rtl" required>
                             <label for="phone">شماره تماس</label>
                         </div>
 

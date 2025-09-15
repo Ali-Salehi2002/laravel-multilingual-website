@@ -263,11 +263,8 @@ class SalesController extends Controller
             }
         }
 
-        return redirect()->route('sales.index')
-            ->with('success', 'فروش با موفقیت بروزرسانی شد.');
+        return redirect()->route('sales.index');
     }
-
-
 
     /**
      * Remove the specified resource from storage.
@@ -318,7 +315,7 @@ class SalesController extends Controller
             // Save the follow-up
             $sale->followUps()->create($data);
 
-            return redirect()->route('sales.show', $sale->id);
+           return redirect()->route('sales.index');
         }
     public function finalResult(Sale $sale)
         {
@@ -343,8 +340,7 @@ class SalesController extends Controller
 
             $sale->update($data);
 
-            return redirect()->route('sales.show', $sale->id)
-                ->with('success', 'نتیجه نهایی با موفقیت ثبت شد.');
+          return redirect()->route('sales.index');
         }
 
 }
