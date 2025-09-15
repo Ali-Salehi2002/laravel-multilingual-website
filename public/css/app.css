@@ -900,3 +900,81 @@ input:-webkit-autofill:active {
       padding: 10px;
     }
 }
+/*--------------------------------------------------------------
+# Sales create table
+--------------------------------------------------------------*/
+/* ---------- component-scoped responsive table → card (mobile) ---------- */
+/* Targets only elements inside #step-2 to avoid collisions */
+@media (max-width: 768px) {
+  /* hide the header only for this component */
+  #step-2 .product-table thead { display: none; }
+
+  /* make table elements block-level and full width inside #step-2 */
+  #step-2 .product-table,
+  #step-2 .product-table tbody,
+  #step-2 .product-table tr,
+  #step-2 .product-table td,
+  #step-2 .product-table tfoot,
+  #step-2 .product-table tfoot tr,
+  #step-2 .product-table tfoot td {
+    display: block;
+    width: 100%;
+  }
+
+  /* card-like row */
+  #step-2 .product-table tr {
+    margin-bottom: 12px;
+    border: 1px solid #e9ecef;
+    border-radius: 10px;
+    padding: 12px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    background: #fff;
+  }
+
+  /* stacked cells */
+  #step-2 .product-table td {
+    padding: 6px 0;
+    border: none;
+    border-bottom: 1px solid #f4f4f4;
+    text-align: right; /* RTL-friendly */
+  }
+  #step-2 .product-table td:last-child { border-bottom: none; }
+
+  /* label above control/value */
+  #step-2 .product-table td::before {
+    content: attr(data-label);
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #222;
+    text-align: right; /* RTL label */
+    font-size: 0.95rem;
+  }
+
+  /* make inputs/selects fill width within this component */
+  #step-2 .product-table td .form-control,
+  #step-2 .product-table td .form-select,
+  #step-2 .product-table td input,
+  #step-2 .product-table td select {
+    width: 100%;
+    display: block;
+    box-sizing: border-box;
+  }
+
+  /* tfoot full width / separated */
+  #step-2 .product-table tfoot {
+    margin-top: 8px;
+    border-top: 2px solid #dee2e6;
+    padding-top: 8px;
+  }
+  #step-2 .product-table tfoot tr { display: block; width: 100%; }
+  #step-2 .product-table tfoot td {
+    display: block;
+    width: 100%;
+    text-align: right;
+    padding: 8px 0;
+    font-weight: 700;
+    font-size: 1.05rem;
+    border: none;
+  }
+}
