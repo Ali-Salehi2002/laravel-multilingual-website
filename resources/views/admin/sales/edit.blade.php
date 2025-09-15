@@ -76,175 +76,196 @@
                     <div class="card-body">
                         <h4 class="mb-3">جزئیات محصول</h4>
 
-                        <div class="table-responsive">
-                            <table class="table table-bordered table-striped" id="productTable">
+                        <div class="table-responsive product-table-wrapper">
+                            <table class="product-table table table-bordered align-middle text-center" id="productTable">
                                 <thead class="table-light">
                                     <tr>
                                         <th>ردیف</th>
                                         <th>نام محصول</th>
-                                        <th>نوع حجم</th>
                                         <th>مقدار</th>
                                         <th>قیمت واحد</th>
                                         <th>مبلغ کل</th>
-                                        <th>عملیات</th>
+                                        <th class="text-end">حذف</th>
                                     </tr>
                                 </thead>
+
                                 <tbody id="productFormsContainer">
                                     @if($sale->products && $sale->products->count())
                                         @foreach($sale->products as $i => $p)
                                             <tr class="product-form">
-                                                <td class="product-number">{{ $i + 1 }}</td>
+                                                <td data-label="ردیف" class="product-number">{{ $i + 1 }}</td>
 
-                                                <td>
+                                                <td data-label="نام محصول">
                                                     <select name="requested_products[]" class="form-select product-select">
                                                         <option value="">انتخاب محصول...</option>
                                                         @foreach($products as $product)
                                                             <option value="{{ $product->id }}" data-price="{{ $product->price }}"
-                                                            {{ (int)$product->id === (int)$p->requested_product ? 'selected' : '' }}>
+                                                                {{ (int)$product->id === (int)$p->requested_product ? 'selected' : '' }}>
                                                                 {{ $product->name }}
                                                             </option>
                                                         @endforeach
                                                     </select>
                                                 </td>
 
-                                                <td>
-                                                    <select name="volume_type[]" class="form-select">
-                                                        <option value="estimated_volume" {{ $p->volume_type === 'estimated_volume' ? 'selected' : '' }}>حجم برآوردی</option>
-                                                        <option value="client_volume" {{ $p->volume_type === 'client_volume' ? 'selected' : '' }}>حجم اعلامی مشتری</option>
-                                                    </select>
-                                                </td>
-                                                <td>
-                                                    <input type="number" name="volume[]" class="form-control volume-input" placeholder="مثال: 500" value="{{ $p->volume }}">
+                                                <td data-label="مقدار">
+                                                    <input type="number" name="volume[]" class="form-control volume-input"
+                                                        value="{{ $p->volume }}" placeholder="مثال: 500">
                                                 </td>
 
-                                                <td>
-                                                    <div class="input-group">
-                                                        <input type="number" name="unit_price[]" class="form-control unit-price" readonly value="{{ $p->unit_price }}">
-                                                        <button type="button" class="btn btn-outline-warning editUnitPriceBtn">تغییر قیمت</button>
-                                                    </div>
+                                                <td data-label="قیمت واحد">
+                                                    <input type="number" name="unit_price[]" class="form-control unit-price"
+                                                        value="{{ $p->unit_price }}" placeholder="0">
                                                 </td>
 
-                                                <td class="row-total">{{ number_format( ($p->volume ?? 0) * ($p->unit_price ?? 0) ) }}</td>
+                                                <td data-label="مبلغ کل" class="row-total">
+                                                    {{ number_format(($p->volume ?? 0) * ($p->unit_price ?? 0)) }}
+                                                </td>
 
-                                                <td class="text-center">
-                                                    <button type="button" class="btn btn-sm removeProductBtn">X</button>
+                                                <td data-label="حذف" class="text-end">
+                                                    <button type="button" class="btn btn-sm btn-danger removeProductBtn">✖</button>
                                                 </td>
                                             </tr>
                                         @endforeach
                                     @else
-                                        {{-- fall back single empty row --}}
+                                        {{-- fallback empty row --}}
                                         <tr class="product-form">
-                                            <td class="product-number">1</td>
-                                            <td>
+                                            <td data-label="ردیف" class="product-number">1</td>
+                                            <td data-label="نام محصول">
                                                 <select name="requested_products[]" class="form-select product-select">
                                                     <option value="">انتخاب محصول...</option>
                                                     @foreach($products as $product)
-                                                        <option value="{{ $product->id }}" data-price="{{ $product->price }}">{{ $product->name }}</option>
+                                                        <option value="{{ $product->id }}" data-price="{{ $product->price }}">
+                                                            {{ $product->name }}
+                                                        </option>
                                                     @endforeach
                                                 </select>
                                             </td>
-                                            <td>
-                                                <select name="volume_type[]" class="form-select">
-                                                    <option value="estimated_volume">حجم برآوردی</option>
-                                                    <option value="client_volume">حجم اعلامی مشتری</option>
-                                                </select>
+                                            <td data-label="مقدار">
+                                                <input type="number" name="volume[]" class="form-control volume-input" placeholder="مثال: 500">
                                             </td>
-                                            <td><input type="number" name="volume[]" class="form-control volume-input" value=""></td>
-                                            <td>
-                                                <div class="input-group">
-                                                    <input type="number" name="unit_price[]" class="form-control unit-price" readonly>
-                                                    <button type="button" class="btn btn-outline-warning editUnitPriceBtn">تغییر قیمت</button>
-                                                </div>
+                                            <td data-label="قیمت واحد">
+                                                <input type="number" name="unit_price[]" class="form-control unit-price" placeholder="0">
                                             </td>
-                                            <td class="row-total">0</td>
-                                            <td class="text-center"><button type="button" class="btn btn-sm removeProductBtn">X</button></td>
+                                            <td data-label="مبلغ کل" class="row-total">0</td>
+                                            <td data-label="حذف" class="text-end">
+                                                <button type="button" class="btn btn-sm btn-danger removeProductBtn">✖</button>
+                                            </td>
                                         </tr>
                                     @endif
                                 </tbody>
 
                                 <tfoot>
                                     <tr>
-                                        <td colspan="5" class="text-end fw-bold">جمع کل</td>
-                                        <td id="grandTotal" class="fw-bold">0</td>
+                                        <td colspan="4" class="text-end fw-bold">جمع کل</td>
+                                        <td id="grandTotal" class="fw-bold">
+                                            {{ number_format($sale->total_price ?? 0) }}
+                                        </td>
                                         <td></td>
                                     </tr>
-                                    <input type="hidden" name="total_price" id="totalPriceInput" value="{{ old('total_price', $sale->total_price ?? 0) }}">
                                 </tfoot>
                             </table>
+
+                            <!-- hidden total input (important for saving total price) -->
+                            <input type="hidden" name="total_price" id="totalPriceInput"
+                                value="{{ old('total_price', $sale->total_price ?? 0) }}">
                         </div>
 
-                        <button type="button" class="btn btn-success mt-3" id="addProductBtn">افزودن محصول جدید</button>
-                    </div>
-                    <!-- 🔹 put this TEMPLATE somewhere after the table (same blade file) -->
-                    <template id="productFormTemplate">
-                        <tr class="product-form">
-                            <td class="product-number">__INDEX__</td>
-                            <td>
-                                <select name="requested_products[]" class="form-select product-select">
-                                    <option value="">انتخاب محصول...</option>
-                                    @foreach($products as $product)
-                                        <option value="{{ $product->id }}" data-price="{{ $product->price }}">{{ $product->name }}</option>
-                                    @endforeach
-                                </select>
-                            </td>
-                            <td>
-                                <select name="volume_type[]" class="form-select">
-                                    <option value="estimated_volume">حجم برآوردی</option>
-                                    <option value="client_volume">حجم اعلامی مشتری</option>
-                                </select>
-                            </td>
-                            <td>
-                                <input type="number" name="volume[]" class="form-control volume-input" value="">
-                            </td>
-                            <td>
-                                <div class="input-group">
-                                    <input type="number" name="unit_price[]" class="form-control unit-price" value="" readonly>
-                                    <button type="button" class="btn btn-outline-warning editUnitPriceBtn">تغییر قیمت</button>
-                                </div>
-                            </td>
-                            <td class="row-total">0</td>
-                            <td class="text-center">
-                                <button type="button" class="btn btn-sm removeProductBtn">X</button>
-                            </td>
-                        </tr>
-                    </template>
+                        <button type="button" class="btn btn-success mt-3" id="addProductBtn">➕ افزودن محصول جدید</button>
 
+                        <!-- template for JS adding new rows -->
+                        <template id="productFormTemplate">
+                            <tr class="product-form">
+                                <td data-label="ردیف" class="product-number">__INDEX__</td>
+                                <td data-label="نام محصول">
+                                    <select name="requested_products[]" class="form-select product-select">
+                                        <option value="">انتخاب محصول...</option>
+                                        @foreach($products as $product)
+                                            <option value="{{ $product->id }}" data-price="{{ $product->price }}">
+                                                {{ $product->name }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                </td>
+                                <td data-label="مقدار">
+                                    <input type="number" name="volume[]" class="form-control volume-input">
+                                </td>
+                                <td data-label="قیمت واحد">
+                                    <input type="number" name="unit_price[]" class="form-control unit-price">
+                                </td>
+                                <td data-label="مبلغ کل" class="row-total">0</td>
+                                <td data-label="حذف" class="text-end">
+                                    <button type="button" class="btn btn-sm btn-danger removeProductBtn">✖</button>
+                                </td>
+                            </tr>
+                        </template>
+                    </div>
                 </div>
+
 
                 <!-- STEP 3 - negotiations -->
                 <div class="step d-none" id="step-3">
                     <div class="card-body text-center">
-                        <h4 class="mb-5"> مذاکرات</h4>
+                        <h4 class="mb-5">مذاکرات</h4>
 
-                        <div class="group-sale mx-auto">
-                            <select name="negotiation_start" id="negotiation_start">
-                                <option value="">انتخاب کنید...</option>
-                                <option value="تماس ورودی" {{ old('negotiation_start', $sale->negotiation_start) == 'تماس ورودی' ? 'selected' : '' }}>تماس ورودی</option>
-                                <option value="تماس خروجی" {{ old('negotiation_start', $sale->negotiation_start) == 'تماس خروجی' ? 'selected' : '' }}>تماس خروجی</option>
-                                <option value="حضوری" {{ old('negotiation_start', $sale->negotiation_start) == 'حضوری' ? 'selected' : '' }}>حضوری</option>
-                                <option value="سایت" {{ old('negotiation_start', $sale->negotiation_start) == 'سایت' ? 'selected' : '' }}>سایت</option>
-                                <option value="سایر" {{ old('negotiation_start', $sale->negotiation_start) == 'سایر' ? 'selected' : '' }}>سایر</option>
-                            </select>
-                            <label for="negotiation_start">نحوه شروع مذاکره</label>
-                        </div>
-
-                            <div class="group-sale mx-auto">
-                                <input data-jdp data-jdp-min-date="{{ \Morilog\Jalali\Jalalian::now()->subDays(2)->format('Y/m/d') }}"
-                                    name="next_negotiation_date" id="next_negotiation_date"
-                                    value="{{ old('next_negotiation_date',
-                                    isset($sale->next_negotiation_date) && $sale->next_negotiation_date
-                                    ? \Morilog\Jalali\Jalalian::fromDateTime($sale->next_negotiation_date)->format('Y/m/d')
-                                    : ''
-                                ) }}">
-                                <label for="next_negotiation_date">تاریخ پیگیری بعدی</label>
+                        <div class="row g-4 justify-content-center">
+                            <!-- نحوه شروع مذاکره -->
+                            <div class="col-12 col-md-6">
+                                <div class="group-sale w-100">
+                                    <select name="negotiation_start" id="negotiation_start" class="form-select">
+                                        <option value="">انتخاب کنید...</option>
+                                        <option value="تماس ورودی" {{ old('negotiation_start', $sale->negotiation_start) == 'تماس ورودی' ? 'selected' : '' }}>تماس ورودی</option>
+                                        <option value="تماس خروجی" {{ old('negotiation_start', $sale->negotiation_start) == 'تماس خروجی' ? 'selected' : '' }}>تماس خروجی</option>
+                                        <option value="حضوری" {{ old('negotiation_start', $sale->negotiation_start) == 'حضوری' ? 'selected' : '' }}>حضوری</option>
+                                        <option value="سایت" {{ old('negotiation_start', $sale->negotiation_start) == 'سایت' ? 'selected' : '' }}>سایت</option>
+                                        <option value="سایر" {{ old('negotiation_start', $sale->negotiation_start) == 'سایر' ? 'selected' : '' }}>سایر</option>
+                                    </select>
+                                    <label for="negotiation_start">نحوه شروع مذاکره</label>
+                                </div>
                             </div>
 
-                        <div class="group-sale mx-auto">
-                            <input type="text" name="main_negotiation" id="main_negotiation" placeholder=" " value="{{ old('main_negotiation', $sale->main_negotiation) }}">
-                            <label for="main_negotiation">مذاکره</label>
+                            <!-- تاریخ مذاکره -->
+                            <div class="col-12 col-md-6">
+                                <div class="group-sale w-100">
+                                    <input data-jdp
+                                        data-jdp-min-date="{{ \Morilog\Jalali\Jalalian::now()->subDays(2)->format('Y/m/d') }}"
+                                        data-jdp-max-date="today"
+                                        name="negotiation_date" id="negotiation_date"
+                                        value="{{ old('negotiation_date',
+                                            isset($sale->negotiation_date) && $sale->negotiation_date
+                                            ? \Morilog\Jalali\Jalalian::fromDateTime($sale->negotiation_date)->format('Y/m/d')
+                                            : ''
+                                        ) }}">
+                                    <label for="negotiation_date">تاریخ مذاکره</label>
+                                </div>
+                            </div>
+
+                            <!-- مذاکره اصلی -->
+                            <div class="col-12 col-md-6">
+                                <div class="group-sale w-100">
+                                    <input type="text" name="main_negotiation" id="main_negotiation" placeholder=" "
+                                        value="{{ old('main_negotiation', $sale->main_negotiation) }}">
+                                    <label for="main_negotiation">خلاصه مذاکره</label>
+                                </div>
+                            </div>
+
+                            <!-- تاریخ پیگیری بعدی -->
+                            <div class="col-12 col-md-6">
+                                <div class="group-sale w-100">
+                                    <input data-jdp
+                                        data-jdp-min-date="{{ \Morilog\Jalali\Jalalian::now()->subDays(2)->format('Y/m/d') }}"
+                                        name="next_negotiation_date" id="next_negotiation_date"
+                                        value="{{ old('next_negotiation_date',
+                                            isset($sale->next_negotiation_date) && $sale->next_negotiation_date
+                                            ? \Morilog\Jalali\Jalalian::fromDateTime($sale->next_negotiation_date)->format('Y/m/d')
+                                            : ''
+                                        ) }}">
+                                    <label for="next_negotiation_date">تاریخ پیگیری بعدی</label>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
+
 
                 <!-- FOLLOWUPS -->
                 <div class="step d-none" id="step-4">
@@ -523,5 +544,16 @@ document.addEventListener('DOMContentLoaded', function () {
     calculateTotalPrice();
 });
 </script>
+<script>
+document.addEventListener("keydown", function (event) {
+    if (event.key === "Enter") {
+        let target = event.target;
 
+        // Allow enter only in textarea
+        if (target.tagName.toLowerCase() !== "textarea") {
+            event.preventDefault();
+        }
+    }
+});
+</script>
 @endcomponent

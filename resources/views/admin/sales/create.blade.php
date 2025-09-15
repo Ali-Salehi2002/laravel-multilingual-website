@@ -163,49 +163,60 @@
 
                 <!-- STEP 3 -->
                 <div class="step d-none" id="step-3">
-                    <div class="card-body text-center">
-                        <h4 class="mb-5"> مذاکرات</h4>
+    <div class="card-body text-center">
+        <h4 class="mb-5">مذاکرات</h4>
 
-                        <!-- نحوه شروع مذاکره -->
-                        <div class="group-sale mx-auto">
-                            <select name="negotiation_start" id="negotiation_start">
-                                <option value="">انتخاب کنید...</option>
-                                <option value="تماس ورودی" {{ old('negotiation_start', $sale->negotiation_start ?? '') == 'تماس ورودی' ? 'selected' : '' }}>تماس ورودی</option>
-                                <option value="تماس خروجی" {{ old('negotiation_start', $sale->negotiation_start ?? '') == 'تماس خروجی' ? 'selected' : '' }}>تماس خروجی</option>
-                                <option value="حضوری" {{ old('negotiation_start', $sale->negotiation_start ?? '') == 'حضوری' ? 'selected' : '' }}>حضوری</option>
-                                <option value="سایت" {{ old('negotiation_start', $sale->negotiation_start ?? '') == 'سایت' ? 'selected' : '' }}>سایت</option>
-                                <option value="سایر" {{ old('negotiation_start', $sale->negotiation_start ?? '') == 'سایر' ? 'selected' : '' }}>سایر</option>
-                            </select>
-                            <label for="negotiation_start">نحوه شروع مذاکره</label>
-                        </div>
-
-                        <!-- تاریخ مذاکره -->
-                        <div class="group-sale mx-auto">
-                            <input data-jdp
-                                data-jdp-min-date="{{ \Morilog\Jalali\Jalalian::now()->subDays(2)->format('Y/m/d') }}"
-                                data-jdp-max-date="today"
-                                name="negotiation_date" id="negotiation_date" 
-                                value="{{ old('negotiation_date', $sale->negotiation_date ?? '') }}">
-                            <label for="negotiation_date">تاریخ مذاکره</label>
-                        </div>
-
-                        <!-- تاریخ پیگیری بعدی -->
-                        <div class="group-sale mx-auto">
-                            <input data-jdp
-                                data-jdp-min-date="{{ \Morilog\Jalali\Jalalian::now()->subDays(2)->format('Y/m/d') }}"
-                                name="next_negotiation_date" id="next_negotiation_date" 
-                                value="{{ old('next_negotiation_date', $sale->next_negotiation_date ?? '') }}">
-                            <label for="next_negotiation_date">تاریخ پیگیری بعدی</label>
-                        </div>
-
-                        <!-- مذاکره اصلی -->
-                        <div class="group-sale mx-auto">
-                            <input type="text" name="main_negotiation" id="main_negotiation" placeholder=" " value="{{ old('main_negotiation', $sale->main_negotiation ?? '') }}">
-                            <label for="main_negotiation">مذاکره</label>
-                        </div>
-
-                    </div>
+        <div class="row g-4 justify-content-center">
+            <!-- نحوه شروع مذاکره -->
+            <div class="col-12 col-md-6">
+                <div class="group-sale w-100">
+                    <select name="negotiation_start" id="negotiation_start" class="form-select">
+                        <option value="">انتخاب کنید...</option>
+                        <option value="تماس ورودی" {{ old('negotiation_start', $sale->negotiation_start ?? '') == 'تماس ورودی' ? 'selected' : '' }}>تماس ورودی</option>
+                        <option value="تماس خروجی" {{ old('negotiation_start', $sale->negotiation_start ?? '') == 'تماس خروجی' ? 'selected' : '' }}>تماس خروجی</option>
+                        <option value="حضوری" {{ old('negotiation_start', $sale->negotiation_start ?? '') == 'حضوری' ? 'selected' : '' }}>حضوری</option>
+                        <option value="سایت" {{ old('negotiation_start', $sale->negotiation_start ?? '') == 'سایت' ? 'selected' : '' }}>سایت</option>
+                        <option value="سایر" {{ old('negotiation_start', $sale->negotiation_start ?? '') == 'سایر' ? 'selected' : '' }}>سایر</option>
+                    </select>
+                    <label for="negotiation_start">نحوه شروع مذاکره</label>
                 </div>
+            </div>
+
+            <!-- تاریخ مذاکره -->
+            <div class="col-12 col-md-6">
+                <div class="group-sale w-100">
+                    <input data-jdp
+                        data-jdp-min-date="{{ \Morilog\Jalali\Jalalian::now()->subDays(2)->format('Y/m/d') }}"
+                        data-jdp-max-date="today"
+                        name="negotiation_date" id="negotiation_date"
+                        value="{{ old('negotiation_date', $sale->negotiation_date ?? '') }}">
+                    <label for="negotiation_date">تاریخ مذاکره</label>
+                </div>
+            </div>
+
+            <!-- مذاکره اصلی -->
+            <div class="col-12 col-md-6">
+                <div class="group-sale w-100">
+                    <input type="text" name="main_negotiation" id="main_negotiation" placeholder=" "
+                        value="{{ old('main_negotiation', $sale->main_negotiation ?? '') }}">
+                    <label for="main_negotiation">خلاصه مذاکره</label>
+                </div>
+            </div>
+
+            <!-- تاریخ پیگیری بعدی -->
+            <div class="col-12 col-md-6">
+                <div class="group-sale w-100">
+                    <input data-jdp
+                        data-jdp-min-date="{{ \Morilog\Jalali\Jalalian::now()->subDays(2)->format('Y/m/d') }}"
+                        name="next_negotiation_date" id="next_negotiation_date"
+                        value="{{ old('next_negotiation_date', $sale->next_negotiation_date ?? '') }}">
+                    <label for="next_negotiation_date">تاریخ پیگیری بعدی</label>
+                </div>
+            </div>
+        </div>
+    </div>
+                </div>
+
 
                 <!-- Navigation -->
                 <div class="card-footer d-flex justify-content-between">
@@ -365,4 +376,17 @@ calculateTotalPrice();
         }
     });
 </script>
+<script>
+document.addEventListener("keydown", function (event) {
+    if (event.key === "Enter") {
+        let target = event.target;
+
+        // Allow enter only in textarea
+        if (target.tagName.toLowerCase() !== "textarea") {
+            event.preventDefault();
+        }
+    }
+});
+</script>
+
 @endcomponent
