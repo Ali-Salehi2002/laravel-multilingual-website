@@ -86,17 +86,20 @@
                         <table class="product-table table table-bordered align-middle text-center" id="productTable">
                             <thead class="table-light">
                             <tr>
+                                <th>حذف</th>
                                 <th>ردیف</th>
                                 <th>نام محصول</th>
                                 <th>مقدار</th>
                                 <th>قیمت واحد</th>
                                 <th>مبلغ کل</th>
-                                <th class="text-end">حذف</th>
                             </tr>
                             </thead>
 
                             <tbody id="productFormsContainer">
                             <tr class="product-form">
+                                <td data-label="حذف">
+                                    <button type="button" class="btn btn-sm btn-danger removeProductBtn">✖</button>
+                                </td>
                                 <td data-label="ردیف" class="product-number">1</td>
                                 <td data-label="نام محصول">
                                 <select name="requested_products[]" class="form-select product-select">
@@ -115,9 +118,7 @@
                                 <input type="number" name="unit_price[]" class="form-control unit-price" placeholder="0">
                                 </td>
                                 <td data-label="مبلغ کل" class="row-total">0</td>
-                                <td data-label="حذف" class="text-end">
-                                <button type="button" class="btn btn-sm btn-danger removeProductBtn">✖</button>
-                                </td>
+                             
                             </tr>
                             </tbody>
 
@@ -138,6 +139,9 @@
                         <!-- template unchanged -->
                         <template id="productFormTemplate">
                         <tr class="product-form">
+                            <td data-label="حذف">
+                            <button type="button" class="btn btn-sm btn-danger removeProductBtn">✖</button>
+                            </td>
                             <td data-label="ردیف" class="product-number">__INDEX__</td>
                             <td data-label="نام محصول">
                             <select name="requested_products[]" class="form-select product-select">
@@ -152,9 +156,6 @@
                             <td data-label="مقدار"><input type="number" name="volume[]" class="form-control volume-input"></td>
                             <td data-label="قیمت واحد"><input type="number" name="unit_price[]" class="form-control unit-price"></td>
                             <td data-label="مبلغ کل" class="row-total">0</td>
-                            <td data-label="حذف" class="text-end">
-                            <button type="button" class="btn btn-sm btn-danger removeProductBtn">✖</button>
-                            </td>
                         </tr>
                         </template>
                     </div>

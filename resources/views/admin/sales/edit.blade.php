@@ -80,12 +80,12 @@
                             <table class="product-table table table-bordered align-middle text-center" id="productTable">
                                 <thead class="table-light">
                                     <tr>
+                                        <th>حذف</th>
                                         <th>ردیف</th>
                                         <th>نام محصول</th>
                                         <th>مقدار</th>
                                         <th>قیمت واحد</th>
                                         <th>مبلغ کل</th>
-                                        <th class="text-end">حذف</th>
                                     </tr>
                                 </thead>
 
@@ -93,6 +93,9 @@
                                     @if($sale->products && $sale->products->count())
                                         @foreach($sale->products as $i => $p)
                                             <tr class="product-form">
+                                                <td data-label="حذف" class="text-end">
+                                                    <button type="button" class="btn btn-sm btn-danger removeProductBtn">✖</button>
+                                                </td>
                                                 <td data-label="ردیف" class="product-number">{{ $i + 1 }}</td>
 
                                                 <td data-label="نام محصول">
@@ -121,9 +124,6 @@
                                                     {{ number_format(($p->volume ?? 0) * ($p->unit_price ?? 0)) }}
                                                 </td>
 
-                                                <td data-label="حذف" class="text-end">
-                                                    <button type="button" class="btn btn-sm btn-danger removeProductBtn">✖</button>
-                                                </td>
                                             </tr>
                                         @endforeach
                                     @else
@@ -175,6 +175,9 @@
                         <!-- template for JS adding new rows -->
                         <template id="productFormTemplate">
                             <tr class="product-form">
+                                <td data-label="حذف" class="text-end">
+                                    <button type="button" class="btn btn-sm btn-danger removeProductBtn">✖</button>
+                                </td>
                                 <td data-label="ردیف" class="product-number">__INDEX__</td>
                                 <td data-label="نام محصول">
                                     <select name="requested_products[]" class="form-select product-select">
@@ -193,9 +196,6 @@
                                     <input type="number" name="unit_price[]" class="form-control unit-price">
                                 </td>
                                 <td data-label="مبلغ کل" class="row-total">0</td>
-                                <td data-label="حذف" class="text-end">
-                                    <button type="button" class="btn btn-sm btn-danger removeProductBtn">✖</button>
-                                </td>
                             </tr>
                         </template>
                     </div>
