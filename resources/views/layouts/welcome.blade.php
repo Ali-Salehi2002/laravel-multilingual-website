@@ -19,6 +19,12 @@
         <!-- icon -->
         <link href="/img/icon/prss-light.png" rel="icon">
 
+        <!-- manifest -->
+        <link rel="manifest" href="{{ asset('manifest.json') }}">
+        <meta name="theme-color" content="#034ea2">
+        <link rel="apple-touch-icon" href="{{ asset('/img/icon/prss-blue-small.png') }}">
+
+
          <!-- Favicons -->
         <link href="/img/apple-touch-icon.png" rel="apple-touch-icon">
         <link href="/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
