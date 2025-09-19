@@ -21,7 +21,7 @@
 
         <!-- manifest -->
         <link rel="manifest" href="{{ asset('manifest.json') }}">
-        <link rel="apple-touch-icon" href="{{ asset('/img/icon/cropped_circle_image-small.png') }}">
+        <link rel="apple-touch-icon" href="{{ asset('/img/icon/small-icon.png') }}">
 
 
          <!-- Favicons -->
