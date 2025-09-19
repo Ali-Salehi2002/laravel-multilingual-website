@@ -1,6 +1,6 @@
 {
-  "name": "My App",
-  "short_name": "App",
+  "name": "prss",
+  "short_name": "prss",
   "start_url": "/login",
   "display": "standalone",
   "icons": [

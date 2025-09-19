@@ -343,4 +343,9 @@ class SalesController extends Controller
           return redirect()->route('sales.index');
         }
 
+    public function letter(Sale $sale)
+    {
+        return view('admin.sales.letter', compact('sale'));
+    }
+
 }

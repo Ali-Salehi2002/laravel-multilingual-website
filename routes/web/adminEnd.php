@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\BlogController;
+use App\Http\Controllers\Admin\LetterController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\AttributeController;
@@ -57,6 +58,7 @@ Route::post('sales/{sale}/followups', [SalesController::class, 'followupsStore']
 Route::get('/sales/{sale}/final', [SalesController::class, 'finalResult'])->name('sales.final');
 Route::post('/sales/{sale}/final', [SalesController::class, 'updateFinalResult'])->name('sales.final.update');
 
+Route::get('/letter/{sale}', [SalesController::class, 'letter'])->name('letter.show');
 
 Route::post('attribute/values' , [AttributeController::class , 'getValues']);
 
