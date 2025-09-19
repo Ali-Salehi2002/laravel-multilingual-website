@@ -22,7 +22,7 @@
         <!-- manifest -->
         <link rel="manifest" href="{{ asset('manifest.json') }}">
         <meta name="theme-color" content="#034ea2">
-        <link rel="apple-touch-icon" href="{{ asset('/img/icon/prss-blue-small.png') }}">
+        <link rel="apple-touch-icon" href="{{ asset('/img/icon/cropped_circle_image-small.png') }}">
 
 
          <!-- Favicons -->

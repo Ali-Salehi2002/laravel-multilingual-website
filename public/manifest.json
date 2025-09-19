@@ -7,14 +7,14 @@
   "theme_color": "#034ea2",
   "icons": [
     {
-      "src": "/img/icon/prss-blue-small.png",
+      "src": "/img/icon/cropped_circle_image-small.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "/img/icon/prss-blue.jpg",
+      "src": "/img/icon/cropped_circle_image.png",
       "sizes": "512x512",
-      "type": "image/jpg"
+      "type": "image/png"
     }
   ]
 }
