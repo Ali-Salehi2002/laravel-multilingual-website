@@ -3,8 +3,6 @@
   "short_name": "App",
   "start_url": "/login",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#034ea2",
   "icons": [
     {
       "src": "/img/icon/cropped_circle_image-small.png",
