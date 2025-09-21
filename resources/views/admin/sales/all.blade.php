@@ -26,8 +26,7 @@
             </div>
 
             <!-- /.card-header -->
-
-                <div class="table-responsive-stack">
+                <div class="table-responsive">
                     <table class="table table-hover align-middle text-center">
                         <thead class="table-light">
                             <tr>
@@ -61,7 +60,7 @@
                                             بیگیری
                                         @endif
                                     </td> 
-                                    <td>
+                                    <td class="text-nowrap">
                                         <a href="{{ route('followups.create', ['sale' => $sale->id]) }}" class="btn btn-info btn-sm">افزودن پیگیری</a>
                                         <a href="{{ route('sales.show', $sale->id) }}" class="btn btn-primary btn-sm">نمایش</a>
                                         <a href="{{ route('sales.final', $sale->id) }}" class="btn btn-success btn-sm">ثبت نتیجه نهایی</a>
@@ -77,6 +76,7 @@
                         </tbody>
                     </table>
                 </div>
+
 
                 <div class="card-footer">
                     {{ $sales->withQueryString()->render() }}
