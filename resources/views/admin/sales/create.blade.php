@@ -79,86 +79,83 @@
 
                 <!-- STEP 2 -->
                 <div class="step d-none" id="step-2">
-                    <div class="card-body">
-                        <h4 class="mb-3">جزئیات محصول</h4>
+                <div class="card-body">
+                    <h4 class="mb-3">جزئیات محصول</h4>
 
-                        <div class="table-responsive product-table-wrapper">
-                        <table class="product-table table table-bordered align-middle text-center" id="productTable">
-                            <thead class="table-light">
-                            <tr>
-                                <th>حذف</th>
-                                <th>ردیف</th>
-                                <th>نام محصول</th>
-                                <th>مقدار</th>
-                                <th>قیمت واحد</th>
-                                <th>مبلغ کل</th>
-                            </tr>
-                            </thead>
+                    <div class="table-responsive product-table-wrapper">
+                    <table class="product-table table table-bordered align-middle text-center" id="productTable">
+                        <thead class="table-light">
+                        <tr>
+                            <th>حذف</th>
+                            <th>ردیف</th>
+                            <th>نام محصول</th>
+                            <th>مقدار</th>
+                            <th>قیمت واحد</th>
+                            <th>مبلغ کل</th>
+                        </tr>
+                        </thead>
 
-                            <tbody id="productFormsContainer">
-                            <tr class="product-form">
-                                <td data-label="حذف">
-                                    <button type="button" class="btn btn-sm btn-danger removeProductBtn">✖</button>
-                                </td>
-                                <td data-label="ردیف" class="product-number">1</td>
-                                <td data-label="نام محصول">
-                                <select name="requested_products[]" class="form-select product-select">
-                                    <option value="">انتخاب محصول...</option>
-                                       @foreach($products as $product)
-                                            <option value="{{ $product->id }}" data-price="{{ $product->price }}">
-                                                {{ $product->name }}
-                                            </option>
-                                        @endforeach
-                                </select>
-                                </td>
-                                <td data-label="مقدار">
-                                <input type="number" name="volume[]" class="form-control volume-input" placeholder="مثال: 500">
-                                </td>
-                                <td data-label="قیمت واحد">
-                                <input type="number" name="unit_price[]" class="form-control unit-price" placeholder="0">
-                                </td>
-                                <td data-label="مبلغ کل" class="row-total">0</td>
-                             
-                            </tr>
-                            </tbody>
-
-                            <tfoot>
-                            <tr>
-                                <td colspan="4" class="text-end fw-bold">جمع کل</td>
-                                <td id="grandTotal" class="fw-bold">0</td>
-                                <td></td>
-                            </tr>
-                            </tfoot>
-                        </table>
-                        <!-- move hidden total input outside the table so it never collapses -->
-                        <input type="hidden" name="total_price" id="totalPriceInput" value="0">
-                        </div>
-
-                        <button type="button" class="btn btn-success mt-3" id="addProductBtn">➕ افزودن محصول جدید</button>
-
-                        <!-- template unchanged -->
-                        <template id="productFormTemplate">
+                        <tbody id="productFormsContainer">
                         <tr class="product-form">
-                            <td data-label="حذف">
+                            <td>
                             <button type="button" class="btn btn-sm btn-danger removeProductBtn">✖</button>
                             </td>
-                            <td data-label="ردیف" class="product-number">__INDEX__</td>
-                            <td data-label="نام محصول">
-                            <select name="requested_products[]" class="form-select product-select">
+                            <td class="product-number">1</td>
+                            <td>
+                            <select name="requested_products[]" class="form-select product-select no-arrow">
                                 <option value="">انتخاب محصول...</option>
-                                    @foreach($products as $product)
-                                        <option value="{{ $product->id }}" data-price="{{ $product->price }}">
-                                            {{ $product->name }}
-                                        </option>
-                                    @endforeach
+                                @foreach($products as $product)
+                                <option value="{{ $product->id }}" data-price="{{ $product->price }}">
+                                    {{ $product->name }}
+                                </option>
+                                @endforeach
                             </select>
                             </td>
-                            <td data-label="مقدار"><input type="number" name="volume[]" class="form-control volume-input"></td>
-                            <td data-label="قیمت واحد"><input type="number" name="unit_price[]" class="form-control unit-price"></td>
-                            <td data-label="مبلغ کل" class="row-total">0</td>
+                            <td>
+                            <input type="number" name="volume[]" class="form-control volume-input" placeholder="مثال: 500">
+                            </td>
+                            <td>
+                            <input type="number" name="unit_price[]" class="form-control unit-price" placeholder="0">
+                            </td>
+                            <td class="row-total text-nowrap">0</td>
                         </tr>
-                        </template>
+                        </tbody>
+
+                        <tfoot>
+                        <tr>
+                            <td class="text-end fw-bold">جمع کل</td>
+                            <td  id="grandTotal" class="fw-bold text-nowrap">0</td>
+                        </tr>
+                        </tfoot>
+                    </table>
+                    <input type="hidden" name="total_price" id="totalPriceInput" value="0">
                     </div>
+
+                    <button type="button" class="btn btn-success mt-3" id="addProductBtn">➕ افزودن محصول جدید</button>
+
+                    <!-- template -->
+                    <template id="productFormTemplate">
+                    <tr class="product-form">
+                        <td>
+                        <button type="button" class="btn btn-sm btn-danger removeProductBtn">✖</button>
+                        </td>
+                        <td class="product-number">__INDEX__</td>
+                        <td>
+                        <select name="requested_products[]" class="form-select product-select  no-arrow">
+                            <option value="">انتخاب محصول...</option>
+                            @foreach($products as $product)
+                            <option value="{{ $product->id }}" data-price="{{ $product->price }}">
+                                {{ $product->name }}
+                            </option>
+                            @endforeach
+                        </select>
+                        </td>
+                        <td><input type="number" name="volume[]" class="form-control volume-input"></td>
+                        <td><input type="number" name="unit_price[]" class="form-control unit-price"></td>
+                        <td class="row-total text-nowrap">0</td>
+                    </tr>
+                    </template>
+                </div>
                 </div>
 
 

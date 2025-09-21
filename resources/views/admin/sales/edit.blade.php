@@ -99,7 +99,7 @@
                                                 <td data-label="ردیف" class="product-number">{{ $i + 1 }}</td>
 
                                                 <td data-label="نام محصول">
-                                                    <select name="requested_products[]" class="form-select product-select">
+                                                    <select name="requested_products[]" class="form-select product-select no-arrow">
                                                         <option value="">انتخاب محصول...</option>
                                                         @foreach($products as $product)
                                                             <option value="{{ $product->id }}" data-price="{{ $product->price }}"
@@ -131,7 +131,7 @@
                                         <tr class="product-form">
                                             <td data-label="ردیف" class="product-number">1</td>
                                             <td data-label="نام محصول">
-                                                <select name="requested_products[]" class="form-select product-select">
+                                                <select name="requested_products[]" class="form-select product-select no-arrow">
                                                     <option value="">انتخاب محصول...</option>
                                                     @foreach($products as $product)
                                                         <option value="{{ $product->id }}" data-price="{{ $product->price }}">
@@ -180,7 +180,7 @@
                                 </td>
                                 <td data-label="ردیف" class="product-number">__INDEX__</td>
                                 <td data-label="نام محصول">
-                                    <select name="requested_products[]" class="form-select product-select">
+                                    <select name="requested_products[]" class="form-select product-select no-arrow">
                                         <option value="">انتخاب محصول...</option>
                                         @foreach($products as $product)
                                             <option value="{{ $product->id }}" data-price="{{ $product->price }}">
@@ -302,17 +302,20 @@
                 </div>
 
                 <!-- Navigation footer -->
-                <div class="card-footer d-flex justify-content-between">
-                    <div>
-                        <button type="button" class="btn btn-outline-secondary" id="prevBtn">قبلی</button>
-                        <button type="button" class="btn btn-primary" id="nextBtn">بعدی</button>
+                <div class="card-footer d-flex flex-column flex-sm-row justify-content-between gap-2">
+                    <!-- Left buttons -->
+                    <div class="d-flex flex-column flex-sm-row gap-2">
+                        <button type="button" class="btn btn-outline-secondary w-100" id="prevBtn">قبلی</button>
+                        <button type="button" class="btn btn-primary w-100" id="nextBtn">بعدی</button>
                     </div>
 
-                    <div>
-                        <a href="{{ route('sales.show', $sale->id) }}" class="btn btn-secondary">انصراف</a>
-                        <button type="submit" class="btn btn-success" id="submitBtn">ذخیره تغییرات</button>
+                    <!-- Right buttons -->
+                    <div class="d-flex flex-column flex-sm-row gap-2 mt-2 mt-sm-0">
+                        <a href="{{ route('sales.index', $sale->id) }}" class="btn btn-secondary w-100">انصراف</a>
+                        <button type="submit" class="btn btn-success w-100" id="submitBtn">ذخیره تغییرات</button>
                     </div>
                 </div>
+
             </form>
         </div>
     </div>
