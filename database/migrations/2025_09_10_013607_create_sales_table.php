@@ -15,8 +15,8 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->constrained()->onDelete('cascade'); 
             $table->string('company_name')->nullable();
-            $table->string('responsible_name')->nullable();
             $table->string('address')->nullable();
+            $table->string('responsible_name')->nullable();
             $table->string('phone')->nullable();
 
             // negotiations

@@ -11,9 +11,7 @@ class Sale extends Model
 
     protected $fillable = [
         'company_name',
-        'responsible_name',
         'address',
-        'phone',
         'negotiation_start',
         'main_negotiation',
         'negotiation_date',
@@ -35,5 +33,9 @@ class Sale extends Model
       public function user()
     {
         return $this->belongsTo(User::class);
+    }
+     public function responsibles()
+    {
+        return $this->hasMany(SaleResponsible::class);
     }
 }
