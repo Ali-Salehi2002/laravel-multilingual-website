@@ -14,6 +14,15 @@ use Kavenegar;
 
 class SalesController extends Controller
 {
+    public function __construct()
+    {
+        // Middleware for permissions
+        $this->middleware('can:view-sales')->only(['index', 'show']);
+        $this->middleware('can:create-sale')->only(['create', 'store']);
+        $this->middleware('can:edit-sale')->only(['edit', 'update']);
+        $this->middleware('can:delete-sale')->only(['destroy']);
+    }
+
     /**
      * Display a listing of the resource.
      */

@@ -17,12 +17,9 @@
                             </div>
                         </form>
                         <div class="btn-group-sm mr-1">
-                            @can('create-user')
                                 <a href="{{ route('users.create') }}" class="btn btn-info">ایجاد کاربر جدید</a>
-                            @endcan
-                            @can('show-staff-users')
+                   
                                 <a href="{{ request()->fullUrlWithQuery(['admin' => 1])  }}" class="btn btn-warning">کاربران مدیر</a>
-                            @endcan
                         </div>
                     </div>
                 </div>
@@ -43,21 +40,16 @@
                                     <td>{{ $user->name }}</td>
                                     <td>{{ $user->email }}</td>
                                     <td class="d-flex">
-                                        @can('delete-user')
                                             <form action="{{ route('users.destroy' , ['user' => $user->id]) }}" method="POST">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" class="btn btn-sm btn-danger ml-1">حذف</button>
                                             </form>
-                                        @endcan
-                                        @can('edit-user')
+                                      
                                             <a href="{{ route('users.edit' , ['user' => $user->id]) }}" class="btn btn-sm btn-primary ml-1">ویرایش</a>
-                                        @endcan
-                                        @if($user->isStaffUser())
-                                            @can('staff-user-permissions')
+                                      
                                                 <a href="{{ route('users.permissions' , $user->id) }}" class="btn btn-sm btn-warning">دسترسی ها</a>
-                                            @endcan
-                                        @endif
+                                         
                                     </td>
                                 </tr>
                             @endforeach
