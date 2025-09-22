@@ -19,7 +19,7 @@
                             <a href="{{ route('sales.index') }}" 
                             class="btn btn-outline-primary btn-lg px-4 rounded-pill">
                             لیست فرصت فروش
-                            </a> 
+                            </a>  
                         </div>
                     </div>
                 </div>
@@ -44,18 +44,12 @@
                                     <td>{{ $sale->company_name }}</td>
                                     <td>{{ $sale->followUps->count() === 0 ? 'مذاکره اولیه' : 'پیگیری ' . $sale->followUps->count() }}</td>
                                     <td>
-                                        @php
-                                            $nextFollowUp = $sale->followUps->sortByDesc('followup_date')->last();
-                                        @endphp
-
-                                        @if($nextFollowUp)
-                                            {{ \Morilog\Jalali\Jalalian::fromDateTime($nextFollowUp->next_followup_date)->format('Y/m/d') }}
-                                        @elseif($sale->next_negotiation_date)
-                                            {{ \Morilog\Jalali\Jalalian::fromDateTime($sale->next_negotiation_date)->format('Y/m/d') }}
+                                        @if($sale->next_action_date)
+                                            {{ \Morilog\Jalali\Jalalian::fromDateTime($sale->next_action_date)->format('Y/m/d') }}
                                         @else
                                             بیگیری
                                         @endif
-                                    </td> 
+                                    </td>
                                     <td class="text-nowrap">
                                         <a href="{{ route('followups.create', ['sale' => $sale->id]) }}" class="btn btn-info btn-sm">افزودن پیگیری</a>
                                         <a href="{{ route('sales.show', $sale->id) }}" class="btn btn-primary btn-sm">نمایش</a>

@@ -19,21 +19,32 @@ class SalesController extends Controller
      */
     public function index(Request $request)
     {
-        $query = Sale::query();
+        $query = Sale::query()
+            ->with(['products', 'followUps']);
 
-       if ($request->has('final_result') && $request->final_result !== null && $request->final_result !== '') {
+        // Filter by final_result
+        if ($request->filled('final_result')) {
             if (in_array($request->final_result, ['lost', 'sold'])) {
                 $query->where('final_result', $request->final_result);
             }
         } else {
-            // Default: show only نامشخص (null)
             $query->whereNull('final_result');
         }
 
-        $sales = $query->with(['products', 'followUps'])->latest()->simplePaginate(10);
+        // Add the latest follow-up date
+        $query->withMax('followUps', 'next_followup_date');
 
-        return view('admin.sales.all' , compact('sales'));
+        // Sort by the "closest upcoming date" (next_followup_date or next_negotiation_date)
+        $query->orderByRaw('
+            COALESCE(follow_ups_max_next_followup_date, next_negotiation_date) ASC
+        ');
+
+        // Paginate
+        $sales = $query->simplePaginate(10);
+
+        return view('admin.sales.all', compact('sales'));
     }
+
 
     /**
      * Show the form for creating a new resource.

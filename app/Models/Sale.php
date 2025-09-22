@@ -38,4 +38,13 @@ class Sale extends Model
     {
         return $this->hasMany(SaleResponsible::class);
     }
+
+    // Sale.php
+    public function getNextActionDateAttribute()
+    {
+        $latestFollowupDate = $this->followUps->max('next_followup_date');
+
+        return $latestFollowupDate ?? $this->next_negotiation_date;
+    }
+
 }
