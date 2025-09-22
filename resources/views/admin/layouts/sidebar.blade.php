@@ -27,6 +27,12 @@
 			</a>
 		</li>
 
+		<li class="sidebar-item {{ in_array(Route::currentRouteName(), ['client_orders.index', 'client_orders.show']) ? 'active' : '' }}">
+			<a class="sidebar-link" href="{{ route('client_orders.index') }}">
+				<i class="align-middle" data-feather="file-text"></i> 
+				<span class="align-middle">سفارشات مشتریان</span>
+			</a>
+		</li>
 
 		<li class="sidebar-heade">محتوای سایت</li>
 

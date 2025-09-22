@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\BlogController;
+use App\Http\Controllers\Admin\ClientOrderController;
 use App\Http\Controllers\Admin\LetterController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\CategoryController;
@@ -77,3 +78,6 @@ Route::get('/preview' , [PreviewController::class , 'index'])->name('preview.ind
 Route::get('/preview/blog/{blog}' , [PreviewController::class , 'blogactivation']);
 Route::get('/preview/product/{product}' , [PreviewController::class , 'productactivation']);
 Route::get('/preview/project/{project}' , [PreviewController::class , 'projectactivation']);
+
+Route::resource('client_orders', ClientOrderController::class)
+        ->only(['index', 'show', 'destroy']);
