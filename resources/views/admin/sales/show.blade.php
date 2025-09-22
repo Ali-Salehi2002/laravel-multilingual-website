@@ -36,38 +36,62 @@
 
   <!-- Info -->
   <section class="sales-block">
-    <h2 class="sales-block__title">اطلاعات اولیه</h2>
-    <dl class="sales-dl">
-      <div><dt>نام شرکت</dt><dd>{{ $sale->company_name ?? '-' }}</dd></div>
-      <div><dt>نام مسئول</dt><dd>{{ $sale->responsible_name ?? '-' }}</dd></div>
-      <div><dt>آدرس</dt><dd>{{ $sale->address ?? '-' }}</dd></div>
-      <div><dt>شماره تماس</dt><dd>{{ $sale->phone ?? '-' }}</dd></div>
-      <div>
-          <dt>تاریخ مذاکره اولیه</dt>
-          <dd>
-              {{ $sale->negotiation_date 
-                  ? \Morilog\Jalali\Jalalian::fromDateTime($sale->negotiation_date)->format('Y/m/d') 
-                  : '-' }}
-          </dd>
-      </div>
+      <h2 class="sales-block__title">اطلاعات اولیه</h2>
+      <dl class="sales-dl">
+          <div>
+              <dt>نام شرکت</dt>
+              <dd>{{ $sale->company_name ?? '-' }}</dd>
+          </div>
 
-      <div>
-          <dt>تاریخ پیگیری بعدی</dt>
-          <dd>
-              @php
-                  $latestFollowupDate = $sale->followups
-                      ? $sale->followups->max('next_followup_date')
-                      : null;
-              @endphp
+          <div>
+              <dt>مسئولین</dt>
+   <dd>
+    @if($sale->responsibles->count())
+        <ul>
+            @foreach($sale->responsibles as $responsible)
+                <li>
+                   {{ $responsible->responsible_name ?? '-' }} :  {{ $responsible->phone ?? '-' }} 
+                </li>
+            @endforeach
+        </ul>
+    @else
+        -
+    @endif
+</dd>
 
-              {{ $latestFollowupDate 
-                  ? \Morilog\Jalali\Jalalian::fromDateTime($latestFollowupDate)->format('Y/m/d') 
-                  : ($sale->next_negotiation_date 
-                      ? \Morilog\Jalali\Jalalian::fromDateTime($sale->next_negotiation_date)->format('Y/m/d') 
-                      : '-') }}
-          </dd>
-      </div>
-    </dl>
+          </div>
+
+          <div>
+              <dt>آدرس</dt>
+              <dd>{{ $sale->address ?? '-' }}</dd>
+          </div>
+
+          <div>
+              <dt>تاریخ مذاکره اولیه</dt>
+              <dd>
+                  {{ $sale->negotiation_date 
+                      ? \Morilog\Jalali\Jalalian::fromDateTime($sale->negotiation_date)->format('Y/m/d') 
+                      : '-' }}
+              </dd>
+          </div>
+
+          <div>
+              <dt>تاریخ پیگیری بعدی</dt>
+              <dd>
+                  @php
+                      $latestFollowupDate = $sale->followups
+                          ? $sale->followups->max('next_followup_date')
+                          : null;
+                  @endphp
+
+                  {{ $latestFollowupDate 
+                      ? \Morilog\Jalali\Jalalian::fromDateTime($latestFollowupDate)->format('Y/m/d') 
+                      : ($sale->next_negotiation_date 
+                          ? \Morilog\Jalali\Jalalian::fromDateTime($sale->next_negotiation_date)->format('Y/m/d') 
+                          : '-') }}
+              </dd>
+          </div>
+      </dl>
   </section>
 
   <!-- Products -->

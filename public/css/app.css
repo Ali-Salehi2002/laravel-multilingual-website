@@ -895,4 +895,27 @@ input:-webkit-autofill:active {
   background-image: none !important;
   padding-right: 0.5rem; /* tighter padding */
 }
+.responsible-item {
+    background-color: #f9f9f9; /* subtle card-like background */
+}
 
+.min-w-150 {
+    min-width: 150px; /* ensures inputs don’t shrink too small on mobile */
+}
+#responsibles-wrapper{
+  width: 50%;
+}
+/* Optional: stack items on very small screens */
+@media (max-width: 576px) {
+    .responsible-item {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .remove-responsible {
+        align-self: flex-end;
+    }
+    #responsibles-wrapper{
+      width: 100%;
+    }
+}

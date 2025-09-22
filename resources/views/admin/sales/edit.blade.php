@@ -49,27 +49,43 @@
                     <div class="card-body text-center">
                         <h4 class="mb-5">مرحله ۱: اطلاعات اولیه</h4>
 
+                        <!-- نام شرکت (readonly) -->
                         <div class="group-sale mx-auto">
-                            <input type="text" readonly name="company_name" id="company_name" placeholder="" value="{{ old('company_name', $sale->company_name) }}">
+                            <input type="text" readonly name="company_name" id="company_name" value="{{ old('company_name', $sale->company_name) }}">
                             <label for="company_name">نام شرکت</label>
                         </div>
 
+                        <!-- آدرس -->
                         <div class="group-sale mx-auto">
-                            <input type="text" name="responsible_name" id="responsible_name" placeholder="" value="{{ old('responsible_name', $sale->responsible_name) }}">
-                            <label for="responsible_name">نام مسئول</label>
-                        </div>
-
-                        <div class="group-sale mx-auto">
-                            <input type="text" name="address" id="address" placeholder="" value="{{ old('address', $sale->address) }}">
+                            <input type="text" name="address" id="address" value="{{ old('address', $sale->address) }}">
                             <label for="address">آدرس</label>
                         </div>
 
-                        <div class="group-sale mx-auto">
-                            <input type="tel" name="phone" id="phone" placeholder="" dir="rtl" value="{{ old('phone', $sale->phone) }}">
-                            <label for="phone">شماره تماس</label>
+                        <!-- مسئولین -->
+                        <div id="responsibles-wrapper" class="mx-auto">
+                            @php $responsibleIndex = 0; @endphp
+                            @foreach(old('responsibles', $sale->responsibles) as $responsible)
+                                <div class="responsible-item mb-3 p-3 border rounded d-flex flex-wrap gap-2 align-items-center">
+                                    <div class="group-sale flex-grow-1 min-w-150">
+                                        <input type="text" name="responsibles[{{ $responsibleIndex }}][responsible_name]" value="{{ $responsible['responsible_name'] }}" required>
+                                        <label>نام مسئول</label>
+                                    </div>
+                                    <div class="group-sale flex-grow-1 min-w-150">
+                                        <input type="tel" name="responsibles[{{ $responsibleIndex }}][phone]" value="{{ $responsible['phone'] }}" dir="rtl" required>
+                                        <label>شماره تماس</label>
+                                    </div>
+                                    <button type="button" class="btn btn-danger btn-sm remove-responsible mt-2 mt-md-0">حذف</button>
+                                </div>
+                                @php $responsibleIndex++; @endphp
+                            @endforeach
                         </div>
+
+                        <button type="button" id="add-responsible" class="btn btn-outline-primary mt-3">
+                            افزودن مسئول دیگر
+                        </button>
                     </div>
                 </div>
+
 
                 <!-- STEP 2 - products (editable, can add/remove rows) -->
                 <div class="step d-none" id="step-2">
@@ -580,4 +596,43 @@ document.addEventListener("keydown", function (event) {
     }
 });
 </script>
+<script>
+    let responsibleIndex = {{ $responsibleIndex ?? 0 }};
+
+    // Add new responsible
+    document.getElementById('add-responsible').addEventListener('click', function () {
+        const wrapper = document.getElementById('responsibles-wrapper');
+
+        const newItem = document.createElement('div');
+        newItem.classList.add('responsible-item', 'mb-3', 'p-3', 'border', 'rounded', 'd-flex', 'flex-wrap', 'gap-2', 'align-items-center');
+
+        newItem.innerHTML = `
+            <div class="group-sale flex-grow-1 min-w-150">
+                <input type="text" name="responsibles[${responsibleIndex}][responsible_name]" placeholder="" required>
+                <label>نام مسئول</label>
+            </div>
+            <div class="group-sale flex-grow-1 min-w-150">
+                <input type="tel" name="responsibles[${responsibleIndex}][phone]" placeholder="" dir="rtl" required>
+                <label>شماره تماس</label>
+            </div>
+            <button type="button" class="btn btn-danger btn-sm remove-responsible mt-2 mt-md-0">حذف</button>
+        `;
+
+        wrapper.appendChild(newItem);
+        responsibleIndex++;
+    });
+
+    // Remove responsible (but keep at least 1)
+    document.getElementById('responsibles-wrapper').addEventListener('click', function (e) {
+        if (e.target.classList.contains('remove-responsible')) {
+            const items = document.querySelectorAll('#responsibles-wrapper .responsible-item');
+            if (items.length > 1) {
+                e.target.closest('.responsible-item').remove();
+            } else {
+                alert('حداقل یک مسئول باید وجود داشته باشد');
+            }
+        }
+    });
+</script>
+
 @endcomponent
