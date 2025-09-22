@@ -19,7 +19,7 @@
                             <a href="{{ route('sales.index') }}" 
                             class="btn btn-outline-primary btn-lg px-4 rounded-pill">
                             لیست فرصت فروش
-                            </a>
+                            </a> 
                         </div>
                     </div>
                 </div>
@@ -65,11 +65,6 @@
                                         <a href="{{ route('sales.show', $sale->id) }}" class="btn btn-primary btn-sm">نمایش</a>
                                         <a href="{{ route('sales.final', $sale->id) }}" class="btn btn-success btn-sm">ثبت نتیجه نهایی</a>
                                         <a href="{{ route('sales.edit', $sale->id) }}" class="btn btn-secondary btn-sm">ویرایش</a>
-                                        <form action="{{ route('sales.destroy', $sale->id) }}" method="POST" class="d-inline">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button onclick="return confirm('آیا از حذف این فروش اطمینان دارید ؟')" class="btn btn-danger btn-sm">حذف</button>
-                                        </form>
                                     </td>
                                 </tr>
                             @endforeach

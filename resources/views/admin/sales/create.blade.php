@@ -51,19 +51,19 @@
 
                         <!-- نام شرکت -->
                         <div class="group-sale mx-auto">
-                            <input type="text" name="company_name" id="company_name" placeholder="">
+                            <input type="text" name="company_name" id="company_name" placeholder="" required>
                             <label for="company_name">نام شرکت</label>
                         </div>
 
                         <!-- نام مسئول -->
                         <div class="group-sale mx-auto">
-                            <input type="text" name="responsible_name" id="responsible_name" placeholder="">
+                            <input type="text" name="responsible_name" id="responsible_name" placeholder="" required>
                             <label for="responsible_name">نام مسئول</label>
                         </div>
 
                         <!-- آدرس -->
                         <div class="group-sale mx-auto">
-                            <input type="text" name="address" id="address" placeholder="">
+                            <input type="text" name="address" id="address" placeholder="" required>
                             <label for="address">آدرس</label>
                         </div>
 
@@ -168,7 +168,7 @@
             <!-- نحوه شروع مذاکره -->
             <div class="col-12 col-md-6">
                 <div class="group-sale w-100">
-                    <select name="negotiation_start" id="negotiation_start" class="form-select">
+                    <select name="negotiation_start" id="negotiation_start" class="form-select" required>
                         <option value="">انتخاب کنید...</option>
                         <option value="تماس ورودی" {{ old('negotiation_start', $sale->negotiation_start ?? '') == 'تماس ورودی' ? 'selected' : '' }}>تماس ورودی</option>
                         <option value="تماس خروجی" {{ old('negotiation_start', $sale->negotiation_start ?? '') == 'تماس خروجی' ? 'selected' : '' }}>تماس خروجی</option>
@@ -186,7 +186,7 @@
                     <input data-jdp
                         data-jdp-min-date="{{ \Morilog\Jalali\Jalalian::now()->subDays(2)->format('Y/m/d') }}"
                         data-jdp-max-date="today"
-                        name="negotiation_date" id="negotiation_date"
+                        name="negotiation_date" required id="negotiation_date"
                         value="{{ old('negotiation_date', $sale->negotiation_date ?? '') }}">
                     <label for="negotiation_date">تاریخ مذاکره</label>
                 </div>
@@ -195,7 +195,7 @@
             <!-- مذاکره اصلی -->
             <div class="col-12 col-md-6">
                 <div class="group-sale w-100">
-                    <input type="text" name="main_negotiation" id="main_negotiation" placeholder=" "
+                    <input type="text" required name="main_negotiation" id="main_negotiation" placeholder=" "
                         value="{{ old('main_negotiation', $sale->main_negotiation ?? '') }}">
                     <label for="main_negotiation">خلاصه مذاکره</label>
                 </div>
