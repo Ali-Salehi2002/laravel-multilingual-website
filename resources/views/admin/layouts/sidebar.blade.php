@@ -14,7 +14,7 @@
 		@endcan
 
 		<li class="sidebar-heade">فروش</li>
- 		@can('manage-sales')
+ 		@can('view-sales')
 			<li class="sidebar-item {{ in_array(Route::currentRouteName(), ['sales.index', 'sales.create', 'sales.edit', 'sales.show']) ? 'active' : '' }}">
 				<a class="sidebar-link" href="{{ route('sales.index') }}">
 					<i class="align-middle" data-feather="dollar-sign"></i> 
