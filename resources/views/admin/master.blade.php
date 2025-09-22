@@ -26,6 +26,8 @@
 	<link href="/vendor/select2/select2.min.css" rel="stylesheet" />
 	<script src="/vendor/select2/select2.min.js"></script>
 	
+	<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
 	<!-- file manager -->
 	<link rel="stylesheet" href="{{ asset('vendor/file-manager/css/file-manager.css') }}">
 	<script src="{{ asset('vendor/file-manager/js/file-manager.js') }}"></script>

@@ -75,6 +75,8 @@
         </div>
     </div>
 </div>
+
+
 <script>
 $(document).ready(function() {
     // Initialize Select2 with tagging

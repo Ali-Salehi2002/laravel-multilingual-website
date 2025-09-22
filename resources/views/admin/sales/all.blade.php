@@ -68,9 +68,14 @@
                                                     </a>
                                                 </li>
                                                 <li><hr class="dropdown-divider"></li>
+                                               <li>
+                                                    <a href="#" class="dropdown-item final-result-option" data-value="lost">
+                                                        فرصت از دست رفته
+                                                    </a>
+                                                </li>
                                                 <li>
-                                                    <a class="dropdown-item" href="{{ route('sales.final', $sale->id) }}">
-                                                        ثبت نتیجه نهایی
+                                                    <a href="#" class="dropdown-item final-result-option" data-value="sold">
+                                                        منجر به فروش
                                                     </a>
                                                 </li>
                                                 <li><hr class="dropdown-divider"></li>
@@ -89,6 +94,26 @@
                     </table>
                 </div>
 
+                <!-- Reason popup -->
+                <div class="card p-3 shadow-sm" id="reasonPopup" style="display:none; position:absolute; z-index:9999;">
+                    <form id="reasonForm" action="{{ route('sales.final.update', $sale->id) }}" method="POST">
+                        @csrf
+                        <input type="hidden" name="final_result" id="popup_final_result">
+
+                        <div class="mb-2">
+                            <label for="popup_reason">دلیل</label>
+                            <select name="reason" id="popup_reason" class="form-control">
+                                <option value="">انتخاب دلیل...</option>
+                                @foreach($reasons as $reason)
+                                    <option value="{{ $reason }}">{{ $reason }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-success btn-sm">ثبت</button>
+                        <button type="button" class="btn btn-secondary btn-sm" id="cancelReason">انصراف</button>
+                    </form>
+                </div>
 
                 <div class="card-footer">
                     {{ $sales->withQueryString()->render() }}
@@ -99,4 +124,84 @@
     </div>
 </div>
 
+<script>
+$(document).ready(function() {
+
+    $('.final-result-option').on('click', function(e) {
+        e.preventDefault();
+        const value = $(this).data('value');
+
+        if (value === 'lost') {
+            // Prepare the options
+            let options = '';
+            @foreach($reasons as $reason)
+                options += `<option value="{{ $reason }}">{{ $reason }}</option>`;
+            @endforeach
+
+            Swal.fire({
+                title: 'انتخاب یا وارد کردن دلیل',
+                html: `<select id="swal_reason" class="form-control" style="width:100%">
+                        <option value="">انتخاب دلیل...</option>
+                        ${options}
+                       </select>`,
+                showCancelButton: true,
+                confirmButtonText: 'ثبت',
+                cancelButtonText: 'انصراف',
+                didOpen: () => {
+                    $('#swal_reason').select2({
+                        tags: true,
+                        placeholder: "انتخاب یا وارد کردن دلیل...",
+                        allowClear: true,
+                        dropdownParent: $('.swal2-popup')
+                    });
+                },
+                preConfirm: () => {
+                    const reason = $('#swal_reason').val();
+                    if (!reason) {
+                        Swal.showValidationMessage('لطفا یک دلیل انتخاب کنید یا وارد کنید');
+                        return false;
+                    }
+                    return reason;
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    const form = $('<form>', {
+                        action: "{{ route('sales.final.update', $sale->id) }}",
+                        method: 'POST'
+                    }).append('@csrf')
+                      .append($('<input>', { type: 'hidden', name: 'final_result', value: 'lost' }))
+                      .append($('<input>', { type: 'hidden', name: 'reason', value: result.value }))
+                      .appendTo('body');
+
+                    form.submit();
+                }
+            });
+
+        } else {
+            // Confirm for "sold"
+            Swal.fire({
+                title: 'تایید',
+                text: 'آیا مطمئن هستید که می‌خواهید این فرصت را منجر به فروش کنید؟',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'بله، ثبت کن',
+                cancelButtonText: 'لغو'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    const form = $('<form>', {
+                        action: "{{ route('sales.final.update', $sale->id) }}",
+                        method: 'POST'
+                    }).append('@csrf')
+                      .append($('<input>', { type: 'hidden', name: 'final_result', value: 'sold' }))
+                      .appendTo('body');
+
+                    form.submit();
+                }
+            });
+        }
+    });
+
+});
+
+</script>
 @endcomponent

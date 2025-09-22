@@ -19,6 +19,10 @@ class SalesController extends Controller
      */
     public function index(Request $request)
     {
+        $reasons = \App\Models\Sale::whereNotNull('reason')
+            ->distinct()
+            ->pluck('reason');
+
         $query = Sale::query()
             ->with(['products', 'followUps']);
 
@@ -42,7 +46,7 @@ class SalesController extends Controller
         // Paginate
         $sales = $query->simplePaginate(10);
 
-        return view('admin.sales.all', compact('sales'));
+        return view('admin.sales.all', compact('sales','reasons'));
     }
 
 
