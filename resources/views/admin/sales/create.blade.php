@@ -2,7 +2,7 @@
 
 <div class="row">
     <div class="col-lg-12" dir="rtl">
-          <div class="card shadow-sm border-0 rounded-3">
+            <div class="card shadow-sm border-0 rounded-3">
                 <div class="card-header bg-white border-0 text-center">
                     <div class="d-flex flex-column align-items-center gap-3">
                         

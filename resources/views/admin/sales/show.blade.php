@@ -1,4 +1,25 @@
 @component('admin.layouts.content')
+<div class="card shadow-sm border-0 rounded-3">
+                <div class="card-header bg-white border-0 text-center">
+                    <div class="d-flex flex-column align-items-center gap-3">
+                        
+                        <!-- Title -->
+                        <h3 class="card-title fw-bold text-dark mb-0">فرصت‌های فروش</h3>
+
+                        <!-- Buttons -->
+                        <div class="d-flex flex-wrap justify-content-center gap-2">
+                            <a href="{{ route('sales.index') }}" 
+                            class="btn btn-outline-primary btn-lg px-4 rounded-pill">
+                            لیست فرصت فروش
+                            </a>
+                            <a href="{{ route('sales.create') }}" 
+                            class="btn btn-primary btn-lg px-4 rounded-pill">
+                            ایجاد فرصت فروش 
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
 <div class="sales-sheet" dir="rtl">
 
@@ -9,8 +30,6 @@
       <p class="sales-sheet__meta">آیدی فرصت: <strong>#{{ $sale->id }}</strong></p>
     </div>
     <div class="sales-sheet__actions">
-      <a href="{{ route('sales.index') }}" class="btn btn-outline-secondary">بازگشت</a>
-      <a href="{{ route('sales.edit', $sale) }}" class="btn btn-primary">ویرایش</a>
       <a href="{{ route('letter.show', $sale->id) }}" target="_blank" class="btn btn-primary"> چاپ نامه </a>
     </div>
   </header>

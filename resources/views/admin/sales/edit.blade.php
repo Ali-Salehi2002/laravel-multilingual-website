@@ -50,7 +50,7 @@
                         <h4 class="mb-5">مرحله ۱: اطلاعات اولیه</h4>
 
                         <div class="group-sale mx-auto">
-                            <input type="text" name="company_name" id="company_name" placeholder="" value="{{ old('company_name', $sale->company_name) }}">
+                            <input type="text" readonly name="company_name" id="company_name" placeholder="" value="{{ old('company_name', $sale->company_name) }}">
                             <label for="company_name">نام شرکت</label>
                         </div>
 
