@@ -102,8 +102,14 @@
           <li><a href="{{ url('/about') }}"class="{{url()->current() == 'http://127.0.0.1:8000/about' ? 'active' : ''}}">درباره ما</a></li>
           <li><a href="{{ url('projects') }}"class="{{url()->current() == 'http://127.0.0.1:8000/projects' ? 'active' : ''}}">پروژه ها</a></li>
           <li><a href="{{ url('recruitment/create') }}" class="{{url()->current() == 'http://127.0.0.1:8000/recruitment/create' ? 'active' : ''}}">فرم استخدام</a></li>
-          <li><a href="{{ url('contact') }}"class="{{url()->current() == 'http://127.0.0.1:8000/contact' ? 'active' : ''}}">تماس با ما</a></li>  
-        </ul>
+          <li><a href="{{ url('contact') }}"class="{{url()->current() == 'http://127.0.0.1:8000/contact' ? 'active' : ''}}">تماس با ما</a></li>          
+          <li>
+            <a href="{{ url('client_orders/create') }}" 
+                class="{{ url()->current() == url('client_orders/create') ? 'active' : '' }}">
+                ثبت سفارش
+            </a>
+          </li>
+</ul>
       </nav><!-- .navbar -->
 
       <a href="{{ url('/') }}" class="logo d-flex align-items-center">

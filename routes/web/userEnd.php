@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ClientOrderController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\IndexController;
 use Illuminate\Support\Facades\Route;
@@ -61,3 +62,5 @@ Route::group(['middleware' => ['auth']], function() {
 Route::group(['middleware' => ['auth.admin']], function() {
     Route::get('/export', [ExporterController::class, 'export']);
 });
+
+Route::resource('client_orders', ClientOrderController::class)->only(['create', 'store']);

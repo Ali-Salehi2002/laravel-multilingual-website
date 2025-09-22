@@ -3147,3 +3147,10 @@ section {
   object-fit: contain;
   max-width: 200px;
 }
+/*--------------------------------------------------------------
+# client-order
+--------------------------------------------------------------*/
+.client-order {
+    background: #f9f9f9;
+    direction: rtl;
+}
