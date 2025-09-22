@@ -51,11 +51,38 @@
                                         @endif
                                     </td>
                                     <td class="text-nowrap">
-                                        <a href="{{ route('followups.create', ['sale' => $sale->id]) }}" class="btn btn-info btn-sm">افزودن پیگیری</a>
-                                        <a href="{{ route('sales.show', $sale->id) }}" class="btn btn-primary btn-sm">نمایش</a>
-                                        <a href="{{ route('sales.final', $sale->id) }}" class="btn btn-success btn-sm">ثبت نتیجه نهایی</a>
-                                        <a href="{{ route('sales.edit', $sale->id) }}" class="btn btn-secondary btn-sm">ویرایش</a>
+                                        <!-- Show button stays visible -->
+                                        <a href="{{ route('sales.show', $sale->id) }}" class="btn btn-primary btn-sm">
+                                            نمایش
+                                        </a>
+
+                                        <!-- Minimal dropdown with single icon -->
+                                        <div class="btn-group">
+                                            <button type="button" class="btn btn-secondary btn-sm p-1" data-bs-toggle="dropdown" aria-expanded="false">
+                                                <i data-feather="edit"></i>
+                                            </button>
+                                            <ul class="dropdown-menu dropdown-menu-end">
+                                                <li>
+                                                    <a class="dropdown-item" href="{{ route('followups.create', ['sale' => $sale->id]) }}">
+                                                        افزودن پیگیری
+                                                    </a>
+                                                </li>
+                                                <li><hr class="dropdown-divider"></li>
+                                                <li>
+                                                    <a class="dropdown-item" href="{{ route('sales.final', $sale->id) }}">
+                                                        ثبت نتیجه نهایی
+                                                    </a>
+                                                </li>
+                                                <li><hr class="dropdown-divider"></li>
+                                                <li>
+                                                    <a class="dropdown-item" href="{{ route('sales.edit', $sale->id) }}">
+                                                        ویرایش
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
                                     </td>
+
                                 </tr>
                             @endforeach
                         </tbody>
