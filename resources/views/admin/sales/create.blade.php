@@ -267,27 +267,22 @@
     const totalSteps = 3;
 
     function showStep(step) {
-        document.querySelectorAll('.step').forEach((el, index) => {
-            if (index + 1 < step) {
-                // 🔹 Previous steps = visible + disabled
-                el.classList.remove('d-none');
-                el.classList.add('disabled');
-            } else if (index + 1 === step) {
-                // 🔹 Current step = visible + active
-                el.classList.remove('d-none');
-                el.classList.remove('disabled');
-            } else {
-                // 🔹 Future steps = hidden
-                el.classList.add('d-none');
-                el.classList.remove('disabled');
-            }
-        });
+    document.querySelectorAll('.step').forEach((el, index) => {
+        if (index + 1 === step) {
+            // Current step = visible
+            el.classList.remove('d-none');
+        } else {
+            // All other steps = hidden
+            el.classList.add('d-none');
+        }
+    });
 
-        // control buttons
-        document.getElementById('prevBtn').style.display = step === 1 ? 'none' : 'inline-block';
-        document.getElementById('nextBtn').style.display = step === totalSteps ? 'none' : 'inline-block';
-        document.getElementById('submitBtn').classList.toggle('d-none', step !== totalSteps);
+    // Control buttons
+    document.getElementById('prevBtn').style.display = step === 1 ? 'none' : 'inline-block';
+    document.getElementById('nextBtn').style.display = step === totalSteps ? 'none' : 'inline-block';
+    document.getElementById('submitBtn').classList.toggle('d-none', step !== totalSteps);
     }
+
 
     document.getElementById('nextBtn').addEventListener('click', function() {
         if (currentStep < totalSteps) {
