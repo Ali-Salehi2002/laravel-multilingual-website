@@ -223,22 +223,6 @@
                                 </div>
                             </div>
 
-                            <!-- تاریخ مذاکره -->
-                            <div class="col-12 col-md-6">
-                                <div class="group-sale w-100">
-                                    <input data-jdp
-                                        data-jdp-min-date="{{ \Morilog\Jalali\Jalalian::now()->subDays(2)->format('Y/m/d') }}"
-                                        data-jdp-max-date="today"
-                                        name="negotiation_date" id="negotiation_date"
-                                        value="{{ old('negotiation_date',
-                                            isset($sale->negotiation_date) && $sale->negotiation_date
-                                            ? \Morilog\Jalali\Jalalian::fromDateTime($sale->negotiation_date)->format('Y/m/d')
-                                            : ''
-                                        ) }}">
-                                    <label for="negotiation_date">تاریخ مذاکره</label>
-                                </div>
-                            </div>
-
                             <!-- مذاکره اصلی -->
                             <div class="col-12 col-md-6">
                                 <div class="group-sale w-100">
@@ -248,20 +232,36 @@
                                 </div>
                             </div>
 
+                            @php
+                                $editNextNegotiationDate = old('next_negotiation_date',
+                                    $sale->next_negotiation_date
+                                        ? \Morilog\Jalali\Jalalian::fromDateTime($sale->next_negotiation_date)->format('Y/m/d')
+                                        : ''
+                                );
+
+                                // If old() is Gregorian (Y-m-d), convert back to Jalali
+                                if ($editNextNegotiationDate && preg_match('/^\d{4}-\d{2}-\d{2}$/', $editNextNegotiationDate)) {
+                                    try {
+                                        $editNextNegotiationDate = \Morilog\Jalali\Jalalian::fromCarbon(
+                                            \Carbon\Carbon::parse($editNextNegotiationDate)
+                                        )->format('Y/m/d');
+                                    } catch (\Exception $e) {
+                                        // leave it unchanged if parsing fails
+                                    }
+                                }
+                            @endphp
+
                             <!-- تاریخ پیگیری بعدی -->
                             <div class="col-12 col-md-6">
                                 <div class="group-sale w-100">
                                     <input data-jdp
                                         data-jdp-min-date="{{ \Morilog\Jalali\Jalalian::now()->subDays(2)->format('Y/m/d') }}"
                                         name="next_negotiation_date" id="next_negotiation_date"
-                                        value="{{ old('next_negotiation_date',
-                                            isset($sale->next_negotiation_date) && $sale->next_negotiation_date
-                                            ? \Morilog\Jalali\Jalalian::fromDateTime($sale->next_negotiation_date)->format('Y/m/d')
-                                            : ''
-                                        ) }}">
+                                        value="{{ $editNextNegotiationDate }}">
                                     <label for="next_negotiation_date">تاریخ پیگیری بعدی</label>
                                 </div>
                             </div>
+
                         </div>
                     </div>
                 </div>
@@ -282,11 +282,32 @@
                                     <h5 class="mb-0">پیگیری {{ $i + 1 }}</h5>
                                 </div>
                                 <!-- Next followup date (editable) -->
-                                <div class="group-sale mx-auto">
-                                    <input data-jdp class="form-control" name="existing_followups[{{ $i }}][next_followup_date]"
-                                        value="{{ $f->next_followup_date ? \Morilog\Jalali\Jalalian::fromDateTime($f->next_followup_date)->format('Y/m/d') : '' }}">
-                                    <label>تاریخ پیگیری بعدی</label>
-                                </div>
+                                @php
+                                $oldNextFollowupDate = old("existing_followups.$i.next_followup_date",
+                                    $f->next_followup_date
+                                        ? \Morilog\Jalali\Jalalian::fromDateTime($f->next_followup_date)->format('Y/m/d')
+                                        : ''
+                                );
+
+                                // Convert Gregorian (Y-m-d) back to Jalali (Y/m/d)
+                                if ($oldNextFollowupDate && preg_match('/^\d{4}-\d{2}-\d{2}$/', $oldNextFollowupDate)) {
+                                    try {
+                                        $oldNextFollowupDate = \Morilog\Jalali\Jalalian::fromCarbon(
+                                            \Carbon\Carbon::parse($oldNextFollowupDate)
+                                        )->format('Y/m/d');
+                                    } catch (\Exception $e) {
+                                        // leave unchanged if parsing fails
+                                    }
+                                }
+                            @endphp
+
+                            <div class="group-sale mx-auto">
+                                <input data-jdp class="form-control"
+                                    name="existing_followups[{{ $i }}][next_followup_date]"
+                                    value="{{ $oldNextFollowupDate }}">
+                                <label>تاریخ پیگیری بعدی</label>
+                            </div>
+
 
                                 <!-- Followup text (editable) -->
                                 <div class="group-sale mx-auto">

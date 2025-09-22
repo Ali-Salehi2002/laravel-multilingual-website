@@ -30,10 +30,8 @@
                     <table class="table table-hover align-middle text-center">
                         <thead class="table-light">
                             <tr>
-                                <th>آیدی</th>
-                                <th>نام شرکت</th>
-                                <th>شماره تماس</th>
                                 <th>ثبت کننده</th>
+                                <th>نام شرکت</th>
                                 <th>مرحله مذاکره</th>
                                 <th>تاریخ اقدام بعدی</th>
                                 <th>اقدامات</th>
@@ -42,10 +40,8 @@
                         <tbody>
                             @foreach ($sales as $sale)
                                 <tr>
-                                    <td>{{ $sale->id }}</td>
-                                    <td>{{ $sale->company_name }}</td>
-                                    <td>{{ $sale->phone ?? '-' }}</td>
                                     <td>{{ $sale->user->name ?? 'نامشخص' }}</td>
+                                    <td>{{ $sale->company_name }}</td>
                                     <td>{{ $sale->followUps->count() === 0 ? 'مذاکره اولیه' : 'پیگیری ' . $sale->followUps->count() }}</td>
                                     <td>
                                         @php

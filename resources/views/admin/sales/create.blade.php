@@ -181,13 +181,26 @@
             </div>
 
             <!-- تاریخ مذاکره -->
+            @php
+                $oldNegotiationDate = old('negotiation_date', $sale->negotiation_date ?? '');
+                if ($oldNegotiationDate && preg_match('/^\d{4}-\d{2}-\d{2}$/', $oldNegotiationDate)) {
+                    try {
+                        $oldNegotiationDate = \Morilog\Jalali\Jalalian::fromCarbon(
+                            \Carbon\Carbon::parse($oldNegotiationDate)
+                        )->format('Y/m/d');
+                    } catch (\Exception $e) {
+                        // If parsing fails, keep the original
+                    }
+                }
+            @endphp
+
             <div class="col-12 col-md-6">
                 <div class="group-sale w-100">
                     <input data-jdp
                         data-jdp-min-date="{{ \Morilog\Jalali\Jalalian::now()->subDays(2)->format('Y/m/d') }}"
                         data-jdp-max-date="today"
                         name="negotiation_date" required id="negotiation_date"
-                        value="{{ old('negotiation_date', $sale->negotiation_date ?? '') }}">
+                        value="{{ $oldNegotiationDate }}">
                     <label for="negotiation_date">تاریخ مذاکره</label>
                 </div>
             </div>
@@ -201,16 +214,29 @@
                 </div>
             </div>
 
-            <!-- تاریخ پیگیری بعدی -->
+            @php
+                $oldNextDate = old('next_negotiation_date', $sale->next_negotiation_date ?? '');
+                if ($oldNextDate && preg_match('/^\d{4}-\d{2}-\d{2}$/', $oldNextDate)) {
+                    try {
+                        $oldNextDate = \Morilog\Jalali\Jalalian::fromCarbon(
+                            \Carbon\Carbon::parse($oldNextDate)
+                        )->format('Y/m/d');
+                    } catch (\Exception $e) {
+                        // If parsing fails, keep the original
+                    }
+                }
+            @endphp
+
             <div class="col-12 col-md-6">
                 <div class="group-sale w-100">
                     <input data-jdp
                         data-jdp-min-date="{{ \Morilog\Jalali\Jalalian::now()->subDays(2)->format('Y/m/d') }}"
                         name="next_negotiation_date" id="next_negotiation_date"
-                        value="{{ old('next_negotiation_date', $sale->next_negotiation_date ?? '') }}">
+                        value="{{ $oldNextDate }}">
                     <label for="next_negotiation_date">تاریخ پیگیری بعدی</label>
                 </div>
             </div>
+
         </div>
     </div>
                 </div>

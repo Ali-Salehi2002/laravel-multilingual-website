@@ -75,23 +75,23 @@ class SalesController extends Controller
 
         // Validate
         $data = $request->validate([
-            'company_name' => 'nullable|string|max:255',
-            'responsible_name' => 'nullable|string|max:255',
-            'address' => 'nullable|string|max:500',
-            'phone' => 'nullable|string|max:20',
+            'company_name' => 'required|string|max:255',
+            'responsible_name' => 'required|string|max:255',
+            'address' => 'required|string|max:500',
+            'phone' => 'required|string|max:20',
             'negotiation_start' => 'nullable|string|max:500',
             'main_negotiation' => 'nullable|string',
             'negotiation_date' => ['required','date','after_or_equal:' . now()->subDays(2)->toDateString(),'before_or_equal:' . now()->toDateString()],
             'next_negotiation_date' => ['nullable','date','after_or_equal:negotiation_date'],
             'total_price' => 'nullable|numeric',
-            'requested_products' => 'required|array',
-            'requested_products.*' => 'exists:product_for_sales,id',
-            'volume_type' => 'array',
-            'volume_type.*' => 'nullable|string',
-            'volume' => 'array',
-            'volume.*' => 'nullable|numeric',
-            'unit_price' => 'array',
-            'unit_price.*' => 'nullable|numeric',
+            'requested_products'   => 'nullable|array',
+            'requested_products.*' => 'nullable|exists:product_for_sales,id',
+            'volume_type'          => 'nullable|array',
+            'volume_type.*'        => 'nullable|string',
+            'volume'               => 'nullable|array',
+            'volume.*'             => 'nullable|numeric',
+            'unit_price'           => 'nullable|array',
+            'unit_price.*'         => 'nullable|numeric',
             'followups' => 'array',
         ]);
 
@@ -192,10 +192,15 @@ class SalesController extends Controller
                 }
             }],
             'total_price' => 'nullable|numeric',
-            'requested_products' => 'required|array',
-            'volume_type' => 'array',
-            'volume' => 'array',
-            'unit_price' => 'array',
+            'requested_products'   => 'nullable|array',
+            'requested_products.*' => 'nullable|exists:product_for_sales,id',
+            'volume_type'          => 'nullable|array',
+            'volume_type.*'        => 'nullable|string',
+            'volume'               => 'nullable|array',
+            'volume.*'             => 'nullable|numeric',
+            'unit_price'           => 'nullable|array',
+            'unit_price.*'         => 'nullable|numeric',
+
             'existing_followups' => 'array',
         ]);
 
