@@ -74,6 +74,14 @@ class User extends Authenticatable
 
     public function hasPermission($permission)
     {
-        return $this->permissions->contains('name' , $permission->name) || $this->hasRole($permission->roles);
+        if (is_string($permission)) {
+            // Check if user has a permission by name
+            return $this->permissions->contains('name', $permission);
+        }
+
+        // If $permission is a Permission model instance
+        return $this->permissions->contains('name', $permission->name) 
+            || $this->hasRole($permission->roles);
     }
+
 }
