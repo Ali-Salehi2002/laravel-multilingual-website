@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\BlogController;
 use App\Http\Controllers\Admin\ClientOrderController;
 use App\Http\Controllers\Admin\LetterController;
+use App\Http\Controllers\Admin\PermissionController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\AttributeController;
@@ -11,7 +12,9 @@ use App\Http\Controllers\Admin\ProjectsController;
 use App\Http\Controllers\Admin\RecruitmentAdminController;
 use App\Http\Controllers\Admin\RecyclebinController;
 use App\Http\Controllers\Admin\PreviewController;
+use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\SalesController;
+use App\Http\Controllers\Admin\User\UserController;
 
 
 Route::get('/' , function() {
@@ -81,3 +84,15 @@ Route::get('/preview/project/{project}' , [PreviewController::class , 'projectac
 
 Route::resource('client_orders', ClientOrderController::class)
         ->only(['index', 'show', 'destroy']);
+
+
+Route::resource('users', UserController::class);
+
+// User Permissions routes (protected by ability middleware)
+Route::prefix('users/{user}')->middleware('can:staff-user-permissions')->group(function () {
+    Route::get('permissions', [\App\Http\Controllers\Admin\User\PermissionController::class, 'create'])->name('users.permissions');
+    Route::post('permissions', [\App\Http\Controllers\Admin\User\PermissionController::class, 'store'])->name('users.permissions.store');
+});
+
+Route::resource('permissions', PermissionController::class);
+Route::resource('roles', RoleController::class);

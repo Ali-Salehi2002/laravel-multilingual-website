@@ -13,12 +13,12 @@ class AdminAuthenticate
      *
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */
-    public function handle(Request $request, Closure $next): Response
+     public function handle($request, Closure $next)
     {
-        if($request->user()->isAdmin()){
+        if($request->user()->isSuperUser() || $request->user()->isStaffUser()) {
             return $next($request);
         }
-        
+
         return redirect('/');
     }
 }

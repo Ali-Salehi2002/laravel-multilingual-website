@@ -21,7 +21,8 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
-        'is_admin'
+        'is_superuser',
+        'is_staff'
     ];
 
     /**
@@ -42,11 +43,45 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
-    public function isAdmin(){
-        return $this->is_admin;
-    }
+  
        public function sales()
     {
         return $this->hasMany(Sale::class);
     }
+    public function isSuperUser()
+    {
+        return $this->is_superuser;
+    }
+
+    public function isStaffUser()
+    {
+        return $this->is_staff;
+    }
+    public function roles()
+    {
+        return $this->belongsToMany(Role::class);
+    }
+
+    public function permissions()
+    {
+        return $this->belongsToMany(Permission::class);
+    }
+
+    public function hasRole($roles)
+    {
+        return !! $roles->intersect($this->roles)->all();
+    }
+
+    public function hasPermission($permission)
+    {
+        if (is_string($permission)) {
+            // Check if user has a permission by name
+            return $this->permissions->contains('name', $permission);
+        }
+
+        // If $permission is a Permission model instance
+        return $this->permissions->contains('name', $permission->name) 
+            || $this->hasRole($permission->roles);
+    }
+
 }

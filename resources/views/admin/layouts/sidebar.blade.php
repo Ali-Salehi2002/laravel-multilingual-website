@@ -5,20 +5,24 @@
     </a>
 
 	<ul class="sidebar-nav">
+		@can('manager')
 		<li class="sidebar-item {{Route::currentRouteName() == 'admin' ? 'active' : ''}}">
 			<a class="sidebar-link" href="{{ url('admin') }}">
             	<i class="align-middle" data-feather="sliders"></i> <span class="align-middle">داشبورد</span>
             </a>
 		</li>
+		@endcan
 
 		<li class="sidebar-heade">فروش</li>
-
-		<li class="sidebar-item {{ in_array(Route::currentRouteName(), ['sales.index', 'sales.create', 'sales.edit', 'sales.show']) ? 'active' : '' }}">
-			<a class="sidebar-link" href="{{ route('sales.index') }}">
-				<i class="align-middle" data-feather="dollar-sign"></i> 
-				<span class="align-middle"> فرصت های فروش </span>
-			</a>
-		</li>
+ 		@can('view-sales')
+			<li class="sidebar-item {{ in_array(Route::currentRouteName(), ['sales.index', 'sales.create', 'sales.edit', 'sales.show']) ? 'active' : '' }}">
+				<a class="sidebar-link" href="{{ route('sales.index') }}">
+					<i class="align-middle" data-feather="dollar-sign"></i> 
+					<span class="align-middle"> فرصت های فروش </span>
+				</a>
+			</li>
+		@endcan
+		@can('manager')
 
 		<li class="sidebar-item {{ in_array(Route::currentRouteName(), ['sale.products.index', 'sale.products.create', 'sale.products.edit']) ? 'active' : '' }}">
 			<a class="sidebar-link" href="{{ route('sale.products.index') }}">
@@ -77,6 +81,34 @@
             	<i class="align-middle" data-feather="trash-2"></i> <span class="align-middle"> بازیابی </span>
             </a>
 		</li>
+		@can('show-users')
+			<li class="sidebar-item {{ in_array(Route::currentRouteName(), ['users.index', 'users.create', 'users.edit']) ? 'active' : '' }}">
+				<a class="sidebar-link" href="{{ route('users.index') }}">
+					<i class="align-middle" data-feather="users"></i>
+					<span class="align-middle">کاربران</span>
+				</a>
+			</li>
+		@endcan
+
+        @can('show-roles')
+			<li class="sidebar-item {{ in_array(Route::currentRouteName(), ['roles.index']) ? 'active' : '' }}">
+				<a class="sidebar-link" href="{{ route('roles.index') }}">
+					<i class="align-middle" data-feather="shield"></i>
+					<span class="align-middle">همه مقام‌ها</span>
+				</a>
+			</li>
+		@endcan
+
+		@can('show-permissions')
+			<li class="sidebar-item {{ in_array(Route::currentRouteName(), ['permissions.index']) ? 'active' : '' }}">
+				<a class="sidebar-link" href="{{ route('permissions.index') }}">
+					<i class="align-middle" data-feather="lock"></i>
+					<span class="align-middle">همه دسترسی‌ها</span>
+				</a>
+			</li>
+		@endcan
+
+		@endcan
 
 					<!-- <li class="sidebar-header">
 						ابزار
@@ -111,6 +143,6 @@
               <i class="align-middle" data-feather="coffee"></i> <span class="align-middle"> آیکون ها </span>
             </a>
 					</li>			 -->
-				</ul>
-			</div>
+	</ul>
+	</div>
 	</nav>
