@@ -29,29 +29,44 @@ class ClientOrderController extends Controller
         ]);
 
         // Create client order
-        ClientOrder::create($validated);
+        $order = ClientOrder::create($validated);
 
+        // Now you can generate the link
+        $orderLink = url('/admin/client_orders/' . $order->id);
+  
         try {
             // 🔹 Send SMS to client (assuming 'phone' exists in validated)
             if (!empty($validated['phone_number'])) {
+                  $nameToken = !empty(trim($validated['name']))
+                  ? preg_replace('/\s+/', '-', trim($validated['name']))
+                  : 'نامشخص';
+
                 Kavenegar::VerifyLookup(
                     $validated['phone_number'],
-                    $validated['name'],
+                    $nameToken,
                     null,
                     null,
                     "user-order-pishro"
                 );
             }
 
-            // 🔹 Send SMS to fixed numbers
-            $fixedNumbers = ['09129730982', '09173221074', '09171380304'];
+            // 🔹 Send SMS to fixed numbers $fixedNumbers = ['09129730982', '09173221074', '09171380304'];
+            $fixedNumbers = ['09177272978', '09368192511'];
 
             foreach ($fixedNumbers as $number) {
+                $nameToken = !empty(trim($validated['name']))
+                ? preg_replace('/\s+/', '-', trim($validated['name']))
+                : 'نامشخص';
+
+                $companyToken = !empty(trim($validated['company_name']))
+                ? preg_replace('/\s+/', '-', trim($validated['company_name']))
+                : 'نامشخص';
+
                 Kavenegar::VerifyLookup(
                     $number,
-                    $validated['name'],
-                    $validated['company_name'],
-                    null,
+                    $nameToken,
+                    $companyToken,
+                    $orderLink,
                     "notify-user-order-pishro"
                 );
             }
