@@ -29,13 +29,15 @@
                                     <td>{{ \Morilog\Jalali\Jalalian::fromDateTime($order->created_at)->format('Y/m/d H:i') }}</td>
                                     <td class="d-flex justify-content-center">
                                         <a href="{{ route('client_orders.show', $order->id) }}" class="btn btn-sm btn-secondary m-1">نمایش</a>
-                                        <form action="{{ route('client_orders.destroy', $order->id) }}" method="POST">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button onclick="return confirm('آیا از حذف این سفارش اطمینان دارید؟')" class="btn btn-sm btn-danger m-1">
-                                                حذف
-                                            </button>
-                                        </form>
+                                        @can('delete-client_orders')
+                                            <form action="{{ route('client_orders.destroy', $order->id) }}" method="POST">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button onclick="return confirm('آیا از حذف این سفارش اطمینان دارید؟')" class="btn btn-sm btn-danger m-1">
+                                                    حذف
+                                                </button>
+                                            </form>
+                                        @endcan
                                     </td>
                                 </tr>
                             @endforeach

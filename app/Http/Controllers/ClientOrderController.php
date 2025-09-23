@@ -50,8 +50,8 @@ class ClientOrderController extends Controller
                 );
             }
 
-            // 🔹 Send SMS to fixed numbers $fixedNumbers = ['09129730982', '09173221074', '09171380304'];
-            $fixedNumbers = ['09177272978', '09368192511'];
+            // 🔹 Send SMS to fixed numbers 
+            $fixedNumbers = ['09129730982', '09173221074', '09171380304'];
 
             foreach ($fixedNumbers as $number) {
                 $nameToken = !empty(trim($validated['name']))

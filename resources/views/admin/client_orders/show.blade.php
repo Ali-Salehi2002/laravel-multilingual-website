@@ -9,13 +9,6 @@
                         <a href="{{ route('client_orders.index') }}" class="btn btn-outline-primary btn-sm m-1">
                             بازگشت به لیست
                         </a>
-                        <form action="{{ route('client_orders.destroy', $client_order->id) }}" method="POST" class="m-1">
-                            @csrf
-                            @method('DELETE')
-                            <button onclick="return confirm('آیا از حذف این سفارش اطمینان دارید؟')" class="btn btn-outline-danger btn-sm">
-                                حذف سفارش
-                            </button>
-                        </form>
                     </div>
                 </div>
                 <!-- /.card-header -->
