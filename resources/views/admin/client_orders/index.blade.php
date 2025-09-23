@@ -28,7 +28,7 @@
                                     <td>{{ $order->phone_number }}</td>
                                     <td>{{ \Morilog\Jalali\Jalalian::fromDateTime($order->created_at)->format('Y/m/d H:i') }}</td>
                                     <td class="d-flex justify-content-center">
-                                        <a href="{{ route('client_orders.show', $order->id) }}" class="btn btn-sm btn-secondary m-1" target="_blank">نمایش</a>
+                                        <a href="{{ route('client_orders.show', $order->id) }}" class="btn btn-sm btn-secondary m-1">نمایش</a>
                                         <form action="{{ route('client_orders.destroy', $order->id) }}" method="POST">
                                             @csrf
                                             @method('DELETE')
