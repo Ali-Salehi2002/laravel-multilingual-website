@@ -7,21 +7,24 @@ use Illuminate\Http\Request;
 
 class ClientOrderController extends Controller
 {
-  // Show the form
-    public function create()
+  public function create()
     {
         return view('client_order');
     }
 
-    // Store the form data
+    /**
+     * Store the form data.
+     */
     public function store(Request $request)
     {
         // Validate input
         $validated = $request->validate([
-            'name' => 'required|string|max:255',
+            'name'         => 'required|string|max:255',
             'company_name' => 'nullable|string|max:255',
             'phone_number' => 'required|string|max:20',
-            'request' => 'required|string',
+            'product_name' => 'required|string|max:255',
+            'volume'       => 'nullable|string|max:255',
+            'description'  => 'nullable|string',
         ]);
 
         // Create client order

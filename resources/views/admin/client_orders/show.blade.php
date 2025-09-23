@@ -41,7 +41,15 @@
                             <strong>شماره تلفن:</strong> {{ $client_order->phone_number }}
                         </div>
                         <div class="col-md-6">
-                            <strong>درخواست:</strong> {{ $client_order->request }}
+                            <strong>نام محصول:</strong> {{ $client_order->product_name }}
+                        </div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-md-6">
+                            <strong>مقدار/حجم:</strong> {{ $client_order->volume ?? '-' }}
+                        </div>
+                        <div class="col-md-6">
+                            <strong>توضیحات:</strong> {{ $client_order->description ?? '-' }}
                         </div>
                     </div>
                 </div>

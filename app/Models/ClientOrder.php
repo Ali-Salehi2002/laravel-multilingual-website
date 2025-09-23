@@ -12,6 +12,8 @@ class ClientOrder extends Model
         'name',
         'company_name',
         'phone_number',
-        'request',
+        'product_name',
+        'volume',
+        'description',
     ];
 }

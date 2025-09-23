@@ -13,10 +13,12 @@ return new class extends Migration
     {
         Schema::create('client_orders', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
+            $table->string('name'); // client's name
             $table->string('company_name')->nullable();
             $table->string('phone_number');
-            $table->text('request');
+            $table->string('product_name'); // product being ordered
+            $table->string('volume')->nullable(); // quantity/volume, optional
+            $table->text('description')->nullable(); // replaces request
             $table->timestamps();
         });
     }

@@ -16,7 +16,7 @@
 <section class="client-order py-5" dir="rtl">
     <div class="container">
         <div class="row justify-content-center">
-            <div class="col-lg-6 col-md-8">
+            <div class="col-lg-8 col-md-10">
                 <div class="card shadow-sm border-0">
                     <div class="card-body p-4">
                         <h4 class="mb-4 text-center">ثبت سفارش مشتری</h4>
@@ -27,36 +27,65 @@
                             </div>
                         @endif
 
-                        <form action="{{ route('client_orders.store') }}" method="POST" class="mx-auto" style="max-width: 400px;">
+                        <form action="{{ route('client_orders.store') }}" method="POST" class="mx-auto">
                             @csrf
-                            <div class="mb-3">
-                                <label for="name" class="form-label">نام </label>
-                                <input type="text" class="form-control @error('name') is-invalid @enderror" id="name" name="name" value="{{ old('name') }}" required>
-                                @error('name')
-                                    <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="name" class="form-label">نام</label>
+                                    <input type="text" class="form-control @error('name') is-invalid @enderror" 
+                                           id="name" name="name" value="{{ old('name') }}" required>
+                                    @error('name')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="company_name" class="form-label">نام شرکت</label>
+                                    <input type="text" class="form-control @error('company_name') is-invalid @enderror" 
+                                           id="company_name" name="company_name" value="{{ old('company_name') }}">
+                                    @error('company_name')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="phone_number" class="form-label">شماره تلفن</label>
+                                    <input type="text" class="form-control @error('phone_number') is-invalid @enderror" 
+                                           id="phone_number" name="phone_number" value="{{ old('phone_number') }}" required>
+                                    @error('phone_number')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="product_name" class="form-label">نام محصول</label>
+                                    <input type="text" class="form-control @error('product_name') is-invalid @enderror" 
+                                           id="product_name" name="product_name" value="{{ old('product_name') }}" required>
+                                    @error('product_name')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="volume" class="form-label">مقدار/حجم</label>
+                                    <input type="text" class="form-control @error('volume') is-invalid @enderror" 
+                                           id="volume" name="volume" value="{{ old('volume') }}">
+                                    @error('volume')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
                             </div>
 
                             <div class="mb-3">
-                                <label for="company_name" class="form-label">نام شرکت</label>
-                                <input type="text" class="form-control @error('company_name') is-invalid @enderror" id="company_name" name="company_name" value="{{ old('company_name') }}">
-                                @error('company_name')
-                                    <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
-                            </div>
-
-                            <div class="mb-3">
-                                <label for="phone_number" class="form-label">شماره تلفن</label>
-                                <input type="text" class="form-control @error('phone_number') is-invalid @enderror" id="phone_number" name="phone_number" value="{{ old('phone_number') }}" required>
-                                @error('phone_number')
-                                    <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
-                            </div>
-
-                            <div class="mb-3">
-                                <label for="request" class="form-label">درخواست</label>
-                                <textarea class="form-control @error('request') is-invalid @enderror" id="request" name="request" rows="4" required>{{ old('request') }}</textarea>
-                                @error('request')
+                                <label for="description" class="form-label">توضیحات</label>
+                                <textarea class="form-control @error('description') is-invalid @enderror" 
+                                          id="description" name="description" rows="4">{{ old('description') }}</textarea>
+                                @error('description')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>
@@ -71,5 +100,4 @@
         </div>
     </div>
 </section>
-
 @endsection
