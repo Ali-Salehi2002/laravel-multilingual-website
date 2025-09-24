@@ -22,22 +22,22 @@
 				</a>
 			</li>
 		@endcan
-		@can('manager')
-
-		<li class="sidebar-item {{ in_array(Route::currentRouteName(), ['sale.products.index', 'sale.products.create', 'sale.products.edit']) ? 'active' : '' }}">
+		@can('show-client_orders')
+			<li class="sidebar-item {{ in_array(Route::currentRouteName(), ['client_orders.index', 'client_orders.show']) ? 'active' : '' }}">
+				<a class="sidebar-link" href="{{ route('client_orders.index') }}">
+					<i class="align-middle" data-feather="file-text"></i> 
+					<span class="align-middle">سفارشات مشتریان</span>
+				</a>
+			</li>
+		@endcan
+		@can('maneger')
+				<li class="sidebar-item {{ in_array(Route::currentRouteName(), ['sale.products.index', 'sale.products.create', 'sale.products.edit']) ? 'active' : '' }}">
 			<a class="sidebar-link" href="{{ route('sale.products.index') }}">
 				<i class="align-middle" data-feather="package"></i> 
 				<span class="align-middle">محصولات فرصت‌های فروش</span>
 			</a>
 		</li>
-
-		<li class="sidebar-item {{ in_array(Route::currentRouteName(), ['client_orders.index', 'client_orders.show']) ? 'active' : '' }}">
-			<a class="sidebar-link" href="{{ route('client_orders.index') }}">
-				<i class="align-middle" data-feather="file-text"></i> 
-				<span class="align-middle">سفارشات مشتریان</span>
-			</a>
-		</li>
-
+		@endcan
 		<li class="sidebar-heade">محتوای سایت</li>
 
 		<li class="sidebar-item  {{in_array(Route::currentRouteName() , ['blogs.index' , 'blogs.create' , 'blogs.edit']) ? 'active' : ''}}">

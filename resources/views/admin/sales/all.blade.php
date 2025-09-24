@@ -84,6 +84,17 @@
                                                         ویرایش
                                                     </a>
                                                 </li>
+                                                @can('delete-sale')
+                                                <li>
+                                                    <form action="{{ route('sales.destroy', $sale->id) }}" method="POST" onsubmit="return confirm('آیا مطمئن هستید که می‌خواهید این مورد حذف شود؟');">
+                                                        @csrf
+                                                        @method('DELETE')
+                                                        <button type="submit" class="dropdown-item text-danger">
+                                                            حذف
+                                                        </button>
+                                                    </form>
+                                                </li>
+                                                @endcan
                                             </ul>
                                         </div>
                                     </td>
