@@ -16,10 +16,13 @@
         {{-- فرصت های فروش --}}
         <div class="col-6 col-md-4">
             <a href="{{ route('sales.index') }}" class="dashboard-btn">
-                <i data-feather="dollar-sign"></i>
+                <div class="icon-circle bg-primary">
+                    <i data-feather="shopping-cart"></i>
+                </div>
                 <span>فرصت های فروش</span>
             </a>
         </div>
+
 
         {{-- سفارشات مشتریان --}}
         <div class="col-6 col-md-4">
