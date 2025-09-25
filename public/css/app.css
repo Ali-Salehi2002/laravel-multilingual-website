@@ -941,14 +941,14 @@ input:-webkit-autofill:active {
     align-items: center;
     justify-content: center;
     margin-bottom: 8px;
-    color: #fff; /* icon color */
+    color: #fff;
 }
 
 .admin-dashboard .icon-circle i {
     width: 32px;
     height: 32px;
     stroke-width: 2.5;
-    color: #fff; /* ensures icon stays white */
+    color: #fff;
 }
 
 .admin-dashboard .icon-text {
