@@ -818,9 +818,6 @@ input:-webkit-autofill:active {
     background: rgba(255, 255, 255, 0.4); /* light overlay */
     border-radius: 0.5rem;
 }
-/*--------------------------------------------------------------
-# Sales all table
---------------------------------------------------------------*/
 
 /*--------------------------------------------------------------
 # Sales create table
@@ -918,4 +915,42 @@ input:-webkit-autofill:active {
     #responsibles-wrapper{
       width: 100%;
     }
+}
+
+/*--------------------------------------------------------------
+# Sales all table
+--------------------------------------------------------------*/
+.admin-dashboard .dashboard-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px 15px;
+    text-decoration: none;
+    background: #fff;
+    border: 1px solid #e1e1e1;
+    border-radius: 12px;
+    transition: 0.3s ease-in-out;
+    height: 150px;
+    text-align: center;
+    color: #444;
+}
+
+.admin-dashboard .dashboard-btn i {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 12px;
+    color: #034ea2;
+}
+
+.admin-dashboard .dashboard-btn span {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.admin-dashboard .dashboard-btn:hover {
+    background: #f5f8ff;
+    border-color: #034ea2;
+    color: #034ea2;
+    transform: translateY(-3px);
 }

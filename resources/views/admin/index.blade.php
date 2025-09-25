@@ -1,106 +1,50 @@
 @component('admin.layouts.content')
-<h1 class="h3 mb-3" dir="rtl">بازدید ها</h1>
+<div class="admin-dashboard container my-4">
 
-<div class="row" dir="rtl">
-    <div class="col-xl-6 col-xxl-5 d-flex">
-        <div class="w-100">
-            <div class="row">
-                <div class="col-sm-6">
-                    <div class="card">
-                        <div class="card-body">
-                            <div class="row">
-                                <div class="col mt-0">
-                                    <h5 class="card-title"> محصولات </h5>
-                                </div>
+    <h4 class="mb-4 text-center fw-bold">مدیریت پنل</h4>
 
-                                <div class="col-auto">
-                                    <div class="stat text-primary">
-                                        <i class="align-middle" data-feather="shopping-cart"></i>
-                                    </div>
-                                </div>
-                            </div>
-                            <h1 class="mt-1 mb-3">34</h1>
-                            <div class="mb-0">
-                                <span class="text-muted">ماه گذشته</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card">
-                        <div class="card-body">
-                            <div class="row">
-                                <div class="col mt-0">
-                                    <h5 class="card-title">پروژه ها</h5>
-                                </div>
+    <div class="row g-3">
 
-                                <div class="col-auto">
-                                    <div class="stat text-primary">
-                                        <i class="align-middle" data-feather="aperture"></i>
-                                    </div>
-                                </div>
-                            </div>
-                            <h1 class="mt-1 mb-3">243</h1>
-                            <div class="mb-0">
-                                <span class="text-muted"> ماه گذشته </span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-sm-6">
-                    <div class="card">
-                        <div class="card-body">
-                            <div class="row">
-                                <div class="col mt-0">
-                                    <h5 class="card-title">مقالات</h5>
-                                </div>
-
-                                <div class="col-auto">
-                                    <div class="stat text-primary">
-                                        <i class="align-middle" data-feather="book"></i>
-                                    </div>
-                                </div>
-                            </div>
-                            <h1 class="mt-1 mb-3">234</h1>
-                            <div class="mb-0">
-                                <span class="text-muted">ماه گذشته </span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card">
-                        <div class="card-body">
-                            <div class="row">
-                                <div class="col mt-0">
-                                    <h5 class="card-title">سایت</h5>
-                                </div>
-
-                                <div class="col-auto">
-                                    <div class="stat text-primary">
-                                        <i class="align-middle" data-feather="airplay"></i>
-                                    </div>
-                                </div>
-                            </div>
-                            <h1 class="mt-1 mb-3">64</h1>
-                            <div class="mb-0">
-                                <span class="text-muted">ماه گذشته </span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        {{-- داشبورد --}}
+        <div class="col-6 col-md-4">
+            <a href="{{ url('admin') }}" class="dashboard-btn">
+                <i data-feather="sliders"></i>
+                <span>داشبورد</span>
+            </a>
         </div>
-    </div>
 
-    <div class="col-xl-6 col-xxl-7">
-        <div class="card flex-fill w-100">
-            <div class="card-header">
-
-                <h5 class="card-title mb-0">تاریخچه بازدید</h5>
-            </div>
-            <div class="card-body py-3">
-                <div class="chart chart-sm">
-                    <canvas id="chartjs-dashboard-line"></canvas>
-                </div>
-            </div>
+        {{-- فرصت های فروش --}}
+        <div class="col-6 col-md-4">
+            <a href="{{ route('sales.index') }}" class="dashboard-btn">
+                <i data-feather="dollar-sign"></i>
+                <span>فرصت های فروش</span>
+            </a>
         </div>
+
+        {{-- سفارشات مشتریان --}}
+        <div class="col-6 col-md-4">
+            <a href="{{ route('client_orders.index') }}" class="dashboard-btn">
+                <i data-feather="file-text"></i>
+                <span>سفارشات مشتریان</span>
+            </a>
+        </div>
+
+        {{-- محصولات فرصت‌های فروش --}}
+        <div class="col-6 col-md-4">
+            <a href="{{ route('sale.products.index') }}" class="dashboard-btn">
+                <i data-feather="package"></i>
+                <span>محصولات فرصت‌های فروش</span>
+            </a>
+        </div>
+
+        {{-- مقالات --}}
+        <div class="col-6 col-md-4">
+            <a href="{{ url('admin/blogs') }}" class="dashboard-btn">
+                <i data-feather="book"></i>
+                <span>مقالات</span>
+            </a>
+        </div>
+
     </div>
 </div>
 
