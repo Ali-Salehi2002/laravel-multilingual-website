@@ -920,39 +920,39 @@ input:-webkit-autofill:active {
 /*--------------------------------------------------------------
 # Sales all table
 --------------------------------------------------------------*/
-.admin-dashboard .dashboard-btn {
-    text-decoration: none;
-    display: block;
-    text-align: center;
-    color: #fff;
-}
-
-.admin-dashboard .icon-block {
-    width: 100%;
-    padding: 25px 10px;
-    border-radius: 16px;
+.admin-dashboard .dashboard-icon {
     display: flex;
     flex-direction: column;
     align-items: center;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s;
+}
+
+.admin-dashboard .dashboard-icon:hover {
+    transform: scale(1.1);
+}
+
+.admin-dashboard .icon-circle {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
     justify-content: center;
-    transition: 0.3s ease-in-out;
-    color: #fff;
-    min-height: 150px;
+    margin-bottom: 8px;
+    color: #fff; /* icon color */
 }
 
-.admin-dashboard .icon-block i {
-    width: 48px;
-    height: 48px;
-    margin-bottom: 12px;
-    stroke-width: 2.4; /* thicker feather icon */
+.admin-dashboard .icon-circle i {
+    width: 32px;
+    height: 32px;
+    stroke-width: 2.5;
+    color: #fff; /* ensures icon stays white */
 }
 
-.admin-dashboard .icon-block span {
-    font-size: 16px;
-    font-weight: 600;
-}
-
-.admin-dashboard .icon-block:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+.admin-dashboard .icon-text {
+    font-size: 13px;
+    font-weight: 500;
+    color: #444;
 }
