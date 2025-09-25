@@ -921,80 +921,38 @@ input:-webkit-autofill:active {
 # Sales all table
 --------------------------------------------------------------*/
 .admin-dashboard .dashboard-btn {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 25px 15px;
     text-decoration: none;
-    background: #fff;
-    border: 1px solid #e1e1e1;
-    border-radius: 12px;
-    transition: 0.3s ease-in-out;
-    height: 150px;
+    display: block;
     text-align: center;
-    color: #444;
-}
-
-.admin-dashboard .dashboard-btn i {
-    width: 40px;
-    height: 40px;
-    margin-bottom: 12px;
-    color: #034ea2;
-}
-
-.admin-dashboard .dashboard-btn span {
-    font-size: 15px;
-    font-weight: 500;
-}
-
-.admin-dashboard .dashboard-btn:hover {
-    background: #f5f8ff;
-    border-color: #034ea2;
-    color: #034ea2;
-    transform: translateY(-3px);
-}
-.admin-dashboard .dashboard-btn {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 20px 10px;
-    text-decoration: none;
-    background: #fff;
-    border: 1px solid #e1e1e1;
-    border-radius: 12px;
-    transition: 0.3s ease-in-out;
-    height: 160px;
-    text-align: center;
-    color: #444;
-}
-
-.admin-dashboard .dashboard-btn .icon-circle {
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 12px;
-    background: #034ea2; /* default accent color */
     color: #fff;
-    transition: 0.3s;
 }
 
-.admin-dashboard .dashboard-btn .icon-circle i {
-    width: 28px;
-    height: 28px;
-    stroke-width: 2.2; /* makes feather icon bolder */
+.admin-dashboard .icon-block {
+    width: 100%;
+    padding: 25px 10px;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s ease-in-out;
+    color: #fff;
+    min-height: 150px;
 }
 
-.admin-dashboard .dashboard-btn span {
-    font-size: 15px;
-    font-weight: 500;
+.admin-dashboard .icon-block i {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 12px;
+    stroke-width: 2.4; /* thicker feather icon */
 }
 
-.admin-dashboard .dashboard-btn:hover .icon-circle {
-    background: #ffd400; /* secondary color */
-    color: #034ea2;
+.admin-dashboard .icon-block span {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.admin-dashboard .icon-block:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
 }
