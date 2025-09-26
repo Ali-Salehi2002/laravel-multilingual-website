@@ -153,6 +153,7 @@ class SalesController extends Controller
     }
 
     // Attach responsibles
+    dd($data['responsibles']);
     foreach ($data['responsibles'] as $responsible) {
         $sale->responsibles()->create($responsible);
 
