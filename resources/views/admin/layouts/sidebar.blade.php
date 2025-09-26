@@ -5,13 +5,11 @@
     </a>
 
 	<ul class="sidebar-nav">
-		@can('manager')
 		<li class="sidebar-item {{Route::currentRouteName() == 'admin' ? 'active' : ''}}">
 			<a class="sidebar-link" href="{{ url('admin') }}">
             	<i class="align-middle" data-feather="sliders"></i> <span class="align-middle">داشبورد</span>
             </a>
 		</li>
-		@endcan
 
 		<li class="sidebar-heade">فروش</li>
  		@can('view-sales')
@@ -37,8 +35,6 @@
 				<span class="align-middle">محصولات فرصت‌های فروش</span>
 			</a>
 		</li>
-		@endcan
-		<li class="sidebar-heade">محتوای سایت</li>
 
 		<li class="sidebar-item  {{in_array(Route::currentRouteName() , ['blogs.index' , 'blogs.create' , 'blogs.edit']) ? 'active' : ''}}">
 			<a class="sidebar-link" href="{{ url('admin/blogs') }}">

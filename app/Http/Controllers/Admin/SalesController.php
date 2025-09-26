@@ -331,7 +331,7 @@ class SalesController extends Controller
         $sale->followups()->delete();
 
         // delete sale
-        $sale->delete();
+        $sale->delete();  
 
         return redirect()->route('sales.index')
             ->with('success', 'فروش با موفقیت حذف شد.');

@@ -40,7 +40,7 @@ class ClientOrderController extends Controller
                   $nameToken = !empty(trim($validated['name']))
                   ? preg_replace('/\s+/', '-', trim($validated['name']))
                   : 'نامشخص';
-
+ 
                 Kavenegar::VerifyLookup(
                     $validated['phone_number'],
                     $nameToken,
@@ -51,7 +51,7 @@ class ClientOrderController extends Controller
             }
 
             // 🔹 Send SMS to fixed numbers 
-            $fixedNumbers = ['09129730982', '09173221074', '09171380304'];
+            $fixedNumbers = ['09129730982', '09173221074', '09171380340'];
 
             foreach ($fixedNumbers as $number) {
                 $nameToken = !empty(trim($validated['name']))
@@ -61,7 +61,7 @@ class ClientOrderController extends Controller
                 $companyToken = !empty(trim($validated['company_name']))
                 ? preg_replace('/\s+/', '-', trim($validated['company_name']))
                 : 'نامشخص';
-
+ 
                 Kavenegar::VerifyLookup(
                     $number,
                     $nameToken,
