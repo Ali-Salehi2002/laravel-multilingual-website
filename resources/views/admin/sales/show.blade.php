@@ -30,9 +30,6 @@
       <h1 class="sales-sheet__title">جزئیات فرصت فروش</h1>
       <p class="sales-sheet__meta">آیدی فرصت: <strong>#{{ $sale->id }}</strong></p>
     </div>
-    <div class="sales-sheet__actions">
-      <a href="{{ route('letter.show', $sale->id) }}" target="_blank" class="btn btn-primary"> چاپ نامه </a>
-    </div>
   </header>
 
   <!-- Info -->
@@ -45,22 +42,26 @@
           </div>
 
           <div>
-              <dt>مسئولین</dt>
-   <dd>
-    @if($sale->responsibles->count())
-        <ul>
-            @foreach($sale->responsibles as $responsible)
-                <li>
-                   {{ $responsible->responsible_name ?? '-' }} :  {{ $responsible->phone ?? '-' }} 
-                </li>
-            @endforeach
-        </ul>
-    @else
-        -
-    @endif
-</dd>
+            <dt>مسئولین</dt>
+                @if($sale->responsibles->count())
+                    <ul>
+                        @foreach($sale->responsibles as $responsible)
+                            <li>
+                                {{ $responsible->responsible_name ?? '-' }} :  {{ $responsible->phone ?? '-' }}
+                                <a href="{{ route('letter.show', [$sale->id, $responsible->id]) }}"
+                                  target="_blank"
+                                  class="btn btn-sm btn-outline-primary ms-2">
+                                    چاپ نامه
+                                </a>
+                            </li>
+                        @endforeach
+                    </ul>
+                @else
+                    -
+                @endif
+            </dd>
+        </div>
 
-          </div>
 
           <div>
               <dt>آدرس</dt>
