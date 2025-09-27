@@ -9,6 +9,10 @@
 
                         <!-- Buttons -->
                         <div class="d-flex flex-wrap justify-content-center gap-2">
+                           <!-- Global quick links -->
+                            <a href="{{ url('admin') }}" class="btn btn-outline-dark btn-lg px-4 rounded-pill">
+                                داشبورد
+                            </a>
                             <a href="{{ route('sales.index') }}" 
                             class="btn btn-outline-primary btn-lg px-4 rounded-pill">
                             لیست فرصت فروش
@@ -30,9 +34,6 @@
       <h1 class="sales-sheet__title">جزئیات فرصت فروش</h1>
       <p class="sales-sheet__meta">آیدی فرصت: <strong>#{{ $sale->id }}</strong></p>
     </div>
-    <div class="sales-sheet__actions">
-      <a href="{{ route('letter.show', $sale->id) }}" target="_blank" class="btn btn-primary"> چاپ نامه </a>
-    </div>
   </header>
 
   <!-- Info -->
@@ -45,22 +46,26 @@
           </div>
 
           <div>
-              <dt>مسئولین</dt>
-   <dd>
-    @if($sale->responsibles->count())
-        <ul>
-            @foreach($sale->responsibles as $responsible)
-                <li>
-                   {{ $responsible->responsible_name ?? '-' }} :  {{ $responsible->phone ?? '-' }} 
-                </li>
-            @endforeach
-        </ul>
-    @else
-        -
-    @endif
-</dd>
+            <dt>مسئولین</dt>
+                @if($sale->responsibles->count())
+                    <ul>
+                        @foreach($sale->responsibles as $responsible)
+                            <li>
+                                {{ $responsible->responsible_name ?? '-' }} :  {{ $responsible->phone ?? '-' }}
+                                <a href="{{ route('letter.show', [$sale->id, $responsible->id]) }}"
+                                  target="_blank"
+                                  class="btn btn-sm btn-outline-primary ms-2">
+                                    چاپ نامه
+                                </a>
+                            </li>
+                        @endforeach
+                    </ul>
+                @else
+                    -
+                @endif
+            </dd>
+        </div>
 
-          </div>
 
           <div>
               <dt>آدرس</dt>

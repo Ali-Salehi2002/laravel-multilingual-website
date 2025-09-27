@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\ClientOrder;
+use App\Models\ProductForSale;
 use Illuminate\Http\Request;
 use Kavenegar;
 
@@ -10,7 +11,9 @@ class ClientOrderController extends Controller
 {
   public function create()
     {
-        return view('client_order');
+        $products = ProductForSale::all(); 
+
+        return view('client_order' , compact('products'));
     }
 
     /**

@@ -2,7 +2,7 @@
 
     <div class="row" dir="rtl">
         <div class="col-12">
-            <div class="card">
+            <div class="card"> 
                 <div class="card-header">
                     <h3 class="card-title">جزئیات سفارش مشتری</h3>
                     <div class="card-tools d-flex">

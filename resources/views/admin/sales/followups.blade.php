@@ -10,6 +10,10 @@
 
                         <!-- Buttons -->
                         <div class="d-flex flex-wrap justify-content-center gap-2">
+                           <!-- Global quick links -->
+                            <a href="{{ url('admin') }}" class="btn btn-outline-dark btn-lg px-4 rounded-pill">
+                                داشبورد
+                            </a>
                             <a href="{{ route('sales.create') }}" 
                             class="btn btn-primary btn-lg px-4 rounded-pill">
                             ایجاد فرصت فروش 
