@@ -839,3 +839,29 @@ input:-webkit-autofill:active {
 /*--------------------------------------------------------------
 # sales show
 --------------------------------------------------------------*/
+/* General */
+.sales-sheet { font-size: .95rem; color:#333; }
+.section-header { border-bottom:1px solid #eee; padding-bottom:.5rem; margin-bottom:1.5rem; }
+.section-block { margin-bottom:2rem; }
+.section-title { font-weight:600; font-size:1rem; border-bottom:1px solid #eee; padding-bottom:.4rem; margin-bottom:1rem; }
+.label { font-weight:500; color:#555; }
+
+/* Buttons */
+.btn-light-custom { background:#f9f9f9; border:1px solid #ddd; border-radius:2rem; padding:.3rem 1rem; }
+.btn-outline-custom { border-radius:2rem; padding:.3rem 1rem; border-color:#0d6efd; color:#0d6efd; }
+.btn-outline-custom:hover { background:#0d6efd; color:#fff; }
+.btn-primary-custom { border-radius:2rem; padding:.3rem 1rem; }
+
+/* Table */
+.custom-table thead { background:#f8f9fa; font-weight:600; }
+.custom-table th, .custom-table td { vertical-align:middle; }
+
+/* Responsibles */
+.responsible-list { margin:0; padding:0; list-style:none; }
+.responsible-list li { margin-bottom:.5rem; }
+
+/* Followup */
+.followup-card { border:1px solid #eee; border-radius:.5rem; padding:.75rem 1rem; margin-bottom:.75rem; background:#fafafa; }
+
+/* Result Badge */
+.result-badge { font-size:1rem; padding:.5rem 1rem; border-radius:.75rem; }

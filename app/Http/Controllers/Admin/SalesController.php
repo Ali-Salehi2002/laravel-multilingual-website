@@ -169,7 +169,7 @@ class SalesController extends Controller
     }
 
     return redirect()->route('sales.index');
-}
+    }
 
 
 
