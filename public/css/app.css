@@ -839,29 +839,162 @@ input:-webkit-autofill:active {
 /*--------------------------------------------------------------
 # sales show
 --------------------------------------------------------------*/
-/* General */
-.sales-sheet { font-size: .95rem; color:#333; }
-.section-header { border-bottom:1px solid #eee; padding-bottom:.5rem; margin-bottom:1.5rem; }
-.section-block { margin-bottom:2rem; }
-.section-title { font-weight:600; font-size:1rem; border-bottom:1px solid #eee; padding-bottom:.4rem; margin-bottom:1rem; }
-.label { font-weight:500; color:#555; }
-
-/* Buttons */
-.btn-light-custom { background:#f9f9f9; border:1px solid #ddd; border-radius:2rem; padding:.3rem 1rem; }
-.btn-outline-custom { border-radius:2rem; padding:.3rem 1rem; border-color:#0d6efd; color:#0d6efd; }
-.btn-outline-custom:hover { background:#0d6efd; color:#fff; }
-.btn-primary-custom { border-radius:2rem; padding:.3rem 1rem; }
-
-/* Table */
-.custom-table thead { background:#f8f9fa; font-weight:600; }
-.custom-table th, .custom-table td { vertical-align:middle; }
-
-/* Responsibles */
-.responsible-list { margin:0; padding:0; list-style:none; }
-.responsible-list li { margin-bottom:.5rem; }
-
-/* Followup */
-.followup-card { border:1px solid #eee; border-radius:.5rem; padding:.75rem 1rem; margin-bottom:.75rem; background:#fafafa; }
-
-/* Result Badge */
-.result-badge { font-size:1rem; padding:.5rem 1rem; border-radius:.75rem; }
+ :root {
+            --primary-color: #2c5aa0;
+            --secondary-color: #6c757d;
+            --success-color: #198754;
+            --danger-color: #dc3545;
+            --light-bg: #f8f9fa;
+            --border-color: #dee2e6;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.4;
+            font-size: 0.9rem;
+        }
+        
+        .card {
+            box-shadow: 0 0.1rem 0.2rem rgba(0, 0, 0, 0.05);
+            border: none;
+            margin-bottom: 0.75rem;
+        }
+        
+        .card-header {
+            background-color: white;
+            border-bottom: 1px solid var(--border-color);
+            padding: 0.75rem 1rem;
+        }
+        
+        .compact-section {
+            background-color: white;
+            border-radius: 0.25rem;
+            padding: 0.75rem;
+            margin-bottom: 0.75rem;
+            border: 1px solid var(--border-color);
+            page-break-inside: avoid;
+        }
+        
+        .compact-title {
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+            padding-bottom: 0.25rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .compact-label {
+            font-weight: 600;
+            color: var(--secondary-color);
+            min-width: 100px;
+            display: inline-block;
+            font-size: 0.85rem;
+        }
+        
+        .compact-table {
+            font-size: 0.8rem;
+            margin-bottom: 0;
+        }
+        
+        .compact-table thead th {
+            background-color: var(--light-bg);
+            color: var(--primary-color);
+            font-weight: 600;
+            border-bottom: 1px solid var(--border-color);
+            padding: 0.5rem;
+        }
+        
+        .compact-table tbody td {
+            padding: 0.5rem;
+            vertical-align: middle;
+        }
+        
+        .compact-table tfoot td {
+            font-weight: 600;
+            background-color: var(--light-bg);
+            padding: 0.5rem;
+        }
+        
+        .compact-followup {
+            background-color: var(--light-bg);
+            border-left: 2px solid var(--primary-color);
+            padding: 0.5rem;
+            margin-bottom: 0.5rem;
+            border-radius: 0 0.15rem 0.15rem 0;
+        }
+        
+        .compact-result {
+            font-size: 0.9rem;
+            padding: 0.35rem 1rem;
+        }
+        
+        .btn-sm {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.8rem;
+        }
+        
+        .print-only {
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .compact-section {
+                padding: 0.5rem;
+            }
+            
+            .compact-label {
+                min-width: 80px;
+                font-size: 0.8rem;
+            }
+            
+            .compact-table {
+                font-size: 0.75rem;
+            }
+        }
+        
+        @media print {
+            body {
+                background-color: white;
+                font-size: 10pt;
+                line-height: 1.2;
+            }
+            
+            .container-fluid {
+                padding: 0.2in;
+            }
+            
+            .no-print {
+                display: none;
+            }
+            
+            .print-only {
+                display: block;
+            }
+            
+            .compact-section {
+                border: 1px solid #ccc;
+                margin-bottom: 0.2in;
+                padding: 0.15in;
+                break-inside: avoid;
+            }
+            
+            .card {
+                box-shadow: none;
+            }
+            
+            .btn {
+                display: none;
+            }
+            
+            .compact-table {
+                font-size: 9pt;
+            }
+            
+            h5, h6 {
+                margin-top: 0.1in;
+                margin-bottom: 0.05in;
+            }
+        }
