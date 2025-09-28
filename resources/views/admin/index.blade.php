@@ -5,16 +5,7 @@
 
     <div class="row text-center g-4">
 
-        {{-- داشبورد --}}
-        <div class="col-4">
-            <a href="{{ url('admin') }}" class="dashboard-icon">
-                <div class="icon-circle bg-primary">
-                    <i data-feather="sliders"></i>
-                </div>
-                <div class="icon-text">داشبورد</div>
-            </a>
-        </div>
-
+    @can('view-sales')
         {{-- فرصت های فروش --}}
         <div class="col-4">
             <a href="{{ route('sales.index') }}" class="dashboard-icon">
@@ -24,7 +15,9 @@
                 <div class="icon-text">فرصت‌های فروش</div>
             </a>
         </div>
+    @endcan
 
+    @can('show-client_orders')
         {{-- سفارشات مشتریان --}}
         <div class="col-4">
             <a href="{{ route('client_orders.index') }}" class="dashboard-icon">
@@ -34,26 +27,7 @@
                 <div class="icon-text">سفارشات</div>
             </a>
         </div>
-
-        {{-- محصولات فروش --}}
-        <div class="col-4">
-            <a href="{{ route('sale.products.index') }}" class="dashboard-icon">
-                <div class="icon-circle bg-info">
-                    <i data-feather="package"></i>
-                </div>
-                <div class="icon-text">محصولات</div>
-            </a>
-        </div>
-
-        {{-- مقالات --}}
-        <div class="col-4">
-            <a href="{{ url('admin/blogs') }}" class="dashboard-icon">
-                <div class="icon-circle bg-danger">
-                    <i data-feather="book"></i>
-                </div>
-                <div class="icon-text">مقالات</div>
-            </a>
-        </div>
+    @endcan
 
     </div>
 </div>
