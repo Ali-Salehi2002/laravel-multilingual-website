@@ -11,7 +11,7 @@
                 <i class="bi bi-list-ul me-1"></i> لیست فرصت‌ها
             </a>
         </div>
-    </div>
+    </div> 
  
     @if ($errors->any())
     <div class="alert alert-danger mb-3 no-print" role="alert">

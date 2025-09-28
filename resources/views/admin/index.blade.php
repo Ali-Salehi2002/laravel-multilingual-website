@@ -1,7 +1,6 @@
 @component('admin.layouts.content')
 <div class="admin-dashboard container my-4">
 
-    <h4 class="mb-4 text-center fw-bold">مدیریت پنل</h4>
 
     <div class="row text-center g-4">
 
