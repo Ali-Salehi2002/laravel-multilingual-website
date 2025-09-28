@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\Admin\BlogController;
 use App\Http\Controllers\Admin\ClientOrderController;
+use App\Http\Controllers\Admin\DailyPersonnelController;
+use App\Http\Controllers\Admin\DailyReportController;
 use App\Http\Controllers\Admin\LetterController;
 use App\Http\Controllers\Admin\PermissionController;
 use App\Http\Controllers\Admin\ProductController;
@@ -97,3 +99,6 @@ Route::prefix('users/{user}')->middleware('can:staff-user-permissions')->group(f
 
 Route::resource('permissions', PermissionController::class);
 Route::resource('roles', RoleController::class);
+
+  Route::resource('daily-reports', DailyReportController::class);
+  Route::resource('daily-personnels', DailyPersonnelController::class);

@@ -22,7 +22,7 @@ class DailyInventory extends Model
     /**
      * Relations
      */
-    public function report()
+    public function dailyReport()
     {
         return $this->belongsTo(DailyReport::class, 'daily_report_id');
     }

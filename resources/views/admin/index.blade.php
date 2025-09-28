@@ -28,6 +28,18 @@
         </div>
     @endcan
 
+    @can('view-daily_reports')
+        {{-- گزارش‌های روزانه --}}
+        <div class="col-4">
+            <a href="{{ route('daily-reports.index') }}" class="dashboard-icon">
+                <div class="icon-circle bg-primary">
+                    <i data-feather="file"></i>
+                </div>
+                <div class="icon-text">گزارش‌های روزانه</div>
+            </a>
+        </div>
+    @endcan
+
     </div>
 </div>
 
