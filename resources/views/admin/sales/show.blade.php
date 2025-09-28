@@ -1,97 +1,66 @@
 @component('admin.layouts.content')
-<div class="container py-3" dir="rtl">
-    <!-- Header Actions -->
-    <div class="d-flex justify-content-between align-items-center mb-3 no-print">
-        <h3 class="fw-bold text-dark mb-0">فرصت‌های فروش</h3>
-        <div class="btn-group btn-group-compact">
-            <a href="{{ route('sales.create') }}" class="btn btn-primary">
-                <i class="bi bi-plus-circle me-1"></i> ایجاد فرصت
-            </a>
-            <a href="{{ route('sales.index') }}" class="btn btn-outline-primary">
-                <i class="bi bi-list-ul me-1"></i> لیست فرصت‌ها
-            </a>
-        </div>
-    </div> 
- 
-    @if ($errors->any())
-    <div class="alert alert-danger mb-3 no-print" role="alert">
-        <ul class="mb-0">
-            @foreach ($errors->all() as $error)
-            <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-    </div>
-    @endif
 
-    <!-- Main Report Content -->
-    <div class="sales-report">
-        <!-- Report Header -->
-        <div class="report-header">
-            <div class="d-flex justify-content-between align-items-start">
-                <div>
-                    <h1 class="report-title">گزارش فرصت فروش</h1>
-                    <div class="report-subtitle">شناسه: <strong>#{{ $sale->id }}</strong></div>
-                </div>
-                <div class="text-white">
-                    <div class="mb-1">تاریخ گزارش: {{ \Morilog\Jalali\Jalalian::now()->format('Y/m/d') }}</div>
-                    @php
-                    $results = [
-                        'sold' => ['label' => 'فروش موفق', 'cls' => 'success'],
-                        'lost' => ['label' => 'از دست رفته', 'cls' => 'danger']
-                    ];
-                    $status = $results[$sale->final_result] ?? ['label' => 'فعال', 'cls' => 'primary'];
-                    @endphp
-                    <span class="badge bg-light text-{{ $status['cls'] }} fs-6">وضعیت: {{ $status['label'] }}</span>
+<div class="row" dir="rtl">
+    <div class="col-12">
+        <div class="card shadow-sm rounded-3">
+            <div class="card-header d-flex justify-content-between align-items-center flex-wrap">
+                <h3 class="card-title mb-2">جزئیات فرصت فروش</h3>
+                <div class="card-tools d-flex flex-wrap gap-1">
+                    <a href="{{ route('sales.index') }}" class="btn btn-outline-primary btn-sm">بازگشت به لیست</a>
+                    <a href="{{ route('sales.create') }}" class="btn btn-primary btn-sm">ایجاد فرصت</a>
                 </div>
             </div>
-        </div>
-        
-        <!-- Report Body -->
-        <div class="p-3">
-            <!-- Company Information -->
-            <div class="info-card">
-                <div class="info-card-title">
-                    <i class="bi bi-building me-2"></i> اطلاعات شرکت
+
+            <div class="card-body">
+                <!-- Info Rows -->
+                <div class="row mb-3">
+                    <div class="col-md-6 mb-2"><strong>آیدی فرصت:</strong> #{{ $sale->id }}</div>
+                    <div class="col-md-6 mb-2"><strong>تاریخ گزارش:</strong> {{ \Morilog\Jalali\Jalalian::now()->format('Y/m/d') }}</div>
                 </div>
-                <div class="info-row">
-                    <div class="info-label">نام شرکت:</div>
-                    <div class="info-value">{{ $sale->company_name ?? '-' }}</div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6 mb-2"><strong>نام شرکت:</strong> {{ $sale->company_name ?? '-' }}</div>
+                    <div class="col-md-6 mb-2"><strong>آدرس:</strong> {{ $sale->address ?? '-' }}</div>
                 </div>
-                <div class="info-row">
-                    <div class="info-label">آدرس:</div>
-                    <div class="info-value">{{ $sale->address ?? '-' }}</div>
-                </div>
-                <div class="info-row">
-                    <div class="info-label">مسئولین مرتبط:</div>
-                    <div class="info-value">
+
+                <div class="row mb-3">
+                    <div class="col-md-6 mb-2">
+                        <strong>مسئولین مرتبط:</strong>
                         @if($sale->responsibles->count())
-                        <div class="d-flex flex-wrap gap-2">
                             @foreach($sale->responsibles as $responsible)
-                            <span class="badge bg-light text-dark p-2 d-flex align-items-center">
-                                {{ $responsible->responsible_name ?? '-' }} - {{ $responsible->phone ?? '-' }}
-                                <a href="{{ route('letter.show', [$sale->id, $responsible->id]) }}" target="_blank"
-                                   class="btn btn-xs btn-outline-primary ms-2 py-0 px-1">
-                                   <i class="bi bi-printer"></i>
-                                </a>
-                            </span>
+                                <div class="mb-1">
+                                    {{ $responsible->responsible_name ?? '-' }} - {{ $responsible->phone ?? '-' }}
+                                    <a href="{{ route('letter.show', [$sale->id, $responsible->id]) }}" target="_blank" class="btn btn-xs btn-outline-primary ms-2 py-0 px-1">
+                                        <i class="bi bi-printer"></i>
+                                    </a>
+                                </div>
                             @endforeach
-                        </div>
                         @else
-                        -
+                            -
                         @endif
                     </div>
-                </div>
-                <div class="info-row">
-                    <div class="info-label">تاریخ مذاکره اولیه:</div>
-                    <div class="info-value">
-                        {{ $sale->negotiation_date ? \Morilog\Jalali\Jalalian::fromDateTime($sale->negotiation_date)->format('Y/m/d') : '-' }}
+                    <div class="col-md-6 mb-2">
+                        <strong>وضعیت:</strong>
+                        @php
+                            $results = [
+                                'sold' => ['label' => 'فروش موفق', 'cls' => 'success'],
+                                'lost' => ['label' => 'از دست رفته', 'cls' => 'danger']
+                            ];
+                            $status = $results[$sale->final_result] ?? ['label' => 'در حال پیگیری', 'cls' => 'primary'];
+                        @endphp
+                        <span class="badge bg-{{ $status['cls'] }}">{{ $status['label'] }}</span>
                     </div>
                 </div>
-                <div class="info-row">
-                    <div class="info-label">تاریخ پیگیری بعدی:</div>
-                    <div class="info-value">
+
+                <div class="row mb-3">
+                    <div class="col-md-6 mb-2">
+                        <strong>تاریخ مذاکره اولیه:</strong>
+                        {{ $sale->negotiation_date ? \Morilog\Jalali\Jalalian::fromDateTime($sale->negotiation_date)->format('Y/m/d') : '-' }}
+                    </div>
+                    <div class="col-md-6 mb-2">
+                        <strong>تاریخ پیگیری بعدی:</strong>
                         @php
-                        $latestFollowupDate = $sale->followups ? $sale->followups->max('next_followup_date') : null;
+                            $latestFollowupDate = $sale->followups ? $sale->followups->max('next_followup_date') : null;
                         @endphp
                         {{ $latestFollowupDate 
                             ? \Morilog\Jalali\Jalalian::fromDateTime($latestFollowupDate)->format('Y/m/d') 
@@ -100,98 +69,74 @@
                                 : '-') }}
                     </div>
                 </div>
-            </div>
-            
-            <!-- Products Information -->
-            <div class="info-card">
-                <div class="info-card-title">
-                    <i class="bi bi-box-seam me-2"></i> محصولات پیشنهادی
-                </div>
-                <div class="table-responsive">
-                    <table class="table products-table">
-                        <thead>
-                            <tr>
-                                <th width="5%">#</th>
-                                <th>نام محصول</th>
-                                <th width="12%">نوع حجم</th>
-                                <th width="12%">مقدار</th>
-                                <th width="15%">قیمت واحد</th>
-                                <th width="15%">جمع جزء</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach($sale->products as $i => $p)
-                            <tr>
-                                <td>{{ $i+1 }}</td>
-                                <td>{{ $p->product->name }}</td>
-                                <td>{{ $p->volume_type == 'estimated_volume' ? 'برآوردی' : 'اعلامی مشتری' }}</td>
-                                <td>{{ $p->volume ?? '-' }}</td>
-                                <td>{{ $p->unit_price ? number_format($p->unit_price).' تومان' : '-' }}</td>
-                                <td>{{ number_format(($p->volume ?? 0)*($p->unit_price ?? 0)) }} تومان</td>
-                            </tr>
-                            @endforeach
-                        </tbody>
-                        <tfoot>
-                            <tr class="table-active">
-                                <td colspan="5" class="text-end fw-bold">جمع کل پیشنهاد:</td>
-                                <td class="fw-bold">{{ number_format($sale->products->sum(fn($p)=>($p->volume ?? 0)*($p->unit_price ?? 0))) }} تومان</td>
-                            </tr>
-                        </tfoot>
-                    </table>
-                </div>
-            </div>
-            
-            <!-- Negotiation Details -->
-            <div class="info-card">
-                <div class="info-card-title">
-                    <i class="bi bi-chat-dots me-2"></i> جزئیات مذاکره
-                </div>
-                <div class="info-row">
-                    <div class="info-label">نحوه شروع مذاکره:</div>
-                    <div class="info-value">{{ $sale->negotiation_start ?? '-' }}</div>
-                </div>
-                <div class="info-row">
-                    <div class="info-label">خلاصه مذاکره:</div>
-                    <div class="info-value">
-                        <p class="mb-0">{{ $sale->main_negotiation ?? '-' }}</p>
+
+                <!-- Products Table -->
+                <div class="mb-4">
+                    <strong>محصولات پیشنهادی:</strong>
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-sm table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>#</th>
+                                    <th>نام محصول</th>
+                                    <th>نوع حجم</th>
+                                    <th>مقدار</th>
+                                    <th>قیمت واحد</th>
+                                    <th>جمع جزء</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach($sale->products as $i => $p)
+                                <tr>
+                                    <td>{{ $i+1 }}</td>
+                                    <td>{{ $p->product->name }}</td>
+                                    <td>{{ $p->volume_type == 'estimated_volume' ? 'برآوردی' : 'اعلامی مشتری' }}</td>
+                                    <td>{{ $p->volume ?? '-' }}</td>
+                                    <td>{{ $p->unit_price ? number_format($p->unit_price).' تومان' : '-' }}</td>
+                                    <td>{{ number_format(($p->volume ?? 0)*($p->unit_price ?? 0)) }} تومان</td>
+                                </tr>
+                                @endforeach
+                            </tbody>
+                            <tfoot>
+                                <tr class="table-active">
+                                    <td colspan="5" class="text-end fw-bold">جمع کل پیشنهاد:</td>
+                                    <td class="fw-bold">{{ number_format($sale->products->sum(fn($p)=>($p->volume ?? 0)*($p->unit_price ?? 0))) }} تومان</td>
+                                </tr>
+                            </tfoot>
+                        </table>
                     </div>
                 </div>
-            </div>
-            
-            <!-- Follow-ups -->
-            <div class="info-card">
-                <div class="info-card-title">
-                    <i class="bi bi-arrow-repeat me-2"></i> تاریخچه پیگیری‌ها
-                </div>
-                @forelse($sale->followups as $f)
-                <div class="followup-item">
-                    <div class="followup-date">
-                        <strong>{{ $f->followup_date ? \Morilog\Jalali\Jalalian::fromDateTime($f->followup_date)->format('Y/m/d') : '-' }}</strong>
-                        @if($f->next_followup_date)
-                         - پیگیری بعدی: <strong>{{ \Morilog\Jalali\Jalalian::fromDateTime($f->next_followup_date)->format('Y/m/d') }}</strong>
-                        @endif
+
+                <!-- Negotiation Details -->
+                <div class="row mb-3">
+                    <div class="col-md-6 mb-2">
+                        <strong>نحوه شروع مذاکره:</strong>
+                        <div>{{ $sale->negotiation_start ?? '-' }}</div>
                     </div>
-                    <div>{{ $f->followup_text }}</div>
+                    <div class="col-md-6 mb-2">
+                        <strong>خلاصه مذاکره:</strong>
+                        <div>{{ $sale->main_negotiation ?? '-' }}</div>
+                    </div>
                 </div>
-                @empty
-                <p class="text-muted">هیچ پیگیری‌ای ثبت نشده است.</p>
-                @endforelse
-            </div>
-            
-            <!-- Final Result -->
-            <div class="info-card text-center">
-                <div class="info-card-title">نتیجه نهایی</div>
-                <div class="my-2">
-                    @php
-                    $results = ['sold' => ['label' => 'فروش موفق', 'cls' => 'success'], 'lost' => ['label' => 'از دست رفته', 'cls' => 'danger']];
-                    @endphp
-                    <span class="badge result-badge bg-{{ $results[$sale->final_result]['cls'] ?? 'secondary' }}">
-                        {{ $results[$sale->final_result]['label'] ?? 'نامشخص' }}
-                    </span>
+
+                <!-- Follow-ups -->
+                <div class="mb-3">
+                    <strong>تاریخچه پیگیری‌ها:</strong>
+                    @forelse($sale->followups as $f)
+                        <div class="border p-2 mb-2 rounded">
+                            <div><strong>{{ $f->followup_date ? \Morilog\Jalali\Jalalian::fromDateTime($f->followup_date)->format('Y/m/d') : '-' }}</strong></div>
+                            <div>{{ $f->followup_text }}</div>
+                            @if($f->next_followup_date)
+                                <small class="text-muted">پیگیری بعدی: {{ \Morilog\Jalali\Jalalian::fromDateTime($f->next_followup_date)->format('Y/m/d') }}</small>
+                            @endif
+                        </div>
+                    @empty
+                        <p class="text-muted">هیچ پیگیری‌ای ثبت نشده است.</p>
+                    @endforelse
                 </div>
             </div>
         </div>
     </div>
-
 </div>
+
 @endcomponent
