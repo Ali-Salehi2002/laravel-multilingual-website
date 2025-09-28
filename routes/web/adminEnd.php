@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\BlogController;
 use App\Http\Controllers\Admin\ClientOrderController;
 use App\Http\Controllers\Admin\DailyFoodController;
+use App\Http\Controllers\Admin\DailyInventoryController;
 use App\Http\Controllers\Admin\DailyPersonnelController;
 use App\Http\Controllers\Admin\DailyReportController;
 use App\Http\Controllers\Admin\LetterController;
@@ -104,3 +105,4 @@ Route::resource('roles', RoleController::class);
   Route::resource('daily-reports', DailyReportController::class);
   Route::resource('daily-personnels', DailyPersonnelController::class);
   Route::resource('daily-foods', DailyFoodController::class)->except(['index', 'show']);
+  Route::resource('daily-inventories', DailyInventoryController::class)->except(['index', 'show']);

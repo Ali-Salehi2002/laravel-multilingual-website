@@ -39,8 +39,8 @@ class DailyReportController extends Controller
 
     public function edit(DailyReport $dailyReport)
     {
-        return view('admin.daily_reports.edit', compact('dailyReport'));
-    }
+        return view('admin.daily_reports.create', compact('dailyReport'));
+    }   
 
     public function update(Request $request, DailyReport $dailyReport)
     {

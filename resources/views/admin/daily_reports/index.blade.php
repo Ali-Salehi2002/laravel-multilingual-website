@@ -34,6 +34,7 @@
                     </form>
                     <a href="{{ route('daily-personnels.create') }}?daily_report_id={{ $report->id }}" class="btn btn-sm btn-info mt-1">افزودن پرسنل</a>
                     <a href="{{ route('daily-foods.create') }}?daily_report_id={{ $report->id }}" class="btn btn-sm btn-success mt-1">افزودن غذا</a>
+                    <a href="{{ route('daily-inventories.create') }}?daily_report_id={{ $report->id }}" class="btn btn-sm btn-primary mt-1">افزودن موجودی</a>
                 </td>
             </tr>
             @if($report->personnels->count())
@@ -94,6 +95,44 @@
                                 <td>
                                     <a href="{{ route('daily-foods.edit', $food) }}" class="btn btn-sm btn-warning">ویرایش</a>
                                     <form action="{{ route('daily-foods.destroy', $food) }}" method="POST" class="d-inline-block" onsubmit="return confirm('آیا مطمئن هستید؟');">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button class="btn btn-sm btn-danger">حذف</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            @endif
+            @if($report->inventories->count())
+            <tr>
+                <td colspan="7" class="bg-light">
+                    <strong>موجودی‌ها:</strong>
+                    <table class="table table-sm table-bordered mt-2 mb-0">
+                        <thead>
+                            <tr>
+                                <th>نام آیتم</th>
+                                <th>واحد</th>
+                                <th>نخل تقی</th>
+                                <th>شیرینو 1</th>
+                                <th>شیرینو 1.5</th>
+                                <th>عملیات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach($report->inventories as $inventory)
+                            <tr>
+                                <td>{{ $inventory->item_name }}</td>
+                                <td>{{ $inventory->unit }}</td>
+                                <td>{{ $inventory->nakhl_taqi_qty }}</td>
+                                <td>{{ $inventory->shirino_1_qty }}</td>
+                                <td>{{ $inventory->shirino_1_5_qty }}</td>
+                                <td>
+                                    <a href="{{ route('daily-inventories.edit', $inventory) }}" class="btn btn-sm btn-warning">ویرایش</a>
+                                    <form action="{{ route('daily-inventories.destroy', $inventory) }}" method="POST" class="d-inline-block" onsubmit="return confirm('آیا مطمئن هستید؟');">
                                         @csrf
                                         @method('DELETE')
                                         <button class="btn btn-sm btn-danger">حذف</button>
