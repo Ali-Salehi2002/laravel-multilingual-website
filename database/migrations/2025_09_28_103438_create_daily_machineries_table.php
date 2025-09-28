@@ -24,7 +24,8 @@ return new class extends Migration
             $table->string('machine_name');
             $table->string('unit');
             $table->integer('count')->default(0);
-            $table->boolean('status')->default(false);
+            $table->integer('active')->default(0);   // فعال
+            $table->integer('inactive')->default(0); // غیر فعال
             $table->string('location');
             $table->string('owner');
             $table->text('notes')->nullable();

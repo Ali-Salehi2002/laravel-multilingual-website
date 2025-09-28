@@ -37,6 +37,7 @@
                     <a href="{{ route('daily-inventories.create') }}?daily_report_id={{ $report->id }}" class="btn btn-sm btn-primary mt-1">افزودن موجودی</a>
                     <a href="{{ route('daily-input-ingredients.create') }}?daily_report_id={{ $report->id }}" class="btn btn-sm btn-dark mt-1">افزودن مواد اولیه</a>
                     <a href="{{ route('daily-concrete-sales.create') }}?daily_report_id={{ $report->id }}" class="btn btn-sm btn-info mt-1">افزودن فروش بتن</a>
+                    <a href="{{ route('daily-machineries.create') }}?daily_report_id={{ $report->id }}" class="btn btn-sm btn-info mt-1">افزودن ماشین‌آلات</a>
                 </td>
             </tr>
             @if($report->personnels->count())
@@ -231,6 +232,49 @@
                 </td>
             </tr>
             @endif
+            @if($report->machineries->count())
+                <tr>
+                    <td colspan="7" class="bg-light">
+                        <strong>ماشین‌آلات:</strong>
+                        <table class="table table-sm table-bordered mt-2 mb-0">
+                            <thead>
+                                <tr>
+                                    <th>نام ماشین</th>
+                                    <th>واحد</th>
+                                    <th>تعداد</th>
+                                    <th>وضعیت</th>
+                                    <th>موقعیت</th>
+                                    <th>مالک</th>
+                                    <th>یادداشت</th>
+                                    <th>عملیات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach($report->machineries as $dailyMachinery)
+                                <tr>
+                                    <td>{{ $dailyMachinery->machine_name }}</td>
+                                    <td>{{ $dailyMachinery->unit }}</td>
+                                    <td>{{ $dailyMachinery->count }}</td>
+                                    <td>{{ $dailyMachinery->status ? 'فعال' : 'غیرفعال' }}</td>
+                                    <td>{{ $dailyMachinery->location }}</td>
+                                    <td>{{ $dailyMachinery->owner }}</td>
+                                    <td>{{ $dailyMachinery->notes }}</td>
+                                    <td>
+                                        <a href="{{ route('daily-machineries.edit', $dailyMachinery) }}" class="btn btn-sm btn-warning">ویرایش</a>
+                                        <form action="{{ route('daily-machineries.destroy', $dailyMachinery) }}" method="POST" class="d-inline-block" onsubmit="return confirm('آیا مطمئن هستید؟');">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button class="btn btn-sm btn-danger">حذف</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+                @endif
+
 
             @endforeach
         </tbody>
