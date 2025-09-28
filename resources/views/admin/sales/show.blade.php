@@ -4,9 +4,6 @@
     <div class="d-flex justify-content-between align-items-center mb-3 no-print">
         <h3 class="fw-bold text-dark mb-0">فرصت‌های فروش</h3>
         <div class="btn-group btn-group-compact">
-            <a href="{{ url('admin') }}" class="btn btn-outline-dark">
-                <i class="bi bi-house-door me-1"></i> داشبورد
-            </a>
             <a href="{{ route('sales.create') }}" class="btn btn-primary">
                 <i class="bi bi-plus-circle me-1"></i> ایجاد فرصت
             </a>
