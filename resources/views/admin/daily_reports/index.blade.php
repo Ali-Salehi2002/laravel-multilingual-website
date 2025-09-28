@@ -33,6 +33,7 @@
                         <button class="btn btn-sm btn-danger">حذف</button>
                     </form>
                     <a href="{{ route('daily-personnels.create') }}?daily_report_id={{ $report->id }}" class="btn btn-sm btn-info mt-1">افزودن پرسنل</a>
+                    <a href="{{ route('daily-foods.create') }}?daily_report_id={{ $report->id }}" class="btn btn-sm btn-success mt-1">افزودن غذا</a>
                 </td>
             </tr>
             @if($report->personnels->count())
@@ -71,6 +72,41 @@
                 </td>
             </tr>
             @endif
+            @if($report->foods->count())
+            <tr>
+                <td colspan="7" class="bg-light">
+                    <strong>غذاها:</strong>
+                    <table class="table table-sm table-bordered mt-2 mb-0">
+                        <thead>
+                            <tr>
+                                <th>نوع وعده</th>
+                                <th>شرح منو</th>
+                                <th>تعداد وعده</th>
+                                <th>عملیات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach($report->foods as $food)
+                            <tr>
+                                <td>{{ $food->meal_type }}</td>
+                                <td>{{ $food->menu_description }}</td>
+                                <td>{{ $food->portions_count }}</td>
+                                <td>
+                                    <a href="{{ route('daily-foods.edit', $food) }}" class="btn btn-sm btn-warning">ویرایش</a>
+                                    <form action="{{ route('daily-foods.destroy', $food) }}" method="POST" class="d-inline-block" onsubmit="return confirm('آیا مطمئن هستید؟');">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button class="btn btn-sm btn-danger">حذف</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            @endif
+
             @endforeach
         </tbody>
     </table>

@@ -41,7 +41,7 @@ class DailyPersonnelController extends Controller
     public function edit(DailyPersonnel $dailyPersonnel)
     {
         $dailyReports = DailyReport::orderBy('report_date', 'desc')->get();
-        return view('admin.daily_personnels.edit', compact('dailyPersonnel', 'dailyReports'));
+        return view('admin.daily_personnels.create', compact('dailyPersonnel', 'dailyReports'));
     }
 
     public function update(Request $request, DailyPersonnel $dailyPersonnel)
