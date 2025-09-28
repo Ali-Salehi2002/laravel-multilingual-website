@@ -42,6 +42,20 @@
                 <div class="card-body">
 
                     @php
+                        use Morilog\Jalali\Jalalian;
+
+                        $today = isset($dailyReport)
+                            ? Jalalian::fromCarbon(\Carbon\Carbon::parse($dailyReport->report_date))->format('Y/m/d')
+                            : Jalalian::now()->format('Y/m/d');
+                    @endphp
+
+                    <div class="form-group mb-3">
+                        <label for="report_date" class="control-label">تاریخ گزارش</label>
+                        <input type="text" name="report_date" class="form-control" 
+                            value="{{ old('report_date', $today) }}" readonly>
+                    </div>
+
+                    @php
                         $today = $dailyReport->report_date ?? now()->format('Y-m-d');
 
                         // Persian day names
@@ -50,15 +64,9 @@
                     @endphp
 
                     <div class="form-group mb-3">
-                        <label for="report_date" class="control-label">تاریخ گزارش</label>
-                        <input type="date" name="report_date" class="form-control" 
-                            value="{{ old('report_date', $today) }}" required>
-                    </div>
-
-                    <div class="form-group mb-3">
                         <label for="day_of_week" class="control-label">روز هفته</label>
                         <input type="text" name="day_of_week" class="form-control" 
-                            value="{{ old('day_of_week', $dayOfWeek) }}" required>
+                            value="{{ old('day_of_week', $dayOfWeek) }}" required readonly>
                     </div>
 
 

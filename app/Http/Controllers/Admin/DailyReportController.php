@@ -5,13 +5,16 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\DailyReport;
 use Illuminate\Http\Request;
+use Morilog\Jalali\Jalalian;
 
 class DailyReportController extends Controller
 {
    public function index()
     {
         $reports = DailyReport::latest()->paginate(15);
-        return view('admin.daily_reports.index', compact('reports'));
+        $todayReport = DailyReport::whereDate('report_date', now()->toDateString())->first();
+        
+        return view('admin.daily_reports.index', compact('reports' , 'todayReport'));
     }
 
     public function create()
@@ -30,6 +33,13 @@ class DailyReportController extends Controller
             'start_pouring_nakhl_taqi' => 'required|string',
         ]);
 
+        // convert Jalali to Gregorian before saving
+        $gregorianDate = Jalalian::fromFormat('Y/m/d', $validated['report_date'])
+                            ->toCarbon()
+                            ->toDateString();
+
+        $validated['report_date'] = $gregorianDate;
+        
         $validated['user_id'] = auth()->id();
 
         DailyReport::create($validated);
@@ -53,6 +63,14 @@ class DailyReportController extends Controller
             'start_pouring_nakhl_taqi' => 'required|string',
         ]);
 
+        // Convert Jalali → Gregorian
+        $gregorianDate = Jalalian::fromFormat('Y/m/d', $validated['report_date'])
+                            ->toCarbon()
+                            ->toDateString();
+
+        $validated['report_date'] = $gregorianDate;
+        $validated['user_id'] = auth()->id(); // track last editor
+
         $dailyReport->update($validated);
 
         return redirect()->route('daily-reports.index')->with('success', 'گزارش روزانه بروزرسانی شد.');
@@ -63,4 +81,21 @@ class DailyReportController extends Controller
         $dailyReport->delete();
         return redirect()->route('daily-reports.index')->with('success', 'گزارش روزانه حذف شد.');
     }
+
+    public function hub(Request $request)
+    {
+        $reportId = $request->query('daily_report_id');
+        $dailyReport = DailyReport::with([
+            'personnels',
+            'foods',
+            'inventories',
+            'inputIngredients',
+            'concreteSales',
+            'machineries',
+            'Breakdowns'
+        ])->findOrFail($reportId);
+
+        return view('admin.daily_reports.hub', compact('dailyReport'));
+    }
+
 }

@@ -23,6 +23,7 @@ class DailyPersonnelController extends Controller
 
     public function store(Request $request)
     {
+        
         $validated = $request->validate([
             'daily_report_id' => 'required|exists:daily_reports,id',
             'position' => 'required|string',
@@ -32,10 +33,10 @@ class DailyPersonnelController extends Controller
         ]);
 
         $validated['user_id'] = auth()->id();
-
+        
         DailyPersonnel::create($validated);
 
-         return redirect()->route('daily-reports.index')->with('success', 'اطلاعات پرسنل ثبت شد.');
+        return redirect()->route('daily-reports.index')->with('success', 'اطلاعات پرسنل ثبت شد.');
     }
 
     public function edit(DailyPersonnel $dailyPersonnel)

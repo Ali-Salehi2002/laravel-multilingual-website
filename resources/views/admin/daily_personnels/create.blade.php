@@ -27,17 +27,31 @@
 
                 <div class="card-body">
 
-                    <div class="form-group mb-3">
-                        <label for="daily_report_id" class="control-label">گزارش روزانه</label>
-                        <select name="daily_report_id" class="form-control" required>
-                            @foreach($dailyReports as $report)
-                                <option value="{{ $report->id }}"
-                                    {{ old('daily_report_id', $dailyPersonnel->daily_report_id ?? '') == $report->id ? 'selected' : '' }}>
-                                    {{ $report->report_date }} - {{ $report->day_of_week }}
-                                </option>
-                            @endforeach
-                        </select>
-                    </div>
+                @php
+                    use Morilog\Jalali\Jalalian;
+
+                    $todayReport = $dailyReports
+                        ->where('report_date', now()->toDateString())
+                        ->first();
+
+                    $jalaliDate = $todayReport
+                        ? Jalalian::fromCarbon(\Carbon\Carbon::parse($todayReport->report_date))->format('Y/m/d')
+                        : '';
+                    $dayOfWeek = $todayReport->day_of_week ?? '';
+                @endphp
+
+                <div class="form-group mb-3">
+                    <label class="control-label">گزارش روزانه</label>
+
+                    {{-- Show Jalali date + weekday (read-only) --}}
+                    <input type="text" class="form-control" 
+                        value="{{ $jalaliDate }} - {{ $dayOfWeek }}" readonly>
+
+                    {{-- Hidden input for submitting the ID --}}
+                    <input type="hidden" name="daily_report_id" 
+                        value="{{ $todayReport->id ?? '' }}">
+                </div>
+
 
                     <div class="form-group mb-3">
                         <label for="position" class="control-label">سمت</label>
