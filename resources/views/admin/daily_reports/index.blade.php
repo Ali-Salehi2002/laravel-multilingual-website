@@ -36,6 +36,7 @@
                     <a href="{{ route('daily-foods.create') }}?daily_report_id={{ $report->id }}" class="btn btn-sm btn-success mt-1">افزودن غذا</a>
                     <a href="{{ route('daily-inventories.create') }}?daily_report_id={{ $report->id }}" class="btn btn-sm btn-primary mt-1">افزودن موجودی</a>
                     <a href="{{ route('daily-input-ingredients.create') }}?daily_report_id={{ $report->id }}" class="btn btn-sm btn-dark mt-1">افزودن مواد اولیه</a>
+                    <a href="{{ route('daily-concrete-sales.create') }}?daily_report_id={{ $report->id }}" class="btn btn-sm btn-info mt-1">افزودن فروش بتن</a>
                 </td>
             </tr>
             @if($report->personnels->count())
@@ -178,6 +179,46 @@
                                 <td>
                                     <a href="{{ route('daily-input-ingredients.edit', $ingredient) }}" class="btn btn-sm btn-warning">ویرایش</a>
                                     <form action="{{ route('daily-input-ingredients.destroy', $ingredient) }}" method="POST" class="d-inline-block" onsubmit="return confirm('آیا مطمئن هستید؟');">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button class="btn btn-sm btn-danger">حذف</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            @endif
+            @if($report->concreteSales->count())
+            <tr>
+                <td colspan="7" class="bg-light">
+                    <strong>فروش بتن:</strong>
+                    <table class="table table-sm table-bordered mt-2 mb-0">
+                        <thead>
+                            <tr>
+                                <th>نام مشتری</th>
+                                <th>برنامه روز قبل</th>
+                                <th>فروش روز قبل</th>
+                                <th>کسورات</th>
+                                <th>برنامه امروز</th>
+                                <th>توضیحات</th>
+                                <th>عملیات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach($report->concreteSales as $dailyConcreteSale)
+                            <tr>
+                                <td>{{ $dailyConcreteSale->customer_name }}</td>
+                                <td>{{ $dailyConcreteSale->prev_day_plan }}</td>
+                                <td>{{ $dailyConcreteSale->prev_day_sales }}</td>
+                                <td>{{ $dailyConcreteSale->deduction }}</td>
+                                <td>{{ $dailyConcreteSale->today_plan }}</td>
+                                <td>{{ $dailyConcreteSale->description }}</td>
+                                <td>
+                                    <a href="{{ route('daily-concrete-sales.edit', $dailyConcreteSale) }}" class="btn btn-sm btn-warning">ویرایش</a>
+                                    <form action="{{ route('daily-concrete-sales.destroy', $dailyConcreteSale) }}" method="POST" class="d-inline-block" onsubmit="return confirm('آیا مطمئن هستید؟');">
                                         @csrf
                                         @method('DELETE')
                                         <button class="btn btn-sm btn-danger">حذف</button>
