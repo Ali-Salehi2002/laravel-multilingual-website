@@ -35,6 +35,7 @@
                     <a href="{{ route('daily-personnels.create') }}?daily_report_id={{ $report->id }}" class="btn btn-sm btn-info mt-1">افزودن پرسنل</a>
                     <a href="{{ route('daily-foods.create') }}?daily_report_id={{ $report->id }}" class="btn btn-sm btn-success mt-1">افزودن غذا</a>
                     <a href="{{ route('daily-inventories.create') }}?daily_report_id={{ $report->id }}" class="btn btn-sm btn-primary mt-1">افزودن موجودی</a>
+                    <a href="{{ route('daily-input-ingredients.create') }}?daily_report_id={{ $report->id }}" class="btn btn-sm btn-dark mt-1">افزودن مواد اولیه</a>
                 </td>
             </tr>
             @if($report->personnels->count())
@@ -133,6 +134,50 @@
                                 <td>
                                     <a href="{{ route('daily-inventories.edit', $inventory) }}" class="btn btn-sm btn-warning">ویرایش</a>
                                     <form action="{{ route('daily-inventories.destroy', $inventory) }}" method="POST" class="d-inline-block" onsubmit="return confirm('آیا مطمئن هستید؟');">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button class="btn btn-sm btn-danger">حذف</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            @endif
+            @if($report->inputIngredients->count())
+            <tr>
+                <td colspan="7" class="bg-light">
+                    <strong>مواد اولیه:</strong>
+                    <table class="table table-sm table-bordered mt-2 mb-0">
+                        <thead>
+                            <tr>
+                                <th>نام آیتم</th>
+                                <th>واحد</th>
+                                <th>مقدار</th>
+                                <th>نخل تقی</th>
+                                <th>شیرینو</th>
+                                <th>استفاده تانکر</th>
+                                <th>درصد حمل شرکت</th>
+                                <th>درصد حمل مشتری</th>
+                                <th>عملیات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach($report->inputIngredients as $ingredient)
+                            <tr>
+                                <td>{{ $ingredient->item_name }}</td>
+                                <td>{{ $ingredient->unit }}</td>
+                                <td>{{ $ingredient->quantity }}</td>
+                                <td>{{ $ingredient->nakhl_taqi_qty }}</td>
+                                <td>{{ $ingredient->shirino_qty }}</td>
+                                <td>{{ $ingredient->tanker_usage }}</td>
+                                <td>{{ $ingredient->transport_percent_company }}</td>
+                                <td>{{ $ingredient->transport_percent_customer }}</td>
+                                <td>
+                                    <a href="{{ route('daily-input-ingredients.edit', $ingredient) }}" class="btn btn-sm btn-warning">ویرایش</a>
+                                    <form action="{{ route('daily-input-ingredients.destroy', $ingredient) }}" method="POST" class="d-inline-block" onsubmit="return confirm('آیا مطمئن هستید؟');">
                                         @csrf
                                         @method('DELETE')
                                         <button class="btn btn-sm btn-danger">حذف</button>

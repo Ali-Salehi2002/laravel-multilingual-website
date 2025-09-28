@@ -12,6 +12,7 @@ class DailyInputIngredient extends Model
      protected $fillable = [
         'daily_report_id',
         'item_name',
+        'user_id',
         'unit',
         'quantity',
         'nakhl_taqi_qty',
