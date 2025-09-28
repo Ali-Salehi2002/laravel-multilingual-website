@@ -38,6 +38,7 @@
                     <a href="{{ route('daily-input-ingredients.create') }}?daily_report_id={{ $report->id }}" class="btn btn-sm btn-dark mt-1">افزودن مواد اولیه</a>
                     <a href="{{ route('daily-concrete-sales.create') }}?daily_report_id={{ $report->id }}" class="btn btn-sm btn-info mt-1">افزودن فروش بتن</a>
                     <a href="{{ route('daily-machineries.create') }}?daily_report_id={{ $report->id }}" class="btn btn-sm btn-info mt-1">افزودن ماشین‌آلات</a>
+                    <a href="{{ route('daily-machinery-breakdowns.create') }}?daily_report_id={{ $report->id }}" class="btn btn-sm btn-secondary mt-1">افزودن خرابی </a>
                 </td>
             </tr>
             @if($report->personnels->count())
@@ -274,7 +275,42 @@
                     </td>
                 </tr>
                 @endif
-
+                @if($report->breakdowns->count())
+                <tr>
+                    <td colspan="8" class="bg-light">
+                        <strong>خرابی‌های ماشین‌آلات:</strong>
+                        <table class="table table-sm table-bordered mt-2 mb-0">
+                            <thead>
+                                <tr>
+                                    <th>نام ماشین</th>
+                                    <th>شماره پلاک</th>
+                                    <th>راننده</th>
+                                    <th>علت خرابی</th>
+                                    <th>عملیات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach($report->breakdowns as $breakdown)
+                                <tr>
+                                    <td>{{ $breakdown->machine_name }}</td>
+                                    <td>{{ $breakdown->plate_number }}</td>
+                                    <td>{{ $breakdown->driver }}</td>
+                                    <td>{{ $breakdown->breakdown_reason }}</td>
+                                    <td>
+                                        <a href="{{ route('daily-machinery-breakdowns.edit', $breakdown) }}" class="btn btn-sm btn-warning">ویرایش</a>
+                                        <form action="{{ route('daily-machinery-breakdowns.destroy', $breakdown) }}" method="POST" class="d-inline-block" onsubmit="return confirm('آیا مطمئن هستید؟');">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button class="btn btn-sm btn-danger">حذف</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+                @endif
 
             @endforeach
         </tbody>

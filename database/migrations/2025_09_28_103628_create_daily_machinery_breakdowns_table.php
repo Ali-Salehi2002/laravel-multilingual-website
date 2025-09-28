@@ -13,10 +13,8 @@ return new class extends Migration
     {
         Schema::create('daily_machinery_breakdowns', function (Blueprint $table) {
             $table->id();
-
-            // Link to machinery
-            $table->foreignId('daily_machinery_id')->constrained()->onDelete('cascade');
-
+            
+            $table->foreignId('daily_report_id')->constrained()->onDelete('cascade');
             // Link to user who reported the breakdown
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
 

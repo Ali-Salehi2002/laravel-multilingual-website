@@ -55,4 +55,9 @@ class DailyReport extends Model
     {
         return $this->hasMany(DailyMachinery::class);
     }
+
+     public function breakdowns()
+    {
+        return $this->hasMany(DailyMachineryBreakdown::class);
+    }
 }

@@ -33,8 +33,4 @@ class DailyMachinery extends Model
         return $this->belongsTo(User::class);
     }
 
-    public function breakdowns()
-    {
-        return $this->hasMany(DailyMachineryBreakdown::class);
-    }
 }

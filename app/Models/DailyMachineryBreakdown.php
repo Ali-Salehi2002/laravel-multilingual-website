@@ -10,7 +10,7 @@ class DailyMachineryBreakdown extends Model
   use HasFactory;
 
     protected $fillable = [
-        'daily_machinery_id',
+        'daily_report_id',
         'user_id',
         'machine_name',
         'plate_number',
@@ -18,10 +18,10 @@ class DailyMachineryBreakdown extends Model
         'breakdown_reason',
     ];
 
-    // Relations
-    public function dailyMachinery()
+    
+    public function dailyReport()
     {
-        return $this->belongsTo(DailyMachinery::class);
+        return $this->belongsTo(DailyReport::class);
     }
 
     public function user()
