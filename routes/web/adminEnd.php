@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\BlogController;
 use App\Http\Controllers\Admin\ClientOrderController;
 use App\Http\Controllers\Admin\DailyConcreteSaleController;
@@ -25,9 +26,7 @@ use App\Http\Controllers\Admin\SalesController;
 use App\Http\Controllers\Admin\User\UserController;
 
 
-Route::get('/' , function() {
-    return view('admin.index');
-})->name('admin');
+Route::get('/', [AdminController::class, 'index'])->name('admin');
 
 Route::get('/icons' , function() {
     return view('admin.assets.icons');

@@ -57,31 +57,28 @@ class User extends Authenticatable
     {
         return $this->is_staff;
     }
-    public function roles()
-    {
-        return $this->belongsToMany(Role::class);
-    }
 
     public function permissions()
     {
         return $this->belongsToMany(Permission::class);
     }
-
-    public function hasRole($roles)
+    
+    public function hasAnyPermissionInTree(Permission $permission)
     {
-        return !! $roles->intersect($this->roles)->all();
+        $allPermissions = collect([$permission->id]);
+        $this->collectChildrenPermissions($permission, $allPermissions);
+
+        // Check if the user has any of these permissions
+        return $this->permissions()->whereIn('permissions.id', $allPermissions)->exists();
     }
 
-    public function hasPermission($permission)
+    protected function collectChildrenPermissions(Permission $permission, &$collection)
     {
-        if (is_string($permission)) {
-            // Check if user has a permission by name
-            return $this->permissions->contains('name', $permission);
+        foreach ($permission->children as $child) {
+            $collection->push($child->id);
+            if ($child->children()->count()) {
+                $this->collectChildrenPermissions($child, $collection);
+            }
         }
-
-        // If $permission is a Permission model instance
-        return $this->permissions->contains('name', $permission->name) 
-            || $this->hasRole($permission->roles);
     }
-
 }
