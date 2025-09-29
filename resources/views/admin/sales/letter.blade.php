@@ -15,67 +15,62 @@
 
     @page {
       size: A4;
-      margin: 5mm; /* small margin to help Chrome printing */
+      margin: 0;
     }
-
     body {
       margin: 0;
       font-family: 'BZar';
       font-size: 15pt;
       line-height: 2.5;
+      position: relative;
       width: 210mm;
       height: 297mm; /* exactly A4 */
+      overflow: hidden; /* force one page */
     }
-
     /* Background full-page image */
     .page-bg {
-      position: absolute;
+      position: fixed;
       top: 0;
       left: 0;
       width: 210mm;
       height: 297mm;
       z-index: -1;
     }
-
     /* Page content */
     .content {
       padding: 40mm 15mm 60mm 15mm;
       font-size: 14pt;
       text-align: justify;
     }
-
     .content p {
-      text-indent: 10mm;
-      margin: 0 0 5mm 0; /* spacing between paragraphs */
+      text-indent: 10mm;     /* tab at start */
+      margin: 0;             /* no extra vertical margin */
     }
-
     .basme {
       text-align: center;
       font-weight: bold;
       margin-bottom: 8mm;
     }
-
     .line {
-      margin: 0;
+      margin: 0; /* uniform spacing */
     }
-
-    /* Signature block */
+    /* Signature + company text */
     .signature-block {
-      margin-top: 50mm; /* use margin instead of absolute positioning */
+      position: absolute;
+      bottom: 40mm;
+      left: 15mm;
       text-align: center;
       font-size: 12pt;
     }
-
     .signature-block img {
       width: 60mm;
+      left: 20mm;
     }
-
-    .titr9 {
+    .titr9{
       font-family: 'BTitr';
       font-size: 9pt;
     }
-
-    .titr8 {
+    .titr8{
       font-family: 'BTitr';
       font-size: 8pt;
       text-align: left;
@@ -86,7 +81,7 @@
 </head>
 <body>
   <!-- Background -->
-  <img src="{{ asset('img/letters/sarbarg.jpg') }}" class="page-bg" alt="Background">
+  <img src="{{ asset('img/letters/sarbarg.jpg') }}" class="page-bg">
 
   <!-- Content -->
   <div class="content">
@@ -94,30 +89,31 @@
       <div class="basme">باسمه تعالی</div>
 
       <div class="line">
-        جناب آقای {{ $responsible->responsible_name ?? '.................' }}
+          جناب آقای {{ $responsible->responsible_name ?? '.................' }}
       </div>
       <div class="line">شرکت محترم {{ $sale->company_name ?? '...............................................' }}</div>
       <div class="line">موضوع: تولید و عرضه محصولات بتن و ژل میکیروسیلیس</div>
       <div class="line">باسلام واحترام</div>
     </div>
+    <p>بدینوسیله این شرکت آمادگی خود را در زمینه عرضه انواع محصولات بتنی با عیار های مختلف و ژل میکروسیلیس ، با بالاترین کیفیت در سطح منطقه و در راستای ارتقا رفاه مشتریان گرامی ، اعلام می دارد.</p>
 
-    <p>بدینوسیله این شرکت آمادگی خود را در زمینه عرضه انواع محصولات بتنی با عیار های مختلف و ژل میکروسیلیس، با بالاترین کیفیت در سطح منطقه و در راستای ارتقا رفاه مشتریان گرامی، اعلام می‌دارد.</p>
-
-    <p>شایان ذکر است کارخانه تولید ژل میکروسیلیس این شرکت در شهر شیراز واقع شده و دو کارخانه تولید بتن آماده و تجهیزات بتن ریزی به ترتیب در شیرینو (جنب شرکت فراسکو) و نخل تقی (جنب ساختمان سوخته) مستقر می‌باشد.</p>
+    <p>شایان ذکر است کارخانه تولید ژل میکروسیلیس این شرکت در شهر شیراز واقع شده و دو کارخانه تولید بتن آماده و تجهیزات بتن ریزی به ترتیب در شیرینو (جنب شرکت فراسکو) ونخل تقی (جنب ساختمان سوخته) مستقر می باشد.</p>
 
     <p>امید است با بهره‌گیری از تجارب ارزشمند و ظرفیت‌های تولیدی این شرکت، بتوانیم زمینه همکاری‌های سازنده و تأمین مستمر نیازهای پروژه‌های آن مجموعه محترم را فراهم آوریم.</p>
 
     <p>پیشاپیش از فرصتی که برای آشنایی با توانمندی‌های این شرکت اختصاص می‌دهید، سپاسگزاریم.</p>
-
+  
     <div class="titr8">شرکت پیشروراه صنعت ساحل</div>
   </div>
 
-  <!-- Signature -->
+  <!-- Signature + company name -->
   <div class="signature-block">
     <img src="{{ asset('img/letters/signature.jpeg') }}" alt="Signature">
   </div>
 
-  <script>
+</body>
+
+<script>
     window.onload = function() {
         // Slight delay ensures Chrome has rendered the page
         setTimeout(function() {
@@ -129,5 +125,4 @@
     };
   </script>
 
-</body>
 </html>
