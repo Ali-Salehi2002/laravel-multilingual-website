@@ -865,7 +865,7 @@ input:-webkit-autofill:active {
 --------------------------------------------------------------*/
 /* Make table striped with custom colors */
 .sales-table tbody tr:nth-child(even) {
-    background-color: #D4D4D4; /* light gray */
+    background-color: #E9E9E9; /* light gray */
 }
 
 /* Thicker horizontal lines */
