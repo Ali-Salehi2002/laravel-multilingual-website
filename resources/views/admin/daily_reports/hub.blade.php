@@ -10,7 +10,7 @@
             'label' => 'افزودن پرسنل',
             'count' => $dailyReport->personnels->count(),
             'color' => 'primary'
-        ],
+        ], 
         [
             'route' => 'daily-foods.create',
             'label' => 'افزودن غذا',
@@ -49,7 +49,7 @@
         ]
     ];
 @endphp
-
+ 
 @component('admin.layouts.content')
 
 <div class="container py-3" dir="rtl">

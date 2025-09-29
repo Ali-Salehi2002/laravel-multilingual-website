@@ -14,8 +14,7 @@
             <div class="card-body">
                 <!-- Info Rows -->
                 <div class="row mb-3">
-                    <div class="col-md-6 mb-2"><strong>آیدی فرصت:</strong> #{{ $sale->id }}</div>
-                    <div class="col-md-6 mb-2"><strong>تاریخ گزارش:</strong> {{ \Morilog\Jalali\Jalalian::now()->format('Y/m/d') }}</div>
+                    <div class="col-md-6 mb-2"><strong>نام ثبت کننده :</strong> {{ $sale->user->name ?? 'نامشخص' }}</div>
                 </div>
 
                 <div class="row mb-3">
