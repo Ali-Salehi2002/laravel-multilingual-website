@@ -8,10 +8,12 @@ return new class extends Migration
 {
      public function up()
     {
-        Schema::create('permissions', function (Blueprint $table) {
+       Schema::create('permissions', function (Blueprint $table) {
             $table->id();
             $table->string('name');
             $table->string('label')->nullable();
+            $table->unsignedBigInteger('parent_id')->nullable(); // points to parent permission
+            $table->foreign('parent_id')->references('id')->on('permissions')->onDelete('cascade');
             $table->timestamps();
         });
 

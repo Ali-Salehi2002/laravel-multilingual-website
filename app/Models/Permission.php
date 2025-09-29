@@ -7,15 +7,17 @@ use Illuminate\Database\Eloquent\Model;
 
 class Permission extends Model
 {
-    protected $fillable = ['name' , 'label'];
+    protected $fillable = ['name', 'label', 'parent_id'];
 
-    public function users()
-    {
-        return $this->belongsToMany(User::class);
+    public function parent() {
+        return $this->belongsTo(Permission::class, 'parent_id');
     }
 
-    public function roles()
-    {
-        return $this->belongsToMany(Role::class);
+    public function children() {
+        return $this->hasMany(Permission::class, 'parent_id');
+    }
+
+    public function users() {
+        return $this->belongsToMany(User::class);
     }
 }

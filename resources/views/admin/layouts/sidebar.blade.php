@@ -98,23 +98,12 @@
 			</li>
 		@endcan
 
-        @can('show-roles')
-			<li class="sidebar-item {{ in_array(Route::currentRouteName(), ['roles.index']) ? 'active' : '' }}">
-				<a class="sidebar-link" href="{{ route('roles.index') }}">
-					<i class="align-middle" data-feather="shield"></i>
-					<span class="align-middle">همه مقام‌ها</span>
-				</a>
-			</li>
-		@endcan
-
-		@can('show-permissions')
-			<li class="sidebar-item {{ in_array(Route::currentRouteName(), ['permissions.index']) ? 'active' : '' }}">
-				<a class="sidebar-link" href="{{ route('permissions.index') }}">
-					<i class="align-middle" data-feather="lock"></i>
-					<span class="align-middle">همه دسترسی‌ها</span>
-				</a>
-			</li>
-		@endcan
+		<li class="sidebar-item {{ Route::currentRouteName() === 'permissions.index' ? 'active' : '' }}">
+			<a class="sidebar-link" href="{{ route('permissions.index') }}">
+				<i class="align-middle" data-feather="lock"></i>
+				<span class="align-middle">همه دسترسی‌ها</span>
+			</a>
+		</li>
 
 		@endcan
 

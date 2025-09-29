@@ -96,21 +96,16 @@ Route::resource('client_orders', ClientOrderController::class)
 
 Route::resource('users', UserController::class);
 
-// User Permissions routes (protected by ability middleware)
-Route::prefix('users/{user}')->middleware('can:staff-user-permissions')->group(function () {
-    Route::get('permissions', [\App\Http\Controllers\Admin\User\PermissionController::class, 'create'])->name('users.permissions');
-    Route::post('permissions', [\App\Http\Controllers\Admin\User\PermissionController::class, 'store'])->name('users.permissions.store');
-});
-
 Route::resource('permissions', PermissionController::class);
-Route::resource('roles', RoleController::class);
+Route::get('users/{user}/permissions', [\App\Http\Controllers\Admin\User\PermissionController::class, 'editUserPermissions'])->name('users.permissions.edit');
+Route::post('users/{user}/permissions', [\App\Http\Controllers\Admin\User\PermissionController::class, 'updateUserPermissions'])->name('users.permissions.update');
 
-  Route::resource('daily-reports', DailyReportController::class);
-  Route::get('/daily-reports/hub', [DailyReportController::class, 'hub'])->name('daily-reports.hub');
-  Route::resource('daily-personnels', DailyPersonnelController::class);
-  Route::resource('daily-foods', DailyFoodController::class)->except(['index', 'show']);
-  Route::resource('daily-inventories', DailyInventoryController::class)->except(['index', 'show']);
-  Route::resource('daily-input-ingredients', DailyInputIngredientController::class)->except(['index', 'show']);
-  Route::resource('daily-concrete-sales', DailyConcreteSaleController::class)->except(['index', 'show']);
-  Route::resource('daily-machineries', DailyMachineryController::class)->except(['index', 'show']);
-  Route::resource('daily-machinery-breakdowns', DailyMachineryBreakdownController::class)->except(['index', 'show']);
+Route::resource('daily-reports', DailyReportController::class);
+Route::get('/daily-reports/hub', [DailyReportController::class, 'hub'])->name('daily-reports.hub');
+Route::resource('daily-personnels', DailyPersonnelController::class);
+Route::resource('daily-foods', DailyFoodController::class)->except(['index', 'show']);
+Route::resource('daily-inventories', DailyInventoryController::class)->except(['index', 'show']);
+Route::resource('daily-input-ingredients', DailyInputIngredientController::class)->except(['index', 'show']);
+Route::resource('daily-concrete-sales', DailyConcreteSaleController::class)->except(['index', 'show']);
+Route::resource('daily-machineries', DailyMachineryController::class)->except(['index', 'show']);
+Route::resource('daily-machinery-breakdowns', DailyMachineryBreakdownController::class)->except(['index', 'show']);
