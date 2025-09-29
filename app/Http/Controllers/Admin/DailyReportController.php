@@ -82,6 +82,24 @@ class DailyReportController extends Controller
         return redirect()->route('daily-reports.index')->with('success', 'گزارش روزانه حذف شد.');
     }
 
+    /**
+     * Display the specified daily report.
+     */
+    public function show(DailyReport $dailyReport)
+    {
+        $dailyReport->load([
+            'personnels',
+            'foods',
+            'inventories',
+            'inputIngredients',
+            'concreteSales',
+            'machineries',
+            'breakdowns'
+        ]);
+
+        return view('admin.daily_reports.details', ['report' => $dailyReport]);
+    }
+
     public function hub(Request $request)
     {
         $reportId = $request->query('daily_report_id');

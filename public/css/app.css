@@ -837,5 +837,26 @@ input:-webkit-autofill:active {
     color: #444;
 }
 /*--------------------------------------------------------------
-# sales show
+# daily report show
 --------------------------------------------------------------*/
+.daily-report-show h1 {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #333;
+}
+
+.daily-report-show .card {
+    border-radius: 12px;
+}
+
+.daily-report-show .card-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: #0d6efd;
+}
+
+.daily-report-show table th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+}

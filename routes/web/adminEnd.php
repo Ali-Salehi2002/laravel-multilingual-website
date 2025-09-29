@@ -106,7 +106,7 @@ Route::prefix('users/{user}')->middleware('can:staff-user-permissions')->group(f
 Route::resource('permissions', PermissionController::class);
 Route::resource('roles', RoleController::class);
 
-  Route::resource('daily-reports', DailyReportController::class)->except(['show']);;
+  Route::resource('daily-reports', DailyReportController::class);
   Route::get('/daily-reports/hub', [DailyReportController::class, 'hub'])->name('daily-reports.hub');
   Route::resource('daily-personnels', DailyPersonnelController::class);
   Route::resource('daily-foods', DailyFoodController::class)->except(['index', 'show']);

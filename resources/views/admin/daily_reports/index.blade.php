@@ -29,7 +29,7 @@
                             <td>{{ $report->report_date }}</td>
                             <td>{{ $report->day_of_week }}</td>
                             <td>
-                                <a href="" class="btn btn-sm btn-info">نمایش</a>
+                                <a href="{{ route('daily-reports.show', $report->id) }}" class="btn btn-sm btn-info">نمایش</a>
                                 <form action="{{ route('daily-reports.destroy', $report) }}" method="POST" class="d-inline-block" onsubmit="return confirm('آیا مطمئن هستید؟');">
                                     @csrf
                                     @method('DELETE')
