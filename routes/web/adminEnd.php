@@ -108,3 +108,6 @@ Route::resource('daily-input-ingredients', DailyInputIngredientController::class
 Route::resource('daily-concrete-sales', DailyConcreteSaleController::class)->except(['show']);
 Route::resource('daily-machineries', DailyMachineryController::class)->except(['index', 'show']);
 Route::resource('daily-machinery-breakdowns', DailyMachineryBreakdownController::class)->except(['index', 'show']);
+// Report page
+Route::get('daily-concrete-sales/report', [DailyConcreteSaleController::class, 'report'])
+    ->name('daily-concrete-sales.report');

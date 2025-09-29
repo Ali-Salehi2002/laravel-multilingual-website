@@ -19,6 +19,13 @@
 				<span class="align-middle">فروش بتن</span>
 			</a>
 		</li>
+		<li class="sidebar-item {{ in_array(Route::currentRouteName(), ['daily-concrete-sales.report']) ? 'active' : '' }}">
+			<a class="sidebar-link" href="{{ route('daily-concrete-sales.report') }}">
+				<i class="align-middle" data-feather="file-text"></i>
+				<span class="align-middle">گزارش فروش بتن</span>
+			</a>
+		</li>
+
 		
  		@can('view-sales')
 			<li class="sidebar-item {{ in_array(Route::currentRouteName(), ['sales.index', 'sales.create', 'sales.edit', 'sales.show']) ? 'active' : '' }}">
