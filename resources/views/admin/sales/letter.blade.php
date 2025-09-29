@@ -25,7 +25,6 @@
       line-height: 2.5;
       width: 210mm;
       height: 297mm; /* exactly A4 */
-       overflow: visible;
     }
 
     /* Background full-page image */
@@ -87,7 +86,7 @@
 </head>
 <body>
   <!-- Background -->
-  <!-- <img src="{{ asset('img/letters/sarbarg.jpg') }}" class="page-bg" alt="Background"> -->
+  <img src="{{ asset('img/letters/sarbarg.jpg') }}" class="page-bg" alt="Background">
 
   <!-- Content -->
   <div class="content">
@@ -115,7 +114,7 @@
 
   <!-- Signature -->
   <div class="signature-block">
-    <!-- <img src="{{ asset('img/letters/signature.jpeg') }}" alt="Signature"> -->
+    <img src="{{ asset('img/letters/signature.jpeg') }}" alt="Signature">
   </div>
 
   <script>

@@ -860,3 +860,39 @@ input:-webkit-autofill:active {
     background-color: #f8f9fa;
     font-weight: 600;
 }
+/*--------------------------------------------------------------
+# sale all
+--------------------------------------------------------------*/
+/* Make table striped with custom colors */
+.sales-table tbody tr:nth-child(even) {
+    background-color: #D4D4D4; /* light gray */
+}
+
+/* Thicker horizontal lines */
+.sales-table th,
+.sales-table td {
+    border-top: 2px solid #dee2e6; /* thicker line */
+    border-bottom: 2px solid #dee2e6; /* thicker line */
+}
+
+/* Optional: make header row stand out */
+.sales-table thead th {
+    border-bottom: 3px solid #adb5bd; /* extra thick for header */
+}
+ /* Mobile specific adjustments */
+  @media (max-width: 768px) {
+    /* Reduce font size for specific columns */
+    .sales-table td:nth-child(1),
+    .sales-table th:nth-child(1),
+    .sales-table td:nth-child(3),
+    .sales-table th:nth-child(3) {
+      font-size: 12px; /* smaller font */
+    }
+
+    /* Reduce top/bottom padding in table cells */
+    .sales-table td,
+    .sales-table th {
+      padding-top: 0.25rem;
+      padding-bottom: 0.25rem;
+    }
+  }
