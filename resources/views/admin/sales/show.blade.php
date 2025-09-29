@@ -14,11 +14,11 @@
             <div class="card-body">
                 <!-- Info Rows -->
                 <div class="row ">
-                    <div class="col-md-6 mb-2"><strong>نام ثبت کننده :</strong> {{ $sale->user->name ?? 'نامشخص' }}</div>
+                    <div class="col-md-6 mb-2"><strong> ثبت کننده :</strong> {{ $sale->user->name ?? 'نامشخص' }}</div>
                 </div>
 
                 <div class="row ">
-                    <div class="col-md-6 mb-2"><strong>نام شرکت:</strong> {{ $sale->company_name ?? '-' }}</div>
+                    <div class="col-md-6 mb-2"><strong> شرکت:</strong> {{ $sale->company_name ?? '-' }}</div>
                     <div class="col-md-6 mb-2"><strong>آدرس:</strong> {{ $sale->address ?? '-' }}</div>
                 </div>
 
@@ -71,17 +71,16 @@
 
                 <!-- Products Table -->
                 <div class="mb-4">
-                    <strong>محصولات پیشنهادی:</strong>
                     <div class="table-responsive">
                         <table class="table table-bordered table-sm table-hover">
                             <thead class="table-light">
                                 <tr>
                                     <th>#</th>
-                                    <th>نام محصول</th>
+                                    <th>محصول</th>
                                     <th>نوع حجم</th>
                                     <th>مقدار</th>
                                     <th>قیمت واحد</th>
-                                    <th>جمع جزء</th>
+                                    <th>جمع </th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -91,15 +90,15 @@
                                     <td>{{ $p->product->name }}</td>
                                     <td>{{ $p->volume_type == 'estimated_volume' ? 'برآوردی' : 'اعلامی مشتری' }}</td>
                                     <td>{{ $p->volume ?? '-' }}</td>
-                                    <td>{{ $p->unit_price ? number_format($p->unit_price).' تومان' : '-' }}</td>
-                                    <td>{{ number_format(($p->volume ?? 0)*($p->unit_price ?? 0)) }} تومان</td>
+                                    <td>{{ $p->unit_price ? number_format($p->unit_price) : '-' }}</td>
+                                    <td>{{ number_format(($p->volume ?? 0)*($p->unit_price ?? 0)) }} </td>
                                 </tr>
                                 @endforeach
                             </tbody>
                             <tfoot>
                                 <tr class="table-active">
-                                    <td colspan="5" class="text-end fw-bold">جمع کل پیشنهاد:</td>
-                                    <td class="fw-bold">{{ number_format($sale->products->sum(fn($p)=>($p->volume ?? 0)*($p->unit_price ?? 0))) }} تومان</td>
+                                    <td colspan="5" class="text-end fw-bold">جمع کل</td>
+                                    <td class="fw-bold">{{ number_format($sale->products->sum(fn($p)=>($p->volume ?? 0)*($p->unit_price ?? 0))) }} </td>
                                 </tr>
                             </tfoot>
                         </table>
