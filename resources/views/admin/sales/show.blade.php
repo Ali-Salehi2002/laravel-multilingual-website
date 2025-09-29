@@ -13,7 +13,7 @@
 
             <div class="card-body">
            <!-- Info + Negotiation side by side -->
-            <div class="row">
+            <div class="row"> 
                 <!-- Right side: Info -->
                 <div class="col-6">
                     <div class="mb-2"><strong>ثبت کننده :</strong> {{ $sale->user->name ?? 'نامشخص' }}</div>
