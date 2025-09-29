@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
          Schema::table('permissions', function (Blueprint $table) {
-            $table->string('url')->nullable()->after('route')->comment('Optional URL for permission');
+            $table->string('url')->nullable()->after('label')->comment('Optional URL for permission');
         });
     }
 
