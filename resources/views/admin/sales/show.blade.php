@@ -12,66 +12,65 @@
             </div>
 
             <div class="card-body">
-           <!-- Info + Negotiation side by side -->
-            <div class="row"> 
-                <!-- Right side: Info -->
-                <div class="col-6">
-                    <div class="mb-2"><strong>ثبت کننده :</strong> {{ $sale->user->name ?? 'نامشخص' }}</div>
-
-                    <div class="mb-2"><strong>شرکت:</strong> {{ $sale->company_name ?? '-' }}</div>
-                    <div class="mb-2"><strong>آدرس:</strong> {{ $sale->address ?? '-' }}</div>
-
-                    <div class="mb-2">
-                        <strong>مسئولین مرتبط:</strong>
-                        @if($sale->responsibles->count())
-                            @foreach($sale->responsibles as $responsible)
-                                <div class="mb-1">
-                                    {{ $responsible->responsible_name ?? '-' }} - {{ $responsible->phone ?? '-' }}
-                                </div>
-                            @endforeach
-                        @else
-                            -
-                        @endif
+                <!-- Info Rows -->
+                <div class="row"> 
+                    <div class="col-6">
+                        <div class="mb-2"><strong>ثبت کننده :</strong> {{ $sale->user->name ?? 'نامشخص' }}</div>
+                        <div class="mb-2"><strong>شرکت:</strong> {{ $sale->company_name ?? '-' }}</div>
+                        <div class="mb-2"><strong>آدرس:</strong> {{ $sale->address ?? '-' }}</div>
+                        <div class="mb-2">
+                            <strong>مسئولین مرتبط:</strong>
+                            @if($sale->responsibles->count())
+                                @foreach($sale->responsibles as $responsible)
+                                    <div class="mb-1">
+                                        {{ $responsible->responsible_name ?? '-' }} - {{ $responsible->phone ?? '-' }}
+                                    </div>
+                                @endforeach
+                            @else
+                                -
+                            @endif
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <!-- You can optionally leave this empty to balance the row -->
                     </div>
                 </div>
 
-                <!-- Left side: Negotiation + status + dates -->
-                <div class="col-6">
-                    <div class="mb-2">
-                        <strong>نحوه شروع مذاکره:</strong>
-                        <div>{{ $sale->negotiation_start ?? '-' }}</div>
+                <!-- Negotiation + Dates below info -->
+                <div class="row mt-3">
+                    <div class="col-6">
+                        <div class="mb-2">
+                            <strong>نحوه شروع مذاکره:</strong>
+                            <div>{{ $sale->negotiation_start ?? '-' }}</div>
+                        </div>
+                        <div class="mb-2">
+                            <strong>خلاصه مذاکره:</strong>
+                            <div>{{ $sale->main_negotiation ?? '-' }}</div>
+                        </div>
                     </div>
-
-                    <div class="mb-2">
-                        <strong>خلاصه مذاکره:</strong>
-                        <div>{{ $sale->main_negotiation ?? '-' }}</div>
-                    </div>
-
-                    <div class="mb-2">
-                        <strong>تاریخ مذاکره اولیه:</strong>
-                        {{ $sale->negotiation_date 
-                            ? \Morilog\Jalali\Jalalian::fromDateTime($sale->negotiation_date)->format('Y/m/d') 
-                            : '-' }}
-                    </div>
-
-                    <div class="mb-2">
-                        <strong>تاریخ پیگیری بعدی:</strong>
-                        @php
-                            $latestFollowupDate = $sale->followups ? $sale->followups->max('next_followup_date') : null;
-                        @endphp
-                        {{ $latestFollowupDate 
-                            ? \Morilog\Jalali\Jalalian::fromDateTime($latestFollowupDate)->format('Y/m/d') 
-                            : ($sale->next_negotiation_date 
-                                ? \Morilog\Jalali\Jalalian::fromDateTime($sale->next_negotiation_date)->format('Y/m/d') 
-                                : '-') }}
+                    <div class="col-6">
+                        <div class="mb-2">
+                            <strong>تاریخ مذاکره اولیه:</strong>
+                            {{ $sale->negotiation_date 
+                                ? \Morilog\Jalali\Jalalian::fromDateTime($sale->negotiation_date)->format('Y/m/d') 
+                                : '-' }}
+                        </div>
+                        <div class="mb-2">
+                            <strong>تاریخ پیگیری بعدی:</strong>
+                            @php
+                                $latestFollowupDate = $sale->followups ? $sale->followups->max('next_followup_date') : null;
+                            @endphp
+                            {{ $latestFollowupDate 
+                                ? \Morilog\Jalali\Jalalian::fromDateTime($latestFollowupDate)->format('Y/m/d') 
+                                : ($sale->next_negotiation_date 
+                                    ? \Morilog\Jalali\Jalalian::fromDateTime($sale->next_negotiation_date)->format('Y/m/d') 
+                                    : '-') }}
+                        </div>
                     </div>
                 </div>
-            </div>
-
-
 
                 <!-- Products Table -->
-                <div class="mb-4">
+                <div class="mb-4 mt-4">
                     <div class="table-responsive">
                         <table class="table table-bordered table-sm table-hover">
                             <thead class="table-light">
@@ -120,18 +119,21 @@
                     @empty
                         <p class="text-muted">هیچ پیگیری‌ای ثبت نشده است.</p>
                     @endforelse
-                    </div>
-                        <div class="mt-2">
-                        <strong>وضعیت:</strong>
-                        @php
-                            $results = [
-                                'sold' => ['label' => 'فروش موفق', 'cls' => 'success'],
-                                'lost' => ['label' => 'از دست رفته', 'cls' => 'danger']
-                            ];
-                            $status = $results[$sale->final_result] ?? ['label' => 'در حال پیگیری', 'cls' => 'primary'];
-                        @endphp
-                        <span class="badge bg-{{ $status['cls'] }}">{{ $status['label'] }}</span>
-                    </div>
+                </div>
+
+                <!-- Status -->
+                <div class="mt-2">
+                    <strong>وضعیت:</strong>
+                    @php
+                        $results = [
+                            'sold' => ['label' => 'فروش موفق', 'cls' => 'success'],
+                            'lost' => ['label' => 'از دست رفته', 'cls' => 'danger']
+                        ];
+                        $status = $results[$sale->final_result] ?? ['label' => 'در حال پیگیری', 'cls' => 'primary'];
+                    @endphp
+                    <span class="badge bg-{{ $status['cls'] }}">{{ $status['label'] }}</span>
+                </div>
+
             </div>
         </div>
     </div>

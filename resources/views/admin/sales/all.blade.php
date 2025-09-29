@@ -86,7 +86,7 @@
                                                 </li>
                                                 <li>
                                                     <a class="dropdown-item" href="{{ route('letter.show', $sale->id) }}" target="_blank">
-                                                        <i data-feather="printer"></i> پرینت نامه
+                                                       نامه همکاری
                                                     </a>
                                                 </li>
                                                 @can('delete-sale')
