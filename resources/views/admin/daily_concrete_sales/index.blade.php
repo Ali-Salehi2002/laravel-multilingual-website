@@ -11,13 +11,9 @@
 
                 <!-- Buttons -->
                 <div class="d-flex flex-wrap justify-content-center gap-2">
-                    <a href="{{ route('daily-concrete-sales.create') }}" 
+                     <a href="{{ route('daily-concrete-sales.create') }}" 
                        class="btn btn-primary btn-lg px-4 rounded-pill">
-                        ایجاد گزارش جدید
-                    </a>
-                    <a href="{{ route('daily-concrete-sales.index') }}" 
-                       class="btn btn-outline-primary btn-lg px-4 rounded-pill">
-                        لیست گزارش‌ها
+                        ایجاد فروش روزانه
                     </a>
                 </div>
             </div>
