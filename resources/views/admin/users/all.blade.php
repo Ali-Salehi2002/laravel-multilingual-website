@@ -47,9 +47,9 @@
                                             </form>
                                       
                                             <a href="{{ route('users.edit' , ['user' => $user->id]) }}" class="btn btn-sm btn-primary ml-1">ویرایش</a>
-                                      
-                                                <a href="{{ route('users.permissions' , $user->id) }}" class="btn btn-sm btn-warning">دسترسی ها</a>
-                                         
+                                            <a href="{{ route('users.permissions.edit', ['user' => $user->id]) }}" class="btn btn-sm btn-warning">
+                                                دسترسی‌ها
+                                            </a>                            
                                     </td>
                                 </tr>
                             @endforeach

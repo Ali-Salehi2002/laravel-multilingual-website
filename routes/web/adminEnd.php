@@ -1,7 +1,16 @@
 <?php
 
+use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\BlogController;
 use App\Http\Controllers\Admin\ClientOrderController;
+use App\Http\Controllers\Admin\DailyConcreteSaleController;
+use App\Http\Controllers\Admin\DailyFoodController;
+use App\Http\Controllers\Admin\DailyInputIngredientController;
+use App\Http\Controllers\Admin\DailyInventoryController;
+use App\Http\Controllers\Admin\DailyMachineryBreakdownController;
+use App\Http\Controllers\Admin\DailyMachineryController;
+use App\Http\Controllers\Admin\DailyPersonnelController;
+use App\Http\Controllers\Admin\DailyReportController;
 use App\Http\Controllers\Admin\LetterController;
 use App\Http\Controllers\Admin\PermissionController;
 use App\Http\Controllers\Admin\ProductController;
@@ -17,10 +26,8 @@ use App\Http\Controllers\Admin\SalesController;
 use App\Http\Controllers\Admin\User\UserController;
 
 
-Route::get('/' , function() {
-    return view('admin.index');
-})->name('admin');
-
+Route::get('/', [AdminController::class, 'index'])->name('admin');
+    
 Route::get('/icons' , function() {
     return view('admin.assets.icons');
 });
@@ -62,8 +69,7 @@ Route::post('sales/{sale}/followups', [SalesController::class, 'followupsStore']
 Route::get('/sales/{sale}/final', [SalesController::class, 'finalResult'])->name('sales.final');
 Route::post('/sales/{sale}/final', [SalesController::class, 'updateFinalResult'])->name('sales.final.update');
 
-Route::get('/letter/{sale}/{responsible}', [SalesController::class, 'letter'])->name('letter.show');
-
+Route::get('/letter/{sale}', [SalesController::class, 'letter'])->name('letter.show');
 
 Route::post('attribute/values' , [AttributeController::class , 'getValues']);
 
@@ -89,11 +95,19 @@ Route::resource('client_orders', ClientOrderController::class)
 
 Route::resource('users', UserController::class);
 
-// User Permissions routes (protected by ability middleware)
-Route::prefix('users/{user}')->middleware('can:staff-user-permissions')->group(function () {
-    Route::get('permissions', [\App\Http\Controllers\Admin\User\PermissionController::class, 'create'])->name('users.permissions');
-    Route::post('permissions', [\App\Http\Controllers\Admin\User\PermissionController::class, 'store'])->name('users.permissions.store');
-});
-
 Route::resource('permissions', PermissionController::class);
-Route::resource('roles', RoleController::class);
+Route::get('users/{user}/permissions', [\App\Http\Controllers\Admin\User\PermissionController::class, 'editUserPermissions'])->name('users.permissions.edit');
+Route::post('users/{user}/permissions', [\App\Http\Controllers\Admin\User\PermissionController::class, 'updateUserPermissions'])->name('users.permissions.update');
+
+Route::resource('daily-reports', DailyReportController::class);
+Route::get('/daily-reports/hub', [DailyReportController::class, 'hub'])->name('daily-reports.hub');
+Route::resource('daily-personnels', DailyPersonnelController::class);
+Route::resource('daily-foods', DailyFoodController::class)->except(['index', 'show']);
+Route::resource('daily-inventories', DailyInventoryController::class)->except(['index', 'show']);
+Route::resource('daily-input-ingredients', DailyInputIngredientController::class)->except(['index', 'show']);
+Route::resource('daily-concrete-sales', DailyConcreteSaleController::class)->except(['show']);
+Route::resource('daily-machineries', DailyMachineryController::class)->except(['index', 'show']);
+Route::resource('daily-machinery-breakdowns', DailyMachineryBreakdownController::class)->except(['index', 'show']);
+// Report page
+Route::get('daily-concrete-sales/report', [DailyConcreteSaleController::class, 'report'])
+    ->name('daily-concrete-sales.report');

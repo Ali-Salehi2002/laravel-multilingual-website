@@ -1,35 +1,45 @@
 @component('admin.layouts.content' , ['title' => 'ویرایش دسترسی'])
-    <div class="row" dir="rtl">
-        <div class="col-lg-12">
-            <div class="card">
-                <div class="card-header">
-                    <h3 class="card-title">فرم ویرایش دسترسی</h3>
-                </div>
-                <!-- /.card-header -->
-                <!-- form start -->
-                <form class="form-horizontal" action="{{ route('permissions.update' , $permission->id) }}" method="POST">
-                    @csrf
-                    @method('PATCH')
+<div class="container" dir="rtl">
+    <h3>ویرایش دسترسی</h3>
 
-                    <div class="card-body">
-                        <div class="form-group">
-                            <label for="inputEmail3" class="col-sm-2 control-label">عنوان دسترسی</label>
-                            <input type="text" name="name" class="form-control" id="inputEmail3" placeholder="عنوان دسترسی را وارد کنید" value="{{ old('name' , $permission->name) }}">
-                        </div>
-                        <div class="form-group">
-                            <label for="inputEmail3" class="col-sm-2 control-label">توضیح دسترسی</label>
-                            <input type="text" name="label" class="form-control" id="inputEmail3" placeholder="توضیح دسترسی را وارد کنید" value="{{ old('label' , $permission->label) }}">
-                        </div>
-                    </div>
-                    <!-- /.card-body -->
-                    <div class="card-footer">
-                        <button type="submit" class="btn btn-info">ویرایش دسترسی</button>
-                        <a href="{{ route('permissions.index') }}" class="btn btn-default float-left">لغو</a>
-                    </div>
-                    <!-- /.card-footer -->
-                </form>
-            </div>
+    @if ($errors->any())
+        <div class="alert alert-danger">
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
         </div>
-    </div>
+    @endif
 
+    <form action="{{ route('permissions.update', $permission->id) }}" method="POST">
+        @csrf
+        @method('PUT')
+
+        <div class="mb-3">
+            <label class="form-label">نام دسترسی</label>
+            <input type="text" name="name" class="form-control" value="{{ old('name', $permission->name) }}" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">برچسب (اختیاری)</label>
+            <input type="text" name="label" class="form-control" value="{{ old('label', $permission->label) }}">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">والد (اختیاری)</label>
+            <select name="parent_id" class="form-control">
+                <option value="">ندارد</option>
+                @foreach($permissions as $perm)
+                    <option value="{{ $perm->id }}" @if(old('parent_id', $permission->parent_id) == $perm->id) selected @endif>
+                        {{ $perm->label ?? $perm->name }}
+                    </option>
+                @endforeach
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-success">ذخیره تغییرات</button>
+        <a href="{{ route('permissions.index') }}" class="btn btn-secondary">بازگشت</a>
+    </form>
+</div>
 @endcomponent

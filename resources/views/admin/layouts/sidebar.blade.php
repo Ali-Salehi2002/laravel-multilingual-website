@@ -12,6 +12,21 @@
 		</li>
 
 		<li class="sidebar-heade">فروش</li>
+
+		<li class="sidebar-item {{ in_array(Route::currentRouteName(), ['daily-concrete-sales.index', 'daily-concrete-sales.create', 'daily-concrete-sales.edit']) ? 'active' : '' }}">
+			<a class="sidebar-link" href="{{ route('daily-concrete-sales.create') }}">
+				<i class="align-middle" data-feather="shopping-cart"></i>
+				<span class="align-middle">فروش بتن</span>
+			</a>
+		</li>
+		<li class="sidebar-item {{ in_array(Route::currentRouteName(), ['daily-concrete-sales.report']) ? 'active' : '' }}">
+			<a class="sidebar-link" href="{{ route('daily-concrete-sales.report') }}">
+				<i class="align-middle" data-feather="file-text"></i>
+				<span class="align-middle">گزارش فروش بتن</span>
+			</a>
+		</li>
+
+		
  		@can('view-sales')
 			<li class="sidebar-item {{ in_array(Route::currentRouteName(), ['sales.index', 'sales.create', 'sales.edit', 'sales.show']) ? 'active' : '' }}">
 				<a class="sidebar-link" href="{{ route('sales.index') }}">
@@ -20,6 +35,7 @@
 				</a>
 			</li>
 		@endcan
+
 		@can('show-client_orders')
 			<li class="sidebar-item {{ in_array(Route::currentRouteName(), ['client_orders.index', 'client_orders.show']) ? 'active' : '' }}">
 				<a class="sidebar-link" href="{{ route('client_orders.index') }}">
@@ -28,8 +44,18 @@
 				</a>
 			</li>
 		@endcan
+
+		@can('view-daily_reports')
+			<li class="sidebar-item {{ in_array(Route::currentRouteName(), ['daily-reports.index', 'daily-reports.create', 'daily-reports.edit']) ? 'active' : '' }}">
+				<a class="sidebar-link" href="{{ route('daily-reports.index') }}">
+					<i class="align-middle" data-feather="file"></i>
+					<span class="align-middle">گزارش‌های روزانه</span>
+				</a>
+			</li>
+		@endcan
+
 		@can('maneger')
-				<li class="sidebar-item {{ in_array(Route::currentRouteName(), ['sale.products.index', 'sale.products.create', 'sale.products.edit']) ? 'active' : '' }}">
+		<li class="sidebar-item {{ in_array(Route::currentRouteName(), ['sale.products.index', 'sale.products.create', 'sale.products.edit']) ? 'active' : '' }}">
 			<a class="sidebar-link" href="{{ route('sale.products.index') }}">
 				<i class="align-middle" data-feather="package"></i> 
 				<span class="align-middle">محصولات فرصت‌های فروش</span>
@@ -86,23 +112,12 @@
 			</li>
 		@endcan
 
-        @can('show-roles')
-			<li class="sidebar-item {{ in_array(Route::currentRouteName(), ['roles.index']) ? 'active' : '' }}">
-				<a class="sidebar-link" href="{{ route('roles.index') }}">
-					<i class="align-middle" data-feather="shield"></i>
-					<span class="align-middle">همه مقام‌ها</span>
-				</a>
-			</li>
-		@endcan
-
-		@can('show-permissions')
-			<li class="sidebar-item {{ in_array(Route::currentRouteName(), ['permissions.index']) ? 'active' : '' }}">
-				<a class="sidebar-link" href="{{ route('permissions.index') }}">
-					<i class="align-middle" data-feather="lock"></i>
-					<span class="align-middle">همه دسترسی‌ها</span>
-				</a>
-			</li>
-		@endcan
+		<li class="sidebar-item {{ Route::currentRouteName() === 'permissions.index' ? 'active' : '' }}">
+			<a class="sidebar-link" href="{{ route('permissions.index') }}">
+				<i class="align-middle" data-feather="lock"></i>
+				<span class="align-middle">همه دسترسی‌ها</span>
+			</a>
+		</li>
 
 		@endcan
 

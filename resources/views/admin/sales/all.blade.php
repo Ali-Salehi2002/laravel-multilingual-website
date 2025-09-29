@@ -3,7 +3,7 @@
 <div class="row" dir="rtl"> 
     <div class="col-12">
 
-            <div class="card shadow-sm border-0 rounded-3">
+            <div class="card shadow-sm border-0 rounded-3 sale-card">
                 <div class="card-header bg-white border-0 text-center">
                     <div class="d-flex flex-column align-items-center gap-3">
                         
@@ -12,10 +12,6 @@
 
                         <!-- Buttons -->
                         <div class="d-flex flex-wrap justify-content-center gap-2">
-                          <!-- Global quick links -->
-                            <a href="{{ url('admin') }}" class="btn btn-outline-dark btn-lg px-4 rounded-pill">
-                                داشبورد
-                            </a>
                             <a href="{{ route('sales.create') }}" 
                             class="btn btn-primary btn-lg px-4 rounded-pill">
                             ایجاد فرصت فروش 
@@ -30,84 +26,62 @@
             </div>
 
             <!-- /.card-header -->
-                <div class="table-responsive">
-                    <table class="table table-hover align-middle text-center">
-                        <thead class="table-light">
+            <div class="table-responsive">
+                <table class="table align-middle text-center sales-table">
+                    <thead class="table-light">
+                        <tr>
+                            <th>ثبت کننده</th>
+                            <th>نام شرکت</th>
+                            <th>مرحله مذاکره</th>
+                            <th>تاریخ اقدام بعدی</th>
+                            <th>اقدامات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($sales as $sale)
                             <tr>
-                                <th>ثبت کننده</th>
-                                <th>نام شرکت</th>
-                                <th>مرحله مذاکره</th>
-                                <th>تاریخ اقدام بعدی</th>
-                                <th>اقدامات</th>
+                                <td>{{ $sale->user->name ?? 'نامشخص' }}</td>
+                                <td>{{ $sale->company_name }}</td>
+                                <td>{{ $sale->followUps->count() === 0 ? 'مذاکره اولیه' : 'پیگیری ' . $sale->followUps->count() }}</td>
+                                <td>
+                                    @if($sale->next_action_date)
+                                        {{ \Morilog\Jalali\Jalalian::fromDateTime($sale->next_action_date)->format('Y/m/d') }}
+                                    @else
+                                        بیگیری
+                                    @endif
+                                </td>
+                                <td class="text-nowrap">
+                                    <a href="{{ route('sales.show', $sale->id) }}" class="btn btn-primary btn-sm">نمایش</a>
+                                    <div class="btn-group">
+                                        <button type="button" class="btn btn-secondary btn-sm p-1" data-bs-toggle="dropdown" aria-expanded="false">
+                                            <i data-feather="edit"></i>
+                                        </button>
+                                        <ul class="dropdown-menu dropdown-menu-end">
+                                            <li><a class="dropdown-item" href="{{ route('followups.create', ['sale' => $sale->id]) }}">افزودن پیگیری</a></li>
+                                            <li><hr class="dropdown-divider"></li>
+                                            <li><a href="#" class="dropdown-item final-result-option" data-value="lost">فرصت از دست رفته</a></li>
+                                            <li><a href="#" class="dropdown-item final-result-option" data-value="sold">منجر به فروش</a></li>
+                                            <li><hr class="dropdown-divider"></li>
+                                            <li><a class="dropdown-item" href="{{ route('sales.edit', $sale->id) }}">ویرایش</a></li>
+                                            <li><a class="dropdown-item" href="{{ route('letter.show', $sale->id) }}" target="_blank">نامه همکاری</a></li>
+                                            @can('delete-sale')
+                                            <li>
+                                                <form action="{{ route('sales.destroy', $sale->id) }}" method="POST" onsubmit="return confirm('آیا مطمئن هستید که می‌خواهید این مورد حذف شود؟');">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="dropdown-item text-danger">حذف</button>
+                                                </form>
+                                            </li>
+                                            @endcan
+                                        </ul>
+                                    </div>
+                                </td>
                             </tr>
-                        </thead>
-                        <tbody>
-                            @foreach ($sales as $sale)
-                                <tr>
-                                    <td>{{ $sale->user->name ?? 'نامشخص' }}</td>
-                                    <td>{{ $sale->company_name }}</td>
-                                    <td>{{ $sale->followUps->count() === 0 ? 'مذاکره اولیه' : 'پیگیری ' . $sale->followUps->count() }}</td>
-                                    <td>
-                                        @if($sale->next_action_date)
-                                            {{ \Morilog\Jalali\Jalalian::fromDateTime($sale->next_action_date)->format('Y/m/d') }}
-                                        @else
-                                            بیگیری
-                                        @endif
-                                    </td>
-                                    <td class="text-nowrap">
-                                        <!-- Show button stays visible -->
-                                        <a href="{{ route('sales.show', $sale->id) }}" class="btn btn-primary btn-sm">
-                                            نمایش
-                                        </a>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
 
-                                        <!-- Minimal dropdown with single icon -->
-                                        <div class="btn-group">
-                                            <button type="button" class="btn btn-secondary btn-sm p-1" data-bs-toggle="dropdown" aria-expanded="false">
-                                                <i data-feather="edit"></i>
-                                            </button>
-                                            <ul class="dropdown-menu dropdown-menu-end">
-                                                <li>
-                                                    <a class="dropdown-item" href="{{ route('followups.create', ['sale' => $sale->id]) }}">
-                                                        افزودن پیگیری
-                                                    </a>
-                                                </li>
-                                                <li><hr class="dropdown-divider"></li>
-                                               <li>
-                                                    <a href="#" class="dropdown-item final-result-option" data-value="lost">
-                                                        فرصت از دست رفته
-                                                    </a>
-                                                </li>
-                                                <li>
-                                                    <a href="#" class="dropdown-item final-result-option" data-value="sold">
-                                                        منجر به فروش
-                                                    </a>
-                                                </li>
-                                                <li><hr class="dropdown-divider"></li>
-                                                <li>
-                                                    <a class="dropdown-item" href="{{ route('sales.edit', $sale->id) }}">
-                                                        ویرایش
-                                                    </a>
-                                                </li>
-                                                @can('delete-sale')
-                                                <li>
-                                                    <form action="{{ route('sales.destroy', $sale->id) }}" method="POST" onsubmit="return confirm('آیا مطمئن هستید که می‌خواهید این مورد حذف شود؟');">
-                                                        @csrf
-                                                        @method('DELETE')
-                                                        <button type="submit" class="dropdown-item text-danger">
-                                                            حذف
-                                                        </button>
-                                                    </form>
-                                                </li>
-                                                @endcan
-                                            </ul>
-                                        </div>
-                                    </td>
-
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
-                </div>
 
                 <!-- Reason popup -->
                 <div class="card p-3 shadow-sm" id="reasonPopup" style="display:none; position:absolute; z-index:9999;">

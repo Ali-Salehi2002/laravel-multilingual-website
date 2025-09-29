@@ -1,0 +1,34 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('daily_inventories', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('daily_report_id')->constrained()->onDelete('cascade');
+            $table->foreignId('user_id')->constrained()->onDelete('cascade');
+            $table->string('item_name');     // شرح کالا
+            $table->string('unit');          // واحد سنجش
+            $table->decimal('nakhl_taqi_qty', 10, 2)->default(0);
+            $table->decimal('shirino_1_qty', 10, 2)->default(0);
+            $table->decimal('shirino_1_5_qty', 10, 2)->default(0);
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('daily_inventories');
+    }
+};

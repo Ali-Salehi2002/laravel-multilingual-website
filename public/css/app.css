@@ -505,57 +505,6 @@ a {
   padding: 0;
 }
 /*--------------------------------------------------------------
-# sales
---------------------------------------------------------------*/
-        :root{ --accent: #034ea2; --muted:#6c757d; --card-bg:#ffffff; }
-        .report-container{ font-family: 'Vazirmatn', 'IRANSans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; color:#333; }
-
-        /* Header */
-        .report-header{ background: linear-gradient(90deg,#fff,#f7fbff); border-radius:12px; padding:1rem; box-shadow:0 6px 18px rgba(20,30,60,0.04); }
-        .report-title{ font-size:1.25rem; color: #1f2d3d; margin-bottom:0.125rem; }
-        .report-sub{ color:var(--muted); font-size:0.85rem }
-
-        /* Quick actions */
-        .quick-actions .btn{ min-width: 110px; }
-        .quick-actions .btn-primary{ background:var(--accent); border-color:var(--accent); }
-
-        /* Cards */
-        .info-card{ border-radius:10px; padding:0.75rem; background:var(--card-bg); box-shadow:0 4px 12px rgba(20,30,60,0.04); }
-        .info-card h5{ font-size:0.95rem; margin-bottom:0.6rem; color:#22303f }
-        .meta-row dt{ color:var(--muted); font-size:0.85rem }
-        .meta-row dd{ font-weight:600; font-size:0.92rem }
-
-        /* Responsiveness */
-        @media (max-width: 768px){
-            .report-title{ font-size:1.05rem }
-            .quick-actions .btn{ min-width:86px; font-size:0.82rem }
-        }
-
-        /* Products table: keep table format even on mobile. Allow horizontal scroll but visual stays table-like */
-        .products-wrapper{ overflow-x:auto; -webkit-overflow-scrolling:touch; padding-bottom:0.5rem }
-        .table-products{ min-width:760px; border-collapse:separate; border-spacing:0; }
-        .table-products th, .table-products td{ white-space:nowrap; vertical-align:middle; }
-        .table-products th{ background:#fbfcff; font-weight:600; color:#3b4a5a }
-        .currency{ font-feature-settings: 'tnum'; }
-
-        /* Totals */
-        .totals{ font-size:0.95rem; color:#0b2e5a; }
-
-        /* Followups and negotiation */
-        .followup-item{ border-left:3px solid rgba(3,78,162,0.08); padding:0.6rem; border-radius:6px; background:#fff; }
-
-        /* Badge */
-        .result-badge{ font-size:0.95rem; padding:0.45rem 0.85rem; border-radius:999px }
-
-        /* Print styles */
-        @media print{
-            .no-print{ display:none !important; }
-            body{ background: #fff; }
-            .report-container{ padding:0; }
-            .products-wrapper{ overflow:visible }
-            .table-products{ min-width:0; width:100% }
-        }
-/*--------------------------------------------------------------
 # Sales form
 --------------------------------------------------------------*/
 /* Floating label inputs for sales form */
@@ -873,7 +822,7 @@ input:-webkit-autofill:active {
     justify-content: center;
     margin-bottom: 8px;
     color: #fff;
-}
+} 
 
 .admin-dashboard .icon-circle .feather {
     width: 32px;
@@ -887,15 +836,68 @@ input:-webkit-autofill:active {
     font-weight: 500;
     color: #444;
 }
-@media (max-width: 576px) {
-    .admin-dashboard .icon-circle {
-      width: 60;
-      height: 60;
-    }
-    .admin-dashboard .icon-circle .feather {
-      width: 28px;
-      height: 28px;
-      stroke-width: 2;
-      color: #fff;
-    }
+/*--------------------------------------------------------------
+# daily report show
+--------------------------------------------------------------*/
+.daily-report-show h1 {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #333;
 }
+
+.daily-report-show .card {
+    border-radius: 12px;
+}
+
+.daily-report-show .card-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: #0d6efd;
+}
+
+.daily-report-show table th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+}
+/*--------------------------------------------------------------
+# sale all
+--------------------------------------------------------------*/
+/* Make table striped with custom colors */
+.sales-table tbody tr:nth-child(even) {
+    background-color: #E9E9E9; /* light gray */
+}
+
+/* Thicker horizontal lines */
+.sales-table th,
+.sales-table td {
+    border-top: 2px solid #dee2e6; /* thicker line */
+    border-bottom: 2px solid #dee2e6; /* thicker line */
+}
+
+/* Optional: make header row stand out */
+.sales-table thead th {
+    border-bottom: 3px solid #adb5bd; /* extra thick for header */
+}
+ /* Mobile specific adjustments */
+  @media (max-width: 768px) {
+    .content{
+      padding: 0;
+    }
+    .sale-card{
+      margin-bottom: 0;
+    }
+    /* Reduce font size for specific columns */
+    .sales-table td:nth-child(1),
+    .sales-table th:nth-child(1),
+    .sales-table td:nth-child(3),
+    .sales-table th:nth-child(3) {
+      font-size: 12px; /* smaller font */
+    }
+
+    /* Reduce top/bottom padding in table cells */
+    .sales-table td,
+    .sales-table th {
+      padding: 0.25rem;
+    }
+  }

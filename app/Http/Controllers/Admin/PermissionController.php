@@ -10,64 +10,53 @@ use Illuminate\Validation\Rule;
 
 class PermissionController extends Controller
 {
-
-    public function __construct()
-    {
-        $this->middleware('can:show-permissions')->only(['index']);
-        $this->middleware('can:create-permission')->only(['create' , 'store']);
-        $this->middleware('can:edit-permission')->only(['edit' , 'update']);
-        $this->middleware('can:delete-permission')->only(['destroy']);
-    }
-
     public function index()
     {
-        $permissions = Permission::query();
-
-        if($keyword = request('search')) {
-            $permissions->where('name' , 'LIKE' , "%{$keyword}%")->orWhere('label' , 'LIKE' , "%{$keyword}%" );
-        }
-
-        $permissions = $permissions->latest()->paginate(20);
-        return view('admin.permissions.all' , compact('permissions'));
+        $permissions = Permission::with('children')->whereNull('parent_id')->get();
+        return view('admin.permissions.all', compact('permissions'));
     }
 
     public function create()
     {
-        return view('admin.permissions.create');
+        $permissions = Permission::all();
+        return view('admin.permissions.create', compact('permissions'));
     }
 
     public function store(Request $request)
     {
-        $data = $request->validate([
-            'name' => ['required', 'string', 'max:255', 'unique:permissions'],
-            'label' => ['required', 'string', 'max:255'],
+        $request->validate([
+            'name' => 'required|string|unique:permissions,name',
+            'label' => 'nullable|string',
+            'parent_id' => 'nullable|exists:permissions,id',
         ]);
 
-        Permission::create($data);
+        Permission::create($request->only('name', 'label', 'parent_id'));
 
-
-        return redirect(route('permissions.index'));
+        return redirect()->route('permissions.index')->with('success', 'دسترسی جدید اضافه شد.');
     }
 
     public function edit(Permission $permission)
     {
-        return view('admin.permissions.edit' , compact('permission'));
+        $permissions = Permission::where('id', '!=', $permission->id)->get();
+        return view('admin.permissions.edit', compact('permission', 'permissions'));
     }
+
     public function update(Request $request, Permission $permission)
     {
-        $data = $request->validate([
-            'name' => ['required', 'string', 'max:255' , Rule::unique('permissions')->ignore($permission->id)],
-            'label' => ['required', 'string',  'max:255'],
+        $request->validate([
+            'name' => 'required|string|unique:permissions,name,' . $permission->id,
+            'label' => 'nullable|string',
+            'parent_id' => 'nullable|exists:permissions,id',
         ]);
 
-        $permission->update($data);
+        $permission->update($request->only('name', 'label', 'parent_id'));
 
-        return redirect(route('permissions.index'));
+        return redirect()->route('permissions.index')->with('success', 'دسترسی بروزرسانی شد.');
     }
 
     public function destroy(Permission $permission)
     {
         $permission->delete();
-        return back();
+        return redirect()->route('permissions.index')->with('success', 'دسترسی حذف شد.');
     }
 }
