@@ -9,16 +9,7 @@ class DailyConcreteSale extends Model
 {
     use HasFactory;
 
-    protected $fillable = [
-        'daily_report_id',
-        'user_id',
-        'customer_name',
-        'prev_day_plan',
-        'prev_day_sales',
-        'deduction',
-        'today_plan',
-        'description',
-    ];
+    protected $fillable = ['daily_report_id', 'customer_name', 'product', 'sale', 'user_id'];
 
     // Relations
     public function dailyReport()

@@ -1,14 +1,15 @@
 @component('admin.layouts.content')
-<div class="admin-dashboard container my-4">
-    <h4 class="mb-3">بخش انتخاب شده: {{ $topLevelPermission->label }}</h4>
+<div class="admin-dashboard container my-4" dir="rtl">
+    <h4 class="mb-3">{{ $topLevelPermission->label }}</h4>
 
-    @php
+  @php
+    if (!function_exists('renderPermissions')) {
         function renderPermissions($permissions, $user, $parentId = null) {
             foreach ($permissions as $permission) {
                 if ($user->hasAnyPermissionInTree($permission)) {
                     $collapseId = 'collapse-' . $permission->id;
                     echo '<div class="card mb-2">';
-                    
+
                     // Card header
                     echo '<div class="card-header p-2 d-flex justify-content-between align-items-center" style="cursor:pointer;" data-bs-toggle="collapse" data-bs-target="#' . $collapseId . '" aria-expanded="false">';
                     echo '<div class="d-flex align-items-center">';
@@ -39,7 +40,9 @@
                 }
             }
         }
-    @endphp
+    }
+@endphp
+
 
     @php
         renderPermissions($topLevelPermission->children, $user);

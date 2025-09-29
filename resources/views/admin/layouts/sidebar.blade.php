@@ -12,6 +12,13 @@
 		</li>
 
 		<li class="sidebar-heade">فروش</li>
+
+		<li class="sidebar-item {{ in_array(Route::currentRouteName(), ['daily-concrete-sales.index', 'daily-concrete-sales.create', 'daily-concrete-sales.edit']) ? 'active' : '' }}">
+			<a class="sidebar-link" href="{{ route('daily-concrete-sales.create') }}">
+				<i class="align-middle" data-feather="shopping-cart"></i>
+				<span class="align-middle">فروش بتن</span>
+			</a>
+		</li>
 		
  		@can('view-sales')
 			<li class="sidebar-item {{ in_array(Route::currentRouteName(), ['sales.index', 'sales.create', 'sales.edit', 'sales.show']) ? 'active' : '' }}">

@@ -27,7 +27,7 @@ use App\Http\Controllers\Admin\User\UserController;
 
 
 Route::get('/', [AdminController::class, 'index'])->name('admin');
-
+    
 Route::get('/icons' , function() {
     return view('admin.assets.icons');
 });
@@ -105,6 +105,6 @@ Route::resource('daily-personnels', DailyPersonnelController::class);
 Route::resource('daily-foods', DailyFoodController::class)->except(['index', 'show']);
 Route::resource('daily-inventories', DailyInventoryController::class)->except(['index', 'show']);
 Route::resource('daily-input-ingredients', DailyInputIngredientController::class)->except(['index', 'show']);
-Route::resource('daily-concrete-sales', DailyConcreteSaleController::class)->except(['index', 'show']);
+Route::resource('daily-concrete-sales', DailyConcreteSaleController::class)->except(['show']);
 Route::resource('daily-machineries', DailyMachineryController::class)->except(['index', 'show']);
 Route::resource('daily-machinery-breakdowns', DailyMachineryBreakdownController::class)->except(['index', 'show']);

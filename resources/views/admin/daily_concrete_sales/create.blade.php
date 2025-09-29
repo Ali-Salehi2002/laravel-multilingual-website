@@ -2,92 +2,131 @@
 
 <div class="row">
     <div class="col-lg-12" dir="rtl">
-        @if ($errors->any())
-            <div class="bg-danger text-light p-2 mb-3">
-                <ul>
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
+           {{-- Top card: Title + Buttons --}}
+    <div class="card shadow-sm border-0 rounded-3 sale-card mb-4">
+        <div class="card-header bg-white border-0 text-center">
+            <div class="d-flex flex-column align-items-center gap-3">
+
+                <!-- Title -->
+                <h3 class="card-title fw-bold text-dark mb-0">گزارش‌های روزانه بتن</h3>
+
+                <!-- Buttons -->
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                    <a href="{{ route('daily-concrete-sales.create') }}" 
+                       class="btn btn-primary btn-lg px-4 rounded-pill">
+                        ایجاد گزارش جدید
+                    </a>
+                    <a href="{{ route('daily-concrete-sales.index') }}" 
+                       class="btn btn-outline-primary btn-lg px-4 rounded-pill">
+                        لیست گزارش‌ها
+                    </a>
+                </div>
             </div>
-        @endif
+        </div>
+    </div>
+
     </div>
 
     <div class="col-lg-12">
         <div class="card" dir="rtl">
-            <div class="card-header">
-                <h3 class="card-title">
-                    {{ isset($dailyConcreteSale) ? 'ویرایش فروش بتن' : 'افزودن فروش بتن' }}
-                </h3>
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h3 class="card-title">افزودن فروش بتن (چند ردیف همزمان)</h3>
+                <button type="button" class="btn btn-sm btn-primary" onclick="addRow()">+ ردیف جدید</button>
             </div>
 
-            <form class="form-horizontal"
-                  action="{{ isset($dailyConcreteSale) ? route('daily-concrete-sales.update', $dailyConcreteSale) : route('daily-concrete-sales.store') }}"
-                  method="POST">
+            <form action="{{ route('daily-concrete-sales.store') }}" method="POST">
                 @csrf
-                @if(isset($dailyConcreteSale)) @method('PUT') @endif
 
                 <div class="card-body">
+                <!-- Daily Report -->
+                <div class="form-group mb-3">
+                    <label for="daily_report_id" class="control-label">گزارش روزانه</label>
+                    <select name="daily_report_id" class="form-control" required>
+                        @php
+                            $today = \Carbon\Carbon::today();
+                            $yesterday = \Carbon\Carbon::yesterday();
+                        @endphp
 
-                    <div class="form-group mb-3">
-                        <label for="daily_report_id" class="control-label">گزارش روزانه</label>
-                        <select name="daily_report_id" class="form-control" required>
-                            @foreach($dailyReports as $report)
+                        @foreach($dailyReports as $report)
+                            @php
+                                $reportDate = \Carbon\Carbon::parse($report->report_date);
+                            @endphp
+
+                            @if($reportDate->equalTo($today) || $reportDate->equalTo($yesterday))
                                 <option value="{{ $report->id }}"
-                                    {{ old('daily_report_id', isset($dailyConcreteSale) ? $dailyConcreteSale->daily_report_id : $selectedReport ?? '') == $report->id ? 'selected' : '' }}>
+                                    {{ old('daily_report_id', $today->toDateString()) == $report->report_date ? 'selected' : '' }}>
                                     {{ $report->report_date }} - {{ $report->day_of_week }}
                                 </option>
-                            @endforeach
-                        </select>
-                    </div>
+                            @endif
+                        @endforeach
+                    </select>
+                </div>
 
-                    <div class="form-group mb-3">
-                        <label for="customer_name" class="control-label">نام مشتری</label>
-                        <input type="text" name="customer_name" class="form-control"
-                               value="{{ old('customer_name', $dailyConcreteSale->customer_name ?? '') }}" required>
-                    </div>
 
-                    <div class="form-group mb-3">
-                        <label for="prev_day_plan" class="control-label">برنامه روز قبل</label>
-                        <input type="number" step="0.01" name="prev_day_plan" class="form-control"
-                               value="{{ old('prev_day_plan', $dailyConcreteSale->prev_day_plan ?? 0) }}" required>
+                    <!-- Excel-like Table -->
+                    <div class="table-responsive">
+                        <table class="table table-bordered text-center" id="salesTable">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>نام مشتری</th>
+                                    <th>محصول</th>
+                                    <th>فروش (متر مکعب)</th>
+                                    <th>عملیات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><input type="text" name="sales[0][customer_name]" class="form-control" required></td>
+                                    <td>
+                                        <select name="sales[0][product]" class="form-control" required>
+                                            <option value="">-- انتخاب کنید --</option>
+                                            <option value="بتن">بتن</option>
+                                            <option value="ماشین آلات">ماشین آلات</option>
+                                        </select>
+                                    </td>
+                                    <td><input type="number" step="0.01" name="sales[0][sale]" class="form-control" required></td>
+                                    <td><button type="button" class="btn btn-danger btn-sm" onclick="removeRow(this)">حذف</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
-
-                    <div class="form-group mb-3">
-                        <label for="prev_day_sales" class="control-label">فروش روز قبل</label>
-                        <input type="number" step="0.01" name="prev_day_sales" class="form-control"
-                               value="{{ old('prev_day_sales', $dailyConcreteSale->prev_day_sales ?? 0) }}" required>
-                    </div>
-
-                    <div class="form-group mb-3">
-                        <label for="deduction" class="control-label">کسورات</label>
-                        <input type="number" step="0.01" name="deduction" class="form-control"
-                               value="{{ old('deduction', $dailyConcreteSale->deduction ?? 0) }}" required>
-                    </div>
-
-                    <div class="form-group mb-3">
-                        <label for="today_plan" class="control-label">برنامه امروز</label>
-                        <input type="number" step="0.01" name="today_plan" class="form-control"
-                               value="{{ old('today_plan', $dailyConcreteSale->today_plan ?? 0) }}" required>
-                    </div>
-
-                    <div class="form-group mb-3">
-                        <label for="description" class="control-label">توضیحات</label>
-                        <textarea name="description" class="form-control">{{ old('description', $dailyConcreteSale->description ?? '') }}</textarea>
-                    </div>
-
                 </div>
 
                 <div class="card-footer d-flex justify-content-between">
-                    <button type="submit" class="btn btn-success">
-                        {{ isset($dailyConcreteSale) ? 'بروزرسانی' : 'ثبت' }}
-                    </button>
+                    <button type="submit" class="btn btn-success">ثبت</button>
                     <a href="{{ route('daily-reports.index') }}" class="btn btn-outline-danger">لغو</a>
                 </div>
-
             </form>
         </div>
     </div>
 </div>
+
+<!-- Script for dynamic rows -->
+<script>
+    let rowIndex = 1;
+
+    function addRow() {
+        const table = document.getElementById('salesTable').getElementsByTagName('tbody')[0];
+        const row = table.insertRow();
+        
+        row.innerHTML = `
+            <td><input type="text" name="sales[${rowIndex}][customer_name]" class="form-control" required></td>
+            <td>
+                <select name="sales[${rowIndex}][product]" class="form-control" required>
+                    <option value="">-- انتخاب کنید --</option>
+                    <option value="بتن">بتن</option>
+                    <option value="ماشین آلات">ماشین آلات</option>
+                </select>
+            </td>
+            <td><input type="number" step="0.01" name="sales[${rowIndex}][sale]" class="form-control" required></td>
+            <td><button type="button" class="btn btn-danger btn-sm" onclick="removeRow(this)">حذف</button></td>
+        `;
+        rowIndex++;
+    }
+
+    function removeRow(button) {
+        button.closest('tr').remove();
+    }
+</script>
 
 @endcomponent
