@@ -31,7 +31,7 @@
                                 <div class="mb-1">
                                     {{ $responsible->responsible_name ?? '-' }} - {{ $responsible->phone ?? '-' }}
                                     <a href="{{ route('letter.show', [$sale->id, $responsible->id]) }}" target="_blank" class="btn btn-xs btn-outline-primary ms-2 py-0 px-1">
-                                        <i class="bi bi-printer"></i>
+                                        <i data-feather="printer"></i>
                                     </a>
                                 </div>
                             @endforeach

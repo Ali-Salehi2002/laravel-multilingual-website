@@ -58,7 +58,7 @@
     .signature-block {
       position: absolute;
       bottom: 40mm;
-      left: 25mm;
+      left: 15mm;
       text-align: center;
       font-size: 12pt;
     }
@@ -73,6 +73,9 @@
     .titr8{
       font-family: 'BTitr';
       font-size: 8pt;
+      text-align: left;
+      margin-top: 10mm;
+      margin-left: 15mm;
     }
   </style>
 </head>
@@ -99,11 +102,12 @@
     <p>امید است با بهره‌گیری از تجارب ارزشمند و ظرفیت‌های تولیدی این شرکت، بتوانیم زمینه همکاری‌های سازنده و تأمین مستمر نیازهای پروژه‌های آن مجموعه محترم را فراهم آوریم.</p>
 
     <p>پیشاپیش از فرصتی که برای آشنایی با توانمندی‌های این شرکت اختصاص می‌دهید، سپاسگزاریم.</p>
+  
+    <div class="titr8">شرکت پیشروراه صنعت ساحل</div>
   </div>
 
   <!-- Signature + company name -->
   <div class="signature-block">
-    <div class="titr8">شرکت پیشروراه صنعت ساحل</div>
     <img src="{{ asset('img/letters/signature.jpeg') }}" alt="Signature">
   </div>
 
