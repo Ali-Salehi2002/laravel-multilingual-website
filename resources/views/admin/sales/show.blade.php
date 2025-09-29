@@ -13,16 +13,16 @@
 
             <div class="card-body">
                 <!-- Info Rows -->
-                <div class="row mb-3">
+                <div class="row ">
                     <div class="col-md-6 mb-2"><strong>نام ثبت کننده :</strong> {{ $sale->user->name ?? 'نامشخص' }}</div>
                 </div>
 
-                <div class="row mb-3">
+                <div class="row ">
                     <div class="col-md-6 mb-2"><strong>نام شرکت:</strong> {{ $sale->company_name ?? '-' }}</div>
                     <div class="col-md-6 mb-2"><strong>آدرس:</strong> {{ $sale->address ?? '-' }}</div>
                 </div>
 
-                <div class="row mb-3">
+                <div class="row ">
                     <div class="col-md-6 mb-2">
                         <strong>مسئولین مرتبط:</strong>
                         @if($sale->responsibles->count())
@@ -51,7 +51,7 @@
                     </div>
                 </div>
 
-                <div class="row mb-3">
+                <div class="row ">
                     <div class="col-md-6 mb-2">
                         <strong>تاریخ مذاکره اولیه:</strong>
                         {{ $sale->negotiation_date ? \Morilog\Jalali\Jalalian::fromDateTime($sale->negotiation_date)->format('Y/m/d') : '-' }}
@@ -107,7 +107,7 @@
                 </div>
 
                 <!-- Negotiation Details -->
-                <div class="row mb-3">
+                <div class="row ">
                     <div class="col-md-6 mb-2">
                         <strong>نحوه شروع مذاکره:</strong>
                         <div>{{ $sale->negotiation_start ?? '-' }}</div>
@@ -119,7 +119,7 @@
                 </div>
 
                 <!-- Follow-ups -->
-                <div class="mb-3">
+                <div class="">
                     <strong>تاریخچه پیگیری‌ها:</strong>
                     @forelse($sale->followups as $f)
                         <div class="border p-2 mb-2 rounded">
