@@ -997,3 +997,103 @@ input:-webkit-autofill:active {
 }
 .permission-children { margin-top: 8px; padding-top: 6px; margin-right: 8px; border-right: 2px dashed rgba(0,0,0,0.06); }
 .permission-content { text-align: right; min-width: 220px; }
+
+.perm-card {
+    margin-bottom: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.perm-row {
+    transition: all 0.2s ease;
+    border-right: 4px solid transparent;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.perm-row:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0.1,0,0,0,);
+}
+
+.perm-clickable:hover {
+    cursor: pointer;
+    background-color: rgba(0.03,0,0,0,) !important;
+}
+
+.perm-level-primary {
+    background: linear-gradient(135deg,  #f8fdff,#e3f2fd);
+    border-right-color: #2196F3;
+}
+
+.perm-level-secondary {
+    background: linear-gradient(135deg, #fcfffd , #e8f5e9 );
+    border-right-color: #4CAF50;
+}
+
+.perm-level-tertiary {
+    
+    background: linear-gradient(135deg, #fefbff ,#f3e5f5);
+    border-right-color: #9C27B0;
+}
+
+.perm-level-default {
+    background: linear-gradient(135deg, #fffdf9 ,#fff3e0);
+    border-right-color: #FF9800;
+}
+
+.perm-icon {
+    font-size: 1.1rem;
+    width: 24px;
+    text-align: center;
+}
+
+.perm-level-primary .perm-icon {
+    color: #2196F3;
+}
+
+.perm-level-secondary .perm-icon {
+    color: #9C27B0;
+}
+
+.perm-level-tertiary .perm-icon {
+    color: #4CAF50;
+}
+
+.perm-level-default .perm-icon {
+    color: #FF9800;
+}
+
+.perm-chevron-icon {
+    transition: transform 0.3s ease;
+}
+
+.perm-row[aria-expanded="true"] .perm-chevron-icon {
+    transform: rotate(180deg);
+}
+
+.perm-children {
+    margin-top: 0.5rem;
+    margin-right: 1.5rem;
+    padding-right: 1rem;
+    border-right: 2px dashed #e0e0e0;
+}
+
+.perm-label {
+    color: #333;
+    font-weight: 500;
+}
+
+/* Animation for expanding/collapsing */
+.perm-children.collapsing {
+    transition: height 0.3s ease;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .perm-row {
+        padding: 0.75rem 1rem !important;
+    }
+    
+    .perm-children {
+        margin-left: 1rem;
+    }
+}

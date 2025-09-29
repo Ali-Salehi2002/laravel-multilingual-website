@@ -20,4 +20,10 @@ class Permission extends Model
     public function users() {
         return $this->belongsToMany(User::class);
     }
+
+    public function childrenRecursive()
+    {
+        return $this->children()->with('childrenRecursive');
+    }
+
 }
