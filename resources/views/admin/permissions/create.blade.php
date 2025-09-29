@@ -24,7 +24,7 @@
             <label>برچسب (اختیاری)</label>
             <input type="text" name="label" class="form-control">
         </div>
-
+ 
         <div class="mb-3">
             <label>والد (اختیاری)</label>
             <select name="parent_id" class="form-control">
@@ -33,6 +33,10 @@
                     <option value="{{ $perm->id }}">{{ $perm->label ?? $perm->name }}</option>
                 @endforeach
             </select>
+        </div>
+        <div class="mb-3">
+            <label>آدرس (اختیاری)</label>
+            <input type="text" name="url" class="form-control" placeholder="/users or full URL">
         </div>
 
         <button type="submit" class="btn btn-success">ثبت</button>

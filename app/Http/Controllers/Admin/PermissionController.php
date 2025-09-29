@@ -28,9 +28,10 @@ class PermissionController extends Controller
             'name' => 'required|string|unique:permissions,name',
             'label' => 'nullable|string',
             'parent_id' => 'nullable|exists:permissions,id',
+            'url' => 'nullable|string',
         ]);
 
-        Permission::create($request->only('name', 'label', 'parent_id'));
+        Permission::create($request->only('name', 'label', 'parent_id','url'));
 
         return redirect()->route('permissions.index')->with('success', 'دسترسی جدید اضافه شد.');
     }
@@ -47,9 +48,10 @@ class PermissionController extends Controller
             'name' => 'required|string|unique:permissions,name,' . $permission->id,
             'label' => 'nullable|string',
             'parent_id' => 'nullable|exists:permissions,id',
+            'url' => 'nullable|string',
         ]);
 
-        $permission->update($request->only('name', 'label', 'parent_id'));
+        $permission->update($request->only('name', 'label', 'parent_id','url'));
 
         return redirect()->route('permissions.index')->with('success', 'دسترسی بروزرسانی شد.');
     }
