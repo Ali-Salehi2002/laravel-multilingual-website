@@ -137,24 +137,48 @@
 
   <script>
     function printLetter() {
-      const images = Array.from(document.images);
-      const fontsReady = document.fonts.ready;
+        const images = Array.from(document.images);
+        const fontsReady = document.fonts.ready;
 
-      // Wait for fonts and images
-      Promise.all([
-        fontsReady,
-        ...images.map(img => img.decode ? img.decode() : Promise.resolve())
-      ]).then(() => {
-        window.print();
-        window.onafterprint = () => window.close();
-      }).catch(err => {
-        console.warn("Print resources not ready", err);
-        window.print();
-      });
+        console.log("Starting printLetter...");
+
+        // Timeout fallback: if fonts/images don't load after 10 seconds, proceed
+        const timeout = new Promise(resolve => {
+            setTimeout(() => {
+                console.warn("Timeout reached: forcing print");
+                resolve("timeout");
+            }, 10000); // 10 seconds
+        });
+
+        const resources = Promise.all([
+            fontsReady.then(() => console.log("Fonts loaded")),
+            ...images.map(img => {
+                return img.decode 
+                    ? img.decode().then(() => console.log(`Image loaded: ${img.src}`))
+                    : Promise.resolve();
+            })
+        ]);
+
+        Promise.race([resources, timeout])
+            .then(() => {
+                console.log("Printing now...");
+                window.print();
+                window.onafterprint = () => {
+                    console.log("Closing window after print");
+                    window.close();
+                };
+            })
+            .catch(err => {
+                console.error("Error during print preparation:", err);
+                window.print();
+            });
     }
 
-    window.onload = printLetter;
-  </script>
+    window.onload = () => {
+        console.log("Window loaded, calling printLetter()");
+        printLetter();
+    };
+</script>
 
 </body>
 </html>
