@@ -507,123 +507,54 @@ a {
 /*--------------------------------------------------------------
 # sales
 --------------------------------------------------------------*/
-/* Base sheet */
-.sales-sheet {
-  background: #fff;
-  padding: 24px;
-  max-width: 900px;
-  margin: auto;
-  font-family: Vazirmatn, Tahoma, sans-serif;
-  color: #222;
-  line-height: 1.6;
-}
+        :root{ --accent: #034ea2; --muted:#6c757d; --card-bg:#ffffff; }
+        .report-container{ font-family: 'Vazirmatn', 'IRANSans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; color:#333; }
 
-/* Header */
-.sales-sheet__header {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  border-bottom: 2px solid #eee;
-  margin-bottom: 24px;
-  padding-bottom: 12px;
-}
-.sales-sheet__title { font-size: 1.3rem; margin: 0; color: #034ea2; }
-.sales-sheet__meta { font-size: .9rem; color: #777; }
-.sales-sheet__actions { display: flex; gap: 6px; flex-wrap: wrap; }
+        /* Header */
+        .report-header{ background: linear-gradient(90deg,#fff,#f7fbff); border-radius:12px; padding:1rem; box-shadow:0 6px 18px rgba(20,30,60,0.04); }
+        .report-title{ font-size:1.25rem; color: #1f2d3d; margin-bottom:0.125rem; }
+        .report-sub{ color:var(--muted); font-size:0.85rem }
 
-/* Blocks */
-.sales-block { margin-bottom: 28px; }
-.sales-block__title { font-size: 1.1rem; margin-bottom: 12px; color: #18324a; }
+        /* Quick actions */
+        .quick-actions .btn{ min-width: 110px; }
+        .quick-actions .btn-primary{ background:var(--accent); border-color:var(--accent); }
 
-/* Info grid */
-.sales-dl {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
-}
-.sales-dl div { background:#fafafa; padding:10px 14px; border-radius:6px; }
-.sales-dl dt { font-size:.85rem; color:#666; }
-.sales-dl dd { font-weight:600; margin:0; }
+        /* Cards */
+        .info-card{ border-radius:10px; padding:0.75rem; background:var(--card-bg); box-shadow:0 4px 12px rgba(20,30,60,0.04); }
+        .info-card h5{ font-size:0.95rem; margin-bottom:0.6rem; color:#22303f }
+        .meta-row dt{ color:var(--muted); font-size:0.85rem }
+        .meta-row dd{ font-weight:600; font-size:0.92rem }
 
-/* Products table (desktop) */
-.sales-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: .9rem;
-  display: none; /* hide on mobile */
-}
-.sales-table th, .sales-table td {
-  border: 1px solid #eee;
-  padding: 8px 10px;
-  text-align: center;
-}
-.sales-total { margin-top: 12px; font-weight: 700; }
+        /* Responsiveness */
+        @media (max-width: 768px){
+            .report-title{ font-size:1.05rem }
+            .quick-actions .btn{ min-width:86px; font-size:0.82rem }
+        }
 
-/* Products stacked cards (mobile) */
-.sales-products-cards {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.sales-product-card {
-  background: #fafafa;
-  border: 1px solid #eee;
-  border-radius: 6px;
-  padding: 10px 12px;
-}
-.sales-product-card div {
-  display: flex;
-  justify-content: space-between;
-  font-size: .85rem;
-  padding: 2px 0;
-}
-.sales-product-card strong { color: #034ea2; }
+        /* Products table: keep table format even on mobile. Allow horizontal scroll but visual stays table-like */
+        .products-wrapper{ overflow-x:auto; -webkit-overflow-scrolling:touch; padding-bottom:0.5rem }
+        .table-products{ min-width:760px; border-collapse:separate; border-spacing:0; }
+        .table-products th, .table-products td{ white-space:nowrap; vertical-align:middle; }
+        .table-products th{ background:#fbfcff; font-weight:600; color:#3b4a5a }
+        .currency{ font-feature-settings: 'tnum'; }
 
-/* Negotiation */
-.sales-cols {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 16px;
-}
-.sales-cols h3 { font-size: .95rem; margin-bottom: 6px; color:#555; }
-.sales-cols p { margin:0; font-weight:500; }
+        /* Totals */
+        .totals{ font-size:0.95rem; color:#0b2e5a; }
 
-/* Followups */
-.sales-followup {
-  padding: 10px 14px;
-  border: 1px solid #eee;
-  border-radius: 6px;
-  margin-bottom: 10px;
-  background:#fafafa;
-}
-.sales-followup p { margin:6px 0 0; }
+        /* Followups and negotiation */
+        .followup-item{ border-left:3px solid rgba(3,78,162,0.08); padding:0.6rem; border-radius:6px; background:#fff; }
 
-/* Badges */
-.sales-badge {
-  display:inline-block;
-  padding: .35rem .8rem;
-  border-radius: 6px;
-  font-weight:700;
-}
-.sales-badge.success { background:#e6f9f1; color:#059669; }
-.sales-badge.danger { background:#fdeaea; color:#dc2626; }
-.sales-badge.neutral { background:#eef2ff; color:#4f46e5; }
+        /* Badge */
+        .result-badge{ font-size:0.95rem; padding:0.45rem 0.85rem; border-radius:999px }
 
-/* --- Responsive Upgrades --- */
-@media (min-width: 768px) {
-  .sales-sheet__header { flex-direction: row; align-items: flex-start; justify-content: space-between; }
-  .sales-dl { grid-template-columns: repeat(2,1fr); }
-  .sales-cols { grid-template-columns: repeat(2,1fr); }
-}
-
-@media (min-width: 992px) {
-  /* Switch to real table */
-  .sales-table { display: table; }
-  .sales-products-cards { display: none; }
-  .sales-dl { grid-template-columns: repeat(3,1fr); }
-}
-
-
+        /* Print styles */
+        @media print{
+            .no-print{ display:none !important; }
+            body{ background: #fff; }
+            .report-container{ padding:0; }
+            .products-wrapper{ overflow:visible }
+            .table-products{ min-width:0; width:100% }
+        }
 /*--------------------------------------------------------------
 # Sales form
 --------------------------------------------------------------*/
@@ -923,7 +854,7 @@ input:-webkit-autofill:active {
 .admin-dashboard .dashboard-icon {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: center; 
     text-decoration: none;
     color: inherit;
     transition: transform 0.2s;
@@ -944,7 +875,7 @@ input:-webkit-autofill:active {
     color: #fff;
 }
 
-.admin-dashboard .icon-circle i {
+.admin-dashboard .icon-circle .feather {
     width: 32px;
     height: 32px;
     stroke-width: 2.5;
@@ -955,4 +886,16 @@ input:-webkit-autofill:active {
     font-size: 13px;
     font-weight: 500;
     color: #444;
+}
+@media (max-width: 576px) {
+    .admin-dashboard .icon-circle {
+      width: 60;
+      height: 60;
+    }
+    .admin-dashboard .icon-circle .feather {
+      width: 28px;
+      height: 28px;
+      stroke-width: 2;
+      color: #fff;
+    }
 }
