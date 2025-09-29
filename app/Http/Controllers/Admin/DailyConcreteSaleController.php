@@ -83,25 +83,29 @@ class DailyConcreteSaleController extends Controller
         return redirect()->route('daily-reports.index')->with('success', 'فروش بتن حذف شد.');
     }
 
-    public function report(Request $request)
-{
-    $query = DailyConcreteSale::query()->with('dailyReport', 'user');
+   public function report(Request $request)
+    {
+        $query = DailyConcreteSale::query()->with('dailyReport', 'user');
 
-    // Filter by date range
-    if ($request->filled('from')) {
-        $query->whereHas('dailyReport', function($q) use ($request) {
-            $q->where('report_date', '>=', $request->from);
-        });
+        // Filter by date range
+        if ($request->filled('from')) {
+            $query->whereHas('dailyReport', function($q) use ($request) {
+                $q->where('report_date', '>=', $request->from);
+            });
+        }
+
+        if ($request->filled('to')) {
+            $query->whereHas('dailyReport', function($q) use ($request) {
+                $q->where('report_date', '<=', $request->to);
+            });
+        }
+
+        // Sort by sale descending
+        $query->orderBy('sale', 'desc');
+
+        $dailyConcretes = $query->paginate(20);
+
+        return view('admin.daily_concrete_sales.report', compact('dailyConcretes'));
     }
 
-    if ($request->filled('to')) {
-        $query->whereHas('dailyReport', function($q) use ($request) {
-            $q->where('report_date', '<=', $request->to);
-        });
-    }
-
-    $dailyConcretes = $query->orderBy('daily_report_id', 'desc')->paginate(20);
-
-    return view('admin.daily_concrete_sales.report', compact('dailyConcretes'));
-}
 }
