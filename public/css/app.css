@@ -892,7 +892,6 @@ input:-webkit-autofill:active {
     /* Reduce top/bottom padding in table cells */
     .sales-table td,
     .sales-table th {
-      padding-top: 0.25rem;
-      padding-bottom: 0.25rem;
+      padding: 0.25rem;
     }
   }
