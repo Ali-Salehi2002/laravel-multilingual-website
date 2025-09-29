@@ -113,7 +113,7 @@
 
 </body>
 
-<script>
+<!-- <script>
     window.onload = function() {
         // Slight delay ensures Chrome has rendered the page
         setTimeout(function() {
@@ -123,6 +123,6 @@
             };
         }, 300); // 300ms delay
     };
-  </script>
+  </script> -->
 
 </html>
