@@ -5,9 +5,8 @@
             <i class="hamburger align-self-center"></i>
         </a>
 
-	    <!-- Back Button -->
-        <a href="javascript:history.back()" class="btn btn-outline-secondary me-2 d-flex align-items-center">
-            <i data-feather="arrow-left" class="me-1"></i>
+	    <a href="javascript:history.back()" class="btn btn-outline-secondary me-2 d-flex align-items-center">
+            <i data-feather="chevrons-left" class="me-1"></i> <!-- changed icon to double left chevrons -->
             <span class="d-none d-md-inline">بازگشت</span>
         </a>
     </div>

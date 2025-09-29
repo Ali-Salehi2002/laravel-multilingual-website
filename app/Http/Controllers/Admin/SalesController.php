@@ -398,9 +398,9 @@ class SalesController extends Controller
           return redirect()->route('sales.index');
         }
 
-    public function letter(Sale $sale, $responsible_id)
+    public function letter(Sale $sale)
     {
-        $responsible = $sale->responsibles()->findOrFail($responsible_id);
+        $responsible = $sale->responsibles()->firstOrFail();
 
         return view('admin.sales.letter', compact('sale', 'responsible'));
     }

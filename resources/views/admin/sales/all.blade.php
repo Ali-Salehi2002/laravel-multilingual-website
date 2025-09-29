@@ -84,6 +84,11 @@
                                                         ویرایش
                                                     </a>
                                                 </li>
+                                                <li>
+                                                    <a class="dropdown-item" href="{{ route('letter.show', $sale->id) }}" target="_blank">
+                                                        <i data-feather="printer"></i> پرینت نامه
+                                                    </a>
+                                                </li>
                                                 @can('delete-sale')
                                                 <li>
                                                     <form action="{{ route('sales.destroy', $sale->id) }}" method="POST" onsubmit="return confirm('آیا مطمئن هستید که می‌خواهید این مورد حذف شود؟');">
