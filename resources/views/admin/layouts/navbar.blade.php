@@ -5,10 +5,11 @@
             <i class="hamburger align-self-center"></i>
         </a>
 
-	    <a href="javascript:history.back()" class="btn btn-outline-secondary me-2 d-flex align-items-center">
-            <i data-feather="chevrons-left" class="me-1"></i> <!-- changed icon to double left chevrons -->
-            <span class="d-none d-md-inline">بازگشت</span>
+        <a href="{{ route('admin.dashboard') }}" class="btn btn-outline-secondary me-2 d-flex align-items-center">
+            <i data-feather="home" class="me-1"></i> <!-- home icon for dashboard -->
+            <span class="d-none d-md-inline">داشبورد</span>
         </a>
+
     </div>
 
     <div class="navbar-collapse collapse">
