@@ -12,51 +12,49 @@
             </div>
 
             <div class="card-body">
-                <!-- Info Rows -->
-                <div class="row ">
-                    <div class="col-md-6 mb-2"><strong> ثبت کننده :</strong> {{ $sale->user->name ?? 'نامشخص' }}</div>
-                </div>
+           <!-- Info + Negotiation side by side -->
+            <div class="row">
+                <!-- Right side: Info -->
+                <div class="col-6">
+                    <div class="mb-2"><strong>ثبت کننده :</strong> {{ $sale->user->name ?? 'نامشخص' }}</div>
 
-                <div class="row ">
-                    <div class="col-md-6 mb-2"><strong> شرکت:</strong> {{ $sale->company_name ?? '-' }}</div>
-                    <div class="col-md-6 mb-2"><strong>آدرس:</strong> {{ $sale->address ?? '-' }}</div>
-                </div>
+                    <div class="mb-2"><strong>شرکت:</strong> {{ $sale->company_name ?? '-' }}</div>
+                    <div class="mb-2"><strong>آدرس:</strong> {{ $sale->address ?? '-' }}</div>
 
-                <div class="row ">
-                    <div class="col-md-6 mb-2">
+                    <div class="mb-2">
                         <strong>مسئولین مرتبط:</strong>
                         @if($sale->responsibles->count())
                             @foreach($sale->responsibles as $responsible)
                                 <div class="mb-1">
                                     {{ $responsible->responsible_name ?? '-' }} - {{ $responsible->phone ?? '-' }}
-                                    <a href="{{ route('letter.show', [$sale->id, $responsible->id]) }}" target="_blank" class="btn btn-xs btn-outline-primary ms-2 py-0 px-1">
-                                        <i data-feather="printer"></i>
-                                    </a>
                                 </div>
                             @endforeach
                         @else
                             -
                         @endif
                     </div>
-                    <div class="col-md-6 mb-2">
-                        <strong>وضعیت:</strong>
-                        @php
-                            $results = [
-                                'sold' => ['label' => 'فروش موفق', 'cls' => 'success'],
-                                'lost' => ['label' => 'از دست رفته', 'cls' => 'danger']
-                            ];
-                            $status = $results[$sale->final_result] ?? ['label' => 'در حال پیگیری', 'cls' => 'primary'];
-                        @endphp
-                        <span class="badge bg-{{ $status['cls'] }}">{{ $status['label'] }}</span>
-                    </div>
                 </div>
 
-                <div class="row ">
-                    <div class="col-md-6 mb-2">
-                        <strong>تاریخ مذاکره اولیه:</strong>
-                        {{ $sale->negotiation_date ? \Morilog\Jalali\Jalalian::fromDateTime($sale->negotiation_date)->format('Y/m/d') : '-' }}
+                <!-- Left side: Negotiation + status + dates -->
+                <div class="col-6">
+                    <div class="mb-2">
+                        <strong>نحوه شروع مذاکره:</strong>
+                        <div>{{ $sale->negotiation_start ?? '-' }}</div>
                     </div>
-                    <div class="col-md-6 mb-2">
+
+                    <div class="mb-2">
+                        <strong>خلاصه مذاکره:</strong>
+                        <div>{{ $sale->main_negotiation ?? '-' }}</div>
+                    </div>
+
+                    <div class="mb-2">
+                        <strong>تاریخ مذاکره اولیه:</strong>
+                        {{ $sale->negotiation_date 
+                            ? \Morilog\Jalali\Jalalian::fromDateTime($sale->negotiation_date)->format('Y/m/d') 
+                            : '-' }}
+                    </div>
+
+                    <div class="mb-2">
                         <strong>تاریخ پیگیری بعدی:</strong>
                         @php
                             $latestFollowupDate = $sale->followups ? $sale->followups->max('next_followup_date') : null;
@@ -68,6 +66,9 @@
                                 : '-') }}
                     </div>
                 </div>
+            </div>
+
+
 
                 <!-- Products Table -->
                 <div class="mb-4">
@@ -105,18 +106,6 @@
                     </div>
                 </div>
 
-                <!-- Negotiation Details -->
-                <div class="row ">
-                    <div class="col-md-6 mb-2">
-                        <strong>نحوه شروع مذاکره:</strong>
-                        <div>{{ $sale->negotiation_start ?? '-' }}</div>
-                    </div>
-                    <div class="col-md-6 mb-2">
-                        <strong>خلاصه مذاکره:</strong>
-                        <div>{{ $sale->main_negotiation ?? '-' }}</div>
-                    </div>
-                </div>
-
                 <!-- Follow-ups -->
                 <div class="">
                     <strong>تاریخچه پیگیری‌ها:</strong>
@@ -131,7 +120,18 @@
                     @empty
                         <p class="text-muted">هیچ پیگیری‌ای ثبت نشده است.</p>
                     @endforelse
-                </div>
+                    </div>
+                        <div class="mt-2">
+                        <strong>وضعیت:</strong>
+                        @php
+                            $results = [
+                                'sold' => ['label' => 'فروش موفق', 'cls' => 'success'],
+                                'lost' => ['label' => 'از دست رفته', 'cls' => 'danger']
+                            ];
+                            $status = $results[$sale->final_result] ?? ['label' => 'در حال پیگیری', 'cls' => 'primary'];
+                        @endphp
+                        <span class="badge bg-{{ $status['cls'] }}">{{ $status['label'] }}</span>
+                    </div>
             </div>
         </div>
     </div>
