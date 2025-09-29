@@ -881,6 +881,12 @@ input:-webkit-autofill:active {
 }
  /* Mobile specific adjustments */
   @media (max-width: 768px) {
+    .content{
+      padding: 0;
+    }
+    .sale-card{
+      margin-bottom: 0;
+    }
     /* Reduce font size for specific columns */
     .sales-table td:nth-child(1),
     .sales-table th:nth-child(1),
