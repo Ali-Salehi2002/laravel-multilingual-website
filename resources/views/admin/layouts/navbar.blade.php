@@ -5,7 +5,7 @@
             <i class="hamburger align-self-center"></i>
         </a>
 
-        <a h href="{{ url('admin') }}" class="btn btn-outline-secondary me-2 d-flex align-items-center">
+        <a h href="{{ url('admin') }}" class="btn btn-primary me-2 d-flex align-items-center">
             <i data-feather="home" class="me-1"></i> <!-- home icon for dashboard -->
             <span class="d-none d-md-inline">داشبورد</span>
         </a>

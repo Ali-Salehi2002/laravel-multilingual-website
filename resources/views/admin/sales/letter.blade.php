@@ -21,20 +21,19 @@
       margin: 0;
       font-family: 'BZar';
       font-size: 15pt;
-      line-height: 2.5;
-      position: relative;
-      width: 210mm;
-      height: 297mm; /* exactly A4 */
-      overflow: hidden; /* force one page */
+      line-height: 2;
+      width: 100%;
+      height: auto;
     }
     /* Background full-page image */
     .page-bg {
-      position: fixed;
+      position: absolute;
       top: 0;
       left: 0;
-      width: 210mm;
-      height: 297mm;
+      width: 100%;
+      height: 100%;
       z-index: -1;
+      object-fit: cover;
     }
     /* Page content */
     .content {
@@ -56,11 +55,10 @@
     }
     /* Signature + company text */
     .signature-block {
-      position: absolute;
-      bottom: 40mm;
-      left: 15mm;
+      position: relative;
+      bottom: auto;
       text-align: center;
-      font-size: 12pt;
+      margin-top: 20mm;
     }
     .signature-block img {
       width: 60mm;
@@ -114,12 +112,21 @@
 </body>
 
 <script>
-    window.onload = function() {
-        window.print();
-        window.onafterprint = function() {
-            window.close(); // closes the popup after printing
-        };
-    };
+    function printLetter() {
+        const imgs = Array.from(document.images);
+        const fontsReady = document.fonts.ready;
+
+        Promise.all([
+            fontsReady,
+            ...imgs.map(img => img.complete ? Promise.resolve() : new Promise(res => img.onload = res))
+        ]).then(() => {
+            window.print();
+            window.onafterprint = () => window.close();
+        });
+    }
+
+    window.onload = printLetter;
 </script>
+
 
 </html>
