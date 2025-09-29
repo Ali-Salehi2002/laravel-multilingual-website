@@ -118,13 +118,16 @@
   </div>
 
   <script>
-    // Wait for fonts to load before printing
-    document.fonts.ready.then(function() {
-      window.print();
-      window.onafterprint = function() {
-        window.close(); // closes the popup after printing
-      };
-    });
+    window.onload = function() {
+        // Slight delay ensures Chrome has rendered the page
+        setTimeout(function() {
+            window.print();
+            window.onafterprint = function() {
+                window.close();
+            };
+        }, 300); // 300ms delay
+    };
   </script>
+
 </body>
 </html>
