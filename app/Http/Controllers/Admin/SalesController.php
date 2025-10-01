@@ -42,10 +42,10 @@ class SalesController extends Controller
         // Sort by the "closest upcoming date" (next_followup_date or next_negotiation_date)
         $query->orderByRaw('
             COALESCE(follow_ups_max_next_followup_date, next_negotiation_date) ASC
-        ');
+        '); 
 
         // Paginate
-        $sales = $query->simplePaginate(10);
+        $sales = $query->paginate(10);
 
         return view('admin.sales.all', compact('sales','reasons'));
     }
