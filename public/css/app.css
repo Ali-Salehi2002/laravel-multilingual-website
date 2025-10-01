@@ -1100,42 +1100,88 @@ input:-webkit-autofill:active {
   /*--------------------------------------------------------------
 # dashboard 
 --------------------------------------------------------------*/
-.dashboard-icon-link {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 80px;
-    text-align: center;
-    transition: transform 0.2s;
-}
-
-.dashboard-icon-link:hover {
-    transform: translateY(-3px);
-}
 
 .app-icon-circle {
-    width: 60px;
-    height: 60px;
+    width: 80px;
+    height: 80px;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 6px;
-    color: white;
-    font-size: 24px;
+    margin: 0 auto 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
 }
 
-/* You can add predefined colors or generate dynamically */
-.bg-primary { background-color: #007bff !important; }
-.bg-success { background-color: #28a745 !important; }
-.bg-danger  { background-color: #dc3545 !important; }
-.bg-warning { background-color: #ffc107 !important; }
-.bg-info    { background-color: #17a2b8 !important; }
+.app-icon-circle:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+
+.app-icon-circle svg {
+    stroke: white;           /* set icon color */
+    width: 30px;             /* larger icon */
+    height: 30px;
+}
 
 .app-icon-label {
-    font-size: 12px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    max-width: 80px;
+    font-size: 0.75rem;
+    color: #555;
+    font-weight: 500;
+    line-height: 1.3;
+    text-align: center;
+    margin-top: 4px;
+}
+
+.dashboard-item {
+    text-align: center;
+    padding: 10px;
+}
+
+.dashboard-link {
+    text-decoration: none;
+    display: block;
+    transition: all 0.3s ease;
+}
+
+.dashboard-link:hover {
+    text-decoration: none;
+}
+
+/* Color variants for different icons */
+.dashboard-item .bg-primary {
+    background: linear-gradient(135deg, #5a67d8 0%, #7b5acb 100%);
+}
+
+.dashboard-item .bg-success {
+    background: linear-gradient(135deg, #38b2ac 0%, #81e6d9 100%);
+}
+
+.dashboard-item .bg-info {
+    background: linear-gradient(135deg, #0bc5ea 0%, #00f5d4 100%);
+}
+
+.dashboard-item .bg-warning {
+    background: linear-gradient(135deg, #f6ad55 0%, #fbd38d 100%);
+}
+
+.dashboard-item .bg-danger {
+    background: linear-gradient(135deg, #fc8181 0%, #f56565 100%);
+}
+
+.dashboard-item .bg-purple {
+    background: linear-gradient(135deg, #9f7aea 0%, #d6bcfa 100%);
+}
+
+.dashboard-item .bg-orange {
+    background: linear-gradient(135deg, #ed8936 0%, #fbd38d 100%);
+}
+
+.dashboard-item .bg-teal {
+    background: linear-gradient(135deg, #38b2ac 0%, #81e6d9 100%);
+}
+
+/* Default color if no specific class matches */
+.app-icon-circle:not([class*="bg-"]) {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
 }
