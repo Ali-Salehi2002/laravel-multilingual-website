@@ -1149,14 +1149,37 @@ input:-webkit-autofill:active {
 }
 
 /* Color variants for different icons */
-.dashboard-item .bg-primary { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
-.dashboard-item .bg-success { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
-.dashboard-item .bg-info { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
-.dashboard-item .bg-warning { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
-.dashboard-item .bg-danger { background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%); }
-.dashboard-item .bg-purple { background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%); }
-.dashboard-item .bg-orange { background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); }
-.dashboard-item .bg-teal { background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%); }
+.dashboard-item .bg-primary {
+    background-color: #4f46e5; /* deep indigo */
+}
+
+.dashboard-item .bg-success {
+    background-color: #10b981; /* emerald green */
+}
+
+.dashboard-item .bg-info {
+    background-color: #0ea5e9; /* sky blue */
+}
+
+.dashboard-item .bg-warning {
+    background-color: #f59e0b; /* amber */
+}
+
+.dashboard-item .bg-danger {
+    background-color: #ef4444; /* red-500 */
+}
+
+.dashboard-item .bg-purple {
+    background-color: #8b5cf6; /* violet */
+}
+
+.dashboard-item .bg-orange {
+    background-color: #f97316; /* orange-500 */
+}
+
+.dashboard-item .bg-teal {
+    background-color: #14b8a6; /* teal */
+}
 
 /* Default color if no specific class matches */
 .app-icon-circle:not([class*="bg-"]) {
