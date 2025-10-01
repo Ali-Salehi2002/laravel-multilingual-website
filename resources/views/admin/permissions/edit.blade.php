@@ -37,6 +37,11 @@
                 @endforeach
             </select>
         </div>
+        <div class="mb-3">
+            <label>آدرس (اختیاری)</label>
+            <input type="text" name="url" class="form-control" value="{{ old('url', $permission->url) }}">
+        </div>
+
 
         <button type="submit" class="btn btn-success">ذخیره تغییرات</button>
         <a href="{{ route('permissions.index') }}" class="btn btn-secondary">بازگشت</a>

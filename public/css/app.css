@@ -803,7 +803,7 @@ input:-webkit-autofill:active {
 .admin-dashboard .dashboard-icon {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: center; 
     text-decoration: none;
     color: inherit;
     transition: transform 0.2s;
@@ -824,7 +824,7 @@ input:-webkit-autofill:active {
     color: #fff;
 } 
 
-.admin-dashboard .icon-circle i {
+.admin-dashboard .icon-circle .feather {
     width: 32px;
     height: 32px;
     stroke-width: 2.5;
@@ -901,3 +901,199 @@ input:-webkit-autofill:active {
       padding: 0.25rem;
     }
   }
+
+  /*--------------------------------------------------------------
+# permissions all
+--------------------------------------------------------------*/
+  /* toggle button */
+.collapse-toggle {
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid rgba(0,0,0,0.06);
+    background: #fff;
+    padding: 0;
+}
+
+/* slightly larger icon */
+.collapse-toggle i { width: 18px; height: 18px; }
+
+/* rotation when expanded (smooth) */
+.collapse-toggle[aria-expanded="true"] i,
+.collapse-toggle[aria-pressed="true"] i {
+    transform: rotate(-90deg); /* chevron-left -> points up/expanded */
+    transition: transform .18s ease;
+}
+.collapse-toggle[aria-expanded="false"] i {
+    transform: rotate(0deg);
+    transition: transform .18s ease;
+}
+
+/* spacing + card look */
+.permission-item {
+    position: relative;
+    padding: 10px;
+    border-radius: 8px;
+    background: #ffffff;
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.03);
+    margin-bottom: 8px;
+}
+
+/* right-side connector for RTL */
+.permission-item::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    right: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.02));
+    border-radius: 2px;
+    pointer-events: none;
+}
+
+/* children area visual */
+.permission-children { margin-top: 8px; padding-top: 6px; margin-right: 8px; border-right: 2px dashed rgba(0,0,0,0.06); }
+
+/* content alignment */
+.permission-content { text-align: right; min-width: 220px; }
+/* collapse toggle */
+.collapse-toggle {
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid rgba(0,0,0,0.06);
+    background: #fff;
+    padding: 0;
+}
+.collapse-toggle i { width: 18px; height: 18px; }
+.collapse-toggle[aria-expanded="true"] i { transform: rotate(-90deg); transition: transform .18s ease;}
+.collapse-toggle[aria-expanded="false"] i { transform: rotate(0deg); transition: transform .18s ease; }
+
+.permission-item {
+    position: relative;
+    padding: 10px;
+    border-radius: 8px;
+    background: #ffffff;
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.03);
+    margin-bottom: 8px;
+}
+.permission-item::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    right: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.02));
+    border-radius: 2px;
+    pointer-events: none;
+}
+.permission-children { margin-top: 8px; padding-top: 6px; margin-right: 8px; border-right: 2px dashed rgba(0,0,0,0.06); }
+.permission-content { text-align: right; min-width: 220px; }
+
+.perm-card {
+    margin-bottom: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.perm-row {
+    transition: all 0.2s ease;
+    border-right: 4px solid transparent;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.perm-row:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0.1,0,0,0,);
+}
+
+.perm-clickable:hover {
+    cursor: pointer;
+    background-color: rgba(0.03,0,0,0,) !important;
+}
+
+.perm-level-primary {
+    background: linear-gradient(135deg,  #f8fdff,#e3f2fd);
+    border-right-color: #2196F3;
+}
+
+.perm-level-secondary {
+    background: linear-gradient(135deg, #fcfffd , #e8f5e9 );
+    border-right-color: #4CAF50;
+}
+
+.perm-level-tertiary {
+    
+    background: linear-gradient(135deg, #fefbff ,#f3e5f5);
+    border-right-color: #9C27B0;
+}
+
+.perm-level-default {
+    background: linear-gradient(135deg, #fffdf9 ,#fff3e0);
+    border-right-color: #FF9800;
+}
+
+.perm-icon {
+    font-size: 1.1rem;
+    width: 24px;
+    text-align: center;
+}
+
+.perm-level-primary .perm-icon {
+    color: #2196F3;
+}
+
+.perm-level-secondary .perm-icon {
+    color: #9C27B0;
+}
+
+.perm-level-tertiary .perm-icon {
+    color: #4CAF50;
+}
+
+.perm-level-default .perm-icon {
+    color: #FF9800;
+}
+
+.perm-chevron-icon {
+    transition: transform 0.3s ease;
+}
+
+.perm-row[aria-expanded="true"] .perm-chevron-icon {
+    transform: rotate(180deg);
+}
+
+.perm-children {
+    margin-top: 0.5rem;
+    margin-right: 1.5rem;
+    padding-right: 1rem;
+    border-right: 2px dashed #e0e0e0;
+}
+
+.perm-label {
+    color: #333;
+    font-weight: 500;
+}
+
+/* Animation for expanding/collapsing */
+.perm-children.collapsing {
+    transition: height 0.3s ease;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .perm-row {
+        padding: 0.75rem 1rem !important;
+    }
+    
+    .perm-children {
+        margin-left: 1rem;
+    }
+}

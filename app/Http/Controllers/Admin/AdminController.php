@@ -11,10 +11,14 @@ class AdminController extends Controller
 {
       public function index()
     {
-        $user = Auth::user();
+       $user = Auth::user();
 
-         $topLevelPermission = Permission::whereNull('parent_id')->with('children')->first();
+        // load ALL top-level permissions with full recursive children
+        $topLevelPermissions = Permission::with('childrenRecursive')
+            ->whereNull('parent_id')
+            ->orderBy('id')
+            ->get();
 
-        return view('admin.index', compact('topLevelPermission', 'user'));
+        return view('admin.index', compact('topLevelPermissions', 'user'));
     }
 }
