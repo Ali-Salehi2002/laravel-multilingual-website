@@ -10,12 +10,6 @@ class DailyReport extends Model
       protected $fillable = [
         'report_date',
         'day_of_week',
-        'weather',
-        'worksite_status',
-        'working_hours',
-        'start_pouring_asaluyeh',
-        'start_pouring_nakhl_taqi',
-        'user_id',
     ];
 
     /**

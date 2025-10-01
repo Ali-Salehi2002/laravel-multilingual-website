@@ -39,19 +39,22 @@
                     <label for="daily_report_id" class="control-label">گزارش روزانه</label>
                     <select name="daily_report_id" class="form-control" required>
                         @php
+                            use Morilog\Jalali\Jalalian;
                             $today = \Carbon\Carbon::today();
                             $yesterday = \Carbon\Carbon::yesterday();
                         @endphp
 
                         @foreach($dailyReports as $report)
-                            @php
+                            @php 
                                 $reportDate = \Carbon\Carbon::parse($report->report_date);
                             @endphp
 
                             @if($reportDate->equalTo($today) || $reportDate->equalTo($yesterday))
                                 <option value="{{ $report->id }}"
                                     {{ old('daily_report_id', $today->toDateString()) == $report->report_date ? 'selected' : '' }}>
-                                    {{ $report->report_date }} - {{ $report->day_of_week }}
+                                    
+                                    {{-- Show date in Jalali format --}}
+                                    {{ Jalalian::fromDateTime($report->report_date)->format('%d %B %Y') }}
                                 </option>
                             @endif
                         @endforeach

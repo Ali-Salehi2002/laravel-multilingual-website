@@ -79,16 +79,6 @@
                                 <td>{{ $customer->company_name ?: '-' }}</td>
                                 <td>{{ $customer->name }}</td>
                                 <td>{{ $customer->phone ?: '-' }}</td>
-                                <td>
-                                    <a href="{{ route('daily.customers.edit', $customer->id) }}" class="btn btn-sm btn-secondary m-1">ویرایش</a>
-                                    
-                                    <form action="{{ route('daily.customers.destroy', $customer->id) }}" method="POST" class="d-inline">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button onclick="return confirm('آیا از حذف این مشتری اطمینان دارید؟')" class="btn btn-sm btn-danger m-1">حذف</button>
-                                    </form>
-
-                                </td>
                             </tr>
                         @endforeach
                     </tbody>

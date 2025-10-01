@@ -6,11 +6,26 @@ use App\Http\Controllers\Controller;
 use App\Models\DailyConcreteSale;
 use App\Models\DailyReport;
 use Illuminate\Http\Request;
+use Morilog\Jalali\Jalalian;
 
 class DailyConcreteSaleController extends Controller
 {
     public function index()
     {
+       // Get today's date
+        $today = now()->toDateString();
+
+        // Check if a report exists for today
+        $todayReport = DailyReport::whereDate('report_date', $today)->first();
+
+        // If no report exists for today, create one
+        if (!$todayReport) {
+            $todayReport = DailyReport::create([
+                'report_date' => $today,
+                'day_of_week' => Jalalian::now()->format('%A') 
+            ]);
+        }
+
         $dailyConcretes = DailyConcreteSale::with(['user'])
             ->paginate(10);
 
@@ -19,6 +34,20 @@ class DailyConcreteSaleController extends Controller
 
     public function create(Request $request)
     {
+        // Get today's date
+        $today = now()->toDateString();
+
+        // Check if a report exists for today
+        $todayReport = DailyReport::whereDate('report_date', $today)->first();
+
+        // If no report exists for today, create one
+        if (!$todayReport) {
+            $todayReport = DailyReport::create([
+                'report_date' => $today,
+                'day_of_week' => Jalalian::now()->format('%A') 
+            ]);
+        }
+
         $dailyReports = DailyReport::orderBy('report_date', 'desc')->get();
         $selectedReport = $request->daily_report_id;
         return view('admin.daily_concrete_sales.create', compact('dailyReports', 'selectedReport'));
