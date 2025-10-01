@@ -13,13 +13,6 @@
 
 		<li class="sidebar-heade">فروش</li>
 
-		<li class="sidebar-item {{ in_array(Route::currentRouteName(), ['helpers.index']) ? 'active' : '' }}">
-			<a class="sidebar-link" href="{{ route('helpers.index') }}">
-				<i class="align-middle" data-feather="database"></i> 
-				<span class="align-middle"> لیست تفضیلی </span>
-			</a>
-		</li>
-
 		@can('maneger')
 
 		<li class="sidebar-item  {{in_array(Route::currentRouteName() , ['blogs.index' , 'blogs.create' , 'blogs.edit']) ? 'active' : ''}}">
