@@ -1097,27 +1097,45 @@ input:-webkit-autofill:active {
         margin-left: 1rem;
     }
 }
+  /*--------------------------------------------------------------
+# dashboard 
+--------------------------------------------------------------*/
+.dashboard-icon-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 80px;
+    text-align: center;
+    transition: transform 0.2s;
+}
+
+.dashboard-icon-link:hover {
+    transform: translateY(-3px);
+}
+
 .app-icon-circle {
-    width: 90px;
-    height: 90px;
+    width: 60px;
+    height: 60px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #36d1dc, #5b86e5); /* teal-blue gradient */
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 36px;
-    color: #fff;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-    transition: transform 0.2s ease-in-out;
-    margin: 0 auto;
+    margin-bottom: 6px;
+    color: white;
+    font-size: 24px;
 }
 
-.app-icon-circle:hover {
-    transform: scale(1.1);
-}
+/* You can add predefined colors or generate dynamically */
+.bg-primary { background-color: #007bff !important; }
+.bg-success { background-color: #28a745 !important; }
+.bg-danger  { background-color: #dc3545 !important; }
+.bg-warning { background-color: #ffc107 !important; }
+.bg-info    { background-color: #17a2b8 !important; }
 
 .app-icon-label {
-    font-size: 0.8rem;
-    color: #333;
-    word-break: break-word;
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 80px;
 }
