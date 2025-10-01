@@ -13,7 +13,7 @@ use Morilog\Jalali\Jalalian;
 use Kavenegar;
 
 class SalesController extends Controller
-{
+{ 
 
     /**
      * Display a listing of the resource.
