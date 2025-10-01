@@ -35,33 +35,32 @@
 
                 <div class="card-body">
                 <!-- Daily Report -->
-                <div class="form-group mb-3">
-                    <label for="daily_report_id" class="control-label">گزارش روزانه</label>
-                    <select name="daily_report_id" class="form-control" required>
-                        @php
-                            use Morilog\Jalali\Jalalian;
-                            $today = \Carbon\Carbon::today();
-                            $yesterday = \Carbon\Carbon::yesterday();
-                        @endphp
+               <div class="form-group mb-3 d-flex justify-content-center">
+                    <label for="daily_report_id" class="control-label m-2">گزارش روزانه :</label>
 
-                        @foreach($dailyReports as $report)
-                            @php 
-                                $reportDate = \Carbon\Carbon::parse($report->report_date);
-                            @endphp
-
-                            @if($reportDate->equalTo($today) || $reportDate->equalTo($yesterday))
-                                <option value="{{ $report->id }}"
-                                    {{ old('daily_report_id', $today->toDateString()) == $report->report_date ? 'selected' : '' }}>
-                                    
-                                    {{-- Show date in Jalali format --}}
-                                    {{ Jalalian::fromDateTime($report->report_date)->format('%d %B %Y') }}
-                                </option>
-                            @endif
-                        @endforeach
-                    </select>
+                    <div class="col-12 col-md-6">
+                        <div class="group-sale w-100">
+                            <select name="daily_report_id" id="daily_report_id" class="form-control" required>
+                                @foreach($dailyReports as $report)
+                                    @php
+                                        $jalaliDate = \Morilog\Jalali\Jalalian::fromCarbon(
+                                            \Carbon\Carbon::parse($report->report_date)
+                                        )->format('Y/m/d');
+                                    @endphp
+                                    <option value="{{ $report->id }}"
+                                        {{ (old('daily_report_id', $selectedReport) == $report->id) ? 'selected' : '' }}>
+                                        {{ $jalaliDate }} — {{ $report->day_of_week }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
                 </div>
 
-
+                <div class="card-footer d-flex justify-content-between">
+                    <button type="submit" class="btn btn-success">ثبت</button>
+                    <a href="{{ route('daily-reports.index') }}" class="btn btn-outline-danger">لغو</a>
+                </div>
                     <!-- Excel-like Table -->
                     <div class="table-responsive">
                         <table class="table table-bordered text-center" id="salesTable">
@@ -97,10 +96,6 @@
                     </div>
                 </div>
 
-                <div class="card-footer d-flex justify-content-between">
-                    <button type="submit" class="btn btn-success">ثبت</button>
-                    <a href="{{ route('daily-reports.index') }}" class="btn btn-outline-danger">لغو</a>
-                </div>
             </form>
         </div>
     </div>
@@ -133,5 +128,4 @@
         button.closest('tr').remove();
     }
 </script>
-
 @endcomponent

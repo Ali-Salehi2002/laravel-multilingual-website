@@ -7,14 +7,12 @@
             <form method="GET" action="{{ route('daily-concrete-sales.report') }}" class="row g-3 align-items-end">
                 <div class="col-md-3">
                     <label class="form-label">از تاریخ</label>
-                    <input type="date" name="from" value="{{ request('from') }}" class="form-control">
+                    <input  autocomplete="off" type="text" name="from" value="{{ request('from') }}" class="form-control" data-jdp>
                 </div>
+
                 <div class="col-md-3">
                     <label class="form-label">تا تاریخ</label>
-                    <input type="date" name="to" value="{{ request('to') }}" class="form-control">
-                </div>
-                <div class="col-md-3">
-                    <button type="submit" class="btn btn-primary">فیلتر</button>
+                    <input  autocomplete="off" type="text" name="to" value="{{ request('to') }}" class="form-control" data-jdp>
                 </div>
             </form>
         </div>
@@ -28,7 +26,7 @@
                     <tr>
                         <th>#</th>
                         <th>نام مشتری</th>
-                        <th>حجم بتن / ماشین آلات (m³)</th>
+                        <th> مقدار </th>
                     </tr>
                 </thead>
                 <tbody>
@@ -53,4 +51,11 @@
         {{ $dailyConcretes->appends(request()->query())->links() }}
     </div>
 </div>
+<script>
+    jalaliDatepicker.startWatch({
+        time: false,
+        showTodayBtn: true
+    });
+</script>
+
 @endcomponent
