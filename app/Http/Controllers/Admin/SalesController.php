@@ -164,15 +164,26 @@ class SalesController extends Controller
     }
 
 
-
     /**
      * Display the specified resource.
-     */
-    public function show(Sale $sale)
+     */public function show(Sale $sale, Request $request)
     {
-        $sale->load(['products', 'followups']);
-        return view('admin.sales.show', compact('sale'));
+        $finalResult = $request->input('final_result'); // keep same filter
+
+        // Base query with the same ordering as index
+        $baseQuery = \App\Models\Sale::dashboardOrder($finalResult)->pluck('id');
+
+        $ids = $baseQuery->toArray();
+        $currentIndex = array_search($sale->id, $ids);
+
+        $prevId = $ids[$currentIndex - 1] ?? null;
+        $nextId = $ids[$currentIndex + 1] ?? null;
+
+        $sale->load(['products', 'followUps']);
+
+        return view('admin.sales.show', compact('sale', 'prevId', 'nextId', 'finalResult'));
     }
+
 
     /**
      * Show the form for editing the specified resource.

@@ -47,4 +47,20 @@ class Sale extends Model
         return $latestFollowupDate ?? $this->next_negotiation_date;
     }
 
+    public function scopeDashboardOrder($query, $finalResult = null)
+    {
+        $query->with(['products', 'followUps'])
+            ->withMax('followUps', 'next_followup_date');
+
+        if ($finalResult) {
+            $query->where('final_result', $finalResult);
+        } else {
+            $query->whereNull('final_result');
+        }
+
+        $query->orderByRaw('COALESCE(follow_ups_max_next_followup_date, next_negotiation_date) ASC');
+
+        return $query;
+    }
+
 }
