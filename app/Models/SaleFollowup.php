@@ -14,10 +14,17 @@ class SaleFollowup extends Model
         'followup_text',
         'followup_date',
         'next_followup_date',
+        'user_id',
     ];
 
     public function sale()
     {
         return $this->belongsTo(Sale::class);
     }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
 }

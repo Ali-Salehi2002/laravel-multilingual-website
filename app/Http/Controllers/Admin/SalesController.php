@@ -359,6 +359,9 @@ class SalesController extends Controller
                 'followup_text' => ['required', 'string', 'max:1000'],
             ]);
 
+            // Add the logged-in user ID
+            $data['user_id'] = auth()->id();
+
             // Save the follow-up
             $sale->followUps()->create($data);
 
