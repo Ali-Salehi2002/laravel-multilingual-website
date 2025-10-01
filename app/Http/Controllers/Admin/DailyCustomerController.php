@@ -1,0 +1,73 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\DailyCustomer;
+use Illuminate\Http\Request;
+
+class DailyCustomerController extends Controller
+{
+   public function index(Request $request)
+    {
+        $query = DailyCustomer::query();
+
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'LIKE', "%{$search}%")
+                ->orWhere('company_name', 'LIKE', "%{$search}%");
+            });
+        }
+
+        $customers = $query->orderBy('id', 'desc')->get();
+
+        return view('admin.daily_customers.index', compact('customers'));
+    }
+
+    public function create()
+    {
+        // reuse the same form for create/edit
+        $customer = new DailyCustomer();
+        return view('admin.daily_customers.form', compact('customer'));
+    }
+
+    public function store(Request $request)
+    {
+        $data = $request->validate([
+            'name'  => 'required|string|max:255',
+            'phone' => 'nullable|string|max:50',
+            'company_name' => 'nullable|string|max:255',
+        ]);
+
+        DailyCustomer::create($data);
+
+        return redirect()->route('daily.customers.index')->with('success', 'مشتری ذخیره شد.');
+    }
+
+    public function edit(DailyCustomer $daily_customer)
+    {
+        // route-model-binding variable name matches the route placeholder
+        $customer = $daily_customer;
+        return view('admin.daily_customers.form', compact('customer'));
+    }
+
+    public function update(Request $request, DailyCustomer $daily_customer)
+    {
+        $data = $request->validate([
+            'name'  => 'required|string|max:255',
+            'phone' => 'nullable|string|max:50',
+            'company_name' => 'nullable|string|max:255',
+        ]);
+
+        $daily_customer->update($data);
+
+        return redirect()->route('daily.customers.index')->with('success', 'مشتری بروزرسانی شد.');
+    }
+
+    public function destroy(DailyCustomer $daily_customer)
+    {
+        $daily_customer->delete();
+        return redirect()->route('daily.customers.index')->with('success', 'مشتری حذف شد.');
+    }
+}
