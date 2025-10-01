@@ -9,13 +9,6 @@ use Illuminate\Http\Request;
 class ClientOrderController extends Controller
 { 
     
-    public function __construct()
-    {
-        // 🔐 Apply middleware based on permission names
-        $this->middleware('can:show-client_orders')->only(['index', 'show']);
-        $this->middleware('can:delete-client_orders')->only(['destroy']);
-    }
-    
     public function index()
     {
         $orders = ClientOrder::latest()->paginate(15);
