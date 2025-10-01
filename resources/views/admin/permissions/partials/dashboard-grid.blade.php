@@ -4,7 +4,8 @@
         {{-- If this permission has a URL, render it --}}
         @if(!empty($permission->url))
             <div class="col-4 d-flex justify-content-center mb-4">
-                <a href="{{ $permission->url }}" class="text-decoration-none text-center">
+               <a href="{{ route($permission->url) }}" class="text-decoration-none text-center">
+
                     <div class="app-icon-circle mb-2">
                         <i class="{{ $permission->icon ?? 'bi bi-grid' }}"></i>
                     </div>
