@@ -9,7 +9,7 @@
 			<a class="sidebar-link" href="{{ url('admin') }}">
             	<i class="align-middle" data-feather="sliders"></i> <span class="align-middle">داشبورد</span>
             </a>
-		</li>
+		</li> 
 
 		<li class="sidebar-heade">فروش</li>
 
@@ -54,13 +54,14 @@
 			</li>
 		@endcan
 
-		@can('maneger')
-		<li class="sidebar-item {{ in_array(Route::currentRouteName(), ['sale.products.index', 'sale.products.create', 'sale.products.edit']) ? 'active' : '' }}">
-			<a class="sidebar-link" href="{{ route('sale.products.index') }}">
-				<i class="align-middle" data-feather="package"></i> 
-				<span class="align-middle">محصولات فرصت‌های فروش</span>
+		<li class="sidebar-item {{ in_array(Route::currentRouteName(), ['helpers.index']) ? 'active' : '' }}">
+			<a class="sidebar-link" href="{{ route('helpers.index') }}">
+				<i class="align-middle" data-feather="database"></i> 
+				<span class="align-middle"> لیست تفضیلی </span>
 			</a>
 		</li>
+
+		@can('maneger')
 
 		<li class="sidebar-item  {{in_array(Route::currentRouteName() , ['blogs.index' , 'blogs.create' , 'blogs.edit']) ? 'active' : ''}}">
 			<a class="sidebar-link" href="{{ url('admin/blogs') }}">

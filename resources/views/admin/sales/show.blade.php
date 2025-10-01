@@ -110,16 +110,24 @@
                     <strong>تاریخچه پیگیری‌ها:</strong>
                     @forelse($sale->followups as $f)
                         <div class="border p-2 mb-2 rounded">
-                            <div><strong>{{ $f->followup_date ? \Morilog\Jalali\Jalalian::fromDateTime($f->followup_date)->format('Y/m/d') : '-' }}</strong></div>
+                            <div>
+                                <strong>
+                                    {{ $f->user ? $f->user->name : 'کاربر نامشخص' }} - 
+                                    {{ $f->followup_date ? \Morilog\Jalali\Jalalian::fromDateTime($f->followup_date)->format('Y/m/d') : '-' }}
+                                </strong>
+                            </div>
                             <div>{{ $f->followup_text }}</div>
                             @if($f->next_followup_date)
-                                <small class="text-muted">پیگیری بعدی: {{ \Morilog\Jalali\Jalalian::fromDateTime($f->next_followup_date)->format('Y/m/d') }}</small>
+                                <small class="text-muted">
+                                    پیگیری بعدی: {{ \Morilog\Jalali\Jalalian::fromDateTime($f->next_followup_date)->format('Y/m/d') }}
+                                </small>
                             @endif
                         </div>
                     @empty
                         <p class="text-muted">هیچ پیگیری‌ای ثبت نشده است.</p>
                     @endforelse
                 </div>
+
 
                 <!-- Status -->
                 <div class="mt-2">

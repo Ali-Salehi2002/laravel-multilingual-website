@@ -42,10 +42,10 @@ class SalesController extends Controller
         // Sort by the "closest upcoming date" (next_followup_date or next_negotiation_date)
         $query->orderByRaw('
             COALESCE(follow_ups_max_next_followup_date, next_negotiation_date) ASC
-        ');
+        '); 
 
         // Paginate
-        $sales = $query->simplePaginate(10);
+        $sales = $query->paginate(10);
 
         return view('admin.sales.all', compact('sales','reasons'));
     }
@@ -358,6 +358,9 @@ class SalesController extends Controller
                 'next_followup_date' => ['nullable', 'date', 'after_or_equal:followup_date'],
                 'followup_text' => ['required', 'string', 'max:1000'],
             ]);
+
+            // Add the logged-in user ID
+            $data['user_id'] = auth()->id();
 
             // Save the follow-up
             $sale->followUps()->create($data);

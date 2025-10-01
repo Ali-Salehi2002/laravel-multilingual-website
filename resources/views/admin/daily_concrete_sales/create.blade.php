@@ -72,12 +72,18 @@
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td><input type="text" name="sales[0][customer_name]" class="form-control" required></td>
-                                    <td>
+                                <td>
+                                    <select name="sales[0][customer_name]" class="form-control" required>
+                                        <option value="">انتخاب مشتری</option>
+                                        @foreach(\App\Models\DailyCustomer::all() as $customer)
+                                            <option value="{{ $customer->name }}">{{ $customer->name }}</option>
+                                        @endforeach
+                                    </select>
+                                </td>
+                            
+                                <td>
                                         <select name="sales[0][product]" class="form-control" required>
-                                            <option value="">-- انتخاب کنید --</option>
                                             <option value="بتن">بتن</option>
-                                            <option value="ماشین آلات">ماشین آلات</option>
                                         </select>
                                     </td>
                                     <td><input type="number" step="0.01" name="sales[0][sale]" class="form-control" required></td>

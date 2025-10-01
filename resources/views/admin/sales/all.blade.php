@@ -104,9 +104,32 @@
                     </form>
                 </div>
 
-                <div class="card-footer">
-                    {{ $sales->withQueryString()->render() }}
-                </div>
+                <div class="card-footer d-flex flex-column align-items-start">
+                    <div class="card-footer d-flex flex-column align-items-start">
+                        <div class="mb-1">
+                            <a 
+                                href="{{ $sales->previousPageUrl() ?? '#' }}" 
+                                class="btn btn-sm btn-outline-primary {{ $sales->onFirstPage() ? 'disabled' : '' }}"
+                                aria-disabled="{{ $sales->onFirstPage() ? 'true' : 'false' }}"
+                            >
+                                قبلی
+                            </a>
+
+                            <a 
+                                href="{{ $sales->nextPageUrl() ?? '#' }}" 
+                                class="btn btn-sm btn-outline-primary {{ !$sales->hasMorePages() ? 'disabled' : '' }}"
+                                aria-disabled="{{ !$sales->hasMorePages() ? 'true' : 'false' }}"
+                            >
+                                بعدی
+                            </a>
+                        </div>
+
+                        <div class="text-muted small">
+                            صفحه {{ $sales->currentPage() }} از {{ $sales->lastPage() }}
+                        </div>
+                    </div>
+
+
             <!-- /.card-body -->
         </div>
         <!-- /.card -->

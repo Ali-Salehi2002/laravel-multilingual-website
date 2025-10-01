@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\BlogController;
 use App\Http\Controllers\Admin\ClientOrderController;
 use App\Http\Controllers\Admin\DailyConcreteSaleController;
+use App\Http\Controllers\Admin\DailyCustomerController;
 use App\Http\Controllers\Admin\DailyFoodController;
 use App\Http\Controllers\Admin\DailyInputIngredientController;
 use App\Http\Controllers\Admin\DailyInventoryController;
@@ -11,6 +12,7 @@ use App\Http\Controllers\Admin\DailyMachineryBreakdownController;
 use App\Http\Controllers\Admin\DailyMachineryController;
 use App\Http\Controllers\Admin\DailyPersonnelController;
 use App\Http\Controllers\Admin\DailyReportController;
+use App\Http\Controllers\Admin\HelperController;
 use App\Http\Controllers\Admin\LetterController;
 use App\Http\Controllers\Admin\PermissionController;
 use App\Http\Controllers\Admin\ProductController;
@@ -111,3 +113,13 @@ Route::resource('daily-machinery-breakdowns', DailyMachineryBreakdownController:
 // Report page
 Route::get('daily-concrete-sales/report', [DailyConcreteSaleController::class, 'report'])
     ->name('daily-concrete-sales.report');
+// routes/web.php
+Route::get('helpers', [HelperController::class, 'index'])
+    ->name('helpers.index');
+
+    Route::get('daily-customers', [DailyCustomerController::class, 'index'])->name('daily.customers.index');
+    Route::get('daily-customers/create', [DailyCustomerController::class, 'create'])->name('daily.customers.create');
+    Route::post('daily-customers', [DailyCustomerController::class, 'store'])->name('daily.customers.store');
+    Route::get('daily-customers/{daily_customer}/edit', [DailyCustomerController::class, 'edit'])->name('daily.customers.edit');
+    Route::put('daily-customers/{daily_customer}', [DailyCustomerController::class, 'update'])->name('daily.customers.update');
+    Route::delete('daily-customers/{daily_customer}', [DailyCustomerController::class, 'destroy'])->name('daily.customers.destroy');

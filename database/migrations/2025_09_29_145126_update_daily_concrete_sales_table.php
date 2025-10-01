@@ -25,7 +25,7 @@ return new class extends Migration
             $table->string('product');
             $table->decimal('sale', 10, 2)->default(0);
         });
-    }
+    } 
 
     /**
      * Reverse the migrations.
