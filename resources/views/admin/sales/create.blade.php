@@ -11,14 +11,12 @@
 
                         <!-- Buttons -->
                         <div class="d-flex flex-wrap justify-content-center gap-2">
-                            <a href="{{ route('sales.create') }}" 
-                            class="btn btn-primary btn-lg px-4 rounded-pill">
-                            ایجاد فرصت فروش 
-                            </a>
-                            <a href="{{ route('sales.index') }}" 
-                            class="btn btn-outline-primary btn-lg px-4 rounded-pill">
-                            لیست فرصت فروش
-                            </a>
+                            @can('See-sales-opportunities')
+                                <a href="{{ route('sales.index') }}" 
+                                class="btn btn-outline-primary btn-lg px-4 rounded-pill">
+                                لیست فرصت فروش
+                                </a>
+                            @endcan
                         </div>
                     </div>
                 </div>
