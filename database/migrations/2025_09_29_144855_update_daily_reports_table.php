@@ -14,7 +14,7 @@ return new class extends Migration
          Schema::table('daily_reports', function (Blueprint $table) {
             // Drop old/unnecessary columns
             $table->dropColumn([
-                'weather',
+                'weather', 
                 'worksite_status',
                 'working_hours',
                 'start_pouring_asaluyeh',

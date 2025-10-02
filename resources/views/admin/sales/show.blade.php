@@ -146,5 +146,22 @@
         </div>
     </div>
 </div>
+<div class="d-flex justify-content-between my-3" dir="rtl">
+    @if($prevId)
+        <a href="{{ route('sales.show', ['sale' => $prevId, 'final_result' => $finalResult]) }}" class="btn btn-outline-primary">
+            قبلی
+        </a>
+    @else
+        <button class="btn btn-outline-secondary" disabled>قبلی</button>
+    @endif
+
+    @if($nextId)
+        <a href="{{ route('sales.show', ['sale' => $nextId, 'final_result' => $finalResult]) }}" class="btn btn-outline-primary">
+            بعدی
+        </a>
+    @else
+        <button class="btn btn-outline-secondary" disabled>بعدی</button>
+    @endif
+</div>
 
 @endcomponent

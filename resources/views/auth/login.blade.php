@@ -6,12 +6,20 @@
     <form method="POST" action="{{ route('login') }}">
         @csrf
 
-        <!-- آدرس ایمیل -->
-        <div>
-            <x-input-label for="email" :value="__('ایمیل')" />
-            <x-text-input id="email" class="block mt-1 w-full text-right" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+        <!-- نام کاربری یا ایمیل -->
+        <div class="mt-4">
+            <x-input-label for="login" :value="__('نام کاربری یا ایمیل')" />
+
+            <x-text-input id="login" class="block mt-1 w-full text-right"
+                        type="text"
+                        name="login"
+                        required
+                        autofocus
+                        autocomplete="username" />
+
+            <x-input-error :messages="$errors->get('login')" class="mt-2" />
         </div>
+
 
         <!-- رمز عبور -->
         <div class="mt-4">
@@ -19,7 +27,7 @@
 
             <x-text-input id="password" class="block mt-1 w-full text-right"
                             type="password"
-                            name="password"
+                             name="password"
                             required autocomplete="current-password" />
 
             <x-input-error :messages="$errors->get('password')" class="mt-2" />

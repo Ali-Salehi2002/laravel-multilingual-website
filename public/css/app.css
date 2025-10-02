@@ -1097,27 +1097,173 @@ input:-webkit-autofill:active {
         margin-left: 1rem;
     }
 }
+  /*--------------------------------------------------------------
+# dashboard 
+--------------------------------------------------------------*/
+
 .app-icon-circle {
-    width: 90px;
-    height: 90px;
+    width: 80px;
+    height: 80px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #36d1dc, #5b86e5); /* teal-blue gradient */
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 36px;
-    color: #fff;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-    transition: transform 0.2s ease-in-out;
-    margin: 0 auto;
+    margin: 0 auto 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
 }
 
 .app-icon-circle:hover {
-    transform: scale(1.1);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+
+.app-icon-circle svg {
+    stroke: white;           /* set icon color */
+    width: 30px;             /* larger icon */
+    height: 30px;
 }
 
 .app-icon-label {
-    font-size: 0.8rem;
-    color: #333;
-    word-break: break-word;
+    font-size: 0.75rem;
+    color: #555;
+    font-weight: 500;
+    line-height: 1.3;
+    text-align: center;
+    margin-top: 4px;
+}
+
+.dashboard-item {
+    text-align: center;
+    padding: 10px;
+}
+
+.dashboard-link {
+    text-decoration: none;
+    display: block;
+    transition: all 0.3s ease;
+}
+
+.dashboard-link:hover {
+    text-decoration: none;
+}
+
+/* Color variants for different icons */
+.dashboard-item .bg-primary {
+    background-color: #4f46e5; /* deep indigo */
+}
+
+.dashboard-item .bg-success {
+    background-color: #10b981; /* emerald green */
+}
+
+.dashboard-item .bg-info {
+    background-color: #0ea5e9; /* sky blue */
+}
+
+.dashboard-item .bg-warning {
+    background-color: #f59e0b; /* amber */
+}
+
+.dashboard-item .bg-danger {
+    background-color: #ef4444; /* red-500 */
+}
+
+.dashboard-item .bg-purple {
+    background-color: #8b5cf6; /* violet */
+}
+
+.dashboard-item .bg-orange {
+    background-color: #f97316; /* orange-500 */
+}
+
+.dashboard-item .bg-teal {
+    background-color: #14b8a6; /* teal */
+}
+
+/* Default color if no specific class matches */
+.app-icon-circle:not([class*="bg-"]) {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/*--------------------------------------------------------------
+# helpers panel 
+--------------------------------------------------------------*/
+/* Minimal modern helpers panel - place in your admin CSS */
+.helpers-wrap { direction: rtl; padding: 20px 0; }
+
+.helpers-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(1, minmax(0,1fr));
+}
+
+@media (min-width: 576px) { .helpers-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (min-width: 992px) { .helpers-grid { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+
+.helper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: #fff;
+  border-radius: 12px;
+  padding: 18px 12px;
+  min-height: 140px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+  transition: transform .16s ease, box-shadow .16s ease;
+  color: inherit;
+  text-decoration: none;
+}
+
+.helper:focus,
+.helper:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 36px rgba(15, 23, 42, 0.09);
+  text-decoration: none;
+  outline: none;
+}
+
+.helper .icon {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  margin-bottom: 10px;
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.06);
+  background: linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.02));
+  color: #fff;
+}
+
+/* small set of neutral color variants (change hexs as you like) */
+.icon--primary { background: linear-gradient(135deg,#5b8def,#6e57d8); }
+.icon--success { background: linear-gradient(135deg,#34c38f,#2bbf84); }
+.icon--muted   { background: linear-gradient(135deg,#9aa4b2,#7f8a99); }
+
+.helper .title {
+  display:block;
+  font-weight:600;
+  font-size:0.95rem;
+  color: #0f172a;
+}
+
+.helper .subtitle {
+  margin-top:6px;
+  font-size:0.78rem;
+  color:#637082;
+}
+
+/* Tiny utilities */
+.helper-badge {
+  display:inline-block;
+  font-size:0.72rem;
+  padding:4px 8px;
+  border-radius:999px;
+  background:rgba(0,0,0,0.05);
+  margin-top:8px;
+  color:#111827;
 }

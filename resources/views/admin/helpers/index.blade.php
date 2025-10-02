@@ -1,29 +1,25 @@
 @component('admin.layouts.content', ['title' => 'مدیریت داده‌های کمکی'])
-<div class="container my-4" dir="rtl">
-    <div class="row text-center g-4">
+<div class="container my-4 helpers-wrap">
+  <div class="helpers-grid">
 
-        {{-- Products --}}
-        <div class="col-4">
-            <a href="{{ route('sale.products.index') }}" class="text-decoration-none">
-                <div class="app-icon-circle mb-2 bg-primary text-white d-flex align-items-center justify-content-center" style="width:80px;height:80px;border-radius:50%;">
-                    <i class="bi bi-box-seam fs-2"></i>
-                </div>
-                <div class="small">محصولات فرصت فروش</div>
-            </a>
-        </div>
+    <a href="{{ route('sale.products.index') }}" class="helper" aria-label="محصولات فرصت فروش">
+      <span class="icon icon--primary" aria-hidden="true">
+        <i class="bi bi-box-seam" style="font-size:1.35rem;"></i>
+      </span>
+      <span class="title">محصولات فرصت فروش</span>
+      <span class="subtitle">لیست و مدیریت محصولات</span>
+    </a>
 
-        {{-- Clients --}}
-        <div class="col-4">
-            <a href="{{ route('daily.customers.index') }}" class="text-decoration-none">
-                <div class="app-icon-circle mb-2 bg-success text-white d-flex align-items-center justify-content-center" style="width:80px;height:80px;border-radius:50%;">
-                    <i class="bi bi-people fs-2"></i>
-                </div>
-                <div class="small">مشتریان</div>
-            </a>
-        </div>
+    <a href="{{ route('daily.customers.index') }}" class="helper" aria-label="مشتریان">
+      <span class="icon icon--success" aria-hidden="true">
+        <i class="bi bi-people" style="font-size:1.35rem;"></i>
+      </span>
+      <span class="title">مشتریان</span>
+      <span class="subtitle">اطلاعات مشتریان و تماس‌ها</span>
+    </a>
 
-        {{-- Add more helpers here later --}}
 
-    </div>
+  </div>
 </div>
+
 @endcomponent

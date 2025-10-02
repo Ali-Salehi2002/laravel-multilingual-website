@@ -11,8 +11,21 @@ class DailyReportController extends Controller
 {
    public function index()
     {
+        // Get today's date
+        $today = now()->toDateString();
+
+        // Check if a report exists for today
+        $todayReport = DailyReport::whereDate('report_date', $today)->first();
+
+        // If no report exists for today, create one
+        if (!$todayReport) {
+            $todayReport = DailyReport::create([
+                'report_date' => $today,
+               'day_of_week' => Jalalian::now()->format('%A') 
+            ]);
+        }
+
         $reports = DailyReport::latest()->paginate(15);
-        $todayReport = DailyReport::whereDate('report_date', now()->toDateString())->first();
         
         return view('admin.daily_reports.index', compact('reports' , 'todayReport'));
     }

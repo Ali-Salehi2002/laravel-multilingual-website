@@ -81,4 +81,10 @@ class User extends Authenticatable
             }
         }
     }
+
+    public function getAuthIdentifierName()
+    {
+        return 'name'; // use name for login instead of email
+    }
+
 }

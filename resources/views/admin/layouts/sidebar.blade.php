@@ -13,54 +13,6 @@
 
 		<li class="sidebar-heade">فروش</li>
 
-		<li class="sidebar-item {{ in_array(Route::currentRouteName(), ['daily-concrete-sales.index', 'daily-concrete-sales.create', 'daily-concrete-sales.edit']) ? 'active' : '' }}">
-			<a class="sidebar-link" href="{{ route('daily-concrete-sales.create') }}">
-				<i class="align-middle" data-feather="shopping-cart"></i>
-				<span class="align-middle">فروش بتن</span>
-			</a>
-		</li>
-		<li class="sidebar-item {{ in_array(Route::currentRouteName(), ['daily-concrete-sales.report']) ? 'active' : '' }}">
-			<a class="sidebar-link" href="{{ route('daily-concrete-sales.report') }}">
-				<i class="align-middle" data-feather="file-text"></i>
-				<span class="align-middle">گزارش فروش بتن</span>
-			</a>
-		</li>
-
-		
- 		@can('view-sales')
-			<li class="sidebar-item {{ in_array(Route::currentRouteName(), ['sales.index', 'sales.create', 'sales.edit', 'sales.show']) ? 'active' : '' }}">
-				<a class="sidebar-link" href="{{ route('sales.index') }}">
-					<i class="align-middle" data-feather="dollar-sign"></i> 
-					<span class="align-middle"> فرصت های فروش </span>
-				</a>
-			</li>
-		@endcan
-
-		@can('show-client_orders')
-			<li class="sidebar-item {{ in_array(Route::currentRouteName(), ['client_orders.index', 'client_orders.show']) ? 'active' : '' }}">
-				<a class="sidebar-link" href="{{ route('client_orders.index') }}">
-					<i class="align-middle" data-feather="file-text"></i> 
-					<span class="align-middle">سفارشات مشتریان</span>
-				</a>
-			</li>
-		@endcan
-
-		@can('view-daily_reports')
-			<li class="sidebar-item {{ in_array(Route::currentRouteName(), ['daily-reports.index', 'daily-reports.create', 'daily-reports.edit']) ? 'active' : '' }}">
-				<a class="sidebar-link" href="{{ route('daily-reports.index') }}">
-					<i class="align-middle" data-feather="file"></i>
-					<span class="align-middle">گزارش‌های روزانه</span>
-				</a>
-			</li>
-		@endcan
-
-		<li class="sidebar-item {{ in_array(Route::currentRouteName(), ['helpers.index']) ? 'active' : '' }}">
-			<a class="sidebar-link" href="{{ route('helpers.index') }}">
-				<i class="align-middle" data-feather="database"></i> 
-				<span class="align-middle"> لیست تفضیلی </span>
-			</a>
-		</li>
-
 		@can('maneger')
 
 		<li class="sidebar-item  {{in_array(Route::currentRouteName() , ['blogs.index' , 'blogs.create' , 'blogs.edit']) ? 'active' : ''}}">
