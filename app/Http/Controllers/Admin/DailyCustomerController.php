@@ -70,4 +70,38 @@ class DailyCustomerController extends Controller
         $daily_customer->delete();
         return redirect()->route('daily.customers.index')->with('success', 'مشتری حذف شد.');
     }
+
+    public function picker(Request $request)
+    {
+        $query = DailyCustomer::query();
+
+        if ($request->filled('q')) {
+            $q = $request->q;
+            $query->where(function ($sub) use ($q) {
+                $sub->where('id', 'like', "%{$q}%")
+                    ->orWhere('company_name', 'like', "%{$q}%")
+                    ->orWhere('name', 'like', "%{$q}%");
+            });
+        }
+
+        $customers = $query->paginate(20)->withQueryString();
+
+        return view('admin.daily_customers.picker', compact('customers'));
+    }
+
+    public function search(Request $request)
+    {
+        $q = $request->q ?? '';
+
+        $customers = \App\Models\DailyCustomer::query()
+            ->where('id', 'like', "%{$q}%")
+            ->orWhere('company_name', 'like', "%{$q}%")
+            ->orWhere('name', 'like', "%{$q}%")
+            ->limit(50) // limit results for performance
+            ->get();
+
+        // Return as JSON
+        return response()->json($customers);
+    }
+
 }

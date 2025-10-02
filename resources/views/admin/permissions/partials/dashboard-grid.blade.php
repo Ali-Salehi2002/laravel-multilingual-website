@@ -17,7 +17,7 @@
                         {{ $permission->label ?? $permission->name }}
                     </div>
                 </a>
-            </div>
+            </div> 
         @endif
 
         {{-- Recurse children --}}

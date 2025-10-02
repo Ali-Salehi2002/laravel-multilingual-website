@@ -31,7 +31,7 @@ class DailyConcreteSaleController extends Controller
 
         return view('admin.daily_concrete_sales.index', compact('dailyConcretes'));
     }
-
+ 
     public function create(Request $request)
     {
         // ensure there's a report for today

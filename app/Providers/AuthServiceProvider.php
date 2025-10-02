@@ -22,21 +22,32 @@ class AuthServiceProvider extends ServiceProvider
     /**
      * Register any authentication / authorization services.
      */
-    public function boot(): void
+   public function boot(): void
     {
         $this->registerPolicies();
 
-        Gate::before(function($user) {
-           if($user->isSuperUser()) return true;
+        // Superuser bypass
+        Gate::before(function ($user) {
+            if ($user->isSuperUser()) {
+                return true;
+            }
         });
 
-      if (Schema::hasTable('permissions')) {
-            Permission::all()->each(function($permission) {
-                Gate::define($permission->name, function($user) use ($permission) {
-                    return $user->hasPermission($permission->name);
+        // Make sure the table exists before querying
+        if (\Schema::hasTable('permissions')) {
+
+            // Cache permissions to avoid querying every request
+            $permissions = cache()->remember('permissions_all', 3600, function () {
+                return \App\Models\Permission::all();
+            });
+
+            // Define a gate for each permission
+            $permissions->each(function ($permission) {
+                Gate::define($permission->name, function ($user) use ($permission) {
+                    // Use hierarchical check
+                    return $user->hasAnyPermissionInTree($permission);
                 });
             });
         }
-
     }
 }

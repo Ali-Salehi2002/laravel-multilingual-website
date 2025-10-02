@@ -11,15 +11,6 @@ use Illuminate\Validation\Rule;
 
 class UserController extends Controller
 {
-
-    public function __construct()
-    {
-        $this->middleware('can:show-users')->only(['index']);
-        $this->middleware('can:create-user')->only(['create' , 'store']);
-        $this->middleware('can:edit-user')->only(['edit' , 'update']);
-        $this->middleware('can:delete-user')->only(['destroy']);
-    }
-
   
     public function index()
     {
@@ -83,6 +74,7 @@ class UserController extends Controller
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', Rule::unique('users')->ignore($user->id)],
+            'is_staff' => ['boolean'],
         ]);
 
         if(! is_null($request->password)) {

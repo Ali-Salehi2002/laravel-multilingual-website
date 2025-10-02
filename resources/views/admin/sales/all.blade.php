@@ -12,14 +12,12 @@
 
                         <!-- Buttons -->
                         <div class="d-flex flex-wrap justify-content-center gap-2">
-                            <a href="{{ route('sales.create') }}" 
-                            class="btn btn-primary btn-lg px-4 rounded-pill">
-                            ایجاد فرصت فروش 
-                            </a>
-                            <a href="{{ route('sales.index') }}" 
-                            class="btn btn-outline-primary btn-lg px-4 rounded-pill">
-                            لیست فرصت فروش
-                            </a>  
+                            @can('Create-sales-opportunities')
+                                <a href="{{ route('sales.create') }}" 
+                                class="btn btn-primary btn-lg px-4 rounded-pill">
+                                ایجاد فرصت فروش 
+                                </a>
+                            @endcan
                         </div>
                     </div> 
                 </div>
@@ -57,14 +55,18 @@
                                             <i data-feather="edit"></i>
                                         </button>
                                         <ul class="dropdown-menu dropdown-menu-end">
-                                            <li><a class="dropdown-item" href="{{ route('followups.create', ['sale' => $sale->id]) }}">افزودن پیگیری</a></li>
-                                            <li><hr class="dropdown-divider"></li>
-                                            <li><a href="#" class="dropdown-item final-result-option" data-value="lost">فرصت از دست رفته</a></li>
-                                            <li><a href="#" class="dropdown-item final-result-option" data-value="sold">منجر به فروش</a></li>
-                                            <li><hr class="dropdown-divider"></li>
-                                            <li><a class="dropdown-item" href="{{ route('sales.edit', $sale->id) }}">ویرایش</a></li>
-                                            <li><a class="dropdown-item" href="{{ route('letter.show', $sale->id) }}" target="_blank">نامه همکاری</a></li>
-                                            @can('delete-sale')
+                                            @can('Create-sales-opportunities')
+                                                <li><a class="dropdown-item" href="{{ route('followups.create', ['sale' => $sale->id]) }}">افزودن پیگیری</a></li>
+                                                <li><hr class="dropdown-divider"></li>
+                                            @endcan
+                                            @can('final-sales-opportunities')
+                                                <li><a href="#" class="dropdown-item final-result-option" data-value="lost">فرصت از دست رفته</a></li>
+                                                <li><a href="#" class="dropdown-item final-result-option" data-value="sold">منجر به فروش</a></li>
+                                                <li><hr class="dropdown-divider"></li>
+                                            @endcan
+                                            @can('Edit-sales-opportunities')<li><a class="dropdown-item" href="{{ route('sales.edit', $sale->id) }}">ویرایش</a></li>@endcan
+                                                <li><a class="dropdown-item" href="{{ route('letter.show', $sale->id) }}" target="_blank">نامه همکاری</a></li>
+                                            @can('Eliminate-sales-opportunities')
                                             <li>
                                                 <form action="{{ route('sales.destroy', $sale->id) }}" method="POST" onsubmit="return confirm('آیا مطمئن هستید که می‌خواهید این مورد حذف شود؟');">
                                                     @csrf
