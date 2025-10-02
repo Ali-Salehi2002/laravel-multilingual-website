@@ -80,11 +80,12 @@
 
                                     <!-- readonly display field -->
                                     <div class="input-group">
-                                        <input type="text" id="customer_name_display_0" class="form-control" placeholder="انتخاب مشتری" readonly>
-                                        <button type="button" class="btn btn-outline-primary"
+                                           <button type="button" class="btn btn-outline-primary customer-btn-outline-primary"
                                                 onclick="window.open('{{ route('customer.picker') }}', 'CustomerPicker', 'width=1000,height=600,scrollbars=yes');">
                                             انتخاب مشتری
                                         </button>
+                                        <input type="text" id="customer_name_display_0" class="form-control" placeholder="انتخاب مشتری" readonly>
+                                    
                                     </div>
                                 </td>
                             
