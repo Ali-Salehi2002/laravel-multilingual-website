@@ -79,7 +79,7 @@ class DailyConcreteSaleController extends Controller
                 'customer_name' => $saleData['customer_name'],
                 'product' => $saleData['product'],
                 'sale' => $saleData['sale'],
-                'user_id' => auth()->id(),
+                'user_id' => auth()->user()->id,
             ]);
         }
 

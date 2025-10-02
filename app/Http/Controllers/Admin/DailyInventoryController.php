@@ -27,7 +27,7 @@ class DailyInventoryController extends Controller
             'shirino_1_5_qty' => 'required|numeric|min:0',
         ]);
 
-        $validated['user_id'] = auth()->id();
+        $validated['user_id'] = auth()->user()->id;
 
         DailyInventory::create($validated);
 

@@ -53,7 +53,7 @@ class DailyReportController extends Controller
 
         $validated['report_date'] = $gregorianDate;
         
-        $validated['user_id'] = auth()->id();
+        $validated['user_id'] = auth()->user()->id;
 
         DailyReport::create($validated);
 
@@ -82,7 +82,7 @@ class DailyReportController extends Controller
                             ->toDateString();
 
         $validated['report_date'] = $gregorianDate;
-        $validated['user_id'] = auth()->id(); // track last editor
+        $validated['user_id'] = auth()->user()->id; // track last editor
 
         $dailyReport->update($validated);
 
