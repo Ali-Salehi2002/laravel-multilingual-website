@@ -29,10 +29,12 @@
                             <label for="inputPassword3" class="col-sm-2 control-label">تکرار پسورد</label>
                             <input type="password" name="password_confirmation" class="form-control" id="inputPassword3" placeholder="پسورد را وارد کنید">
                         </div>
-                        <div class="form-group">
+                       <div class="form-group">
                             <div class="col-sm-offset-2 col-sm-10">
                                 <div class="checkbox">
                                     <label>
+                                        {{-- Hidden input ensures 0 is sent when unchecked --}}
+                                        <input type="hidden" name="is_staff" value="0">
                                         <input type="checkbox" name="is_staff" value="1" {{ $user->is_staff ? 'checked' : '' }}>
                                         کاربر ادمین است؟
                                     </label>
