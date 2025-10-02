@@ -25,8 +25,8 @@
                 <thead class="table-light">
                     <tr>
                         <th>#</th>
-                        <th>نام مشتری</th>
-                        <th> مقدار </th>
+                        <th>نام مسئول</th>
+                        <th> حجم </th>
                     </tr>
                 </thead>
                 <tbody>

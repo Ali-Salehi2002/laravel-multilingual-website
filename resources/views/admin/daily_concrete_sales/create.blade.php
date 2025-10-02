@@ -66,8 +66,7 @@
                         <table class="table table-bordered text-center" id="salesTable">
                             <thead class="table-light">
                                 <tr>
-                                    <th>نام مشتری</th>
-                                    <th>محصول</th>
+                                    <th>نام مسئول</th>
                                     <th> حجم </th>
                                     <th>عملیات</th>
                                 </tr>
@@ -84,7 +83,7 @@
                                         <button type="button" 
                                                 class="btn btn-outline-primary d-none d-md-inline"
                                                 onclick="window.open('{{ route('customer.picker') }}', 'CustomerPicker', 'width=1000,height=600,scrollbars=yes');">
-                                            انتخاب مشتری
+                                            انتخاب مسئول
                                         </button>
 
                                         <!-- Mobile button (...) -->
@@ -100,7 +99,7 @@
                                     </div>
                                 </td>
                             
-                                <td>
+                                    <td class="d-none">
                                         <select name="sales[0][product]" class="form-control" required>
                                             <option value="بتن">بتن</option>
                                         </select>

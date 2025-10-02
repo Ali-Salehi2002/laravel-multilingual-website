@@ -28,9 +28,8 @@
                     <tr>
                         <th>#</th>
                         <th>تاریخ</th>
-                        <th>نام مشتری</th>
-                        <th>محصول</th>
-                        <th>حجم بتن / ماشین آلات (m³)</th>
+                        <th>نام مسئول</th>
+                        <th>حجم</th>
                         <th>مسئول</th>
                         <th>عملیات</th>
                     </tr>
@@ -41,7 +40,6 @@
                             <td>{{ $index + 1 }}</td>
                             <td>{{ $concrete->dailyReport->report_date ?? '-' }}</td>
                             <td>{{ $concrete->customer_name }}</td>
-                            <td>{{ $concrete->product }}</td>
                             <td>{{ $concrete->sale }}</td>
                             <td>{{ $concrete->user->name ?? '-' }}</td>
                             <td>
