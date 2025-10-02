@@ -29,13 +29,15 @@ class PermissionController extends Controller
             'label' => 'nullable|string',
             'parent_id' => 'nullable|exists:permissions,id',
             'url' => 'nullable|string',
-            'icon' => 'nullable|string', 
+            'icon' => 'nullable|string',
+            'color' => ['nullable', 'regex:/^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/']
         ]);
 
-        Permission::create($request->only('name', 'label', 'parent_id','url','icon'));
+        Permission::create($request->only('name', 'label', 'parent_id','url','icon','color'));
 
         return redirect()->route('permissions.index')->with('success', 'دسترسی جدید اضافه شد.');
     }
+
 
     public function edit(Permission $permission)
     {
@@ -50,10 +52,11 @@ class PermissionController extends Controller
             'label' => 'nullable|string',
             'parent_id' => 'nullable|exists:permissions,id',
             'url' => 'nullable|string',
-            'icon' => 'nullable|string', 
+            'icon' => 'nullable|string',
+            'color' => ['nullable', 'regex:/^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/']
         ]);
 
-        $permission->update($request->only('name', 'label', 'parent_id','url','icon'));
+        $permission->update($request->only('name', 'label', 'parent_id','url','icon','color'));
 
         return redirect()->route('permissions.index')->with('success', 'دسترسی بروزرسانی شد.');
     }

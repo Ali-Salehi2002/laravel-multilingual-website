@@ -14,7 +14,7 @@ return new class extends Migration
          Schema::table('permissions', function (Blueprint $table) {
             $table->unsignedBigInteger('parent_id')->nullable()->after('label');
             $table->foreign('parent_id')->references('id')->on('permissions')->onDelete('cascade');
-        });
+        }); 
     }
 
     /**

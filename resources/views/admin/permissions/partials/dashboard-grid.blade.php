@@ -3,16 +3,11 @@
         @if(!empty($permission->url))
             <div class="col-4 col-sm-3 dashboard-item">
                 <a href="{{ route($permission->url) }}" class="dashboard-link">
-                    @php
-                        // Generate consistent color based on permission name
-                        $colorClasses = ['bg-primary', 'bg-success', 'bg-info', 'bg-warning', 'bg-danger', 'bg-purple', 'bg-orange', 'bg-teal'];
-                        $colorIndex = crc32($permission->name) % count($colorClasses);
-                        $colorClass = $colorClasses[$colorIndex];
-                    @endphp
-                    
-                    <div class="app-icon-circle {{ $colorClass }}">
-                          <i data-feather="{{ $permission->icon ?? 'grid' }}"></i>
+                     
+                    <div class="app-icon-circle" style="background-color: {{ $permission->color ?? '#007bff' }};">
+                        <i data-feather="{{ $permission->icon ?? 'grid' }}"></i>
                     </div>
+
                     <div class="app-icon-label">
                         {{ $permission->label ?? $permission->name }}
                     </div>
