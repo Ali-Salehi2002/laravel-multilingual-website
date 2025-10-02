@@ -1,14 +1,10 @@
-@component('admin.layouts.content')
+@component('admin.layouts.content', ['title' => 'ویرایش مشتری'])
 
-@php
-    $isEdit = (bool) $customer->id;
-    $formAction = $isEdit ? route('daily.customers.update', $customer->id) : route('daily.customers.store');
-@endphp
-
-<div class="row">
-    <div class="col-lg-12" dir="rtl">
+<div class="row" dir="rtl">
+    <div class="col-lg-12">
+        {{-- نمایش خطاها --}}
         @if ($errors->any())
-            <div class="bg-danger text-light p-2 rounded mb-3">
+            <div class="alert alert-danger">
                 <ul class="mb-0">
                     @foreach ($errors->all() as $error)
                         <li>{{ $error }}</li>
@@ -17,39 +13,54 @@
             </div>
         @endif
 
+        {{-- پیام موفقیت --}}
         @if(session('success'))
-            <div class="bg-success text-light p-2 rounded mb-3">
+            <div class="alert alert-success">
                 {{ session('success') }}
             </div>
         @endif
     </div>
 
     <div class="col-lg-12">
-        <div class="card" dir="rtl">
-            <div class="card-header">
-                <h3 class="card-title">{{ $isEdit ? 'ویرایش مشتری' : 'مشتری جدید' }}</h3>
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-light">
+                <h3 class="card-title mb-0">ویرایش مشتری</h3>
             </div>
 
-            <form action="{{ $formAction }}" method="POST">
+            <form action="{{ route('daily.customers.update', $customer->id) }}" method="POST">
                 @csrf
-                @if($isEdit)
-                    @method('PUT')
-                @endif
+                @method('PUT')
 
                 <div class="card-body">
-                    <div class="form-group">
-                        <label for="name" class="col-form-label m-2">نام</label>
-                        <input type="text" name="name" id="name" class="form-control" placeholder="نام را وارد کنید" value="{{ old('name', $customer->name) }}">
-                    </div>
+                    <div class="row g-3">
+                        {{-- نام شرکت --}}
+                        <div class="col-lg-4">
+                            <label for="company_name" class="form-label">مشتری</label>
+                            <input type="text" name="company_name" id="company_name" class="form-control"
+                                   placeholder="نام شرکت"
+                                   value="{{ old('company_name', $customer->company_name) }}">
+                        </div>
 
-                    <div class="form-group">
-                        <label for="phone" class="col-form-label m-2">تلفن</label>
-                        <input type="text" name="phone" id="phone" class="form-control" placeholder="شماره تلفن" value="{{ old('phone', $customer->phone) }}">
+                        {{-- نام مسئول --}}
+                        <div class="col-lg-4">
+                            <label for="name" class="form-label">نام مسئول</label>
+                            <input type="text" name="name" id="name" class="form-control"
+                                   placeholder="نام را وارد کنید" required
+                                   value="{{ old('name', $customer->name) }}">
+                        </div>
+
+                        {{-- شماره تلفن --}}
+                        <div class="col-lg-4">
+                            <label for="phone" class="form-label">تلفن</label>
+                            <input type="text" name="phone" id="phone" class="form-control"
+                                   placeholder="شماره تلفن"
+                                   value="{{ old('phone', $customer->phone) }}">
+                        </div>
                     </div>
                 </div>
 
                 <div class="card-footer d-flex justify-content-end">
-                    <button type="submit" class="btn btn-success">{{ $isEdit ? 'بروزرسانی' : 'ثبت' }}</button>
+                    <button type="submit" class="btn btn-success">بروزرسانی</button>
                     <a href="{{ route('daily.customers.index') }}" class="btn btn-secondary mx-2">بازگشت</a>
                 </div>
             </form>

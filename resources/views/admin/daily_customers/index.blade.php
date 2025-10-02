@@ -32,14 +32,14 @@
                     <div class="row">
                         <div class="col-lg-4">
                             <div class="form-group">
-                                <label for="company_name" class="col-form-label m-2">نام شرکت</label>
+                                <label for="company_name" class="col-form-label m-2"> مشتری </label>
                                 <input type="text" name="company_name" id="company_name" class="form-control" placeholder="نام شرکت">
                             </div>
                         </div>
 
                         <div class="col-lg-4">
                             <div class="form-group">
-                                <label for="name" class="col-form-label m-2">نام</label>
+                                <label for="name" class="col-form-label m-2">نام مسئول</label>
                                 <input type="text" name="name" id="name" class="form-control" placeholder="نام را وارد کنید" required>
                             </div>
                         </div>
@@ -79,6 +79,23 @@
                                 <td>{{ $customer->company_name ?: '-' }}</td>
                                 <td>{{ $customer->name }}</td>
                                 <td>{{ $customer->phone ?: '-' }}</td>
+                                <td>
+                                @can('Editing-daily-customers')
+                                    <a href="{{ route('daily.customers.edit', $customer->id) }}" class="btn btn-sm btn-warning">
+                                        <i class="bi bi-pencil"></i> ویرایش
+                                    </a>
+                                @endcan
+                                @can('Remove-sales-opportunity-products')
+                                    <form action="{{ route('daily.customers.destroy', $customer->id) }}" method="POST" class="d-inline">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-sm btn-danger"
+                                            onclick="return confirm('آیا مطمئن هستید که می‌خواهید این مشتری را حذف کنید؟');">
+                                            <i class="bi bi-trash"></i> حذف
+                                        </button>
+                                    </form>
+                                @endcan
+                                </td>
                             </tr>
                         @endforeach
                     </tbody>
