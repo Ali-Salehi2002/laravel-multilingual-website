@@ -387,7 +387,7 @@ class SalesController extends Controller
 
             // Add the logged-in user ID
             $data['user_id'] = auth()->user()->id;
-            dd($data);
+
             // Save the follow-up
             $sale->followUps()->create($data);
 
