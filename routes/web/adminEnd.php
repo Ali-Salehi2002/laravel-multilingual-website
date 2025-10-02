@@ -123,3 +123,4 @@ Route::get('helpers', [HelperController::class, 'index'])
     Route::get('daily-customers/{daily_customer}/edit', [DailyCustomerController::class, 'edit'])->name('daily.customers.edit');
     Route::put('daily-customers/{daily_customer}', [DailyCustomerController::class, 'update'])->name('daily.customers.update');
     Route::delete('daily-customers/{daily_customer}', [DailyCustomerController::class, 'destroy'])->name('daily.customers.destroy');
+    Route::get('/customer-picker', [DailyCustomerController::class, 'picker'])->name('customer.picker');

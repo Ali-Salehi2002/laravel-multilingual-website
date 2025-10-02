@@ -68,19 +68,24 @@
                                 <tr>
                                     <th>نام مشتری</th>
                                     <th>محصول</th>
-                                    <th>فروش (متر مکعب)</th>
+                                    <th> حجم </th>
                                     <th>عملیات</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr>
+                                <tr> 
                                 <td>
-                                    <select name="sales[0][customer_name]" class="form-control" required>
-                                        <option value="">انتخاب مشتری</option>
-                                        @foreach(\App\Models\DailyCustomer::all() as $customer)
-                                            <option value="{{ $customer->name }}">{{ $customer->name }}</option>
-                                        @endforeach
-                                    </select>
+                                    <!-- hidden field -->
+                                    <input type="hidden" name="sales[0][customer_id]" id="customer_id_0" required>
+
+                                    <!-- readonly display field -->
+                                    <div class="input-group">
+                                        <input type="text" id="customer_name_display_0" class="form-control" placeholder="انتخاب مشتری" readonly>
+                                        <button type="button" class="btn btn-outline-primary"
+                                                onclick="window.open('{{ route('customer.picker') }}', 'CustomerPicker', 'width=1000,height=600,scrollbars=yes');">
+                                            انتخاب مشتری
+                                        </button>
+                                    </div>
                                 </td>
                             
                                 <td>
