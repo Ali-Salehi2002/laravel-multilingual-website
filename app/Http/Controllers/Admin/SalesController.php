@@ -16,25 +16,16 @@ class SalesController extends Controller
 { 
     public function __construct()
     {
-       $this->middleware(function ($request, $next) {
-            if ($request->routeIs('sales.create') || $request->routeIs('sales.store')) {
-                $user = $request->user();
-
-                if (!$user->can('Create-sales-opportunities') && $user->can('See-sales-opportunities')) {
-                    return redirect()->route('sales.index');
-                }
-
-                if (!$user->can('Create-sales-opportunities')) {
-                    abort(403); // No access at all
-                }
-            }
-
-            return $next($request);
-        });
-        
-        // Other middlewares
+        // Only users with 'See-sales-opportunities' can access index/show
         $this->middleware('can:See-sales-opportunities')->only(['index', 'show']);
+        
+        // Only users with 'Create-sales-opportunities' can access create/store
+        $this->middleware('can:Create-sales-opportunities')->only(['create', 'store']);
+
+        // Only users with 'Edit-sales-opportunities' can access edit/update
         $this->middleware('can:Edit-sales-opportunities')->only(['edit', 'update']);
+
+        // Only users with 'Eliminate-sales-opportunities' can access destroy
         $this->middleware('can:Eliminate-sales-opportunities')->only(['destroy']);
     }
 
