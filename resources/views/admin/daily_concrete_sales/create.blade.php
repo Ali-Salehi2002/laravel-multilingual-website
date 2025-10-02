@@ -80,12 +80,23 @@
 
                                     <!-- readonly display field -->
                                     <div class="input-group">
-                                           <button type="button" class="btn btn-outline-primary customer-btn-outline-primary"
+                                        <!-- Desktop button -->
+                                        <button type="button" 
+                                                class="btn btn-outline-primary d-none d-md-inline"
                                                 onclick="window.open('{{ route('customer.picker') }}', 'CustomerPicker', 'width=1000,height=600,scrollbars=yes');">
                                             انتخاب مشتری
                                         </button>
+
+                                        <!-- Mobile button (...) -->
+                                        <button type="button" 
+                                                class="btn btn-outline-primary d-inline d-md-none"
+                                                style="width: 50px;"
+                                                onclick="window.open('{{ route('customer.picker') }}', 'CustomerPicker', 'width=1000,height=600,scrollbars=yes');">
+                                            ...
+                                        </button>
+
+                                        <!-- Display field -->
                                         <input type="text" id="customer_name_display_0" class="form-control" placeholder="انتخاب مشتری" readonly>
-                                    
                                     </div>
                                 </td>
                             

@@ -89,4 +89,19 @@ class DailyCustomerController extends Controller
         return view('admin.daily_customers.picker', compact('customers'));
     }
 
+    public function search(Request $request)
+    {
+        $q = $request->q ?? '';
+
+        $customers = \App\Models\DailyCustomer::query()
+            ->where('id', 'like', "%{$q}%")
+            ->orWhere('company_name', 'like', "%{$q}%")
+            ->orWhere('name', 'like', "%{$q}%")
+            ->limit(50) // limit results for performance
+            ->get();
+
+        // Return as JSON
+        return response()->json($customers);
+    }
+
 }
