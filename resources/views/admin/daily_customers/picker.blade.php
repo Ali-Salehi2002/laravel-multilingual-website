@@ -6,11 +6,10 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <script>
-        function selectCustomer(id, name) {
-            // Send selected data back to parent window
-            window.opener.document.getElementById("customer_id_0").value = id;
-            window.opener.document.getElementById("customer_name_display_0").value = name;
-            window.close(); // close popup
+        function selectCustomer(id, companyName) {
+            // Send both id and company_name back
+            window.opener.setCustomer(id, companyName);
+            window.close();
         }
     </script>
 </head>
@@ -26,7 +25,7 @@
         <thead>
             <tr>
                 <th>کد تفضیلی</th>
-                <th> مشتری</th>
+                <th>مشتری</th>
                 <th>نام مسئول</th>
                 <th>انتخاب</th>
             </tr>
@@ -38,10 +37,10 @@
                     <td>{{ $customer->company_name }}</td>
                     <td>{{ $customer->name }}</td>
                     <td>
-                        <button type="button" class="btn btn-sm btn-primary"
-                                onclick="selectCustomer('{{ $customer->id }}', '{{ $customer->name }}')">
-                            انتخاب
-                        </button>
+                    <button type="button" class="btn btn-sm btn-primary"
+                            onclick="selectCustomer('{{ $customer->id }}', '{{ $customer->company_name }}')">
+                        انتخاب
+                    </button>
                     </td>
                 </tr>
             @endforeach

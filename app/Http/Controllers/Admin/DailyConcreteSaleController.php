@@ -5,7 +5,9 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\DailyConcreteSale;
 use App\Models\DailyReport;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Morilog\Jalali\Jalalian;
 
 class DailyConcreteSaleController extends Controller
@@ -55,61 +57,159 @@ class DailyConcreteSaleController extends Controller
 
     public function store(Request $request)
     {
-        // Validate the request
+        // Validation
         $request->validate([
-            'daily_report_id' => 'required|exists:daily_reports,id',
-            'sales' => 'required|array|min:1',
-            'sales.*.customer_name' => 'required|string|max:255',
-            'sales.*.product' => 'required|string|in:بتن,ماشین آلات',
-            'sales.*.sale' => 'required|numeric|min:0',
+            'daily_report_id'          => 'required|exists:daily_reports,id',
+            'sales'                    => 'required|array|min:1',
+            'sales.*.customer_id'      => 'required|exists:daily_customers,id',
+            'sales.*.customer_name'    => 'required|string|max:255',
+            'sales.*.product'          => 'required|string|in:بتن,ماشین آلات',
+            'sales.*.sale'             => 'required|numeric|min:0',
         ]);
 
-        // Ensure daily_report_id is today or yesterday
-        $dailyReportDate = \App\Models\DailyReport::findOrFail($request->daily_report_id)->report_date;
-        $today = \Carbon\Carbon::today()->toDateString();
-        $yesterday = \Carbon\Carbon::yesterday()->toDateString();
+        // Only allow today or yesterday
+        $dailyReportDate = DailyReport::findOrFail($request->daily_report_id)->report_date;
+        $today = Carbon::today()->toDateString();
+        $yesterday = Carbon::yesterday()->toDateString();
+
         if (!in_array($dailyReportDate, [$today, $yesterday])) {
             return back()->withErrors(['daily_report_id' => 'امکان انتخاب بیش از یک روز قبل وجود ندارد.'])->withInput();
         }
 
-        // Loop through each sale row and create records
+        // Save each sale
         foreach ($request->sales as $saleData) {
             DailyConcreteSale::create([
                 'daily_report_id' => $request->daily_report_id,
-                'customer_name' => $saleData['customer_name'],
-                'product' => $saleData['product'],
-                'sale' => $saleData['sale'],
-                'user_id' => auth()->user()->id,
+                'customer_id'     => $saleData['customer_id'],
+                'customer_name'   => $saleData['customer_name'], // now filled
+                'product'         => $saleData['product'],
+                'sale'            => $saleData['sale'],
+                'user_id'         => auth()->user()->id,
             ]);
         }
 
-        return redirect()->route('daily-reports.index')->with('success', 'فروش‌های بتن با موفقیت ثبت شدند.');
+        return redirect()->route('daily-concrete-sales.index')->with('success', 'فروش‌های بتن با موفقیت ثبت شدند.');
     }
 
     public function edit(DailyConcreteSale $dailyConcreteSale)
     {
         $dailyReports = DailyReport::orderBy('report_date', 'desc')->get();
-        return view('admin.daily_concrete_sales.create', compact('dailyConcreteSale', 'dailyReports'));
+
+        $selectedReport = $dailyConcreteSale->daily_report_id;
+
+        // Load all sales for that daily report to pre-fill the table (optional but recommended)
+        $existingSales = \App\Models\DailyConcreteSale::where('daily_report_id', $selectedReport)
+                            ->orderBy('id')
+                            ->get();
+
+        return view('admin.daily_concrete_sales.create', compact(
+            'dailyConcreteSale',
+            'dailyReports',
+            'selectedReport',
+            'existingSales'
+        ));
     }
 
-    public function update(Request $request, DailyConcreteSale $dailyConcreteSale)
+
+
+   public function update(Request $request)
     {
-        $data = $request->validate([
-            'daily_report_id' => 'required|exists:daily_reports,id',
-            'customer_name'   => 'required|string|max:255',
-            'product'         => 'required|string|max:255',
-            'sale'            => 'required|numeric|min:0',
+        // Validation
+        $request->validate([
+            'daily_report_id'          => 'required|exists:daily_reports,id',
+            'sales'                    => 'required|array|min:1',
+            'sales.*.id'               => 'nullable|integer|exists:daily_concrete_sales,id',
+            'sales.*.customer_id'      => 'required|exists:daily_customers,id',
+            'sales.*.customer_name'    => 'required|string|max:255',
+            'sales.*.product'          => 'required|string|in:بتن,ماشین آلات',
+            'sales.*.sale'             => 'required|numeric|min:0',
+            'deleted_ids'              => 'sometimes|array',
+            'deleted_ids.*'            => 'integer|exists:daily_concrete_sales,id',
         ]);
 
-        $dailyConcreteSale->update($data);
+        // Only allow today or yesterday
+        $dailyReportDate = DailyReport::findOrFail($request->daily_report_id)->report_date;
+        $today = Carbon::today()->toDateString();
+        $yesterday = Carbon::yesterday()->toDateString();
 
-        return redirect()->route('daily-reports.index')->with('success', 'فروش بتن بروزرسانی شد.');
+        if (!in_array($dailyReportDate, [$today, $yesterday])) {
+            return back()
+                ->withErrors(['daily_report_id' => 'امکان انتخاب بیش از یک روز قبل وجود ندارد.'])
+                ->withInput();
+        }
+
+        DB::beginTransaction();
+
+        try {
+            $processedIds = [];
+
+            // Handle creations / updates
+            foreach ($request->sales as $saleData) {
+                // normalize fields
+                $salePayload = [
+                    'daily_report_id' => $request->daily_report_id,
+                    'customer_id'     => $saleData['customer_id'],
+                    'customer_name'   => $saleData['customer_name'],
+                    'product'         => $saleData['product'],
+                    'sale'            => $saleData['sale'],
+                    'user_id'         => auth()->id(),
+                ];
+
+                if (!empty($saleData['id'])) {
+                    // Update existing sale if it belongs to this daily_report
+                    $sale = DailyConcreteSale::where('id', $saleData['id'])
+                        ->where('daily_report_id', $request->daily_report_id)
+                        ->first();
+
+                    if ($sale) {
+                        $sale->update($salePayload);
+                        $processedIds[] = $sale->id;
+                    } else {
+                        // If id was provided but not found (or belongs to different report), create new to avoid data loss
+                        $new = DailyConcreteSale::create($salePayload);
+                        $processedIds[] = $new->id;
+                    }
+                } else {
+                    // Create new row
+                    $new = DailyConcreteSale::create($salePayload);
+                    $processedIds[] = $new->id;
+                }
+            }
+
+            // Handle explicit deletions (if the front-end sent deleted_ids)
+            if ($request->filled('deleted_ids')) {
+                DailyConcreteSale::whereIn('id', $request->deleted_ids)
+                    ->where('daily_report_id', $request->daily_report_id)
+                    ->delete();
+            }
+
+            // Optionally: remove any rows not present in processedIds for this report
+            // (Uncomment if you want the save to be "replace all rows" behavior)
+            /*
+            DailyConcreteSale::where('daily_report_id', $request->daily_report_id)
+                ->whereNotIn('id', $processedIds)
+                ->delete();
+            */
+
+            DB::commit();
+
+            return redirect()
+                ->route('daily-concrete-sales.index')
+                ->with('success', 'فروش‌های بتن با موفقیت به‌روزرسانی شدند.');
+        } catch (\Throwable $e) {
+            DB::rollBack();
+
+            // Log the error if you want: \Log::error($e);
+            return back()
+                ->withErrors(['error' => 'خطا در هنگام ذخیره اطلاعات. دوباره تلاش کنید.'])
+                ->withInput();
+        }
     }
     
     public function destroy(DailyConcreteSale $dailyConcreteSale)
     {
         $dailyConcreteSale->delete();
-        return redirect()->route('daily-reports.index')->with('success', 'فروش بتن حذف شد.');
+        return redirect()->route('daily-concrete-sales.index')->with('success', 'فروش بتن حذف شد.');
     }
 
    public function report(Request $request)
