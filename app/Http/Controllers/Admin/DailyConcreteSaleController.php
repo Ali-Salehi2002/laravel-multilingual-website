@@ -4,11 +4,13 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\DailyConcreteSale;
+use App\Models\DailyCustomer;
 use App\Models\DailyReport;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Morilog\Jalali\CalendarUtils;
 use Morilog\Jalali\Jalalian;
 
 class DailyConcreteSaleController extends Controller
@@ -168,21 +170,64 @@ class DailyConcreteSaleController extends Controller
         return redirect()->route('daily-concrete-sales.index')->with('success', 'فروش بتن حذف شد.');
     }
 
-   public function report(Request $request)
+    public function report(Request $request)
     {
         $query = DailyConcreteSale::query()->with('dailyReport', 'user');
 
-        // Filter by date range
+        // Normalize helper: replaces persian digits with latin digits
+        $normalize = function(string $s) {
+            $persianNumbers = ['۰'=>'0','۱'=>'1','۲'=>'2','۳'=>'3','۴'=>'4','۵'=>'5','۶'=>'6','۷'=>'7','۸'=>'8','۹'=>'9'];
+            return strtr(trim($s), $persianNumbers);
+        };
+
+        // parse input (jalali or gregorian) -> Carbon. if $end true -> endOfDay()
+        $parseToCarbon = function(string $input, bool $end = false) use ($normalize) {
+            $s = $normalize($input);
+            // split by / - or whitespace
+            $parts = preg_split('/[\/\-\s]+/', $s);
+            try {
+                if (count($parts) >= 3) {
+                    $y = (int) $parts[0];
+                    $m = (int) $parts[1];
+                    $d = (int) $parts[2];
+
+                    if ($y >= 1300) {
+                        // assume jalali
+                        [$gy, $gm, $gd] = CalendarUtils::toGregorian($y, $m, $d);
+                        $c = Carbon::create($gy, $gm, $gd);
+                    } else {
+                        // assume gregorian
+                        $c = Carbon::create($y, $m, $d);
+                    }
+                } else {
+                    // fallback to Carbon parsing
+                    $c = Carbon::parse($s);
+                }
+            } catch (\Throwable $e) {
+                // on parse error fallback to now (or throw) — here return null to let caller ignore
+                return null;
+            }
+            return $end ? $c->endOfDay() : $c->startOfDay();
+        };
+
+        // Filter by date range (inputs are in Jalali format from client)
         if ($request->filled('from')) {
-            $query->whereHas('dailyReport', function($q) use ($request) {
-                $q->where('report_date', '>=', $request->from);
-            });
+            $fromCarbon = $parseToCarbon($request->input('from'), false);
+            if ($fromCarbon) {
+                $query->whereHas('dailyReport', function($q) use ($fromCarbon) {
+                    // if report_date is DATETIME or DATE, comparing with date string is fine
+                    $q->where('report_date', '>=', $fromCarbon->toDateString());
+                });
+            }
         }
 
         if ($request->filled('to')) {
-            $query->whereHas('dailyReport', function($q) use ($request) {
-                $q->where('report_date', '<=', $request->to);
-            });
+            $toCarbon = $parseToCarbon($request->input('to'), true); // include entire day
+            if ($toCarbon) {
+                $query->whereHas('dailyReport', function($q) use ($toCarbon) {
+                    $q->where('report_date', '<=', $toCarbon->toDateString());
+                });
+            }
         }
 
         // Sort by sale descending
@@ -192,26 +237,83 @@ class DailyConcreteSaleController extends Controller
 
         return view('admin.daily_concrete_sales.report', compact('dailyConcretes'));
     }
-    public function monthlyUserReport(Request $request)
+
+
+   public function monthlyUserReport(Request $request)
     {
-        // Get month/year from request or default to current month
-        $month = $request->month ?? now()->month;
-        $year = $request->year ?? now()->year;
+        // 1) Read Jalali inputs (defaults to current Jalali year/month)
+        $jYear  = (int) $request->get('year', Jalalian::now()->getYear());
+        $jMonth = (int) $request->get('month', Jalalian::now()->getMonth());
 
-        $daysInMonth = Carbon::create($year, $month, 1)->daysInMonth;
+        // 2) Convert first day of Jalali month -> Gregorian (start)
+        [$gYearStart, $gMonthStart, $gDayStart] = CalendarUtils::toGregorian($jYear, $jMonth, 1);
+        $start = Carbon::create($gYearStart, $gMonthStart, $gDayStart)->startOfDay();
 
-        // Get all users
-        $users = User::all();
+        // 3) Compute start of next Jalali month -> Gregorian (exclusive end)
+        if ($jMonth === 12) {
+            $nextJYear = $jYear + 1;
+            $nextJMonth = 1;
+        } else {
+            $nextJYear = $jYear;
+            $nextJMonth = $jMonth + 1;
+        }
+        [$gYearNext, $gMonthNext, $gDayNext] = CalendarUtils::toGregorian($nextJYear, $nextJMonth, 1);
+        $end = Carbon::create($gYearNext, $gMonthNext, $gDayNext)->startOfDay(); // exclusive
 
-        // Get all sales for that month
-        $sales = DailyConcreteSale::whereYear('created_at', $year)
-                            ->whereMonth('created_at', $month)
-                            ->get()
-                            ->groupBy(function($sale) {
-                                return $sale->user_id . '-' . $sale->created_at->format('Y-m-d');
-                            });
+        // 4) number of Jalali days in the month
+        $daysInMonth = $end->diffInDays($start);
 
-        return view('admin.reports.monthly-user', compact('users', 'daysInMonth', 'month', 'year', 'sales'));
+        // 5) load customers that have concrete sales in this period
+        //    (if you want ALL customers regardless of sales, replace with DailyCustomer::orderBy('company_name')->get();)
+        $customers = DailyCustomer::whereHas('concreteSales', function($q) use ($start, $end) {
+            $q->whereHas('dailyReport', function($qq) use ($start, $end) {
+                // report_date is assumed in Gregorian in daily_reports table
+                $qq->where('report_date', '>=', $start)
+                ->where('report_date', '<', $end);
+            });
+        })->orderBy('company_name')->get();
+
+        // 6) load concrete sales in the same period with their dailyReport
+        $salesRows = DailyConcreteSale::with('dailyReport')
+            ->whereHas('dailyReport', function($q) use ($start, $end) {
+                $q->where('report_date', '>=', $start)
+                ->where('report_date', '<', $end);
+            })
+            ->get();
+
+        // 7) convert each sale's report_date -> Jalali date string and count per customer-day
+        //    key format: "{customer_id}-{jalali_Y-m-d}"
+        $sales = [];
+        foreach ($salesRows as $r) {
+            if (! $r->dailyReport || ! $r->dailyReport->report_date) continue;
+            $c = Carbon::parse($r->dailyReport->report_date);
+            $jDate = Jalalian::fromCarbon($c)->format('Y-m-d'); // e.g. "1404-07-12"
+            $key = $r->customer_id . '-' . $jDate;
+            $sales[$key] = ($sales[$key] ?? 0) + 1;
+        }
+
+        // 8) build points for chartjs-matrix and yLabels from company_name
+        $points = [];
+        $yLabels = [];
+        foreach ($customers as $i => $customer) {
+            $yLabels[] = $customer->company_name ?? ($customer->name ?? "Customer {$customer->id}");
+            for ($d = 1; $d <= $daysInMonth; $d++) {
+                $jDate = sprintf('%04d-%02d-%02d', $jYear, $jMonth, $d);
+                $key = $customer->id . '-' . $jDate;
+                $count = $sales[$key] ?? 0;
+                $points[] = [
+                    'x' => $d,
+                    'y' => $i,
+                    'v' => $count,
+                ];
+            }
+        }
+
+        // 9) pass variables to the view (view can be the same chart view)
+        return view('admin.reports.user_purchases_chart', compact(
+            'jYear', 'jMonth', 'daysInMonth', 'customers', 'sales', 'points', 'yLabels'
+        ));
     }
+
 
 }

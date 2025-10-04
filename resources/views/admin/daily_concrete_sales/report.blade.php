@@ -5,7 +5,7 @@
     <div class="card shadow-sm border-0 mb-4">
         <div class="card-body">
             <form method="GET" action="{{ route('daily-concrete-sales.report') }}" class="row g-3 align-items-end">
-
+ 
                 <div class="col-md-3">
                     <label class="form-label">از تاریخ</label>
                     <input autocomplete="off" type="text" name="from" value="{{ request('from') }}"
@@ -47,7 +47,7 @@
                     @forelse($dailyConcretes as $index => $concrete)
                         <tr>
                             <td>{{ $index + 1 }}</td>
-                            <td>{{ $concrete->customer_name }}</td>
+                            <td>{{ $concrete->customer->company_name }}</td>
                             <td>{{ $concrete->sale }}</td>
                         </tr>
                     @empty
