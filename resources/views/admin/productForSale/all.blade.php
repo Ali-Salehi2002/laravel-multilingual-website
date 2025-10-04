@@ -30,13 +30,17 @@
                                 <td>{{ $product->name }}</td>
                                 <td>{{ number_format($product->price) }} تومان</td>
                                 <td>
+                                @can('Editing-daily-customers')
                                     <a href="{{ route('sale.products.edit', $product->id) }}" class="btn btn-sm btn-secondary m-1">ویرایش</a>
-                                    
-                                <form action="{{ route('sale.products.destroy', $product->id) }}" method="POST" class="d-inline">
+                                @endcan
+
+                                @can('Eliminate-daily-customers')
+                                    <form action="{{ route('sale.products.destroy', $product->id) }}" method="POST" class="d-inline">
                                         @csrf
                                         @method('DELETE')
                                         <button onclick="return confirm('آیا از حذف این محصول اطمینان دارید ؟')" class="btn btn-sm btn-danger m-1">حذف</button>
                                     </form>
+                                @endcan
 
                                 </td>
                             </tr>

@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Permission extends Model
 {
-    protected $fillable = ['name', 'label', 'parent_id' ,'url','icon'];
+    protected $fillable = ['name', 'label', 'parent_id' ,'url','icon','color'];
 
     public function parent() {
         return $this->belongsTo(Permission::class, 'parent_id');

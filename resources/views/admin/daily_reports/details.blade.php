@@ -25,18 +25,6 @@
                             <th>روز هفته</th>
                             <td>{{ $report->day_of_week }}</td>
                         </tr>
-                        <tr>
-                            <th>وضعیت کارگاه</th>
-                            <td>{{ $report->worksite_status }}</td>
-                            <th>ساعات کاری</th>
-                            <td>{{ $report->working_hours }}</td>
-                        </tr>
-                        <tr>
-                            <th>شروع ریختن عسلویه</th>
-                            <td>{{ $report->start_pouring_asaluyeh }}</td>
-                            <th>شروع ریختن نخل تقی</th>
-                            <td>{{ $report->start_pouring_nakhl_taqi }}</td>
-                        </tr>
                     </tbody>
                 </table>
             </div>

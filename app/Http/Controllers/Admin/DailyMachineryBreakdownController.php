@@ -27,7 +27,7 @@ class DailyMachineryBreakdownController extends Controller
             'breakdown_reason' => 'required|string',
         ]);
 
-        $validated['user_id'] = auth()->id();
+        $validated['user_id'] = auth()->user()->id;
 
         DailyMachineryBreakdown::create($validated);
 
@@ -50,7 +50,7 @@ class DailyMachineryBreakdownController extends Controller
             'breakdown_reason' => 'required|string',
         ]);
 
-        $validated['user_id'] = auth()->id();
+        $validated['user_id'] = auth()->user()->id;
 
         $dailyMachineryBreakdown->update($validated);
 

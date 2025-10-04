@@ -30,7 +30,7 @@ class DailyInputIngredientController extends Controller
             'transport_percent_customer' => 'required|numeric|min:0|max:100',
         ]);
 
-        $validated['user_id'] = auth()->id();
+        $validated['user_id'] = auth()->user()->id;
 
         DailyInputIngredient::create($validated);
 

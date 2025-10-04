@@ -32,7 +32,7 @@ class DailyPersonnelController extends Controller
             'count_mission_leave' => 'required|integer|min:0',
         ]);
 
-        $validated['user_id'] = auth()->id();
+        $validated['user_id'] = auth()->user()->id;
         
         DailyPersonnel::create($validated);
 

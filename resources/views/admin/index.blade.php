@@ -7,7 +7,7 @@
             'permissions' => $topLevelPermissions,
             'user' => $user
         ])
-    </div>
+    </div> 
 </div> 
 
 @endcomponent

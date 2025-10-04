@@ -77,6 +77,26 @@
       margin-top: 10mm;
       margin-left: 15mm;
     }
+      body, .page-bg { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+    /* Print-specific safe rules */
+    @media print {
+      html, body { margin: 0 !important; padding: 0 !important; }
+      @page { margin: 0; size: A4; }
+      /* Ensure the .content box uses box-sizing so padding adjustments are predictable */
+      .content { box-sizing: border-box; }
+    }
+
+    /* Class applied on iOS just for the print moment to shave off a little vertical space */
+    .ios-print-adjust .content {
+      /* reduce top/bottom padding only during iOS print; keep left/right the same */
+      padding-top: 28mm !important;   /* was 40mm */
+      padding-bottom: 42mm !important; /* was 60mm */
+      line-height: 2.5; /* keep your desired line-height unchanged */
+    }
+
+    /* Also ensure the signature block doesn't jump when we reduce padding */
+    .ios-print-adjust .signature-block { bottom: 30mm !important; } /* was 40mm */
   </style>
 </head>
 <body>
@@ -114,15 +134,51 @@
 </body>
 
 <script>
-    window.onload = function() {
-        // Slight delay ensures Chrome has rendered the page
-        setTimeout(function() {
-            window.print();
-            window.onafterprint = function() {
-                window.close();
-            };
-        }, 300); // 300ms delay
-    };
-  </script>
+  // Replace your existing window.onload script with this block
+  function isiOS() {
+    return /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+  }
 
+  // small helper: add class, wait a tick, print, then restore
+  window.onload = function() {
+    const is_ios = isiOS();
+    const sheet = document.documentElement; // apply class at root
+    const delayForImages = is_ios ? 900 : 300; // give iOS slightly longer to layout images
+
+    // ensure images finish loading (so background and signature are positioned)
+    const images = Array.from(document.images);
+    const imagePromises = images.map(img => {
+      if (img.complete) return Promise.resolve();
+      return new Promise(res => { img.onload = img.onerror = res; });
+    });
+
+    Promise.race([
+      Promise.all(imagePromises),
+      new Promise(res => setTimeout(res, is_ios ? 2000 : 800))
+    ]).then(() => {
+      if (is_ios) sheet.classList.add('ios-print-adjust');
+
+      // small extra timeout so Safari finishes layout adjustments
+      setTimeout(() => {
+        try {
+          window.print();
+        } catch (e) {
+          // fallback: still call print even if exception thrown
+          window.print();
+        }
+
+        // onafterprint may not fire reliably everywhere, so restore after a timeout too
+        const restore = () => {
+          if (is_ios) sheet.classList.remove('ios-print-adjust');
+        };
+
+        // Standard event
+        window.onafterprint = restore;
+
+        // Fallback restore in case onafterprint doesn't fire
+        setTimeout(restore, 1500);
+      }, delayForImages);
+    });
+  };
+</script>
 </html>

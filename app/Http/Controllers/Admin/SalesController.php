@@ -267,7 +267,7 @@ class SalesController extends Controller
         ]);
 
         // --- Assign current user ---
-        $data['user_id'] = auth()->id();
+        $data['user_id'] = auth()->user()->id;
 
         // --- Update the main sale record ---
         $sale->update($data);
@@ -386,7 +386,7 @@ class SalesController extends Controller
             ]);
 
             // Add the logged-in user ID
-            $data['user_id'] = auth()->id();
+            $data['user_id'] = auth()->user()->id;
 
             // Save the follow-up
             $sale->followUps()->create($data);

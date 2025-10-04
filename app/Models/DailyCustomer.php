@@ -9,4 +9,8 @@ class DailyCustomer extends Model
 {
     use HasFactory;
     protected $fillable = ['company_name', 'name', 'phone'];
+    public function concreteSales()
+    {
+        return $this->hasMany(DailyConcreteSale::class, 'customer_id');
+    }
 }

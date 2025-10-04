@@ -25,7 +25,7 @@ class DailyFoodController extends Controller
             'portions_count' => 'required|integer|min:0',
         ]);
 
-        $validated['user_id'] = auth()->id();
+        $validated['user_id'] = auth()->user()->id;
 
         DailyFood::create($validated);
 

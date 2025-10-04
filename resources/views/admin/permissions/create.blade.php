@@ -76,6 +76,14 @@
                 </select>
         </div>
 
+        <div class="mb-3">
+            <label for="color" class="form-label">رنگ (اختیاری)</label>
+            <div class="input-group">
+                <input type="color" id="color" name="color" class="form-control form-control-color" value="#ffffff" title="انتخاب رنگ">
+                <input type="text" name="color_text" id="color_text" class="form-control" value="#ffffff" placeholder="کد رنگ" readonly>
+            </div>
+        </div>
+        
         <button type="submit" class="btn btn-success">ثبت</button>
     </form>
 </div>
@@ -107,6 +115,14 @@ $(document).ready(function() {
 
     feather.replace();
 });
+</script>
+<script>
+    const colorPicker = document.getElementById('color');
+    const colorText = document.getElementById('color_text');
+
+    colorPicker.addEventListener('input', () => {
+        colorText.value = colorPicker.value;
+    });
 </script>
 
 

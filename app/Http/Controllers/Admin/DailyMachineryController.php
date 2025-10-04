@@ -32,7 +32,7 @@ class DailyMachineryController extends Controller
         ]);
 
 
-        $validated['user_id'] = auth()->id();
+        $validated['user_id'] = auth()->user()->id;
 
         DailyMachinery::create($validated);
 
