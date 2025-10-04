@@ -48,7 +48,8 @@
                                 @can('Edit-Daily-Sales')
                                     <a href="{{ route('daily-concrete-sales.edit', $concrete->id) }}" class="btn btn-sm btn-outline-warning">ویرایش</a>
                                 @endcan
-                                @can('Delete-daily-sales')
+                               
+                                @can('Delete-daily-sales') 
                                     <form action="{{ route('daily-concrete-sales.destroy', $concrete->id) }}" method="POST" class="d-inline">
                                         @csrf
                                         @method('DELETE')
