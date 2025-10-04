@@ -37,10 +37,13 @@
                     @forelse($dailyConcretes as $index => $concrete)
                         <tr>
                             <td>{{ $index + 1 }}</td>
-                            <td>{{ $concrete->dailyReport->report_date ?? '-' }}</td>
+                            <td>
+                                {{ $concrete->dailyReport && $concrete->dailyReport->report_date
+                                    ? \Morilog\Jalali\Jalalian::fromCarbon(\Carbon\Carbon::parse($concrete->dailyReport->report_date))->format('Y/m/d')
+                                    : '-' }}
+                            </td>
                             <td>{{ $concrete->customer->company_name }}</td> 
                             <td>{{ $concrete->sale }}</td>
-                            <td>{{ $concrete->user->name ?? '-' }}</td>
                             <td>
                                 @can('Edit-Daily-Sales')
                                     <a href="{{ route('daily-concrete-sales.edit', $concrete->id) }}" class="btn btn-sm btn-outline-warning">ویرایش</a>
