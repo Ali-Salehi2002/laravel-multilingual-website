@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\DailyConcreteSale;
 use App\Models\DailyReport;
+use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Morilog\Jalali\Jalalian;
 
@@ -135,6 +137,27 @@ class DailyConcreteSaleController extends Controller
         $dailyConcretes = $query->paginate(20);
 
         return view('admin.daily_concrete_sales.report', compact('dailyConcretes'));
+    }
+    public function monthlyUserReport(Request $request)
+    {
+        // Get month/year from request or default to current month
+        $month = $request->month ?? now()->month;
+        $year = $request->year ?? now()->year;
+
+        $daysInMonth = Carbon::create($year, $month, 1)->daysInMonth;
+
+        // Get all users
+        $users = User::all();
+
+        // Get all sales for that month
+        $sales = DailyConcreteSale::whereYear('created_at', $year)
+                            ->whereMonth('created_at', $month)
+                            ->get()
+                            ->groupBy(function($sale) {
+                                return $sale->user_id . '-' . $sale->created_at->format('Y-m-d');
+                            });
+
+        return view('admin.reports.monthly-user', compact('users', 'daysInMonth', 'month', 'year', 'sales'));
     }
 
 }

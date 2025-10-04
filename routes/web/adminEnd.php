@@ -125,3 +125,5 @@ Route::get('helpers', [HelperController::class, 'index'])
     Route::delete('daily-customers/{daily_customer}', [DailyCustomerController::class, 'destroy'])->name('daily.customers.destroy');
     Route::get('/customer-picker', [DailyCustomerController::class, 'picker'])->name('customer.picker');
     Route::get('/customer-picker/search', [DailyCustomerController::class, 'search'])->name('customer.picker.search');
+    Route::get('/reports/monthly-user', [DailyConcreteSaleController::class, 'monthlyUserReport'])
+        ->name('reports.monthly-user');
