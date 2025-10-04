@@ -18,15 +18,15 @@ class DailyConcreteSaleImport implements ToModel, WithHeadingRow
     *
     * @return \Illuminate\Database\Eloquent\Model|null
     */
-        public function model(array $row)
+  public function model(array $row)
     {
         // Ensure row has date column
-        if (empty($row['report_date'])) {
+        if (empty($row['gzarsh_rozanh'])) {
             return null;
         }
 
         // Convert Jalali date to Gregorian
-        $jalaliDate = trim($row['report_date']); // e.g. "1404/07/10"
+        $jalaliDate = trim($row['gzarsh_rozanh']); // e.g. "1404/07/10"
         $parts = explode('/', $jalaliDate);
 
         if (count($parts) !== 3) {
@@ -50,10 +50,11 @@ class DailyConcreteSaleImport implements ToModel, WithHeadingRow
 
         return new DailyConcreteSale([
             'daily_report_id' => $dailyReport->id,
-            'user_id'         => $row['user_id'] ?? null,
-            'customer_id'     => $row['customer_id'] ?? null,
-            'product'         => $row['product'] ?? null,
-            'sale'            => $row['sale'] ?? null,
+            'user_id'         => $row['shnash_karbr'] ?? null,
+            'customer_id'     => $row['shnash_mshtry'] ?? null,
+            'product'         => $row['mhsol'] ?? null,
+            'sale'            => $row['frosh'] ?? null,
         ]);
     }
+
 }
