@@ -28,9 +28,8 @@
                     <tr>
                         <th>#</th>
                         <th>تاریخ</th>
-                        <th>نام مسئول</th>
+                        <th> مشتری </th>
                         <th>حجم</th>
-                        <th>مسئول</th>
                         <th>عملیات</th>
                     </tr>
                 </thead>
@@ -43,14 +42,18 @@
                             <td>{{ $concrete->sale }}</td>
                             <td>{{ $concrete->user->name ?? '-' }}</td>
                             <td>
-                                <a href="{{ route('daily-concrete-sales.edit', $concrete->id) }}" class="btn btn-sm btn-outline-warning">ویرایش</a>
-                                <form action="{{ route('daily-concrete-sales.destroy', $concrete->id) }}" method="POST" class="d-inline">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('آیا مطمئن هستید؟')">
-                                        حذف
-                                    </button>
-                                </form>
+                                @can('Edit-Daily-Sales')
+                                    <a href="{{ route('daily-concrete-sales.edit', $concrete->id) }}" class="btn btn-sm btn-outline-warning">ویرایش</a>
+                                @endcan
+                                @can('Delete-daily-sales')
+                                    <form action="{{ route('daily-concrete-sales.destroy', $concrete->id) }}" method="POST" class="d-inline">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('آیا مطمئن هستید؟')">
+                                            حذف
+                                        </button>
+                                    </form>
+                                @endcan
                             </td>
                         </tr>
                     @empty
