@@ -60,47 +60,42 @@ class DailyConcreteSaleController extends Controller
         return view('admin.daily_concrete_sales.create', compact('dailyReports', 'selectedReport'));
     }
 
-    public function store(Request $request)
+   public function store(Request $request)
     {
-        // Validation
+        // Validate request
         $request->validate([
-            'daily_report_id'     => 'required|exists:daily_reports,id',
+            'report_date'         => 'required|string', // Jalali date from date picker
             'sales'               => 'required|array|min:1',
             'sales.*.customer_id' => 'required|exists:daily_customers,id',
             'sales.*.product'     => 'required|string|max:255',
             'sales.*.sale'        => 'required|numeric|min:0',
         ]);
 
-        // Only allow today, yesterday, or the day before
-        $dailyReportDate = \App\Models\DailyReport::findOrFail($request->daily_report_id)->report_date;
-
-        $today = \Carbon\Carbon::today();
-        $yesterday = $today->copy()->subDay();
-        $dayBefore = $today->copy()->subDays(2);
-
-        // Convert both to date strings for easy comparison
-        $reportDate = \Carbon\Carbon::parse($dailyReportDate)->toDateString();
-
-        $allowedDates = [
-            $today->toDateString(),
-            $yesterday->toDateString(),
-            $dayBefore->toDateString(),
-        ];
-
-        if (!in_array($reportDate, $allowedDates)) {
-            return back()
-                ->withErrors(['daily_report_id' => 'امکان انتخاب گزارشی بیش از دو روز قبل وجود ندارد.'])
-                ->withInput();
+        // Convert Jalali date to Gregorian
+        $parts = explode('/', $request->report_date);
+        if (count($parts) !== 3) {
+            return back()->withErrors(['report_date' => 'فرمت تاریخ نامعتبر است'])->withInput();
         }
+
+        [$jy, $jm, $jd] = $parts;
+
+        [$gy, $gm, $gd] = \Morilog\Jalali\CalendarUtils::toGregorian((int)$jy, (int)$jm, (int)$jd);
+        $reportDate = \Carbon\Carbon::create($gy, $gm, $gd)->startOfDay();
+
+        // Ensure report exists (create if missing)
+        $dailyReport = \App\Models\DailyReport::firstOrCreate(
+            ['report_date' => $reportDate->toDateString()],
+            ['day_of_week' => \Morilog\Jalali\Jalalian::fromCarbon($reportDate)->format('%A')]
+        );
 
         // Save each sale
         foreach ($request->sales as $saleData) {
             \App\Models\DailyConcreteSale::create([
-                'daily_report_id' => $request->daily_report_id,
+                'daily_report_id' => $dailyReport->id,
                 'customer_id'     => $saleData['customer_id'],
                 'product'         => $saleData['product'],
                 'sale'            => $saleData['sale'],
-                'user_id'         => auth()->user()->id, 
+                'user_id'         => auth()->user()->id,
             ]);
         }
 
@@ -109,61 +104,52 @@ class DailyConcreteSaleController extends Controller
             ->with('success', 'فروش‌های بتن با موفقیت ثبت شدند.');
     }
 
+
+
     public function edit($id)
     {
-        $sale = \App\Models\DailyConcreteSale::with('customer')->findOrFail($id);
-        $dailyReports = \App\Models\DailyReport::orderBy('report_date', 'desc')->take(10)->get();
+        $sale = \App\Models\DailyConcreteSale::with(['dailyReport', 'customer'])->findOrFail($id);
 
-        return view('admin.daily_concrete_sales.edit', compact('sale', 'dailyReports'));
+        return view('admin.daily_concrete_sales.edit', compact('sale'));
     }
 
     public function update(Request $request, $id)
     {
-        // Validation
-        $request->validate([
-            'daily_report_id'     => 'required|exists:daily_reports,id',
-            'customer_id'         => 'required|exists:daily_customers,id',
-            'product'             => 'required|string|max:255',
-            'sale'                => 'required|numeric|min:0',
-        ]);
-
-        // Find the sale record
         $sale = \App\Models\DailyConcreteSale::findOrFail($id);
 
-        // Only allow today, yesterday, or the day before
-        $dailyReportDate = \App\Models\DailyReport::findOrFail($request->daily_report_id)->report_date;
+        // Validate
+        $request->validate([
+            'report_date'      => 'required|string',
+            'customer_id'      => 'required|exists:daily_customers,id',
+            'product'          => 'required|string|max:255',
+            'sale'             => 'required|numeric|min:0',
+        ]);
 
-        $today = \Carbon\Carbon::today();
-        $yesterday = $today->copy()->subDay();
-        $dayBefore = $today->copy()->subDays(2);
+        // Convert Jalali date to Gregorian
+        $reportDate = \Morilog\Jalali\CalendarUtils::toGregorian(
+            ...explode('/', $request->report_date)
+        );
+        $gregorianDate = \Carbon\Carbon::create($reportDate[0], $reportDate[1], $reportDate[2]);
 
-        $reportDate = \Carbon\Carbon::parse($dailyReportDate)->toDateString();
+        // Find or create DailyReport
+        $dailyReport = \App\Models\DailyReport::firstOrCreate(
+            ['report_date' => $gregorianDate->toDateString()],
+            ['day_of_week' => \Morilog\Jalali\Jalalian::fromCarbon($gregorianDate)->format('%A')]
+        );
 
-        $allowedDates = [
-            $today->toDateString(),
-            $yesterday->toDateString(),
-            $dayBefore->toDateString(),
-        ];
-
-        if (!in_array($reportDate, $allowedDates)) {
-            return back()
-                ->withErrors(['daily_report_id' => 'امکان ویرایش گزارشی بیش از دو روز قبل وجود ندارد.'])
-                ->withInput();
-        }
-
-        // Update record
+        // Update sale
         $sale->update([
-            'daily_report_id' => $request->daily_report_id,
+            'daily_report_id' => $dailyReport->id,
             'customer_id'     => $request->customer_id,
             'product'         => $request->product,
             'sale'            => $request->sale,
             'user_id'         => auth()->user()->id,
         ]);
 
-        return redirect()
-            ->route('daily-concrete-sales.index')
-            ->with('success', 'فروش بتن با موفقیت ویرایش شد.');
+        return redirect()->route('daily-concrete-sales.index')
+                        ->with('success', 'ویرایش با موفقیت انجام شد.');
     }
+
 
     
     public function destroy(DailyConcreteSale $dailyConcreteSale)

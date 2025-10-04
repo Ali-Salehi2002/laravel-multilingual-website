@@ -37,23 +37,15 @@
 
                     <!-- Daily Report -->
                     <div class="form-group mb-3 d-flex justify-content-center">
-                        <label for="daily_report_id" class="control-label m-2">گزارش روزانه :</label>
-
-                        <div class="col-12 col-md-6">
+                       <div class="col-12 col-md-6">
                             <div class="group-sale w-100">
-                                <select name="daily_report_id" id="daily_report_id" class="form-control" required>
-                                    @foreach($dailyReports as $report)
-                                        @php
-                                            $jalaliDate = \Morilog\Jalali\Jalalian::fromCarbon(
-                                                \Carbon\Carbon::parse($report->report_date)
-                                            )->format('Y/m/d');
-                                        @endphp
-                                        <option value="{{ $report->id }}"
-                                            {{ (old('daily_report_id', $selectedReport) == $report->id) ? 'selected' : '' }}>
-                                            {{ $jalaliDate }} — {{ $report->day_of_week }}
-                                        </option>
-                                    @endforeach
-                                </select>
+                                <input data-jdp
+                                    data-jdp-min-date="1404/07/01"
+                                    name="report_date"
+                                    required
+                                    id="report_date"
+                                    value="{{ old('report_date', \Morilog\Jalali\Jalalian::now()->format('Y/m/d')) }}">
+                                <label for="report_date">تاریخ گزارش</label>
                             </div>
                         </div>
                     </div>
@@ -184,5 +176,12 @@
             document.getElementById('customer_name_display_' + currentRowIndex).value = companyName;
         }
     }
+</script>
+
+<script>
+    jalaliDatepicker.startWatch({
+        minDate: "attr",
+        maxDate: "today"
+    });
 </script>
 @endcomponent

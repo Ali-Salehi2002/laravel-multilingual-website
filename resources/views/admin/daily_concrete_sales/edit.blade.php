@@ -17,23 +17,22 @@
 
                 <div class="card-body">
 
-                    <!-- Daily Report -->
+                    <!-- Jalali Date Picker for Daily Report -->
                     <div class="form-group mb-3 d-flex justify-content-center">
-                        <label for="daily_report_id" class="m-2">گزارش روزانه :</label>
+                        <label for="report_date" class="m-2">تاریخ گزارش :</label>
                         <div class="col-12 col-md-6">
-                            <select name="daily_report_id" id="daily_report_id" class="form-control" required>
-                                @foreach($dailyReports as $report)
-                                    @php
-                                        $jalaliDate = \Morilog\Jalali\Jalalian::fromCarbon(
-                                            \Carbon\Carbon::parse($report->report_date)
-                                        )->format('Y/m/d');
-                                    @endphp
-                                    <option value="{{ $report->id }}"
-                                        {{ $sale->daily_report_id == $report->id ? 'selected' : '' }}>
-                                        {{ $jalaliDate }} — {{ $report->day_of_week }}
-                                    </option>
-                                @endforeach
-                            </select>
+                            <input type="text"
+                                   name="report_date"
+                                   id="report_date"
+                                   data-jdp
+                                   data-jdp-min-date="1404/07/01"
+                                   value="{{ old('report_date', \Morilog\Jalali\Jalalian::fromCarbon(
+                                       $sale->dailyReport && $sale->dailyReport->report_date instanceof \Carbon\Carbon
+                                           ? $sale->dailyReport->report_date
+                                           : \Carbon\Carbon::parse($sale->dailyReport->report_date ?? now())
+                                   )->format('Y/m/d')) }}"
+                                   class="form-control"
+                                   required>
                         </div>
                     </div>
 
@@ -43,15 +42,8 @@
                         <div class="col-12 col-md-6">
                             <div class="input-group">
                                 <input type="hidden" name="customer_id" id="customer_id" value="{{ $sale->customer_id }}" required>
-                                <button type="button" 
-                                        class="btn btn-outline-primary"
-                                        onclick="openCustomerPicker()">
-                                    انتخاب مشتری
-                                </button>
-                                <input type="text" id="customer_name_display" 
-                                       class="form-control" 
-                                       value="{{ $sale->customer->company_name ?? '' }}" 
-                                       placeholder="انتخاب مشتری" readonly>
+                                <button type="button" class="btn btn-outline-primary" onclick="openCustomerPicker()">انتخاب مشتری</button>
+                                <input type="text" id="customer_name_display" class="form-control" value="{{ $sale->customer->company_name ?? '' }}" placeholder="انتخاب مشتری" readonly>
                             </div>
                         </div>
                     </div>
@@ -70,8 +62,7 @@
                     <div class="form-group mb-3 d-flex justify-content-center">
                         <label for="sale" class="m-2">حجم (متر مکعب):</label>
                         <div class="col-12 col-md-6">
-                            <input type="number" step="0.01" name="sale" id="sale" 
-                                   value="{{ $sale->sale }}" class="form-control" required>
+                            <input type="number" step="0.01" name="sale" id="sale" value="{{ old('sale', $sale->sale) }}" class="form-control" required>
                         </div>
                     </div>
                 </div>
@@ -80,13 +71,20 @@
                     <button type="submit" class="btn btn-success">ذخیره تغییرات</button>
                     <a href="{{ route('daily-concrete-sales.index') }}" class="btn btn-outline-danger">لغو</a>
                 </div>
-
             </form>
         </div>
     </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/moment-jalaali@0.9.2/build/moment-jalaali.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jalali-datepicker@1.4.0/dist/jalali-datepicker.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jalali-datepicker@1.4.0/dist/jalali-datepicker.min.css">
+
 <script>
+    jalaliDatepicker.startWatch({
+        minDate: "attr"
+    });
+
     function openCustomerPicker() {
         window.open('{{ route('customer.picker') }}', 'CustomerPicker', 'width=1000,height=600,scrollbars=yes');
     }
