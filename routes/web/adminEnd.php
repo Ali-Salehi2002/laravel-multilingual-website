@@ -127,3 +127,5 @@ Route::get('helpers', [HelperController::class, 'index'])
     Route::get('/customer-picker/search', [DailyCustomerController::class, 'search'])->name('customer.picker.search');
     Route::get('/reports/monthly-user', [DailyConcreteSaleController::class, 'monthlyUserReport'])
         ->name('reports.monthly-user');
+    Route::post('/daily-concrete-sales/import', [DailyConcreteSaleController::class, 'import'])
+    ->name('daily-concrete-sales.import');

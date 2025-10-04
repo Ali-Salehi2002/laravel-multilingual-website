@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Imports\DailyConcreteSaleImport;
 use App\Models\DailyConcreteSale;
 use App\Models\DailyCustomer;
 use App\Models\DailyReport;
@@ -10,6 +11,7 @@ use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Maatwebsite\Excel\Facades\Excel;
 use Morilog\Jalali\CalendarUtils;
 use Morilog\Jalali\Jalalian;
 
@@ -314,6 +316,15 @@ class DailyConcreteSaleController extends Controller
             'jYear', 'jMonth', 'daysInMonth', 'customers', 'sales', 'points', 'yLabels'
         ));
     }
+    public function import(Request $request)
+    {
+        $request->validate([
+            'file' => 'required|mimes:xlsx,xls,csv',
+        ]);
 
+        Excel::import(new DailyConcreteSaleImport(), $request->file('file'));
+
+        return back()->with('success', 'فایل با موفقیت وارد شد!');
+    }
 
 }

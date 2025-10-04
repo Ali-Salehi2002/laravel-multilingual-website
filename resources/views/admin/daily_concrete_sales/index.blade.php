@@ -16,6 +16,14 @@
                         ایجاد فروش روزانه
                     </a>
                 </div>
+                <form action="{{ route('daily-concrete-sales.import') }}" method="POST" enctype="multipart/form-data">
+                    @csrf
+                    <div class="mb-3">
+                        <label for="file" class="form-label">انتخاب فایل Excel</label>
+                        <input type="file" name="file" id="file" class="form-control" accept=".xlsx,.xls,.csv" required>
+                    </div>
+                    <button type="submit" class="btn btn-success">وارد کردن داده‌ها</button>
+                </form>
             </div>
         </div>
     </div>
