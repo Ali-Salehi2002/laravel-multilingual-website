@@ -22,6 +22,7 @@
                     <span class="text-dark"> مدیریت </span>
                 </a>
                 <div class="dropdown-menu dropdown-menu-end">
+                    <a class="dropdown-item" href="{{ route('admin.dashboard') }}">پنل مدیریت</a>
                     <a class="dropdown-item" href="{{ route('logout.perform') }}"> خروج </a>
                 </div>
             </li>

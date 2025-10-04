@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\BlogController;
 use App\Http\Controllers\Admin\ClientOrderController;
 use App\Http\Controllers\Admin\DailyConcreteSaleController;
@@ -129,3 +130,5 @@ Route::get('helpers', [HelperController::class, 'index'])
         ->name('reports.monthly-user');
     Route::post('/daily-concrete-sales/import', [DailyConcreteSaleController::class, 'import'])
     ->name('daily-concrete-sales.import');
+    
+ Route::get('/admin/dashboard', [AdminDashboardController::class, 'index'])->name('admin.dashboard');
