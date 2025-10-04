@@ -39,7 +39,7 @@
                         <tr>
                             <td>{{ $index + 1 }}</td>
                             <td>{{ $concrete->dailyReport->report_date ?? '-' }}</td>
-                            <td>{{ $concrete->customer_name }}</td>
+                            <td>{{ $concrete->customer->company_name }}</td> 
                             <td>{{ $concrete->sale }}</td>
                             <td>{{ $concrete->user->name ?? '-' }}</td>
                             <td>

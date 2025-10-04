@@ -19,7 +19,7 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </div> 
     </div>
 
     <!-- Main card -->
@@ -72,10 +72,8 @@
                                 <!-- First row -->
                                 <tr> 
                                     <td>
-                                        <!-- hidden field -->
                                         <input type="hidden" name="sales[0][customer_id]" id="customer_id_0" required>
 
-                                        <!-- readonly display field -->
                                         <div class="input-group">
                                             <!-- Desktop button -->
                                             <button type="button" 
@@ -83,7 +81,7 @@
                                                     onclick="openCustomerPicker(0)">
                                                 انتخاب مسئول
                                             </button>
-                                            <input type="hidden" name="sales[0][customer_name]" id="customer_name_0" required>
+
                                             <!-- Mobile button -->
                                             <button type="button" 
                                                     class="btn btn-outline-primary d-inline d-md-none"
@@ -151,7 +149,7 @@
                     <input type="text" id="customer_name_display_${rowIndex}" class="form-control" placeholder="انتخاب مشتری" readonly>
                 </div>
             </td>
-            <input type="hidden" name="sales[${rowIndex}][customer_name]" id="customer_name_${rowIndex}" required>
+
             <td class="d-none">
                 <select name="sales[${rowIndex}][product]" class="form-control" required>
                     <option value="بتن">بتن</option>
@@ -179,17 +177,11 @@
         window.open('{{ route('customer.picker') }}', 'CustomerPicker', 'width=1000,height=600,scrollbars=yes');
     }
 
-    // This will be called from popup
+    // Called from the popup window
     function setCustomer(id, companyName) {
         if (currentRowIndex !== null) {
             document.getElementById('customer_id_' + currentRowIndex).value = id;
             document.getElementById('customer_name_display_' + currentRowIndex).value = companyName;
-
-            // also store it in a hidden field for saving
-            let hiddenNameField = document.getElementById('customer_name_' + currentRowIndex);
-            if (hiddenNameField) {
-                hiddenNameField.value = companyName;
-            }
         }
     }
 </script>

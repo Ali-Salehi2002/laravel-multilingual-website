@@ -9,7 +9,13 @@ class DailyConcreteSale extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['daily_report_id', 'customer_name', 'product', 'sale', 'user_id'];
+    protected $fillable = [
+        'daily_report_id',
+        'user_id',
+        'customer_id',
+        'product',
+        'sale',
+    ];
 
     // Relations
     public function dailyReport()
@@ -20,5 +26,9 @@ class DailyConcreteSale extends Model
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+       public function customer()
+    {
+        return $this->belongsTo(DailyCustomer::class, 'customer_id');
     }
 }
