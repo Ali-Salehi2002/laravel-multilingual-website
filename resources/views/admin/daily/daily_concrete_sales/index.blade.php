@@ -1,46 +1,50 @@
 @component('admin.layouts.content', ['title' => 'گزارش‌های روزانه بتن'])
 
-@push('styles')
-<link rel="stylesheet" href="{{ asset('css/daily-sales.css') }}">
-@endpush
-
-<div id="daily-sales-ui" class="ds-container container my-4" dir="rtl">
+<div class="container my-4" dir="rtl">
 
     <!-- Header Card -->
-    <div class="card ds-card ds-card-hero mb-4 border-0">
-        <div class="card-body text-center d-flex flex-column align-items-center gap-3">
+    <div class="card border-0 shadow-sm rounded-4 mb-4 text-center p-4">
+        <div class="card-body d-flex flex-column align-items-center gap-3">
+            <h3 class="fw-bold text-primary mb-0">گزارش‌های روزانه بتن</h3>
 
-            <h3 class="ds-title mb-0">گزارش‌های روزانه بتن</h3>
-
+            <!-- Action Buttons -->
             <div class="d-flex flex-wrap justify-content-center gap-2">
-                <a href="{{ route('daily-concrete-sales.create') }}" class="ds-btn ds-btn-primary ds-btn-lg ds-btn-pill">ایجاد فروش روزانه</a>
+                <a href="{{ route('daily-concrete-sales.create') }}" 
+                   class="btn btn-primary btn-lg rounded-pill px-4 shadow-sm">
+                    ایجاد فروش روزانه
+                </a>
             </div>
 
-            <!-- Import Form (compact) -->
-            <form action="{{ route('daily-concrete-sales.import') }}" method="POST" enctype="multipart/form-data" class="w-100 mt-3" style="max-width:560px;">
+            <!-- Import Excel Form -->
+            <form action="{{ route('daily-concrete-sales.import') }}" method="POST" enctype="multipart/form-data" 
+                  class="w-100 mt-3" style="max-width:560px;">
                 @csrf
                 <div class="mb-3 text-start">
-                    <label for="file" class="form-label small ds-file-label">انتخاب فایل Excel</label>
-                    <input type="file" name="file" id="file" class="form-control ds-file-input" accept=".xlsx,.xls,.csv" required>
+                    <label for="file" class="form-label small fw-semibold text-muted">انتخاب فایل Excel</label>
+                    <input type="file" name="file" id="file" 
+                           class="form-control rounded-pill shadow-sm" 
+                           accept=".xlsx,.xls,.csv" required>
                 </div>
                 <div class="text-center">
-                    <button type="submit" class="ds-btn ds-btn-success ds-btn-pill">وارد کردن داده‌ها</button>
+                    <button type="submit" class="btn btn-success rounded-pill px-4 shadow-sm">
+                        وارد کردن داده‌ها
+                    </button>
                 </div>
             </form>
         </div>
     </div>
 
     <!-- Table Card -->
-    <div class="card ds-card ds-table-card border-0 shadow-sm rounded-4">
-        <div class="card-body ds-table-body p-0">
-            <div class="table-responsive ds-table-wrapper">
-                <table class="table ds-table table-striped align-middle text-center mb-0">
-                    <thead>
+    <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table align-middle text-center table-hover table-striped mb-0">
+                    <thead class="table-light fw-semibold">
                         <tr>
                             <th>#</th>
                             <th>تاریخ</th>
                             <th>مشتری</th>
-                            <th>حجم</th>
+                            <th>حجم (متر مکعب)</th>
                             <th>عملیات</th>
                         </tr>
                     </thead>
@@ -53,25 +57,39 @@
                                         ? \Morilog\Jalali\Jalalian::fromCarbon(\Carbon\Carbon::parse($concrete->dailyReport->report_date))->format('Y/m/d')
                                         : '-' }}
                                 </td>
-                                <td class="text-truncate">{{ $concrete->customer->company_name }}</td>
+                                <td class="text-truncate" style="max-width:150px;">
+                                    {{ $concrete->customer->company_name }}
+                                </td>
                                 <td>{{ $concrete->sale }}</td>
-                                <td class="d-flex flex-wrap justify-content-center gap-2">
-                                    @can('Edit-Daily-Sales')
-                                        <a href="{{ route('daily-concrete-sales.edit', $concrete->id) }}" class="ds-btn ds-btn-outline ds-btn-sm ds-btn-pill">ویرایش</a>
-                                    @endcan
+                                <td>
+                                    <div class="d-flex flex-wrap justify-content-center gap-2">
+                                        @can('Edit-Daily-Sales')
+                                            <a href="{{ route('daily-concrete-sales.edit', $concrete->id) }}" 
+                                               class="btn btn-outline-primary btn-sm rounded-pill px-3">
+                                                ویرایش
+                                            </a>
+                                        @endcan
 
-                                    @can('Delete-daily-sales')
-                                        <form action="{{ route('daily-concrete-sales.destroy', $concrete->id) }}" method="POST" class="d-inline">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="ds-btn ds-btn-outline-danger ds-btn-sm ds-btn-pill" onclick="return confirm('آیا مطمئن هستید؟')">حذف</button>
-                                        </form>
-                                    @endcan
+                                        @can('Delete-daily-sales')
+                                            <form action="{{ route('daily-concrete-sales.destroy', $concrete->id) }}" 
+                                                  method="POST" class="d-inline">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" 
+                                                        class="btn btn-outline-danger btn-sm rounded-pill px-3"
+                                                        onclick="return confirm('آیا مطمئن هستید؟')">
+                                                    حذف
+                                                </button>
+                                            </form>
+                                        @endcan
+                                    </div>
                                 </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="7" class="text-muted py-4">هیچ گزارشی ثبت نشده است.</td>
+                                <td colspan="7" class="text-muted py-4">
+                                    هیچ گزارشی ثبت نشده است.
+                                </td>
                             </tr>
                         @endforelse
                     </tbody>
@@ -81,7 +99,7 @@
     </div>
 
     <!-- Pagination -->
-    <div class="mt-4 text-center ds-pagination-wrap">
+    <div class="mt-4 text-center">
         {{ $dailyConcretes->links() }}
     </div>
 </div>
