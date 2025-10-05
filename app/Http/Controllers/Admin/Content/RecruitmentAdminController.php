@@ -14,13 +14,13 @@ class RecruitmentAdminController extends Controller
         ->setTitle(' فرم های استخدام ');
         $recruitments = Recruitment::query();
         $recruitments = $recruitments->latest()->simplePaginate(20);
-        return view('admin.recruitment.all' , compact('recruitments'));
+        return view('admin.content.recruitment.all' , compact('recruitments'));
     }
 
     public function details(Recruitment $recruitment){
         $this
         ->seo()
         ->setTitle(' جزئیات فرم استخدام ');
-        return view('admin.recruitment.details' , compact('recruitment'));
+        return view('admin.content.recruitment.details' , compact('recruitment'));
     }
 }

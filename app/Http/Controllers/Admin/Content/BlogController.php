@@ -19,7 +19,7 @@ class BlogController extends Controller
 
         $blogs = Blog::query();
         $blogs = $blogs->where('recyclebin',0)->where('preview',0)->latest()->simplePaginate(20);
-        return view('admin.blogs.all' , compact('blogs'));
+        return view('admin.content.blogs.all' , compact('blogs'));
     }
 
     /**
@@ -30,7 +30,7 @@ class BlogController extends Controller
         $this
         ->seo()
         ->setTitle('  ایجاد مقاله  ');
-        return view('admin.blogs.create');
+        return view('admin.content.blogs.create');
     }
 
     /**
@@ -64,7 +64,7 @@ class BlogController extends Controller
         $this
         ->seo()
         ->setTitle('  ویرایش مقاله  ');
-        return view('admin.blogs.edit' , compact('blog'));
+        return view('admin.content.blogs.edit' , compact('blog'));
     }
 
     /**

@@ -27,12 +27,12 @@ class DailyReportController extends Controller
 
         $reports = DailyReport::latest()->paginate(15);
         
-        return view('admin.daily_reports.index', compact('reports' , 'todayReport'));
+        return view('admin.daily.daily_reports.index', compact('reports' , 'todayReport'));
     }
 
     public function create()
     {
-        return view('admin.daily_reports.create');
+        return view('admin.daily.daily_reports.create');
     }
 
     public function store(Request $request)
@@ -62,7 +62,7 @@ class DailyReportController extends Controller
 
     public function edit(DailyReport $dailyReport)
     {
-        return view('admin.daily_reports.create', compact('dailyReport'));
+        return view('admin.daily.daily_reports.create', compact('dailyReport'));
     }   
 
     public function update(Request $request, DailyReport $dailyReport)

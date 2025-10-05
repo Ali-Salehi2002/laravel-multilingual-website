@@ -13,7 +13,7 @@ class DailyFoodController extends Controller
     {
         $dailyReports = DailyReport::orderBy('report_date', 'desc')->get();
         $selectedReport = $request->daily_report_id;
-        return view('admin.daily_foods.create', compact('dailyReports', 'selectedReport'));
+        return view('admin.daily.daily_foods.create', compact('dailyReports', 'selectedReport'));
     }
 
     public function store(Request $request)
@@ -35,7 +35,7 @@ class DailyFoodController extends Controller
     public function edit(DailyFood $dailyFood)
     {
         $dailyReports = DailyReport::orderBy('report_date', 'desc')->get();
-        return view('admin.daily_foods.create', compact('dailyFood', 'dailyReports'));
+        return view('admin.daily.daily_foods.create', compact('dailyFood', 'dailyReports'));
     }
 
     public function update(Request $request, DailyFood $dailyFood)

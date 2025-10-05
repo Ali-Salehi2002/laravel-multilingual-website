@@ -20,7 +20,7 @@ class ProductController extends Controller
         ->setTitle(' محصولات ');
         $products = Product::query();
         $products = $products->where('recyclebin',0)->where('preview',0)->latest()->simplePaginate(20);
-        return view('admin.products.all' , compact('products'));
+        return view('admin.content.products.all' , compact('products'));
     }
 
     /**
@@ -31,7 +31,7 @@ class ProductController extends Controller
         $this
         ->seo()
         ->setTitle('  ایجاد محصول  ');
-        return view('admin.products.create');
+        return view('admin.content.products.create');
     }
 
     /**
@@ -93,7 +93,7 @@ class ProductController extends Controller
         $this
         ->seo()
         ->setTitle(' ویرایش محصول ');
-        return view('admin.products.edit' , compact('product'));
+        return view('admin.content.products.edit' , compact('product'));
     }
 
     /**

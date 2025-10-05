@@ -36,7 +36,7 @@ class DailyConcreteSaleController extends Controller
         $dailyConcretes = DailyConcreteSale::with(['user'])
             ->paginate(10);
 
-        return view('admin.daily_concrete_sales.index', compact('dailyConcretes'));
+        return view('admin.daily.daily_concrete_sales.index', compact('dailyConcretes'));
     }
  
     public function create(Request $request)
@@ -57,7 +57,7 @@ class DailyConcreteSaleController extends Controller
         // prefer request value, otherwise default to latest report id (if exists)
         $selectedReport = $request->input('daily_report_id') ?? ($dailyReports->first()->id ?? null);
 
-        return view('admin.daily_concrete_sales.create', compact('dailyReports', 'selectedReport'));
+        return view('admin.daily.daily_concrete_sales.create', compact('dailyReports', 'selectedReport'));
     }
 
    public function store(Request $request)
@@ -110,7 +110,7 @@ class DailyConcreteSaleController extends Controller
     {
         $sale = \App\Models\DailyConcreteSale::with(['dailyReport', 'customer'])->findOrFail($id);
 
-        return view('admin.daily_concrete_sales.edit', compact('sale'));
+        return view('admin.daily.daily_concrete_sales.edit', compact('sale'));
     }
 
     public function update(Request $request, $id)
@@ -217,7 +217,7 @@ class DailyConcreteSaleController extends Controller
         $dailyConcretes = $query->paginate(20);
         $totalSale = $dailyConcretes->sum('total_sale');
 
-        return view('admin.daily_concrete_sales.report', compact('dailyConcretes', 'totalSale'));
+        return view('admin.daily.daily_concrete_sales.report', compact('dailyConcretes', 'totalSale'));
     }
 
    public function monthlyUserReport(Request $request)
@@ -291,7 +291,7 @@ class DailyConcreteSaleController extends Controller
         }
 
         // 9) pass variables to the view (view can be the same chart view)
-        return view('admin.reports.user_purchases_chart', compact(
+        return view('admin.daily.reports.user_purchases_chart', compact(
             'jYear', 'jMonth', 'daysInMonth', 'customers', 'sales', 'points', 'yLabels'
         ));
     }

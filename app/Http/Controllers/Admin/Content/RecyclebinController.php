@@ -24,7 +24,7 @@ class RecyclebinController extends Controller
         $projects = Projects::query();
         $projects = $projects->where('recyclebin',1)->latest()->get();
 
-        return view('admin.recyclebin' , compact('blogs','products','projects'));
+        return view('admin.content.recyclebin' , compact('blogs','products','projects'));
     }
 
     public function blogsrestore(Blog $blog){

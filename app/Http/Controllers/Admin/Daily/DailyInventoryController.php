@@ -13,7 +13,7 @@ class DailyInventoryController extends Controller
     {
         $dailyReports = DailyReport::orderBy('report_date', 'desc')->get();
         $selectedReport = $request->daily_report_id;
-        return view('admin.daily_inventories.create', compact('dailyReports', 'selectedReport'));
+        return view('admin.daily.daily_inventories.create', compact('dailyReports', 'selectedReport'));
     }
 
     public function store(Request $request)
@@ -37,7 +37,7 @@ class DailyInventoryController extends Controller
     public function edit(DailyInventory $dailyInventory)
     {
         $dailyReports = DailyReport::orderBy('report_date', 'desc')->get();
-        return view('admin.daily_inventories.create', compact('dailyInventory', 'dailyReports'));
+        return view('admin.daily.daily_inventories.create', compact('dailyInventory', 'dailyReports'));
     }
 
     public function update(Request $request, DailyInventory $dailyInventory)

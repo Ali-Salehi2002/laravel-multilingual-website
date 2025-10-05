@@ -19,7 +19,7 @@ class ProjectsController extends Controller
         ->setTitle('  پروژه ها  ');
         $projects = Projects::query();
         $projects = $projects->where('recyclebin',0)->where('preview',0)->latest()->simplePaginate(20);
-        return view('admin.projects.all' , compact('projects'));
+        return view('admin.content.projects.all' , compact('projects'));
     }
 
     /**
@@ -30,7 +30,7 @@ class ProjectsController extends Controller
         $this
         ->seo()
         ->setTitle('  ایجاد پروژه  ');
-        return view('admin.projects.create');
+        return view('admin.content.projects.create');
     }
 
     /**
@@ -79,7 +79,7 @@ class ProjectsController extends Controller
         $this
         ->seo()
         ->setTitle(' ویرایش پروژه ');
-        return view('admin.projects.edit' , compact('project'));
+        return view('admin.content.projects.edit' , compact('project'));
     }
 
     /**

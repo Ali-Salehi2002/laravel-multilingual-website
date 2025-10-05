@@ -18,7 +18,7 @@ class CategoryController extends Controller
         ->setTitle(' دسته بندی ها ');
         $categories = Category::where('parent' , 0)->latest()->paginate(20);
 
-        return view('admin.categories.all' , compact('categories'));
+        return view('admin.content.categories.all' , compact('categories'));
     }
 
     /**
@@ -29,7 +29,7 @@ class CategoryController extends Controller
         $this
         ->seo()
         ->setTitle('  ایجاد دسته بندی  ');
-        return view('admin.categories.create');
+        return view('admin.content.categories.create');
     }
 
     /**
@@ -61,7 +61,7 @@ class CategoryController extends Controller
         $this
         ->seo()
         ->setTitle(' ویرایش دسته بندی  ');
-        return view('admin.categories.edit' , compact('category'));
+        return view('admin.content.categories.edit' , compact('category'));
     }
 
     /**

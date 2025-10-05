@@ -12,13 +12,13 @@ class DailyPersonnelController extends Controller
        public function index()
     {
         $personnels = DailyPersonnel::with('dailyReport')->latest()->paginate(15);
-        return view('admin.daily_personnels.index', compact('personnels'));
+        return view('admin.daily.daily_personnels.index', compact('personnels'));
     }
 
     public function create()
     {
         $dailyReports = DailyReport::orderBy('report_date', 'desc')->get();
-        return view('admin.daily_personnels.create', compact('dailyReports'));
+        return view('admin.daily.daily_personnels.create', compact('dailyReports'));
     }
 
     public function store(Request $request)
@@ -42,7 +42,7 @@ class DailyPersonnelController extends Controller
     public function edit(DailyPersonnel $dailyPersonnel)
     {
         $dailyReports = DailyReport::orderBy('report_date', 'desc')->get();
-        return view('admin.daily_personnels.create', compact('dailyPersonnel', 'dailyReports'));
+        return view('admin.daily.daily_personnels.create', compact('dailyPersonnel', 'dailyReports'));
     }
 
     public function update(Request $request, DailyPersonnel $dailyPersonnel)

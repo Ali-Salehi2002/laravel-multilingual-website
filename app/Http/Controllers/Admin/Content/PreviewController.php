@@ -25,7 +25,7 @@ class PreviewController extends Controller
         $projects = Projects::query();
         $projects = $projects->where('recyclebin',0)->where('preview',1)->latest()->get();
 
-        return view('admin.previews' , compact('blogs','products','projects'));
+        return view('admin.content.previews' , compact('blogs','products','projects'));
     }
 
     public function productactivation(Product $product)
