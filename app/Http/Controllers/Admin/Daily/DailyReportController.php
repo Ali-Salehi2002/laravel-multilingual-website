@@ -99,7 +99,7 @@ class DailyReportController extends Controller
             'breakdowns'
         ]);
 
-        return view('admin.daily_reports.details', ['report' => $dailyReport]);
+        return view('admin.daily.daily_reports.details', ['report' => $dailyReport]);
     }
 
     public function hub(Request $request)

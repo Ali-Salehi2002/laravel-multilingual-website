@@ -166,37 +166,37 @@
 
     {{-- فروش بتن --}}
     @if($report->concreteSales->count())
-    <div class="card section-card">
-        <div class="card-body">
-            <h5 class="card-title">فروش بتن</h5>
-            <div class="table-responsive">
-                <table class="table table-bordered table-sm text-center mb-0">
-                    <thead>
-                        <tr>
-                            <th>نام مشتری</th>
-                            <th>برنامه روز قبل</th>
-                            <th>فروش روز قبل</th>
-                            <th>کسورات</th>
-                            <th>برنامه امروز</th>
-                            <th>توضیحات</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach($report->concreteSales as $sale)
-                        <tr>
-                            <td class="align-middle">{{ $sale->customer_name }}</td>
-                            <td class="align-middle">{{ $sale->prev_day_plan }}</td>
-                            <td class="align-middle">{{ $sale->prev_day_sales }}</td>
-                            <td class="align-middle">{{ $sale->deduction }}</td>
-                            <td class="align-middle">{{ $sale->today_plan }}</td>
-                            <td class="align-middle">{{ $sale->description }}</td>
-                        </tr>
-                        @endforeach
-                    </tbody>
-                </table>
+        <div class="card section-card">
+            <div class="card-body">
+                <h5 class="card-title">فروش بتن</h5>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-sm text-center mb-0">
+                        <thead>
+                            <tr>
+                                <th> مشتری</th>
+                                <th>محصول</th>
+                                <th>مقدار فروش</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach($report->concreteSales as $sale)
+                                <tr>
+                                    <td class="align-middle">
+                                        {{ $sale->customer->company_name ?? '-' }}
+                                    </td>
+                                    <td class="align-middle">
+                                        {{ $sale->product ?? '-' }}
+                                    </td>
+                                    <td class="align-middle">
+                                        {{ $sale->sale ?? '-' }}
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
-    </div>
     @endif
 
     {{-- ماشین‌آلات --}}
