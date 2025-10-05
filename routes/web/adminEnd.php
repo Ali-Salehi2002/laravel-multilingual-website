@@ -4,19 +4,23 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\{
     AdminController,
     AdminDashboardController,
+    SalesController,
+    ClientOrderController,
+    PermissionController,
+    User\UserController,
+    User\PermissionController as UserPermissionController
+};
+use App\Http\Controllers\Admin\Content\{
     BlogController,
     ProductController,
     CategoryController,
     AttributeController,
     ProjectsController,
-    ProductForSaleController,
-    SalesController,
-    ClientOrderController,
     RecruitmentAdminController,
     RecyclebinController,
     PreviewController,
-    PermissionController,
-    HelperController,
+};
+use App\Http\Controllers\Admin\Daily\{
     DailyReportController,
     DailyPersonnelController,
     DailyFoodController,
@@ -25,11 +29,12 @@ use App\Http\Controllers\Admin\{
     DailyConcreteSaleController,
     DailyMachineryController,
     DailyMachineryBreakdownController,
-    DailyCustomerController,
-    User\UserController,
-    User\PermissionController as UserPermissionController
 };
-
+use App\Http\Controllers\Admin\Helpers\{
+    DailyCustomerController,
+    HelperController,
+    ProductForSaleController,
+};
 /*
 |--------------------------------------------------------------------------
 | Admin Routes
@@ -50,21 +55,6 @@ Route::resources([
     'categories' => CategoryController::class,
     'projects'   => ProjectsController::class,
 ]);
-
-// 💰 Product for Sale
-Route::resource('sale/products', ProductForSaleController::class)
-    ->except('show')
-    ->names('sale.products');
-
-// 🧾 Sales
-Route::resource('sales', SalesController::class);
-Route::prefix('sales/{sale}')->group(function () {
-    Route::get('followups/create', [SalesController::class, 'followupsCreate'])->name('followups.create');
-    Route::post('followups', [SalesController::class, 'followupsStore'])->name('followups.store');
-    Route::get('final', [SalesController::class, 'finalResult'])->name('sales.final');
-    Route::post('final', [SalesController::class, 'updateFinalResult'])->name('sales.final.update');
-    Route::get('letter', [SalesController::class, 'letter'])->name('letter.show');
-});
 
 // 🔖 Attributes
 Route::post('attribute/values', [AttributeController::class, 'getValues'])->name('attribute.values');
@@ -92,6 +82,21 @@ Route::prefix('preview')->name('preview.')->group(function () {
     Route::get('/blog/{blog}', [PreviewController::class, 'blogactivation'])->name('blog');
     Route::get('/product/{product}', [PreviewController::class, 'productactivation'])->name('product');
     Route::get('/project/{project}', [PreviewController::class, 'projectactivation'])->name('project');
+});
+
+// 💰 Product for Sale
+Route::resource('sale/products', ProductForSaleController::class)
+    ->except('show')
+    ->names('sale.products');
+
+// 🧾 Sales
+Route::resource('sales', SalesController::class);
+Route::prefix('sales/{sale}')->group(function () {
+    Route::get('followups/create', [SalesController::class, 'followupsCreate'])->name('followups.create');
+    Route::post('followups', [SalesController::class, 'followupsStore'])->name('followups.store');
+    Route::get('final', [SalesController::class, 'finalResult'])->name('sales.final');
+    Route::post('final', [SalesController::class, 'updateFinalResult'])->name('sales.final.update');
+    Route::get('letter', [SalesController::class, 'letter'])->name('letter.show');
 });
 
 // 📦 Client Orders
