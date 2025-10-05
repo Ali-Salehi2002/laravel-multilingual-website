@@ -13,7 +13,7 @@
     function changeImage4() {
       document.getElementById('bgimage').style.backgroundImage="url(./img/standards/ISO45001.jpg)";
     }  
-  </script>
+  </script> 
 @endsection
 @section('content')
  <!-- ======= Breadcrumbs ======= -->

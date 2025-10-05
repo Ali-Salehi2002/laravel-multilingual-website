@@ -3,11 +3,20 @@
     <h4 class="mb-4 text-dark fw-bold">دسترسی‌های من</h4>
 
     <div class="row g-4 justify-content-center">
-        @include('admin.permissions.partials.dashboard-grid', [
-            'permissions' => $topLevelPermissions,
-            'user' => $user
-        ])
-    </div> 
-</div> 
-
+        @forelse($userPermissions as $permission)
+            <div class="col-4 col-sm-3 dashboard-item">
+                <a href="{{ route($permission->url) }}" class="dashboard-link">
+                    <div class="app-icon-circle" style="background-color: {{ $permission->color ?? '#007bff' }};">
+                        <i data-feather="{{ $permission->icon ?? 'grid' }}"></i>
+                    </div>
+                    <div class="app-icon-label">
+                        {{ $permission->label ?? $permission->name }}
+                    </div>
+                </a>
+            </div>
+        @empty
+            <p class="text-center text-muted">هیچ دسترسی فعالی یافت نشد.</p>
+        @endforelse
+    </div>
+</div>
 @endcomponent
