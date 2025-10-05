@@ -3,15 +3,6 @@
 <div class="container daily-report-show" dir="rtl">
     <h1 class="mb-4">جزئیات گزارش روزانه</h1>
 
-    <style>
-        /* سبک‌های کوچک اختصاصی برای صفحه نمایش گزارش (از کلاس‌های سفارشی استفاده شده) */
-        .daily-report-show .card { border-radius: 10px; }
-        .daily-report-show .card-title { font-size: 1.1rem; font-weight: 600; color: #0d6efd; margin-bottom: 12px; }
-        .daily-report-show table th { background: #f8f9fa; font-weight: 600; }
-        .daily-report-show .section-card { margin-bottom: 1.25rem; box-shadow: 0 1px 3px rgba(0,0,0,.04); }
-        .daily-report-show .small-note { font-size: .9rem; color: #6c757d; }
-    </style>
-
     {{-- اطلاعات اصلی گزارش --}}
     <div class="card section-card">
         <div class="card-body">
@@ -20,10 +11,20 @@
                 <table class="table table-bordered text-center mb-0">
                     <tbody>
                         <tr>
+                        @php
+                            $dt = \Carbon\Carbon::parse($report->report_date);
+                            $jalali = \Morilog\Jalali\Jalalian::fromCarbon($dt);
+
+                            $weekdayMap = [
+                                0 => 'یکشنبه', 1 => 'دوشنبه', 2 => 'سه‌شنبه',
+                                3 => 'چهارشنبه', 4 => 'پنجشنبه', 5 => 'جمعه', 6 => 'شنبه'
+                            ];
+                        @endphp
+
                             <th>تاریخ</th>
-                            <td>{{ $report->report_date }}</td>
+                            <td>{{ $jalali->format('Y/m/d') }}</td>
                             <th>روز هفته</th>
-                            <td>{{ $report->day_of_week }}</td>
+                            <td>{{ $weekdayMap[$dt->dayOfWeek] }}</td>
                         </tr>
                     </tbody>
                 </table>

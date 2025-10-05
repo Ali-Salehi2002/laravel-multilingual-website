@@ -21,7 +21,7 @@
                 <tbody>
                     @forelse($reports as $report)
                         <tr>
-                            @php
+                        @php
                             $dt = \Carbon\Carbon::parse($report->report_date);
                             $jalali = \Morilog\Jalali\Jalalian::fromCarbon($dt);
 
