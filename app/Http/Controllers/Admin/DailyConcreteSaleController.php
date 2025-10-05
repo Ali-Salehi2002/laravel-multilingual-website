@@ -163,7 +163,8 @@ class DailyConcreteSaleController extends Controller
         $query = DailyConcreteSale::query()
             ->with('customer', 'dailyReport', 'user')
             ->selectRaw('customer_id, SUM(sale) as total_sale')
-            ->groupBy('customer_id');
+            ->groupBy('customer_id')
+            ->orderByDesc('total_sale'); // <- added: largest -> smallest
 
         // Normalize helper
         $normalize = function(string $s) {
