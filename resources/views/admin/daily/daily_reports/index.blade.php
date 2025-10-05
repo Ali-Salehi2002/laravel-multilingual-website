@@ -38,7 +38,7 @@
                                 @can('viewing-daily-report-of-the-concrete-workshop')
                                     <a href="{{ route('daily-reports.show', $report->id) }}" class="btn btn-sm btn-info">نمایش</a>
                                 @endcan
-                                @can('Editing-daily-workshop-report_of-concrete')                                    
+                                @can('deleting-daily-workshop-report_of-concrete')                                    
                                     <form action="{{ route('daily-reports.destroy', $report) }}" method="POST" class="d-inline-block" onsubmit="return confirm('آیا مطمئن هستید؟');">
                                         @csrf
                                         @method('DELETE')
