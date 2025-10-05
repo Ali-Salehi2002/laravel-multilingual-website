@@ -1,0 +1,295 @@
+<?php
+
+namespace App\Http\Controllers\Admin\Daily;
+
+use App\Http\Controllers\Controller;
+use App\Imports\DailyConcreteSaleImport;
+use App\Models\DailyConcreteSale;
+use App\Models\DailyCustomer;
+use App\Models\DailyReport;
+use App\Models\User;
+use Carbon\Carbon;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Maatwebsite\Excel\Facades\Excel;
+use Morilog\Jalali\CalendarUtils;
+use Morilog\Jalali\Jalalian;
+
+class DailyConcreteSaleController extends Controller
+{
+    public function index()
+    {
+       // Get today's date
+        $today = now()->toDateString();
+
+        $dailyConcretes = DailyConcreteSale::with(['user'])
+            ->paginate(10);
+
+        return view('admin.daily.daily_concrete_sales.index', compact('dailyConcretes'));
+    }
+ 
+    public function create(Request $request)
+    {
+        // ensure there's a report for today
+        $today = now()->toDateString();
+        DailyReport::firstOrCreate(
+            ['report_date' => $today],
+        );
+
+        // get today and previous 2 days (3 records)
+        $dailyReports = DailyReport::whereBetween('report_date', [
+            now()->subDays(2)->toDateString(),
+            now()->toDateString()
+        ])->orderBy('report_date', 'desc')->get();
+
+        // prefer request value, otherwise default to latest report id (if exists)
+        $selectedReport = $request->input('daily_report_id') ?? ($dailyReports->first()->id ?? null);
+
+        return view('admin.daily.daily_concrete_sales.create', compact('dailyReports', 'selectedReport'));
+    }
+
+   public function store(Request $request)
+    {
+        // Validate request
+        $request->validate([
+            'report_date'         => 'required|string', // Jalali date from date picker
+            'sales'               => 'required|array|min:1',
+            'sales.*.customer_id' => 'required|exists:daily_customers,id',
+            'sales.*.product'     => 'required|string|max:255',
+            'sales.*.sale'        => 'required|numeric|min:0',
+        ]);
+
+        // Convert Jalali date to Gregorian
+        $parts = explode('/', $request->report_date);
+        if (count($parts) !== 3) {
+            return back()->withErrors(['report_date' => 'فرمت تاریخ نامعتبر است'])->withInput();
+        }
+
+        [$jy, $jm, $jd] = $parts;
+
+        [$gy, $gm, $gd] = \Morilog\Jalali\CalendarUtils::toGregorian((int)$jy, (int)$jm, (int)$jd);
+        $reportDate = \Carbon\Carbon::create($gy, $gm, $gd)->startOfDay();
+
+        // Ensure report exists (create if missing)
+        $dailyReport = \App\Models\DailyReport::firstOrCreate(
+            ['report_date' => $reportDate->toDateString()],
+        );
+
+        // Save each sale
+        foreach ($request->sales as $saleData) {
+            \App\Models\DailyConcreteSale::create([
+                'daily_report_id' => $dailyReport->id,
+                'customer_id'     => $saleData['customer_id'],
+                'product'         => $saleData['product'],
+                'sale'            => $saleData['sale'],
+                'user_id'         => auth()->user()->id,
+            ]);
+        }
+
+        return redirect()
+            ->route('daily-concrete-sales.index')
+            ->with('success', 'فروش‌های بتن با موفقیت ثبت شدند.');
+    }
+
+
+
+    public function edit($id)
+    {
+        $sale = \App\Models\DailyConcreteSale::with(['dailyReport', 'customer'])->findOrFail($id);
+
+        return view('admin.daily.daily_concrete_sales.edit', compact('sale'));
+    }
+
+    public function update(Request $request, $id)
+    {
+        $sale = \App\Models\DailyConcreteSale::findOrFail($id);
+
+        // Validate
+        $request->validate([
+            'report_date'      => 'required|string',
+            'customer_id'      => 'required|exists:daily_customers,id',
+            'product'          => 'required|string|max:255',
+            'sale'             => 'required|numeric|min:0',
+        ]);
+
+        // Convert Jalali date to Gregorian
+        $reportDate = \Morilog\Jalali\CalendarUtils::toGregorian(
+            ...explode('/', $request->report_date)
+        );
+        $gregorianDate = \Carbon\Carbon::create($reportDate[0], $reportDate[1], $reportDate[2]);
+
+        // Find or create DailyReport
+        $dailyReport = \App\Models\DailyReport::firstOrCreate(
+            ['report_date' => $gregorianDate->toDateString()],
+        );
+
+        // Update sale
+        $sale->update([
+            'daily_report_id' => $dailyReport->id,
+            'customer_id'     => $request->customer_id,
+            'product'         => $request->product,
+            'sale'            => $request->sale,
+            'user_id'         => auth()->user()->id,
+        ]);
+
+        return redirect()->route('daily-concrete-sales.index')
+                        ->with('success', 'ویرایش با موفقیت انجام شد.');
+    }
+
+
+    
+    public function destroy(DailyConcreteSale $dailyConcreteSale)
+    {
+        $dailyConcreteSale->delete();
+        return redirect()->route('daily-concrete-sales.index')->with('success', 'فروش بتن حذف شد.');
+    }
+
+    public function report(Request $request)
+    {
+        $query = DailyConcreteSale::query()
+            ->with('customer', 'dailyReport', 'user')
+            ->selectRaw('customer_id, SUM(sale) as total_sale')
+            ->groupBy('customer_id')
+            ->orderByDesc('total_sale'); // <- added: largest -> smallest
+
+        // Normalize helper
+        $normalize = function(string $s) {
+            $persianNumbers = ['۰'=>'0','۱'=>'1','۲'=>'2','۳'=>'3','۴'=>'4','۵'=>'5','۶'=>'6','۷'=>'7','۸'=>'8','۹'=>'9'];
+            return strtr(trim($s), $persianNumbers);
+        };
+
+        $parseToCarbon = function(string $input, bool $end = false) use ($normalize) {
+            $s = $normalize($input);
+            $parts = preg_split('/[\/\-\s]+/', $s);
+            try {
+                if (count($parts) >= 3) {
+                    $y = (int) $parts[0];
+                    $m = (int) $parts[1];
+                    $d = (int) $parts[2];
+
+                    if ($y >= 1300) {
+                        [$gy, $gm, $gd] = CalendarUtils::toGregorian($y, $m, $d);
+                        $c = Carbon::create($gy, $gm, $gd);
+                    } else {
+                        $c = Carbon::create($y, $m, $d);
+                    }
+                } else {
+                    $c = Carbon::parse($s);
+                }
+            } catch (\Throwable $e) {
+                return null;
+            }
+            return $end ? $c->endOfDay() : $c->startOfDay();
+        };
+
+        if ($request->filled('from')) {
+            $fromCarbon = $parseToCarbon($request->input('from'), false);
+            if ($fromCarbon) {
+                $query->whereHas('dailyReport', function($q) use ($fromCarbon) {
+                    $q->where('report_date', '>=', $fromCarbon->toDateString());
+                });
+            }
+        }
+
+        if ($request->filled('to')) {
+            $toCarbon = $parseToCarbon($request->input('to'), true);
+            if ($toCarbon) {
+                $query->whereHas('dailyReport', function($q) use ($toCarbon) {
+                    $q->where('report_date', '<=', $toCarbon->toDateString());
+                });
+            }
+        }
+
+        $dailyConcretes = $query->paginate(20);
+        $totalSale = $dailyConcretes->sum('total_sale');
+
+        return view('admin.daily.daily_concrete_sales.report', compact('dailyConcretes', 'totalSale'));
+    }
+
+   public function monthlyUserReport(Request $request)
+    {
+        // 1) Read Jalali inputs (defaults to current Jalali year/month)
+        $jYear  = (int) $request->get('year', Jalalian::now()->getYear());
+        $jMonth = (int) $request->get('month', Jalalian::now()->getMonth());
+
+        // 2) Convert first day of Jalali month -> Gregorian (start)
+        [$gYearStart, $gMonthStart, $gDayStart] = CalendarUtils::toGregorian($jYear, $jMonth, 1);
+        $start = Carbon::create($gYearStart, $gMonthStart, $gDayStart)->startOfDay();
+
+        // 3) Compute start of next Jalali month -> Gregorian (exclusive end)
+        if ($jMonth === 12) {
+            $nextJYear = $jYear + 1;
+            $nextJMonth = 1;
+        } else {
+            $nextJYear = $jYear;
+            $nextJMonth = $jMonth + 1;
+        }
+        [$gYearNext, $gMonthNext, $gDayNext] = CalendarUtils::toGregorian($nextJYear, $nextJMonth, 1);
+        $end = Carbon::create($gYearNext, $gMonthNext, $gDayNext)->startOfDay(); // exclusive
+
+        // 4) number of Jalali days in the month
+        $daysInMonth = $end->diffInDays($start);
+
+        // 5) load customers that have concrete sales in this period
+        //    (if you want ALL customers regardless of sales, replace with DailyCustomer::orderBy('company_name')->get();)
+        $customers = DailyCustomer::whereHas('concreteSales', function($q) use ($start, $end) {
+            $q->whereHas('dailyReport', function($qq) use ($start, $end) {
+                // report_date is assumed in Gregorian in daily_reports table
+                $qq->where('report_date', '>=', $start)
+                ->where('report_date', '<', $end);
+            });
+        })->orderBy('company_name')->get();
+
+        // 6) load concrete sales in the same period with their dailyReport
+        $salesRows = DailyConcreteSale::with('dailyReport')
+            ->whereHas('dailyReport', function($q) use ($start, $end) {
+                $q->where('report_date', '>=', $start)
+                ->where('report_date', '<', $end);
+            })
+            ->get();
+
+        // 7) convert each sale's report_date -> Jalali date string and count per customer-day
+        //    key format: "{customer_id}-{jalali_Y-m-d}"
+        $sales = [];
+        foreach ($salesRows as $r) {
+            if (! $r->dailyReport || ! $r->dailyReport->report_date) continue;
+            $c = Carbon::parse($r->dailyReport->report_date);
+            $jDate = Jalalian::fromCarbon($c)->format('Y-m-d'); // e.g. "1404-07-12"
+            $key = $r->customer_id . '-' . $jDate;
+            $sales[$key] = ($sales[$key] ?? 0) + 1;
+        }
+
+        // 8) build points for chartjs-matrix and yLabels from company_name
+        $points = [];
+        $yLabels = [];
+        foreach ($customers as $i => $customer) {
+            $yLabels[] = $customer->company_name ?? ($customer->name ?? "Customer {$customer->id}");
+            for ($d = 1; $d <= $daysInMonth; $d++) {
+                $jDate = sprintf('%04d-%02d-%02d', $jYear, $jMonth, $d);
+                $key = $customer->id . '-' . $jDate;
+                $count = $sales[$key] ?? 0;
+                $points[] = [
+                    'x' => $d,
+                    'y' => $i,
+                    'v' => $count,
+                ];
+            }
+        }
+
+        // 9) pass variables to the view (view can be the same chart view)
+        return view('admin.reports.user_purchases_chart', compact(
+            'jYear', 'jMonth', 'daysInMonth', 'customers', 'sales', 'points', 'yLabels'
+        ));
+    }
+    public function import(Request $request)
+    {
+        $request->validate([
+            'file' => 'required|mimes:xlsx,xls,csv',
+        ]);
+
+        Excel::import(new DailyConcreteSaleImport(), $request->file('file'));
+
+        return back()->with('success', 'فایل با موفقیت وارد شد!');
+    }
+
+}

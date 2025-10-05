@@ -1229,10 +1229,3 @@ input:-webkit-autofill:active {
   margin-top:8px;
   color:#111827;
 }
-/*--------------------------------------------------------------
-# daily concrete sale create
--------------------------------------------------------------*/
-.customer-btn-outline-primary{
-    border-bottom-left-radius: 0;
-    border-top-left-radius: 0;
-}
