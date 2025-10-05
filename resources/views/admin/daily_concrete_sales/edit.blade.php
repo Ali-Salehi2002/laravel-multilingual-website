@@ -86,7 +86,7 @@
     });
 
     function openCustomerPicker() {
-        window.open('{{ route('customer.picker') }}', 'CustomerPicker', 'width=1000,height=600,scrollbars=yes');
+        window.open('{{ route('customer.picker.index') }}', 'CustomerPicker', 'width=1000,height=600,scrollbars=yes');
     }
 
     function setCustomer(id, companyName) {

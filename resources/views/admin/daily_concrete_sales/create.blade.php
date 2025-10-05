@@ -145,7 +145,7 @@
 
     function openCustomerPicker(index) {
         currentRowIndex = index;
-        window.open('{{ route('customer.picker') }}', 'CustomerPicker', 'width=1000,height=600,scrollbars=yes');
+        window.open('{{ route('customer.picker.index') }}', 'CustomerPicker', 'width=1000,height=600,scrollbars=yes');
     }
 
     // Called from popup

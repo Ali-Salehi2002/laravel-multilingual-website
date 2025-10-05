@@ -1,134 +1,146 @@
 <?php
 
-use App\Http\Controllers\Admin\AdminController;
-use App\Http\Controllers\Admin\AdminDashboardController;
-use App\Http\Controllers\Admin\BlogController;
-use App\Http\Controllers\Admin\ClientOrderController;
-use App\Http\Controllers\Admin\DailyConcreteSaleController;
-use App\Http\Controllers\Admin\DailyCustomerController;
-use App\Http\Controllers\Admin\DailyFoodController;
-use App\Http\Controllers\Admin\DailyInputIngredientController;
-use App\Http\Controllers\Admin\DailyInventoryController;
-use App\Http\Controllers\Admin\DailyMachineryBreakdownController;
-use App\Http\Controllers\Admin\DailyMachineryController;
-use App\Http\Controllers\Admin\DailyPersonnelController;
-use App\Http\Controllers\Admin\DailyReportController;
-use App\Http\Controllers\Admin\HelperController;
-use App\Http\Controllers\Admin\LetterController;
-use App\Http\Controllers\Admin\PermissionController;
-use App\Http\Controllers\Admin\ProductController;
-use App\Http\Controllers\Admin\CategoryController;
-use App\Http\Controllers\Admin\AttributeController;
-use App\Http\Controllers\Admin\ProductForSaleController;
-use App\Http\Controllers\Admin\ProjectsController;
-use App\Http\Controllers\Admin\RecruitmentAdminController;
-use App\Http\Controllers\Admin\RecyclebinController;
-use App\Http\Controllers\Admin\PreviewController;
-use App\Http\Controllers\Admin\RoleController;
-use App\Http\Controllers\Admin\SalesController;
-use App\Http\Controllers\Admin\User\UserController;
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\{
+    AdminController,
+    AdminDashboardController,
+    BlogController,
+    ProductController,
+    CategoryController,
+    AttributeController,
+    ProjectsController,
+    ProductForSaleController,
+    SalesController,
+    ClientOrderController,
+    RecruitmentAdminController,
+    RecyclebinController,
+    PreviewController,
+    PermissionController,
+    HelperController,
+    DailyReportController,
+    DailyPersonnelController,
+    DailyFoodController,
+    DailyInventoryController,
+    DailyInputIngredientController,
+    DailyConcreteSaleController,
+    DailyMachineryController,
+    DailyMachineryBreakdownController,
+    DailyCustomerController,
+    User\UserController,
+    User\PermissionController as UserPermissionController
+};
 
+/*
+|--------------------------------------------------------------------------
+| Admin Routes
+|--------------------------------------------------------------------------
+| All admin-related routes are grouped for better structure.
+*/
 
 Route::get('/', [AdminController::class, 'index'])->name('admin');
-    
-Route::get('/icons' , function() {
-    return view('admin.assets.icons');
-});
-Route::get('/buttons' , function() {
-    return view('admin.assets.buttons');
-});
-Route::get('/forms' , function() {
-    return view('admin.assets.forms');
-});
-Route::get('/cards' , function() {
-    return view('admin.assets.cards');
-});
-Route::get('/typography' , function() {
-    return view('admin.assets.typography');
-});
-
-Route::resource('blogs', BlogController::class);
-
-Route::resource('products', ProductController::class)->except(['show']);
-
-Route::resource('categories', CategoryController::class)->except(['show']);
-
-Route::resource('projects', ProjectsController::class)->except(['show']);
-
-Route::resource('sale/products', ProductForSaleController::class)   ->names([
-            'index' => 'sale.products.index',
-            'create' => 'sale.products.create',
-            'store' => 'sale.products.store',
-            'edit' => 'sale.products.edit',
-            'update' => 'sale.products.update',
-            'destroy' => 'sale.products.destroy',
-        ])->except(['show']);;
 
 
+// 🏠 Dashboard
+Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('admin.dashboard');
+
+// 📰 Content Management
+Route::resources([
+    'blogs'      => BlogController::class,
+    'products'   => ProductController::class,
+    'categories' => CategoryController::class,
+    'projects'   => ProjectsController::class,
+]);
+
+// 💰 Product for Sale
+Route::resource('sale/products', ProductForSaleController::class)
+    ->except('show')
+    ->names('sale.products');
+
+// 🧾 Sales
 Route::resource('sales', SalesController::class);
-// Add follow-ups
-Route::get('sales/{sale}/followups/create', [SalesController::class, 'followupsCreate'])->name('followups.create');
-Route::post('sales/{sale}/followups', [SalesController::class, 'followupsStore'])->name('followups.store');
-Route::get('/sales/{sale}/final', [SalesController::class, 'finalResult'])->name('sales.final');
-Route::post('/sales/{sale}/final', [SalesController::class, 'updateFinalResult'])->name('sales.final.update');
+Route::prefix('sales/{sale}')->group(function () {
+    Route::get('followups/create', [SalesController::class, 'followupsCreate'])->name('followups.create');
+    Route::post('followups', [SalesController::class, 'followupsStore'])->name('followups.store');
+    Route::get('final', [SalesController::class, 'finalResult'])->name('sales.final');
+    Route::post('final', [SalesController::class, 'updateFinalResult'])->name('sales.final.update');
+    Route::get('letter', [SalesController::class, 'letter'])->name('letter.show');
+});
 
-Route::get('/letter/{sale}', [SalesController::class, 'letter'])->name('letter.show');
+// 🔖 Attributes
+Route::post('attribute/values', [AttributeController::class, 'getValues'])->name('attribute.values');
 
-Route::post('attribute/values' , [AttributeController::class , 'getValues']);
+// 👷 Recruitment
+Route::prefix('recruitment')->name('recruitment.')->group(function () {
+    Route::get('/', [RecruitmentAdminController::class, 'all'])->name('index');
+    Route::get('/{recruitment}', [RecruitmentAdminController::class, 'details'])->name('details');
+});
 
-Route::get('/recruitment' , [RecruitmentAdminController::class , 'all'])->name('recruitment.index');
-Route::get('/recruitment/{recruitment}' , [RecruitmentAdminController::class , 'details'])->name('recruitment.details');
+// 🗑️ Recycle Bin
+Route::prefix('recyclebin')->name('recyclebin.')->group(function () {
+    Route::get('/', [RecyclebinController::class, 'index'])->name('index');
+    Route::get('/blog/{blog}', [RecyclebinController::class, 'blogsrestore'])->name('blogs.restore');
+    Route::get('/product/{product}', [RecyclebinController::class, 'productsrestore'])->name('products.restore');
+    Route::get('/project/{project}', [RecyclebinController::class, 'projectsrestore'])->name('projects.restore');
+    Route::get('/blogdelete/{blog}', [RecyclebinController::class, 'blogsdelete'])->name('blogs.delete');
+    Route::get('/productdelete/{product}', [RecyclebinController::class, 'productsdelete'])->name('products.delete');
+    Route::get('/projectdelete/{project}', [RecyclebinController::class, 'projectsdelete'])->name('projects.delete');
+});
 
-Route::get('/recyclebin' , [RecyclebinController::class , 'index']);
-Route::get('/recyclebin/blog/{blog}' , [RecyclebinController::class , 'blogsrestore']);
-Route::get('/recyclebin/product/{product}' , [RecyclebinController::class , 'productsrestore']);
-Route::get('/recyclebin/project/{project}' , [RecyclebinController::class , 'projectsrestore']);
-Route::get('/recyclebin/blogdelete/{blog}' , [RecyclebinController::class , 'blogsdelete']);
-Route::get('/recyclebin/productdelete/{product}' , [RecyclebinController::class , 'productsdelete']);
-Route::get('/recyclebin/projectdelete/{project}' , [RecyclebinController::class , 'projectsdelete']);
+// 👁️ Preview Activation
+Route::prefix('preview')->name('preview.')->group(function () {
+    Route::get('/', [PreviewController::class, 'index'])->name('index');
+    Route::get('/blog/{blog}', [PreviewController::class, 'blogactivation'])->name('blog');
+    Route::get('/product/{product}', [PreviewController::class, 'productactivation'])->name('product');
+    Route::get('/project/{project}', [PreviewController::class, 'projectactivation'])->name('project');
+});
 
-Route::get('/preview' , [PreviewController::class , 'index'])->name('preview.index');
-Route::get('/preview/blog/{blog}' , [PreviewController::class , 'blogactivation']);
-Route::get('/preview/product/{product}' , [PreviewController::class , 'productactivation']);
-Route::get('/preview/project/{project}' , [PreviewController::class , 'projectactivation']);
+// 📦 Client Orders
+Route::resource('client_orders', ClientOrderController::class)->only(['index', 'show', 'destroy']);
 
-Route::resource('client_orders', ClientOrderController::class)
-        ->only(['index', 'show', 'destroy']);
+// 👥 Users & Permissions
+Route::resources([
+    'users'       => UserController::class,
+    'permissions' => PermissionController::class,
+]);
 
+Route::prefix('users/{user}/permissions')->name('users.permissions.')->group(function () {
+    Route::get('/', [UserPermissionController::class, 'editUserPermissions'])->name('edit');
+    Route::post('/', [UserPermissionController::class, 'updateUserPermissions'])->name('update');
+});
 
-Route::resource('users', UserController::class);
-
-Route::resource('permissions', PermissionController::class);
-Route::get('users/{user}/permissions', [\App\Http\Controllers\Admin\User\PermissionController::class, 'editUserPermissions'])->name('users.permissions.edit');
-Route::post('users/{user}/permissions', [\App\Http\Controllers\Admin\User\PermissionController::class, 'updateUserPermissions'])->name('users.permissions.update');
-
-Route::resource('daily-reports', DailyReportController::class);
+// 📅 Daily Reports Hub
 Route::get('/daily-reports/hub', [DailyReportController::class, 'hub'])->name('daily-reports.hub');
-Route::resource('daily-personnels', DailyPersonnelController::class);
-Route::resource('daily-foods', DailyFoodController::class)->except(['index', 'show']);
-Route::resource('daily-inventories', DailyInventoryController::class)->except(['index', 'show']);
-Route::resource('daily-input-ingredients', DailyInputIngredientController::class)->except(['index', 'show']);
-Route::resource('daily-concrete-sales', DailyConcreteSaleController::class)->except(['show']);
-Route::resource('daily-machineries', DailyMachineryController::class)->except(['index', 'show']);
-Route::resource('daily-machinery-breakdowns', DailyMachineryBreakdownController::class)->except(['index', 'show']);
-// Report page
-Route::get('daily-concrete-sales/report', [DailyConcreteSaleController::class, 'report'])
-    ->name('daily-concrete-sales.report');
-// routes/web.php
-Route::get('helpers', [HelperController::class, 'index'])
-    ->name('helpers.index');
 
-    Route::get('daily-customers', [DailyCustomerController::class, 'index'])->name('daily.customers.index');
-    Route::get('daily-customers/create', [DailyCustomerController::class, 'create'])->name('daily.customers.create');
-    Route::post('daily-customers', [DailyCustomerController::class, 'store'])->name('daily.customers.store');
-    Route::get('daily-customers/{daily_customer}/edit', [DailyCustomerController::class, 'edit'])->name('daily.customers.edit');
-    Route::put('daily-customers/{daily_customer}', [DailyCustomerController::class, 'update'])->name('daily.customers.update');
-    Route::delete('daily-customers/{daily_customer}', [DailyCustomerController::class, 'destroy'])->name('daily.customers.destroy');
-    Route::get('/customer-picker', [DailyCustomerController::class, 'picker'])->name('customer.picker');
-    Route::get('/customer-picker/search', [DailyCustomerController::class, 'search'])->name('customer.picker.search');
-    Route::get('/reports/monthly-user', [DailyConcreteSaleController::class, 'monthlyUserReport'])
-        ->name('reports.monthly-user');
-    Route::post('/daily-concrete-sales/import', [DailyConcreteSaleController::class, 'import'])
-    ->name('daily-concrete-sales.import');
-    
- Route::get('/admin/dashboard', [AdminDashboardController::class, 'index'])->name('admin.dashboard');
+// 📊 Daily Modules
+Route::resources([
+    'daily-reports'             => DailyReportController::class,
+    'daily-personnels'          => DailyPersonnelController::class,
+    'daily-foods'               => DailyFoodController::class,
+    'daily-inventories'         => DailyInventoryController::class,
+    'daily-input-ingredients'   => DailyInputIngredientController::class,
+    'daily-concrete-sales'      => DailyConcreteSaleController::class,
+    'daily-machineries'         => DailyMachineryController::class,
+    'daily-machinery-breakdowns'=> DailyMachineryBreakdownController::class,
+], ['except' => ['show']]);
+
+// 🔍 Reports & Imports
+Route::prefix('daily-concrete-sales')->name('daily-concrete-sales.')->group(function () {
+    Route::get('/report', [DailyConcreteSaleController::class, 'report'])->name('report');
+    Route::post('/import', [DailyConcreteSaleController::class, 'import'])->name('import');
+});
+
+Route::get('/reports/monthly-user', [DailyConcreteSaleController::class, 'monthlyUserReport'])
+    ->name('reports.monthly-user');
+
+// 🧰 Helpers
+Route::get('/helpers', [HelperController::class, 'index'])->name('helpers.index');
+
+// 👤 Daily Customers + Picker
+Route::resource('daily-customers', DailyCustomerController::class)
+    ->except(['show']);
+
+
+Route::prefix('customer-picker')->name('customer.picker.')->group(function () {
+    Route::get('/', [DailyCustomerController::class, 'picker'])->name('index');
+    Route::get('/search', [DailyCustomerController::class, 'search'])->name('search');
+});
