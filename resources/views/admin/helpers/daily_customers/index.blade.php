@@ -14,7 +14,7 @@
             </div>
             <!-- Search Form -->
             <div class="card-body">
-                <form action="{{ route('daily.customers.index') }}" method="GET" class="d-flex align-items-end gap-2">
+                <form action="{{ route('daily-customers.index') }}" method="GET" class="d-flex align-items-end gap-2">
                     <div class="flex-grow-1">
                         <label for="search" class="form-label">جستجو</label>
                         <input type="text" name="search" id="search" class="form-control" value="{{ request('search') }}" placeholder="نام یا نام شرکت را وارد کنید">
@@ -27,7 +27,7 @@
 
             <!-- Inline Create Form (hidden by default) -->
             <div class="card-body" id="createForm" style="display:none;">
-                <form action="{{ route('daily.customers.store') }}" method="POST">
+                <form action="{{ route('daily-customers.store') }}" method="POST">
                     @csrf
                     <div class="row">
                         <div class="col-lg-4">
@@ -81,12 +81,12 @@
                                 <td>{{ $customer->phone ?: '-' }}</td>
                                 <td>
                                 @can('Editing-daily-customers')
-                                    <a href="{{ route('daily.customers.edit', $customer->id) }}" class="btn btn-sm btn-warning">
+                                    <a href="{{ route('daily-customers.edit', $customer->id) }}" class="btn btn-sm btn-warning">
                                         <i class="bi bi-pencil"></i> ویرایش
                                     </a>
                                 @endcan
                                 @can('Remove-sales-opportunity-products')
-                                    <form action="{{ route('daily.customers.destroy', $customer->id) }}" method="POST" class="d-inline">
+                                    <form action="{{ route('daily-customers.destroy', $customer->id) }}" method="POST" class="d-inline">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="btn btn-sm btn-danger"
