@@ -22,17 +22,6 @@ class DailyConcreteSaleController extends Controller
        // Get today's date
         $today = now()->toDateString();
 
-        // Check if a report exists for today
-        $todayReport = DailyReport::whereDate('report_date', $today)->first();
-
-        // If no report exists for today, create one
-        if (!$todayReport) {
-            $todayReport = DailyReport::create([
-                'report_date' => $today,
-                'day_of_week' => Jalalian::now()->format('%A') 
-            ]);
-        } 
-
         $dailyConcretes = DailyConcreteSale::with(['user'])
             ->paginate(10);
 
@@ -45,7 +34,6 @@ class DailyConcreteSaleController extends Controller
         $today = now()->toDateString();
         DailyReport::firstOrCreate(
             ['report_date' => $today],
-            ['day_of_week' => Jalalian::now()->format('%A')]
         );
 
         // get today and previous 2 days (3 records)
@@ -85,7 +73,6 @@ class DailyConcreteSaleController extends Controller
         // Ensure report exists (create if missing)
         $dailyReport = \App\Models\DailyReport::firstOrCreate(
             ['report_date' => $reportDate->toDateString()],
-            ['day_of_week' => \Morilog\Jalali\Jalalian::fromCarbon($reportDate)->format('%A')]
         );
 
         // Save each sale
@@ -134,7 +121,6 @@ class DailyConcreteSaleController extends Controller
         // Find or create DailyReport
         $dailyReport = \App\Models\DailyReport::firstOrCreate(
             ['report_date' => $gregorianDate->toDateString()],
-            ['day_of_week' => \Morilog\Jalali\Jalalian::fromCarbon($gregorianDate)->format('%A')]
         );
 
         // Update sale
@@ -291,7 +277,7 @@ class DailyConcreteSaleController extends Controller
         }
 
         // 9) pass variables to the view (view can be the same chart view)
-        return view('admin.daily.reports.user_purchases_chart', compact(
+        return view('admin.reports.user_purchases_chart', compact(
             'jYear', 'jMonth', 'daysInMonth', 'customers', 'sales', 'points', 'yLabels'
         ));
     }

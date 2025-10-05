@@ -113,9 +113,9 @@
             <td>
                 <input type="hidden" name="sales[${rowIndex}][customer_id]" id="customer_id_${rowIndex}" required>
                 <div class="input-group ds-inputgroup">
-                    <button type="button" class="ds-btn ds-btn-outline d-none d-md-inline" onclick="openCustomerPicker(${rowIndex})">انتخاب مسئول</button>
+                    <button type="button" class="ds-btn ds-btn-outline d-none d-md-inline" onclick="openCustomerPicker(${rowIndex})">انتخاب مشتری</button>
                     <button type="button" class="ds-btn ds-btn-outline d-inline d-md-none ds-btn-icon" onclick="openCustomerPicker(${rowIndex})">...</button>
-                    <input type="text" id="customer_name_display_${rowIndex}" class="form-control ds-input ds-input-readonly" placeholder="انتخاب مشتری" readonly>
+                    <input type="text" id="customer_name_display_${rowIndex}" class="form-control ds-input ds-input-readonly" readonly>
                 </div>
             </td>
 

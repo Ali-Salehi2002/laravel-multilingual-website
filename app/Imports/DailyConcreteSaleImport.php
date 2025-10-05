@@ -45,7 +45,6 @@ class DailyConcreteSaleImport implements ToModel, WithHeadingRow
         // Ensure DailyReport exists
         $dailyReport = DailyReport::firstOrCreate(
             ['report_date' => $gregorianDate->toDateString()],
-            ['day_of_week' => Jalalian::fromCarbon($gregorianDate)->format('%A')]
         );
 
         return new DailyConcreteSale([

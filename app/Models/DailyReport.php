@@ -9,7 +9,6 @@ class DailyReport extends Model
 {
       protected $fillable = [
         'report_date',
-        'day_of_week',
     ];
 
     /**

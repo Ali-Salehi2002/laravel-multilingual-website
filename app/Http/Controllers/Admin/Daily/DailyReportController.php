@@ -14,20 +14,9 @@ class DailyReportController extends Controller
         // Get today's date
         $today = now()->toDateString();
 
-        // Check if a report exists for today
-        $todayReport = DailyReport::whereDate('report_date', $today)->first();
-
-        // If no report exists for today, create one
-        if (!$todayReport) {
-            $todayReport = DailyReport::create([
-                'report_date' => $today,
-               'day_of_week' => Jalalian::now()->format('%A') 
-            ]);
-        }
-
         $reports = DailyReport::latest()->paginate(15);
         
-        return view('admin.daily.daily_reports.index', compact('reports' , 'todayReport'));
+        return view('admin.daily.daily_reports.index', compact('reports'));
     }
 
     public function create()

@@ -118,7 +118,6 @@ Route::get('/daily-reports/hub', [DailyReportController::class, 'hub'])->name('d
 
 // 📊 Daily Modules
 Route::resources([
-    'daily-reports'             => DailyReportController::class,
     'daily-personnels'          => DailyPersonnelController::class,
     'daily-foods'               => DailyFoodController::class,
     'daily-inventories'         => DailyInventoryController::class,
@@ -127,6 +126,8 @@ Route::resources([
     'daily-machineries'         => DailyMachineryController::class,
     'daily-machinery-breakdowns'=> DailyMachineryBreakdownController::class,
 ], ['except' => ['show']]);
+
+Route::resources( ['daily-reports'             => DailyReportController::class,]);
 
 // 🔍 Reports & Imports
 Route::prefix('daily-concrete-sales')->name('daily-concrete-sales.')->group(function () {
