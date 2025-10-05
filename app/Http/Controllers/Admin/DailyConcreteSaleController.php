@@ -160,18 +160,19 @@ class DailyConcreteSaleController extends Controller
 
     public function report(Request $request)
     {
-        $query = DailyConcreteSale::query()->with('dailyReport', 'user');
+        $query = DailyConcreteSale::query()
+            ->with('customer', 'dailyReport', 'user')
+            ->selectRaw('customer_id, SUM(sale) as total_sale')
+            ->groupBy('customer_id');
 
-        // Normalize helper: replaces persian digits with latin digits
+        // Normalize helper
         $normalize = function(string $s) {
             $persianNumbers = ['۰'=>'0','۱'=>'1','۲'=>'2','۳'=>'3','۴'=>'4','۵'=>'5','۶'=>'6','۷'=>'7','۸'=>'8','۹'=>'9'];
             return strtr(trim($s), $persianNumbers);
         };
 
-        // parse input (jalali or gregorian) -> Carbon. if $end true -> endOfDay()
         $parseToCarbon = function(string $input, bool $end = false) use ($normalize) {
             $s = $normalize($input);
-            // split by / - or whitespace
             $parts = preg_split('/[\/\-\s]+/', $s);
             try {
                 if (count($parts) >= 3) {
@@ -180,37 +181,31 @@ class DailyConcreteSaleController extends Controller
                     $d = (int) $parts[2];
 
                     if ($y >= 1300) {
-                        // assume jalali
                         [$gy, $gm, $gd] = CalendarUtils::toGregorian($y, $m, $d);
                         $c = Carbon::create($gy, $gm, $gd);
                     } else {
-                        // assume gregorian
                         $c = Carbon::create($y, $m, $d);
                     }
                 } else {
-                    // fallback to Carbon parsing
                     $c = Carbon::parse($s);
                 }
             } catch (\Throwable $e) {
-                // on parse error fallback to now (or throw) — here return null to let caller ignore
                 return null;
             }
             return $end ? $c->endOfDay() : $c->startOfDay();
         };
 
-        // Filter by date range (inputs are in Jalali format from client)
         if ($request->filled('from')) {
             $fromCarbon = $parseToCarbon($request->input('from'), false);
             if ($fromCarbon) {
                 $query->whereHas('dailyReport', function($q) use ($fromCarbon) {
-                    // if report_date is DATETIME or DATE, comparing with date string is fine
                     $q->where('report_date', '>=', $fromCarbon->toDateString());
                 });
             }
         }
 
         if ($request->filled('to')) {
-            $toCarbon = $parseToCarbon($request->input('to'), true); // include entire day
+            $toCarbon = $parseToCarbon($request->input('to'), true);
             if ($toCarbon) {
                 $query->whereHas('dailyReport', function($q) use ($toCarbon) {
                     $q->where('report_date', '<=', $toCarbon->toDateString());
@@ -218,14 +213,11 @@ class DailyConcreteSaleController extends Controller
             }
         }
 
-        // Sort by sale descending
-        $query->orderBy('sale', 'desc');
-
         $dailyConcretes = $query->paginate(20);
+        $totalSale = $dailyConcretes->sum('total_sale');
 
-        return view('admin.daily_concrete_sales.report', compact('dailyConcretes'));
+        return view('admin.daily_concrete_sales.report', compact('dailyConcretes', 'totalSale'));
     }
-
 
    public function monthlyUserReport(Request $request)
     {

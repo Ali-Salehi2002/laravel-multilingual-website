@@ -48,7 +48,7 @@
                         <tr>
                             <td>{{ $index + 1 }}</td>
                             <td>{{ $concrete->customer->company_name }}</td>
-                            <td>{{ $concrete->sale }}</td>
+                            <td>{{ $concrete->total_sale }}</td>
                         </tr>
                     @empty
                         <tr>
@@ -56,6 +56,14 @@
                         </tr>
                     @endforelse
                 </tbody>
+                @if($dailyConcretes->count() > 0)
+                <tfoot class="table-light fw-bold">
+                    <tr>
+                        <td colspan="2">جمع کل فروش (این صفحه)</td>
+                        <td>{{ number_format($totalSale) }}</td>
+                    </tr>
+                </tfoot>
+                @endif
             </table>
         </div>
     </div>
@@ -65,11 +73,6 @@
         {{ $dailyConcretes->appends(request()->query())->links() }}
     </div>
 </div>
-
-{{-- Jalali Datepicker --}}
-<script src="https://cdn.jsdelivr.net/npm/moment-jalaali@0.9.2/build/moment-jalaali.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/jalali-datepicker@1.4.0/dist/jalali-datepicker.min.js"></script>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jalali-datepicker@1.4.0/dist/jalali-datepicker.min.css">
 
 <script>
     // Initialize Jalali datepicker
