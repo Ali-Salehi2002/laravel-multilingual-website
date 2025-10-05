@@ -53,7 +53,7 @@
                                 </form>
                             </td>
                         </tr>
-                    @empty
+                    @empty 
                         <tr>
                             <td colspan="7" class="text-muted">هیچ گزارشی ثبت نشده است.</td>
                         </tr>
