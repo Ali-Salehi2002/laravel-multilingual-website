@@ -32,7 +32,7 @@ class DailyConcreteSaleController extends Controller
         });
 
         return view('admin.daily.daily_concrete_sales.index', compact('dailyReports'));
-    }
+    } 
 
     public function create(Request $request)
     {
@@ -97,8 +97,6 @@ class DailyConcreteSaleController extends Controller
             ->with('success', 'فروش‌های بتن با موفقیت ثبت شدند.');
     }
 
-
-
     public function edit($id)
     {
         $sale = \App\Models\DailyConcreteSale::with(['dailyReport', 'customer'])->findOrFail($id);
@@ -141,8 +139,6 @@ class DailyConcreteSaleController extends Controller
         return redirect()->route('daily-concrete-sales.index')
                         ->with('success', 'ویرایش با موفقیت انجام شد.');
     }
-
-
     
     public function destroy(DailyConcreteSale $dailyConcreteSale)
     {
@@ -296,6 +292,14 @@ class DailyConcreteSaleController extends Controller
         Excel::import(new DailyConcreteSaleImport(), $request->file('file'));
 
         return back()->with('success', 'فایل با موفقیت وارد شد!');
+    }
+
+    public function show(DailyReport $dailyReport)
+    {
+        // Load all concrete sales for this report
+        $concreteSales = $dailyReport->concreteSales()->with(['customer', 'user'])->get();
+
+        return view('admin.daily.daily_concrete_sales.show', compact('dailyReport', 'concreteSales'));
     }
 
 }

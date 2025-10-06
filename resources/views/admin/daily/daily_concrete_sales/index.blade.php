@@ -7,7 +7,7 @@
         <div class="card-body d-flex flex-column align-items-center gap-3">
             <h3 class="fw-bold text-primary mb-0">گزارش‌های روزانه بتن</h3>
 
-            <!-- Action Buttons -->
+            <!-- Action Buttons --> 
             <div class="d-flex flex-wrap justify-content-center gap-2">
                 <a href="{{ route('daily-concrete-sales.create') }}" 
                    class="btn btn-primary btn-lg rounded-pill px-4 shadow-sm">
@@ -48,7 +48,7 @@
                     </thead>
                    <tbody>
                         @forelse($dailyReports as $index => $report)
-                            <tr>
+                            <tr  data-id="{{ $report->id }}">
                                 <td>{{ $dailyReports->firstItem() + $index }}</td>
 
                                 <td>
@@ -77,5 +77,17 @@
         {{ $dailyReports->links() }}
     </div>
 </div>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('table tbody tr').forEach(row => {
+            row.addEventListener('dblclick', function() {
+                const reportId = this.dataset.id;
+                if (reportId) {
+                    window.location.href = `/admin/daily-concrete-sales/${reportId}`;
+                }
+            });
+        });
+    });
+</script>
 
 @endcomponent
