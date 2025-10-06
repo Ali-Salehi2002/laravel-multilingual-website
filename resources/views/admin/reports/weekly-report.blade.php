@@ -21,7 +21,7 @@
                 class="row g-2 align-items-end justify-content-center">
 
                 <div class="col-6 col-sm-3">
-                    <label for="year" class="form-label">سال (شمسی)</label>
+                    <label for="year" class="form-label">سال </label>
                     <input type="number" id="year" name="year"
                         value="{{ $defaultYear }}"
                         class="form-control text-center"
@@ -29,7 +29,7 @@
                 </div>
 
                 <div class="col-6 col-sm-3">
-                    <label for="month" class="form-label">ماه (شمسی)</label>
+                    <label for="month" class="form-label">ماه </label>
                     <select id="month" name="month" class="form-select text-center" required>
                         @php
                             $jalaliMonths = [
