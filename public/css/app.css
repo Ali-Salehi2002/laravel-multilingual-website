@@ -35,8 +35,15 @@
     font-weight: normal;
     font-style: normal;
   }
-  body{
-    font-family: Vazir;
+  body {
+      font-family: Vazir;
+      font-weight: normal; /* default for PC */
+  }
+
+  @media (max-width: 768px) {
+      body {
+          font-weight: bold; /* bold on phones */
+      }
   }
   #refresh{
     width:25px;

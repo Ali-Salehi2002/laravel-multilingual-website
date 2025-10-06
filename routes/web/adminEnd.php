@@ -25,7 +25,7 @@ use App\Http\Controllers\Admin\Daily\{
     DailyPersonnelController,
     DailyFoodController,
     DailyInventoryController,
-    DailyInputIngredientController,
+    DailyInputMaterialController,
     DailyConcreteSaleController,
     DailyMachineryController,
     DailyMachineryBreakdownController,
@@ -122,11 +122,11 @@ Route::resources([
     'daily-personnels'          => DailyPersonnelController::class,
     'daily-foods'               => DailyFoodController::class,
     'daily-inventories'         => DailyInventoryController::class,
-    'daily-input-ingredients'   => DailyInputIngredientController::class,
+    'daily-input-materials'     => DailyInputMaterialController::class,
     'daily-concrete-sales'      => DailyConcreteSaleController::class,
     'daily-machineries'         => DailyMachineryController::class,
     'daily-machinery-breakdowns'=> DailyMachineryBreakdownController::class,
-], ['except' => ['show']]);
+]);
 
 Route::resources( ['daily-reports'             => DailyReportController::class,]);
 
