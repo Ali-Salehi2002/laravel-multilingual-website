@@ -159,5 +159,5 @@ Route::get('/daily-concrete-sales/{dailyReport}', [DailyConcreteSaleController::
 Route::get('/reports/yearly-report', [DailyConcreteSaleController::class, 'yearlyReport'])
     ->name('daily-concrete-sales.yearly-report');
 
-    Route::get('/reports/weekly-concrete-sales', [DailyConcreteSaleController::class, 'weeklyReport'])
+    Route::get('/reports/weekly-concrete-sales', [DailyConcreteSaleController::class, 'weeklySalesReport'])
     ->name('weekly-concrete-sales.report');
