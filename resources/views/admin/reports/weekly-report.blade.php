@@ -21,7 +21,7 @@
             <form action="{{ route('weekly-concrete-sales.report') }}" method="GET" 
                 class="row g-3 align-items-end justify-content-center">
 
-                <div class="col-md-3">
+                <div class="col-3">
                     <label for="year" class="form-label">سال (شمسی)</label>
                     <input type="number" id="year" name="year" 
                         value="{{ $defaultYear }}" 
@@ -29,7 +29,7 @@
                         min="1300" max="1500" required>
                 </div>
 
-                <div class="col-md-3">
+                <div class="col-3">
                     <label for="month" class="form-label">ماه (شمسی)</label>
                     <select id="month" name="month" class="form-select text-center" required>
                         @php
@@ -57,9 +57,6 @@
 
     {{-- Weekly Report Table --}}
     <div class="card shadow-sm border-0 mb-4">
-        <div class="card-header bg-light fw-bold text-center">
-            خلاصه هفتگی فروش
-        </div>
         <div class="card-body">
             @if(count($weeklyData) > 0)
                 <div class="table-responsive">
@@ -67,9 +64,8 @@
                         <thead class="table-light">
                             <tr>
                                 <th>هفته</th>
-                                <th>بازه زمانی</th>
                                 <th>تعداد روز</th>
-                                <th>حجم کل فروش (متر مکعب)</th>
+                                <th>حجم فروش</th>
                                 <th>میانگین روزانه</th>
                             </tr>
                         </thead>
@@ -77,7 +73,6 @@
                             @foreach($weeklyData as $week)
                                 <tr>
                                     <td>هفته {{ $loop->iteration }}</td>
-                                    <td>{{ $week['start_jalali'] }} تا {{ $week['end_jalali'] }}</td>
                                     <td>{{ $week['days'] }} روز</td>
                                     <td>{{ number_format($week['total_sales'], 2) }}</td>
                                     <td>{{ number_format($week['average_sales'], 2) }}</td>
@@ -110,6 +105,13 @@
 @if(!empty($chartWeeks))
     <script>
         const ctx = document.getElementById('weeklySalesChart').getContext('2d');
+
+        const backgroundColors = [
+            '#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', 
+            '#9966FF', '#FF9F40', '#8B0000', '#00FF7F', 
+            '#FFD700', '#FF69B4', '#20B2AA', '#ADFF2F'
+        ];
+
         new Chart(ctx, {
             type: 'bar',
             data: {
@@ -117,22 +119,45 @@
                 datasets: [{
                     label: 'حجم فروش (متر مکعب)',
                     data: @json($chartSales),
-                    borderWidth: 1,
-                    backgroundColor: 'rgba(54, 162, 235, 0.6)',
-                    borderColor: 'rgba(54, 162, 235, 1)'
+                    backgroundColor: backgroundColors,
+                    borderColor: backgroundColors.map(c => c),
+                    borderWidth: 1
                 }]
             },
             options: {
                 responsive: true,
                 scales: {
-                    y: { beginAtZero: true }
+                    y: {
+                        beginAtZero: true,
+                        title: { display: true, text: 'حجم فروش', color: '#fff' },
+                        grid: { color: '#444' },
+                        ticks: { color: '#fff' }
+                    },
+                    x: {
+                        title: { display: true, text: 'هفته', color: '#fff' },
+                        grid: { color: '#444' },
+                        ticks: { color: '#fff' }
+                    }
                 },
                 plugins: {
-                    legend: { display: false }
+                    legend: { display: false },
+                    tooltip: { mode: 'index', intersect: false }
                 }
-            }
+            },
+            plugins: [{
+                id: 'customCanvasBackgroundColor',
+                beforeDraw: (chart) => {
+                    const ctx = chart.canvas.getContext('2d');
+                    ctx.save();
+                    ctx.globalCompositeOperation = 'destination-over';
+                    ctx.fillStyle = '#1e1e1e'; // dark background
+                    ctx.fillRect(0, 0, chart.width, chart.height);
+                    ctx.restore();
+                }
+            }]
         });
     </script>
 @endif
+
 
 @endcomponent
