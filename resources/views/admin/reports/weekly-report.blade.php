@@ -4,7 +4,7 @@
 
     <!-- Month Picker -->
     <div class="card border-0 shadow-sm rounded-4 mb-4 p-3">
-        <form method="GET" action="{{ route('weekly-concrete-sales.report') }}" class="d-flex gap-2 align-items-center flex-wrap">
+        <form id="monthPickerForm" method="GET" action="{{ route('weekly-concrete-sales.report') }}" class="d-flex gap-2 align-items-center flex-wrap">
             <label for="year" class="fw-semibold">سال:</label>
             <input type="number" name="year" id="year" value="{{ $year }}" class="form-control" style="max-width:120px;">
             
@@ -16,8 +16,6 @@
                     </option>
                 @endforeach
             </select>
-
-            <button class="btn btn-primary">نمایش</button>
         </form>
     </div>
 
@@ -99,5 +97,14 @@ new Chart(ctxLine, {
     }]
 });
 </script>
+<script>
+    // Auto-submit form when year or month changes
+    document.getElementById('year').addEventListener('change', function() {
+        document.getElementById('monthPickerForm').submit();
+    });
 
+    document.getElementById('month').addEventListener('change', function() {
+        document.getElementById('monthPickerForm').submit();
+    });
+</script>
 @endcomponent
