@@ -72,31 +72,7 @@ class DailyCustomerController extends Controller
             'company_name' => 'required|string|max:255',
         ]);
 
-        // If the ID is changed
-        if ($data['id'] != $daily_customer->id) {
-        $oldId = $daily_customer->id;
-
-        // Check for duplicate ID
-        if (\App\Models\DailyCustomer::find($data['id'])) {
-            return back()->withErrors(['id' => 'این شناسه قبلاً استفاده شده است.'])->withInput();
-        }
-
-        // Update related tables first
-        \App\Models\DailyConcreteSale::where('customer_id', $oldId)->update(['customer_id' => $data['id']]);
-
-        // Update the primary key in place
-        \DB::table('daily_customers')->where('id', $oldId)->update(['id' => $data['id']]);
-
-        // Update other attributes
-        $daily_customer->fill($data)->save();
-
-        return redirect()
-            ->route('daily-customers.index')
-            ->with('success', "شناسه مشتری از {$oldId} به {$daily_customer->id} تغییر کرد و اطلاعات بروزرسانی شد.");
-    }
-
-        // Normal update if ID has not changed
-        $daily_customer->update($data);
+        $daily_customer->update($data); // cascades the ID change to daily_concrete_sales automatically
 
         return redirect()
             ->route('daily-customers.index')
