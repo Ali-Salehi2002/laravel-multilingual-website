@@ -17,7 +17,7 @@ use Morilog\Jalali\Jalalian;
 
 class DailyConcreteSaleController extends Controller
 {
-   public function index()
+    public function index()
     {
         // Use the actual relation name: concreteSales
         $dailyReports = DailyReport::withCount('concreteSales')
