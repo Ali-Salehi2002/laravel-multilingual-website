@@ -36,9 +36,9 @@ class DailyCustomerController extends Controller
     {
         $data = $request->validate([
             'id'           => 'nullable|integer|unique:daily_customers,id',
-            'name'         => 'required|string|max:255',
+             'name'         => 'nullable|string|max:255',
             'phone'        => 'nullable|string|max:50',
-            'company_name' => 'nullable|string|max:255',
+            'company_name' => 'required|string|max:255',
         ]);
 
         // If a custom ID is provided, disable auto-increment
@@ -67,9 +67,9 @@ class DailyCustomerController extends Controller
     {
         $data = $request->validate([
             'id'           => 'required|integer|unique:daily_customers,id,' . $daily_customer->id,
-            'name'         => 'required|string|max:255',
+            'name'         => 'nullable|string|max:255',
             'phone'        => 'nullable|string|max:50',
-            'company_name' => 'nullable|string|max:255',
+            'company_name' => 'required|string|max:255',
         ]);
 
         // If the ID is changed

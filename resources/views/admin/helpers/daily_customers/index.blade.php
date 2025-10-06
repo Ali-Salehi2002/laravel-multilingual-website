@@ -43,7 +43,7 @@
                         <div class="col-lg-4">
                             <div class="form-group">
                                 <label for="company_name" class="col-form-label m-2">مشتری</label>
-                                <input type="text" name="company_name" id="company_name" class="form-control" placeholder="نام شرکت">
+                                <input type="text" name="company_name" id="company_name" class="form-control" placeholder="نام شرکت" required>
                             </div>
                         </div>
 
@@ -51,7 +51,7 @@
                         <div class="col-lg-4">
                             <div class="form-group">
                                 <label for="name" class="col-form-label m-2">نام مسئول</label>
-                                <input type="text" name="name" id="name" class="form-control" placeholder="نام را وارد کنید" required>
+                                <input type="text" name="name" id="name" class="form-control" placeholder="نام را وارد کنید" >
                             </div>
                         </div>
 
