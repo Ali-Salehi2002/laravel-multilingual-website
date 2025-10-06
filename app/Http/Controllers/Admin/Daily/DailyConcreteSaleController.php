@@ -302,47 +302,56 @@ class DailyConcreteSaleController extends Controller
         return view('admin.daily.daily_concrete_sales.show', compact('dailyReport', 'concreteSales'));
     }
 
-   public function yearlyReport(Request $request)
-    {
-        $year = (int) $request->get('year', now()->year);
+    public function yearlyReport(Request $request)
+{
+    // 1) Determine the year
+    $year = (int) $request->get('year', now()->year);
 
-        // Aggregate total sale per (year, month) — groupByRaw avoids ONLY_FULL_GROUP_BY error
-        $rawMonthly = DailyConcreteSale::selectRaw('YEAR(daily_reports.report_date) as year, MONTH(daily_reports.report_date) as month, SUM(daily_concrete_sales.sale) as total_sale')
-            ->join('daily_reports', 'daily_reports.id', '=', 'daily_concrete_sales.daily_report_id')
-            ->whereYear('daily_reports.report_date', $year)
-            ->groupByRaw('YEAR(daily_reports.report_date), MONTH(daily_reports.report_date)')
-            ->orderBy('month')
-            ->get()
-            ->keyBy('month'); // key by month for easy lookup
+    // 2) Aggregate total sale per month (Gregorian months)
+    $rawMonthly = DailyConcreteSale::selectRaw(
+            'YEAR(daily_reports.report_date) as year, MONTH(daily_reports.report_date) as month, SUM(daily_concrete_sales.sale) as total_sale'
+        )
+        ->join('daily_reports', 'daily_reports.id', '=', 'daily_concrete_sales.daily_report_id')
+        ->whereYear('daily_reports.report_date', $year)
+        ->groupByRaw('YEAR(daily_reports.report_date), MONTH(daily_reports.report_date)')
+        ->orderBy('month')
+        ->get()
+        ->keyBy('month'); // keyed by Gregorian month for lookup
 
-        // Build full 12-month collection and compute avg per day
-        $monthlyData = collect(range(1, 12))->map(function ($m) use ($rawMonthly, $year) {
-            $total = isset($rawMonthly[$m]) ? (float) $rawMonthly[$m]->total_sale : 0.0;
-            $daysInMonth = Carbon::create($year, $m, 1)->daysInMonth;
-            $avgDaily = $daysInMonth > 0 ? ($total / $daysInMonth) : 0.0;
+    // 3) Build full 12-month dataset, fill missing months with 0
+    $monthlyData = collect(range(1, 12))->map(function ($m) use ($rawMonthly, $year) {
+        $total = isset($rawMonthly[$m]) ? (float) $rawMonthly[$m]->total_sale : 0.0;
+        $daysInMonth = Carbon::create($year, $m, 1)->daysInMonth;
+        $avgDaily = $daysInMonth > 0 ? ($total / $daysInMonth) : 0.0;
 
-            return (object) [
-                'month' => $m,
-                'total_sale' => $total,
-                'avg_daily_sale' => $avgDaily,
-                'days_in_month' => $daysInMonth,
-            ];
-        });
+        return (object) [
+            'month' => $m,                 // Gregorian month number
+            'total_sale' => $total,
+            'avg_daily_sale' => $avgDaily,
+            'days_in_month' => $daysInMonth,
+        ];
+    });
 
-        // Chart labels in Jalali month names
-        $chartMonths = $monthlyData->pluck('month')->map(function ($m) use ($year) {
-            $carbon = Carbon::create($year, $m, 1);
-            return Jalalian::fromCarbon($carbon)->format('F');
-        });
+    // 4) Reorder months according to Jalali fiscal year (Farvardin → Esfand)
+    $monthlyData = $monthlyData->sortBy(function ($item) use ($year) {
+        // convert Gregorian month to Jalali month number
+        return Jalalian::fromCarbon(Carbon::create($year, $item->month, 1))->getMonth();
+    })->values();
 
-        $chartSales = $monthlyData->pluck('total_sale');
+    // 5) Prepare chart labels and data
+    $chartMonths = $monthlyData->pluck('month')->map(function ($m) use ($year) {
+        return Jalalian::fromCarbon(Carbon::create($year, $m, 1))->format('F');
+    });
 
-        return view('admin.daily.daily_concrete_sales.yearly_report', [
-            'year' => $year,
-            'monthlyData' => $monthlyData,
-            'chartMonths' => $chartMonths,
-            'chartSales' => $chartSales,
-        ]);
-    }
+    $chartSales = $monthlyData->pluck('total_sale');
+
+    // 6) Return the view
+    return view('admin.daily.daily_concrete_sales.yearly_report', [
+        'year' => $year,
+        'monthlyData' => $monthlyData,
+        'chartMonths' => $chartMonths,
+        'chartSales' => $chartSales,
+    ]);
+}
 
 }
