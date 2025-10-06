@@ -26,7 +26,7 @@
                     <input type="number" id="year" name="year" 
                         value="{{ $defaultYear }}" 
                         class="form-control text-center" 
-                        min="1300" max="1500" required>
+                        min="1300" max="1500" required readonly>
                 </div>
 
                 <div class="col-3">
