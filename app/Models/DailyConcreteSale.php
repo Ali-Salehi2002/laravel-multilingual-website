@@ -15,7 +15,7 @@ class DailyConcreteSale extends Model
         'customer_id',
         'product',
         'sale',
-    ];
+    ]; 
 
     // Relations
     public function dailyReport()

@@ -302,4 +302,27 @@ class DailyConcreteSaleController extends Controller
         return view('admin.daily.daily_concrete_sales.show', compact('dailyReport', 'concreteSales'));
     }
 
+    public function yearlyReport(Request $request)
+    {
+        $year = $request->get('year', now()->year); // default to current year
+
+        // Aggregate data per month
+        $monthlyData = DailyConcreteSale::selectRaw('MONTH(daily_reports.report_date) as month')
+            ->join('daily_reports', 'daily_reports.id', '=', 'daily_concrete_sales.daily_report_id')
+            ->whereYear('daily_reports.report_date', $year)
+            ->groupBy('month')
+            ->selectRaw('SUM(sale) as total_sale, AVG(sale) as avg_daily_sale')
+            ->orderBy('month')
+            ->get();
+
+        // Prepare chart data
+        $chartMonths = $monthlyData->pluck('month')->map(function($m){
+            return Jalalian::fromCarbon(Carbon::createFromDate(null, $m, 1))->format('F');
+        });
+        $chartSales = $monthlyData->pluck('total_sale');
+
+        return view('admin.daily.daily_concrete_sales.yearly_report', compact(
+            'year', 'monthlyData', 'chartMonths', 'chartSales'
+        ));
+    }
 }
