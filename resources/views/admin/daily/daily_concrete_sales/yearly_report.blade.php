@@ -2,24 +2,10 @@
 
 <div class="container my-4" dir="rtl">
 
-    @php
-        use Morilog\Jalali\Jalalian;
-        // Convert Gregorian year to Jalali
-        $jalaliYear = Jalalian::fromCarbon(\Carbon\Carbon::create($year, 1, 1))->getYear();
-    @endphp
-
-    <div class="card border-0 shadow-sm rounded-4 mb-4 p-4">
-        <form method="GET" action="{{ route('daily-concrete-sales.yearly-report') }}" class="d-flex gap-2 align-items-center">
-            <label for="year" class="fw-semibold">سال:</label>
-            <input type="number" name="year" id="year" value="{{ $jalaliYear }}" class="form-control" style="max-width:120px;">
-            <button class="btn btn-primary">نمایش</button>
-        </form>
-    </div>
-
     <!-- Summary Table -->
     <div class="card border-0 shadow-sm rounded-4 mb-4">
         <div class="card-header bg-light">
-            <h3 class="card-title">خلاصه فروش سال {{ $jalaliYear }}</h3>
+            <h3 class="card-title">خلاصه فروش سال 1404</h3>
         </div>
     </div>
 
