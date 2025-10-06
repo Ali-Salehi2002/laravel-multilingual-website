@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Admin\Daily;
 
 use App\Http\Controllers\Controller;
+use App\Models\DailyConcreteSale;
 use App\Models\DailyReport;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Morilog\Jalali\Jalalian;
 

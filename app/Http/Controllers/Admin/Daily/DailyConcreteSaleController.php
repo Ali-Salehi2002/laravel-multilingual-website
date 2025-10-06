@@ -303,55 +303,119 @@ class DailyConcreteSaleController extends Controller
     }
 
     public function yearlyReport(Request $request)
-{
-    // 1) Determine the year
-    $year = (int) $request->get('year', now()->year);
+    {
+        // 1) Determine the year
+        $year = (int) $request->get('year', now()->year);
 
-    // 2) Aggregate total sale per month (Gregorian months)
-    $rawMonthly = DailyConcreteSale::selectRaw(
-            'YEAR(daily_reports.report_date) as year, MONTH(daily_reports.report_date) as month, SUM(daily_concrete_sales.sale) as total_sale'
-        )
-        ->join('daily_reports', 'daily_reports.id', '=', 'daily_concrete_sales.daily_report_id')
-        ->whereYear('daily_reports.report_date', $year)
-        ->groupByRaw('YEAR(daily_reports.report_date), MONTH(daily_reports.report_date)')
-        ->orderBy('month')
-        ->get()
-        ->keyBy('month'); // keyed by Gregorian month for lookup
+        // 2) Aggregate total sale per month (Gregorian months)
+        $rawMonthly = DailyConcreteSale::selectRaw(
+                'YEAR(daily_reports.report_date) as year, MONTH(daily_reports.report_date) as month, SUM(daily_concrete_sales.sale) as total_sale'
+            )
+            ->join('daily_reports', 'daily_reports.id', '=', 'daily_concrete_sales.daily_report_id')
+            ->whereYear('daily_reports.report_date', $year)
+            ->groupByRaw('YEAR(daily_reports.report_date), MONTH(daily_reports.report_date)')
+            ->orderBy('month')
+            ->get()
+            ->keyBy('month'); // keyed by Gregorian month for lookup
 
-    // 3) Build full 12-month dataset, fill missing months with 0
-    $monthlyData = collect(range(1, 12))->map(function ($m) use ($rawMonthly, $year) {
-        $total = isset($rawMonthly[$m]) ? (float) $rawMonthly[$m]->total_sale : 0.0;
-        $daysInMonth = Carbon::create($year, $m, 1)->daysInMonth;
-        $avgDaily = $daysInMonth > 0 ? ($total / $daysInMonth) : 0.0;
+        // 3) Build full 12-month dataset, fill missing months with 0
+        $monthlyData = collect(range(1, 12))->map(function ($m) use ($rawMonthly, $year) {
+            $total = isset($rawMonthly[$m]) ? (float) $rawMonthly[$m]->total_sale : 0.0;
+            $daysInMonth = Carbon::create($year, $m, 1)->daysInMonth;
+            $avgDaily = $daysInMonth > 0 ? ($total / $daysInMonth) : 0.0;
 
-        return (object) [
-            'month' => $m,                 // Gregorian month number
-            'total_sale' => $total,
-            'avg_daily_sale' => $avgDaily,
-            'days_in_month' => $daysInMonth,
-        ];
-    });
+            return (object) [
+                'month' => $m,                 // Gregorian month number
+                'total_sale' => $total,
+                'avg_daily_sale' => $avgDaily,
+                'days_in_month' => $daysInMonth,
+            ];
+        });
 
-    // 4) Reorder months according to Jalali fiscal year (Farvardin → Esfand)
-    $monthlyData = $monthlyData->sortBy(function ($item) use ($year) {
-        // convert Gregorian month to Jalali month number
-        return Jalalian::fromCarbon(Carbon::create($year, $item->month, 1))->getMonth();
-    })->values();
+        // 4) Reorder months according to Jalali fiscal year (Farvardin → Esfand)
+        $monthlyData = $monthlyData->sortBy(function ($item) use ($year) {
+            // convert Gregorian month to Jalali month number
+            return Jalalian::fromCarbon(Carbon::create($year, $item->month, 1))->getMonth();
+        })->values();
 
-    // 5) Prepare chart labels and data
-    $chartMonths = $monthlyData->pluck('month')->map(function ($m) use ($year) {
-        return Jalalian::fromCarbon(Carbon::create($year, $m, 1))->format('F');
-    });
+        // 5) Prepare chart labels and data
+        $chartMonths = $monthlyData->pluck('month')->map(function ($m) use ($year) {
+            return Jalalian::fromCarbon(Carbon::create($year, $m, 1))->format('F');
+        });
 
-    $chartSales = $monthlyData->pluck('total_sale');
+        $chartSales = $monthlyData->pluck('total_sale');
 
-    // 6) Return the view
-    return view('admin.daily.daily_concrete_sales.yearly_report', [
-        'year' => $year,
-        'monthlyData' => $monthlyData,
-        'chartMonths' => $chartMonths,
-        'chartSales' => $chartSales,
-    ]);
-}
+        // 6) Return the view
+        return view('admin.daily.daily_concrete_sales.yearly_report', [
+            'year' => $year,
+            'monthlyData' => $monthlyData,
+            'chartMonths' => $chartMonths,
+            'chartSales' => $chartSales,
+        ]);
+    }
+
+    public function weeklyReport(Request $request)
+    {
+        // 1) Determine year and month
+        $year = (int) $request->get('year', now()->year);
+        $month = (int) $request->get('month', now()->month);
+
+        // 2) Get first and last day of the selected month
+        $startOfMonth = Carbon::create($year, $month, 1)->startOfMonth();
+        $endOfMonth = Carbon::create($year, $month, 1)->endOfMonth();
+
+        // 3) Aggregate total sale per week within the month
+        $rawWeekly = DailyConcreteSale::selectRaw(
+                'WEEK(daily_reports.report_date, 1) as week, SUM(daily_concrete_sales.sale) as total_sale'
+            )
+            ->join('daily_reports', 'daily_reports.id', '=', 'daily_concrete_sales.daily_report_id')
+            ->whereBetween('daily_reports.report_date', [$startOfMonth, $endOfMonth])
+            ->groupByRaw('WEEK(daily_reports.report_date, 1)')
+            ->orderBy('week')
+            ->get()
+            ->keyBy('week'); // keyed by week number
+
+        // 4) Build weekly dataset for the month
+        $weeksInMonth = [];
+        $current = $startOfMonth->copy()->startOfWeek();
+        while ($current <= $endOfMonth) {
+            $weekNum = $current->isoWeek();
+            $weeksInMonth[$weekNum] = $weekNum;
+            $current->addWeek();
+        }
+
+        $weeklyData = collect($weeksInMonth)->map(function ($w) use ($rawWeekly, $startOfMonth, $endOfMonth) {
+            $total = isset($rawWeekly[$w]) ? (float) $rawWeekly[$w]->total_sale : 0.0;
+
+            // Calculate days of the week that actually fall within the month
+            $weekStart = Carbon::now()->setISODate($startOfMonth->year, $w)->startOfWeek();
+            $weekEnd = Carbon::now()->setISODate($startOfMonth->year, $w)->endOfWeek();
+            if ($weekStart < $startOfMonth) $weekStart = $startOfMonth->copy();
+            if ($weekEnd > $endOfMonth) $weekEnd = $endOfMonth->copy();
+
+            $daysInWeek = $weekStart->diffInDays($weekEnd) + 1;
+            $avgDaily = $daysInWeek > 0 ? ($total / $daysInWeek) : 0.0;
+
+            return (object) [
+                'week' => $w,
+                'total_sale' => $total,
+                'avg_daily_sale' => $avgDaily,
+                'days_in_week' => $daysInWeek,
+            ];
+        })->values();
+
+        // 5) Prepare chart labels and data
+        $chartWeeks = $weeklyData->pluck('week')->map(fn($w) => "هفته $w");
+        $chartSales = $weeklyData->pluck('total_sale');
+
+        // 6) Return view
+        return view('admin.reports.weekly-report', [
+            'year' => $year,
+            'month' => $month,
+            'weeklyData' => $weeklyData,
+            'chartWeeks' => $chartWeeks,
+            'chartSales' => $chartSales,
+        ]);
+    }
 
 }
