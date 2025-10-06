@@ -17,17 +17,23 @@ use Morilog\Jalali\Jalalian;
 
 class DailyConcreteSaleController extends Controller
 {
-    public function index()
+   public function index()
     {
-       // Get today's date
-        $today = now()->toDateString();
-
-        $dailyConcretes = DailyConcreteSale::with(['user'])
+        // Use the actual relation name: concreteSales
+        $dailyReports = DailyReport::withCount('concreteSales')
+            ->withSum('concreteSales', 'sale')        // will create concrete_sales_sum_sale
+            ->orderByDesc('report_date')
             ->paginate(10);
 
-        return view('admin.daily.daily_concrete_sales.index', compact('dailyConcretes'));
+        // Make a nicer attribute: total_volume
+        $dailyReports->getCollection()->transform(function ($report) {
+            $report->total_volume = $report->concrete_sales_sum_sale ?? 0;
+            return $report;
+        });
+
+        return view('admin.daily.daily_concrete_sales.index', compact('dailyReports'));
     }
- 
+
     public function create(Request $request)
     {
         // ensure there's a report for today

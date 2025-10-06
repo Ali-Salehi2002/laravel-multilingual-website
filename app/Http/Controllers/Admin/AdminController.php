@@ -10,42 +10,39 @@ use Illuminate\Support\Str;
 
 class AdminController extends Controller
 {
-      public function index()
+    public function index()
     {
         $user = auth()->user(); 
 
-        // Fetch top-level permissions and eager load children recursively
-        $topLevelPermissions = Permission::whereNull('parent_id')
-            ->with('childrenRecursive') // your existing recursive relation
+        // 1. Get all permissions with valid URLs
+        $permissions = Permission::whereNotNull('url')
+            ->where('url', '!=', '')
             ->get();
 
-        // Flatten tree and dedupe by resource base (part before first dot).
-        // Preference: if any permission for that base ends with '.create' use it.
-        $flat = [];
+        // 2. Keep only those user can access
+        $userPermissions = $permissions->filter(fn($p) => $user->hasAnyPermissionInTree($p));
 
-        $flatten = function ($perms) use (&$flat, &$flatten) {
-            foreach ($perms as $p) {
-                // resource base = part before first dot
-                $base = explode('.', $p->url)[0] ?? $p->url;
-                $isCreate = Str::endsWith($p->url, '.create');
+        // 3. Only replace ".index" with ".create" of same base
+        $unique = [];
 
-                // if not set or this one is a create permission, store/override
-                if (!isset($flat[$base]) || $isCreate) {
-                    $flat[$base] = $p;
+        foreach ($userPermissions as $perm) {
+            $baseParts = explode('.', $perm->url);
+            $base = $baseParts[0] ?? $perm->url;
+            $action = $baseParts[1] ?? null;
+
+            if (!isset($unique[$perm->url])) {
+                // if ".create" and we already stored ".index" of same base → replace it
+                if ($action === 'create' && isset($unique[$base . '.index'])) {
+                    unset($unique[$base . '.index']);
                 }
-
-                // recurse children
-                if (!empty($p->childrenRecursive) && $p->childrenRecursive->count()) {
-                    $flatten($p->childrenRecursive);
-                }
+                $unique[$perm->url] = $perm;
             }
-        };
+        }
 
-        $flatten($topLevelPermissions);
+        // 4. Return the final set (preserve insertion order)
+        $userPermissions = collect(array_values($unique));
 
-        // permissions to show (preserve insertion order)
-        $permissionsToShow = array_values($flat);
-        // pass both original top-level (if you need elsewhere) and the deduped flat list
-        return view('admin.index', compact('topLevelPermissions', 'permissionsToShow', 'user'));
+        return view('admin.index', compact('userPermissions', 'user'));
     }
+
 } 

@@ -27,7 +27,7 @@
                 <h3 class="card-title mb-0">ویرایش مشتری</h3>
             </div>
 
-            <form action="{{ route('daily.customers.update', $customer->id) }}" method="POST">
+            <form action="{{ route('daily-customers.update', $customer->id) }}" method="POST">
                 @csrf
                 @method('PUT')
 
@@ -61,7 +61,7 @@
 
                 <div class="card-footer d-flex justify-content-end">
                     <button type="submit" class="btn btn-success">بروزرسانی</button>
-                    <a href="{{ route('daily.customers.index') }}" class="btn btn-secondary mx-2">بازگشت</a>
+                    <a href="{{ route('daily-customers.index') }}" class="btn btn-secondary mx-2">بازگشت</a>
                 </div>
             </form>
         </div>

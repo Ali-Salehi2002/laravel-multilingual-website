@@ -42,7 +42,7 @@ class DailyCustomerController extends Controller
 
         DailyCustomer::create($data);
 
-        return redirect()->route('daily.customers.index')->with('success', 'مشتری ذخیره شد.');
+        return redirect()->route('daily-customers.index')->with('success', 'مشتری ذخیره شد.');
     }
 
     public function edit(DailyCustomer $daily_customer)
@@ -62,13 +62,13 @@ class DailyCustomerController extends Controller
 
         $daily_customer->update($data);
 
-        return redirect()->route('daily.customers.index')->with('success', 'مشتری بروزرسانی شد.');
+        return redirect()->route('daily-customers.index')->with('success', 'مشتری بروزرسانی شد.');
     }
 
     public function destroy(DailyCustomer $daily_customer)
     {
         $daily_customer->delete();
-        return redirect()->route('daily.customers.index')->with('success', 'مشتری حذف شد.');
+        return redirect()->route('daily-customers.index')->with('success', 'مشتری حذف شد.');
     }
 
     public function picker(Request $request)

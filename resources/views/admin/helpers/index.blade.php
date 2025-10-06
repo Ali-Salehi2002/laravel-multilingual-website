@@ -13,7 +13,7 @@
     @endcan
 
     @can('Adding-customers-daily')
-      <a href="{{ route('daily.customers.index') }}" class="helper" aria-label="مشتریان">
+      <a href="{{ route('daily-customers.index') }}" class="helper" aria-label="مشتریان">
         <span class="icon icon--success" aria-hidden="true">
           <i class="bi bi-people" style="font-size:1.35rem;"></i>
         </span>

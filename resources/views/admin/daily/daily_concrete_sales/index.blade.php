@@ -33,7 +33,7 @@
             </form>
         </div>
     </div>
-
+ 
     <!-- Table Card -->
     <div class="card border-0 shadow-sm rounded-4">
         <div class="card-body p-0">
@@ -43,56 +43,30 @@
                         <tr>
                             <th>#</th>
                             <th>تاریخ</th>
-                            <th>مشتری</th>
-                            <th>حجم (متر مکعب)</th>
-                            <th>عملیات</th>
+                            <th>حجم</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        @forelse($dailyConcretes as $index => $concrete)
+                   <tbody>
+                        @forelse($dailyReports as $index => $report)
                             <tr>
-                                <td>{{ $index + 1 }}</td>
-                                <td>
-                                    {{ $concrete->dailyReport && $concrete->dailyReport->report_date
-                                        ? \Morilog\Jalali\Jalalian::fromCarbon(\Carbon\Carbon::parse($concrete->dailyReport->report_date))->format('Y/m/d')
-                                        : '-' }}
-                                </td>
-                                <td class="text-truncate" style="max-width:150px;">
-                                    {{ $concrete->customer->company_name }}
-                                </td>
-                                <td>{{ $concrete->sale }}</td>
-                                <td>
-                                    <div class="d-flex flex-wrap justify-content-center gap-2">
-                                        @can('Edit-Daily-Sales')
-                                            <a href="{{ route('daily-concrete-sales.edit', $concrete->id) }}" 
-                                               class="btn btn-outline-primary btn-sm rounded-pill px-3">
-                                                ویرایش
-                                            </a>
-                                        @endcan
+                                <td>{{ $dailyReports->firstItem() + $index }}</td>
 
-                                        @can('Delete-daily-sales')
-                                            <form action="{{ route('daily-concrete-sales.destroy', $concrete->id) }}" 
-                                                  method="POST" class="d-inline">
-                                                @csrf
-                                                @method('DELETE')
-                                                <button type="submit" 
-                                                        class="btn btn-outline-danger btn-sm rounded-pill px-3"
-                                                        onclick="return confirm('آیا مطمئن هستید؟')">
-                                                    حذف
-                                                </button>
-                                            </form>
-                                        @endcan
-                                    </div>
+                                <td>
+                                    {{ \Morilog\Jalali\Jalalian::fromCarbon(\Carbon\Carbon::parse($report->report_date))->format('Y/m/d') }}
                                 </td>
+
+
+                                <td>{{ number_format($report->total_volume, 2) }}</td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="7" class="text-muted py-4">
+                                <td colspan="5" class="text-muted py-4">
                                     هیچ گزارشی ثبت نشده است.
                                 </td>
                             </tr>
                         @endforelse
                     </tbody>
+
                 </table>
             </div>
         </div>
@@ -100,7 +74,7 @@
 
     <!-- Pagination -->
     <div class="mt-4 text-center">
-        {{ $dailyConcretes->links() }}
+        {{ $dailyReports->links() }}
     </div>
 </div>
 
