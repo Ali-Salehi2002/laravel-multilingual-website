@@ -34,6 +34,7 @@ use App\Http\Controllers\Admin\Helpers\{
     DailyCustomerController,
     HelperController,
     ProductForSaleController,
+    SupplierController,
 };
 /*
 |--------------------------------------------------------------------------
@@ -140,6 +141,7 @@ Route::get('/reports/monthly-user', [DailyConcreteSaleController::class, 'monthl
 
 // 🧰 Helpers
 Route::get('/helpers', [HelperController::class, 'index'])->name('helpers.index');
+Route::resource('suppliers', SupplierController::class);
 
 // 👤 Daily Customers + Picker
 Route::resource('daily-customers', DailyCustomerController::class)
