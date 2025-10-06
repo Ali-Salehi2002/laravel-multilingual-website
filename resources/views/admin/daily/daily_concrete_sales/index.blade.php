@@ -72,10 +72,30 @@
         </div>
     </div>
 
-    <!-- Pagination -->
-    <div class="mt-4 text-center">
-        {{ $dailyReports->links() }}
+    <div class="card-footer d-flex flex-column align-items-start mt-4">
+        <div class="mb-1">
+            <a 
+                href="{{ $dailyReports->previousPageUrl() ?? '#' }}" 
+                class="btn btn-sm btn-outline-primary {{ $dailyReports->onFirstPage() ? 'disabled' : '' }}"
+                aria-disabled="{{ $dailyReports->onFirstPage() ? 'true' : 'false' }}"
+            >
+                قبلی
+            </a>
+
+            <a 
+                href="{{ $dailyReports->nextPageUrl() ?? '#' }}" 
+                class="btn btn-sm btn-outline-primary {{ !$dailyReports->hasMorePages() ? 'disabled' : '' }}"
+                aria-disabled="{{ !$dailyReports->hasMorePages() ? 'true' : 'false' }}"
+            >
+                بعدی
+            </a>
+        </div>
+
+        <div class="text-muted small">
+            صفحه {{ $dailyReports->currentPage() }} از {{ $dailyReports->lastPage() }}
+        </div>
     </div>
+
 </div>
 <script>
     document.addEventListener('DOMContentLoaded', function() {
@@ -88,6 +108,6 @@
             });
         });
     });
-</script>
+</script> 
 
 @endcomponent
