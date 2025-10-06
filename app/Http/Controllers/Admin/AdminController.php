@@ -12,7 +12,7 @@ class AdminController extends Controller
 {
       public function index()
     {
-        $user = auth()->user();
+        $user = auth()->user(); 
 
         // Fetch top-level permissions and eager load children recursively
         $topLevelPermissions = Permission::whereNull('parent_id')
