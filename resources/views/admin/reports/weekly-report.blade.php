@@ -10,26 +10,25 @@
 
     {{-- Filter Form --}}
     <div class="card shadow-sm border-0 mb-4">
-        <div class="card-body"> 
+        <div class="card-body">
             @php
-                // Current date in Jalali
+                $defaultYear = 1404; // fixed year
                 $nowJalali = \Morilog\Jalali\Jalalian::fromCarbon(now());
-                $defaultYear = request('year', $nowJalali->getYear());
                 $defaultMonth = request('month', $nowJalali->getMonth());
             @endphp
 
-            <form action="{{ route('weekly-concrete-sales.report') }}" method="GET" 
-                class="row g-3 align-items-end justify-content-center">
+            <form id="weeklyReportForm" action="{{ route('weekly-concrete-sales.report') }}" method="GET"
+                class="row g-2 align-items-end justify-content-center">
 
-                <div class="col-3">
+                <div class="col-6 col-sm-3">
                     <label for="year" class="form-label">سال (شمسی)</label>
-                    <input type="number" id="year" name="year" 
-                        value="{{ $defaultYear }}" 
-                        class="form-control text-center" 
-                        min="1300" max="1500" required readonly>
+                    <input type="number" id="year" name="year"
+                        value="{{ $defaultYear }}"
+                        class="form-control text-center"
+                        min="1300" max="1500" readonly>
                 </div>
 
-                <div class="col-3">
+                <div class="col-6 col-sm-3">
                     <label for="month" class="form-label">ماه (شمسی)</label>
                     <select id="month" name="month" class="form-select text-center" required>
                         @php
@@ -48,9 +47,10 @@
                     </select>
                 </div>
 
-                <div class="col-md-2 d-grid">
-                    <button type="submit" class="btn btn-primary">نمایش گزارش</button>
+                <div class="col-12 col-sm-2 d-grid">
+                    <button type="submit" class="btn btn-primary mt-3 mt-sm-0">نمایش گزارش</button>
                 </div>
+
             </form>
         </div>
     </div>
@@ -158,6 +158,12 @@
         });
     </script>
 @endif
+<script>
+    document.getElementById('month').addEventListener('change', function () {
+        document.getElementById('weeklyReportForm').submit();
+    });
+</script>
+
 
 
 @endcomponent
