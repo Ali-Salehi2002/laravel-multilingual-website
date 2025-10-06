@@ -33,7 +33,15 @@
 
                 <div class="card-body">
                     <div class="row g-3">
-                        {{-- نام شرکت --}}
+                        
+                        <div class="col-lg-4">
+                            <label for="id" class="form-label"> کد تفضیلی </label>
+                            <input type="number" name="id" id="id" class="form-control"
+                                placeholder="شناسه مشتری"
+                                value="{{ old('id', $customer->id) }}" required>
+                        </div>
+
+                        {{-- مشتری --}}
                         <div class="col-lg-4">
                             <label for="company_name" class="form-label">مشتری</label>
                             <input type="text" name="company_name" id="company_name" class="form-control"

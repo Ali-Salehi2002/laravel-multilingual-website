@@ -35,15 +35,26 @@ class DailyCustomerController extends Controller
     public function store(Request $request)
     {
         $data = $request->validate([
-            'name'  => 'required|string|max:255',
-            'phone' => 'nullable|string|max:50',
+            'id'           => 'nullable|integer|unique:daily_customers,id',
+            'name'         => 'required|string|max:255',
+            'phone'        => 'nullable|string|max:50',
             'company_name' => 'nullable|string|max:255',
         ]);
 
-        DailyCustomer::create($data);
+        // If a custom ID is provided, disable auto-increment
+        $customer = new \App\Models\DailyCustomer($data);
 
-        return redirect()->route('daily-customers.index')->with('success', 'مشتری ذخیره شد.');
+        if (!empty($data['id'])) {
+            $customer->id = $data['id'];
+        }
+
+        $customer->save();
+
+        return redirect()
+            ->route('daily-customers.index')
+            ->with('success', 'مشتری با موفقیت ذخیره شد.');
     }
+
 
     public function edit(DailyCustomer $daily_customer)
     {
@@ -52,18 +63,45 @@ class DailyCustomerController extends Controller
         return view('admin.helpers.daily_customers.form', compact('customer'));
     }
 
-    public function update(Request $request, DailyCustomer $daily_customer)
+    public function update(Request $request, \App\Models\DailyCustomer $daily_customer)
     {
         $data = $request->validate([
-            'name'  => 'required|string|max:255',
-            'phone' => 'nullable|string|max:50',
+            'id'           => 'required|integer|unique:daily_customers,id,' . $daily_customer->id,
+            'name'         => 'required|string|max:255',
+            'phone'        => 'nullable|string|max:50',
             'company_name' => 'nullable|string|max:255',
         ]);
 
+        // If the ID is changed
+        if ($data['id'] != $daily_customer->id) {
+            // double-check to avoid collisions
+            if (\App\Models\DailyCustomer::find($data['id'])) {
+                return back()
+                    ->withErrors(['id' => 'این شناسه قبلاً استفاده شده است.'])
+                    ->withInput();
+            }
+
+            // Delete old record and recreate with new ID
+            $oldId = $daily_customer->id;
+            $daily_customer->delete();
+
+            $newCustomer = new \App\Models\DailyCustomer($data);
+            $newCustomer->id = $data['id'];
+            $newCustomer->save();
+
+            return redirect()
+                ->route('daily-customers.index')
+                ->with('success', "شناسه مشتری از {$oldId} به {$newCustomer->id} تغییر کرد و اطلاعات بروزرسانی شد.");
+        }
+
+        // Normal update if ID has not changed
         $daily_customer->update($data);
 
-        return redirect()->route('daily-customers.index')->with('success', 'مشتری بروزرسانی شد.');
+        return redirect()
+            ->route('daily-customers.index')
+            ->with('success', 'مشتری با موفقیت بروزرسانی شد.');
     }
+
 
     public function destroy(DailyCustomer $daily_customer)
     {
