@@ -94,7 +94,7 @@
                 نمودار فروش هفتگی
             </div>
             <div class="card-body">
-                <canvas id="weeklySalesChart" height="100"></canvas>
+                <canvas id="weeklySalesChart"></canvas>
             </div>
         </div>
     @endif
