@@ -291,7 +291,7 @@ class DailyConcreteSaleController extends Controller
     {
         $request->validate([
             'file' => 'required|mimes:xlsx,xls,csv',
-        ]);
+        ]); 
 
         Excel::import(new DailyConcreteSaleImport(), $request->file('file'));
 
