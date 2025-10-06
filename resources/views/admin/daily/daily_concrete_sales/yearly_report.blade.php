@@ -38,7 +38,7 @@
         </div>
     </div>
 
-    <!-- Candle Chart -->
+    <!-- Bar Chart -->
     <div class="card border-0 shadow-sm rounded-4">
         <div class="card-header bg-light">
             <h3 class="card-title">نمودار فروش ماهانه</h3>
@@ -47,41 +47,29 @@
             <canvas id="yearlySalesChart" height="150"></canvas>
         </div>
     </div>
+
 </div>
 
-<script>
-    const ctx = document.getElementById('yearlySalesChart').getContext('2d');
 
-    new Chart(ctx, {
-        type: 'bar', // can be changed to 'candlestick' if using ChartJS Financial plugin
+
+<script>
+    const ctxBar = document.getElementById('yearlySalesChart').getContext('2d');
+    new Chart(ctxBar, {
+        type: 'bar',
         data: {
             labels: @json($chartMonths),
             datasets: [{
                 label: 'حجم فروش',
                 data: @json($chartSales),
-                backgroundColor: '#0d6efd',
+                backgroundColor: '#0d6efd'
             }]
         },
         options: {
             responsive: true,
-            plugins: {
-                legend: { display: false },
-                tooltip: { mode: 'index', intersect: false }
-            },
+            plugins: { legend: { display: false }, tooltip: { mode: 'index', intersect: false } },
             scales: {
-                y: {
-                    beginAtZero: true,
-                    title: {
-                        display: true,
-                        text: 'حجم فروش'
-                    }
-                },
-                x: {
-                    title: {
-                        display: true,
-                        text: 'ماه'
-                    }
-                }
+                y: { beginAtZero: true, title: { display: true, text: 'حجم فروش' } },
+                x: { title: { display: true, text: 'ماه' } }
             }
         }
     });

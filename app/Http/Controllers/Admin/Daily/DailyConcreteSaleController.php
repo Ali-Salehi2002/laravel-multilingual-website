@@ -302,27 +302,47 @@ class DailyConcreteSaleController extends Controller
         return view('admin.daily.daily_concrete_sales.show', compact('dailyReport', 'concreteSales'));
     }
 
-    public function yearlyReport(Request $request)
+   public function yearlyReport(Request $request)
     {
-        $year = $request->get('year', now()->year); // default to current year
+        $year = (int) $request->get('year', now()->year);
 
-        // Aggregate data per month
-        $monthlyData = DailyConcreteSale::selectRaw('MONTH(daily_reports.report_date) as month')
+        // Aggregate total sale per (year, month) — groupByRaw avoids ONLY_FULL_GROUP_BY error
+        $rawMonthly = DailyConcreteSale::selectRaw('YEAR(daily_reports.report_date) as year, MONTH(daily_reports.report_date) as month, SUM(daily_concrete_sales.sale) as total_sale')
             ->join('daily_reports', 'daily_reports.id', '=', 'daily_concrete_sales.daily_report_id')
             ->whereYear('daily_reports.report_date', $year)
-            ->groupBy('month')
-            ->selectRaw('SUM(sale) as total_sale, AVG(sale) as avg_daily_sale')
+            ->groupByRaw('YEAR(daily_reports.report_date), MONTH(daily_reports.report_date)')
             ->orderBy('month')
-            ->get();
+            ->get()
+            ->keyBy('month'); // key by month for easy lookup
 
-        // Prepare chart data
-        $chartMonths = $monthlyData->pluck('month')->map(function($m){
-            return Jalalian::fromCarbon(Carbon::createFromDate(null, $m, 1))->format('F');
+        // Build full 12-month collection and compute avg per day
+        $monthlyData = collect(range(1, 12))->map(function ($m) use ($rawMonthly, $year) {
+            $total = isset($rawMonthly[$m]) ? (float) $rawMonthly[$m]->total_sale : 0.0;
+            $daysInMonth = Carbon::create($year, $m, 1)->daysInMonth;
+            $avgDaily = $daysInMonth > 0 ? ($total / $daysInMonth) : 0.0;
+
+            return (object) [
+                'month' => $m,
+                'total_sale' => $total,
+                'avg_daily_sale' => $avgDaily,
+                'days_in_month' => $daysInMonth,
+            ];
         });
+
+        // Chart labels in Jalali month names
+        $chartMonths = $monthlyData->pluck('month')->map(function ($m) use ($year) {
+            $carbon = Carbon::create($year, $m, 1);
+            return Jalalian::fromCarbon($carbon)->format('F');
+        });
+
         $chartSales = $monthlyData->pluck('total_sale');
 
-        return view('admin.daily.daily_concrete_sales.yearly_report', compact(
-            'year', 'monthlyData', 'chartMonths', 'chartSales'
-        ));
+        return view('admin.daily.daily_concrete_sales.yearly_report', [
+            'year' => $year,
+            'monthlyData' => $monthlyData,
+            'chartMonths' => $chartMonths,
+            'chartSales' => $chartSales,
+        ]);
     }
+
 }
