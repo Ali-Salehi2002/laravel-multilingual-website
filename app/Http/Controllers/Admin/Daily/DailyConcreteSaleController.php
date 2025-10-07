@@ -294,9 +294,9 @@ class DailyConcreteSaleController extends Controller
         return back()->with('success', 'فایل با موفقیت وارد شد!');
     }
 
-    public function show(DailyReport $dailyReport)
+    public function show(DailyReport $daily_concrete_sale)
     {
-        // Load all concrete sales for this report
+        $dailyReport = $daily_concrete_sale;
         $concreteSales = $dailyReport->concreteSales()->with(['customer', 'user'])->get();
 
         return view('admin.daily.daily_concrete_sales.show', compact('dailyReport', 'concreteSales'));
