@@ -12,7 +12,7 @@ class AdminController extends Controller
 {
     public function index()
     {
-        $user = auth()->user();
+        $user = auth()->user(); 
 
         // 1. Get all permissions with valid URLs
         $permissions = Permission::whereNotNull('url')

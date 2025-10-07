@@ -8,7 +8,11 @@ use Illuminate\Database\Eloquent\Model;
 class DailyCustomer extends Model
 {
     use HasFactory;
-    protected $fillable = ['company_name', 'name', 'phone'];
+    protected $fillable = ['id','company_name', 'name', 'phone'];
+
+    public $incrementing = false;
+    protected $keyType = 'int';
+
     public function concreteSales()
     {
         return $this->hasMany(DailyConcreteSale::class, 'customer_id');

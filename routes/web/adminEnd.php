@@ -25,7 +25,7 @@ use App\Http\Controllers\Admin\Daily\{
     DailyPersonnelController,
     DailyFoodController,
     DailyInventoryController,
-    DailyInputIngredientController,
+    DailyInputMaterialController,
     DailyConcreteSaleController,
     DailyMachineryController,
     DailyMachineryBreakdownController,
@@ -34,6 +34,7 @@ use App\Http\Controllers\Admin\Helpers\{
     DailyCustomerController,
     HelperController,
     ProductForSaleController,
+    SupplierController,
 };
 /*
 |--------------------------------------------------------------------------
@@ -121,11 +122,11 @@ Route::resources([
     'daily-personnels'          => DailyPersonnelController::class,
     'daily-foods'               => DailyFoodController::class,
     'daily-inventories'         => DailyInventoryController::class,
-    'daily-input-ingredients'   => DailyInputIngredientController::class,
+    'daily-input-materials'     => DailyInputMaterialController::class,
     'daily-concrete-sales'      => DailyConcreteSaleController::class,
     'daily-machineries'         => DailyMachineryController::class,
     'daily-machinery-breakdowns'=> DailyMachineryBreakdownController::class,
-], ['except' => ['show']]);
+]);
 
 Route::resources( ['daily-reports'             => DailyReportController::class,]);
 
@@ -140,6 +141,7 @@ Route::get('/reports/monthly-user', [DailyConcreteSaleController::class, 'monthl
 
 // 🧰 Helpers
 Route::get('/helpers', [HelperController::class, 'index'])->name('helpers.index');
+Route::resource('suppliers', SupplierController::class);
 
 // 👤 Daily Customers + Picker
 Route::resource('daily-customers', DailyCustomerController::class)
@@ -150,3 +152,12 @@ Route::prefix('customer-picker')->name('customer.picker.')->group(function () {
     Route::get('/', [DailyCustomerController::class, 'picker'])->name('index');
     Route::get('/search', [DailyCustomerController::class, 'search'])->name('search');
 });
+
+Route::get('/daily-concrete-sales/{dailyReport}', [DailyConcreteSaleController::class, 'show'])
+    ->name('daily-concrete-sales.show');
+
+Route::get('/reports/yearly-report', [DailyConcreteSaleController::class, 'yearlyReport'])
+    ->name('daily-concrete-sales.yearly-report');
+
+    Route::get('/reports/weekly-concrete-sales', [DailyConcreteSaleController::class, 'weeklySalesReport'])
+    ->name('weekly-concrete-sales.report');

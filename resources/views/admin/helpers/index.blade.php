@@ -22,6 +22,15 @@
       </a>
     @endcan
 
+    @can('Add-Suppliers')
+      <a href="{{ route('suppliers.index') }}" class="helper" aria-label="تأمین‌کنندگان">
+        <span class="icon icon--info" aria-hidden="true">
+          <i class="bi bi-truck" style="font-size:1.35rem;"></i>
+        </span>
+        <span class="title">تأمین‌کنندگان</span>
+        <span class="subtitle">مدیریت اطلاعات تأمین‌کنندگان</span>
+      </a>
+    @endcan
   </div>
 </div>
 

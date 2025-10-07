@@ -28,6 +28,9 @@
 	
 	<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
+	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/chartjs-chart-financial/dist/chartjs-chart-financial.min.js"></script>
+
 	<!-- file manager -->
 	<link rel="stylesheet" href="{{ asset('vendor/file-manager/css/file-manager.css') }}">
 	<script src="{{ asset('vendor/file-manager/js/file-manager.js') }}"></script>

@@ -17,7 +17,7 @@ use Morilog\Jalali\Jalalian;
 
 class DailyConcreteSaleController extends Controller
 {
-   public function index()
+    public function index()
     {
         // Use the actual relation name: concreteSales
         $dailyReports = DailyReport::withCount('concreteSales')
@@ -32,7 +32,7 @@ class DailyConcreteSaleController extends Controller
         });
 
         return view('admin.daily.daily_concrete_sales.index', compact('dailyReports'));
-    }
+    } 
 
     public function create(Request $request)
     {
@@ -97,8 +97,6 @@ class DailyConcreteSaleController extends Controller
             ->with('success', 'فروش‌های بتن با موفقیت ثبت شدند.');
     }
 
-
-
     public function edit($id)
     {
         $sale = \App\Models\DailyConcreteSale::with(['dailyReport', 'customer'])->findOrFail($id);
@@ -141,8 +139,6 @@ class DailyConcreteSaleController extends Controller
         return redirect()->route('daily-concrete-sales.index')
                         ->with('success', 'ویرایش با موفقیت انجام شد.');
     }
-
-
     
     public function destroy(DailyConcreteSale $dailyConcreteSale)
     {
@@ -291,11 +287,158 @@ class DailyConcreteSaleController extends Controller
     {
         $request->validate([
             'file' => 'required|mimes:xlsx,xls,csv',
-        ]);
+        ]); 
 
         Excel::import(new DailyConcreteSaleImport(), $request->file('file'));
 
         return back()->with('success', 'فایل با موفقیت وارد شد!');
     }
+
+    public function show(DailyReport $dailyReport)
+    {
+        // Load all concrete sales for this report
+        $concreteSales = $dailyReport->concreteSales()->with(['customer', 'user'])->get();
+
+        return view('admin.daily.daily_concrete_sales.show', compact('dailyReport', 'concreteSales'));
+    }
+
+    public function yearlyReport(Request $request)
+    {
+        // 1) Determine the year
+        $year = (int) $request->get('year', now()->year);
+
+        // 2) Aggregate total sale per month (Gregorian months)
+        $rawMonthly = DailyConcreteSale::selectRaw(
+                'YEAR(daily_reports.report_date) as year, MONTH(daily_reports.report_date) as month, SUM(daily_concrete_sales.sale) as total_sale'
+            )
+            ->join('daily_reports', 'daily_reports.id', '=', 'daily_concrete_sales.daily_report_id')
+            ->whereYear('daily_reports.report_date', $year)
+            ->groupByRaw('YEAR(daily_reports.report_date), MONTH(daily_reports.report_date)')
+            ->orderBy('month')
+            ->get()
+            ->keyBy('month'); // keyed by Gregorian month for lookup
+
+        // 3) Build full 12-month dataset, fill missing months with 0
+        $monthlyData = collect(range(1, 12))->map(function ($m) use ($rawMonthly, $year) {
+            $total = isset($rawMonthly[$m]) ? (float) $rawMonthly[$m]->total_sale : 0.0;
+            $daysInMonth = Carbon::create($year, $m, 1)->daysInMonth;
+            $avgDaily = $daysInMonth > 0 ? ($total / $daysInMonth) : 0.0;
+
+            return (object) [
+                'month' => $m,                 // Gregorian month number
+                'total_sale' => $total,
+                'avg_daily_sale' => $avgDaily,
+                'days_in_month' => $daysInMonth,
+            ];
+        });
+
+        // 4) Reorder months according to Jalali fiscal year (Farvardin → Esfand)
+        $monthlyData = $monthlyData->sortBy(function ($item) use ($year) {
+            // convert Gregorian month to Jalali month number
+            return Jalalian::fromCarbon(Carbon::create($year, $item->month, 1))->getMonth();
+        })->values();
+
+        // 5) Prepare chart labels and data
+        $chartMonths = $monthlyData->pluck('month')->map(function ($m) use ($year) {
+            return Jalalian::fromCarbon(Carbon::create($year, $m, 1))->format('F');
+        });
+
+        $chartSales = $monthlyData->pluck('total_sale');
+
+        // 6) Return the view
+        return view('admin.daily.daily_concrete_sales.yearly_report', [
+            'year' => $year,
+            'monthlyData' => $monthlyData,
+            'chartMonths' => $chartMonths,
+            'chartSales' => $chartSales,
+        ]);
+    }
+
+
+public function weeklySalesReport(Request $request)
+{
+  
+
+    // 1) Get user input (might be Gregorian)
+    $inputYear  = (int) $request->input('year', now()->year);
+    $inputMonth = (int) $request->input('month', now()->month);
+
+    // Determine if input is Jalali or Gregorian
+    if ($inputYear > 1700) {
+        // Gregorian → convert
+        $converted = Jalalian::fromCarbon(Carbon::create($inputYear, $inputMonth, 1));
+        $jalaliYear = $converted->getYear();
+        $jalaliMonth = $converted->getMonth();
+    } else {
+        // Jalali directly
+        $jalaliYear = $inputYear;
+        $jalaliMonth = $inputMonth;
+    }
+
+    // 2) Convert Gregorian input to Jalali if necessary
+    if ($inputYear > 1700) {
+        $converted = Jalalian::fromCarbon(Carbon::create($inputYear, $inputMonth, 1));
+        $jalaliYear = $converted->getYear();
+        $jalaliMonth = $converted->getMonth();
+    } else {
+        $jalaliYear = $inputYear;
+        $jalaliMonth = $inputMonth;
+    }
+
+    // 3) Define Jalali start & end of month
+    $startJ = new Jalalian($jalaliYear, $jalaliMonth, 1);
+    $startOfMonth = $startJ->toCarbon()->startOfDay();
+    $daysInMonth = $startJ->getMonthDays();
+    $endJ = new Jalalian($jalaliYear, $jalaliMonth, $daysInMonth);
+    $endOfMonth = $endJ->toCarbon()->endOfDay();
+
+    // 4) Prepare weekly buckets (each 7 days, even if last one shorter)
+    $weeks = [];
+    $weekStart = $startOfMonth->copy();
+    $index = 1;
+
+    while ($weekStart->lte($endOfMonth)) {
+        $weekEnd = $weekStart->copy()->addDays(6);
+        if ($weekEnd->gt($endOfMonth)) {
+            $weekEnd = $endOfMonth->copy();
+        }
+
+        // 5) Aggregate sale data
+        $total = (float) DB::table('daily_concrete_sales')
+            ->join('daily_reports', 'daily_reports.id', '=', 'daily_concrete_sales.daily_report_id')
+            ->whereBetween('daily_reports.report_date', [
+                $weekStart->toDateString(),
+                $weekEnd->toDateString()
+            ])->sum('daily_concrete_sales.sale');
+
+        $days = $weekStart->diffInDays($weekEnd) + 1;
+        $avg = $days > 0 ? ($total / $days) : 0.0;
+
+        $weeks[] = [
+            'week' => $index,
+            'start_jalali' => Jalalian::fromCarbon($weekStart)->format('j F'),
+            'end_jalali' => Jalalian::fromCarbon($weekEnd)->format('j F'),
+            'days' => $days,
+            'total_sales' => $total,
+            'average_sales' => $avg,
+        ];
+
+        $weekStart->addDays(7);
+        $index++;
+    }
+
+    // 6) Prepare chart data
+    $chartWeeks = collect($weeks)->pluck('week')->map(fn($w) => "هفته $w");
+    $chartSales = collect($weeks)->pluck('total_sales');
+
+    // 7) Return to Blade
+    return view('admin.reports.weekly-report', [
+        'weeklyData' => $weeks,
+        'chartWeeks' => $chartWeeks,
+        'chartSales' => $chartSales,
+        'year' => $jalaliYear,
+        'month' => $jalaliMonth,
+    ]);
+}
 
 }

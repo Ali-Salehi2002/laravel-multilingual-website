@@ -30,27 +30,39 @@
                 <form action="{{ route('daily-customers.store') }}" method="POST">
                     @csrf
                     <div class="row">
+
+                        {{-- ID (optional, for manual assignment) --}}
                         <div class="col-lg-4">
                             <div class="form-group">
-                                <label for="company_name" class="col-form-label m-2"> مشتری </label>
-                                <input type="text" name="company_name" id="company_name" class="form-control" placeholder="نام شرکت">
+                                <label for="id" class="col-form-label m-2">کد تفضیلی</label>
+                                <input type="number" name="id" id="id" class="form-control" placeholder="شناسه مشتری (اختیاری)">
                             </div>
                         </div>
 
+                        {{-- Company Name --}}
+                        <div class="col-lg-4">
+                            <div class="form-group">
+                                <label for="company_name" class="col-form-label m-2">مشتری</label>
+                                <input type="text" name="company_name" id="company_name" class="form-control" placeholder="نام شرکت" required>
+                            </div>
+                        </div>
+
+                        {{-- Responsible Name --}}
                         <div class="col-lg-4">
                             <div class="form-group">
                                 <label for="name" class="col-form-label m-2">نام مسئول</label>
-                                <input type="text" name="name" id="name" class="form-control" placeholder="نام را وارد کنید" required>
+                                <input type="text" name="name" id="name" class="form-control" placeholder="نام را وارد کنید" >
                             </div>
                         </div>
 
-                        <div class="col-lg-4">
+                        {{-- Phone --}}
+                        <div class="col-lg-4 mt-3">
                             <div class="form-group">
                                 <label for="phone" class="col-form-label m-2">تلفن</label>
                                 <input type="text" name="phone" id="phone" class="form-control" placeholder="شماره تلفن">
                             </div>
                         </div>
-                      
+
                     </div>
 
                     <div class="mt-2 d-flex justify-content-end">
@@ -59,6 +71,7 @@
                     </div>
                 </form>
             </div>
+
 
             <!-- /.card-header -->
             <div class="card-body table-responsive p-2">

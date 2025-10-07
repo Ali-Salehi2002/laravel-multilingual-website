@@ -35,8 +35,15 @@
     font-weight: normal;
     font-style: normal;
   }
-  body{
-    font-family: Vazir;
+  body {
+      font-family: Vazir;
+      font-weight: normal; /* default for PC */
+  }
+
+  @media (max-width: 768px) {
+      body {
+          font-weight: bold; /* bold on phones */
+      }
   }
   #refresh{
     width:25px;
@@ -1229,3 +1236,12 @@ input:-webkit-autofill:active {
   margin-top:8px;
   color:#111827;
 }
+    #weeklySalesChart {
+        height: 100px; /* default for PC */
+    }
+
+    @media (max-width: 768px) {
+        #weeklySalesChart {
+            height: 200px; /* taller for mobile */
+        }
+    }

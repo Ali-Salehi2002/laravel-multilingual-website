@@ -7,7 +7,7 @@
         <div class="card-body d-flex flex-column align-items-center gap-3">
             <h3 class="fw-bold text-primary mb-0">گزارش‌های روزانه بتن</h3>
 
-            <!-- Action Buttons -->
+            <!-- Action Buttons --> 
             <div class="d-flex flex-wrap justify-content-center gap-2">
                 <a href="{{ route('daily-concrete-sales.create') }}" 
                    class="btn btn-primary btn-lg rounded-pill px-4 shadow-sm">
@@ -48,7 +48,7 @@
                     </thead>
                    <tbody>
                         @forelse($dailyReports as $index => $report)
-                            <tr>
+                            <tr  data-id="{{ $report->id }}">
                                 <td>{{ $dailyReports->firstItem() + $index }}</td>
 
                                 <td>
@@ -71,10 +71,42 @@
         </div>
     </div>
 
-    <!-- Pagination -->
-    <div class="mt-4 text-center">
-        {{ $dailyReports->links() }}
+    <div class="card-footer d-flex flex-column align-items-start mt-4">
+        <div class="mb-1">
+            <a 
+                href="{{ $dailyReports->previousPageUrl() ?? '#' }}" 
+                class="btn btn-sm btn-outline-primary {{ $dailyReports->onFirstPage() ? 'disabled' : '' }}"
+                aria-disabled="{{ $dailyReports->onFirstPage() ? 'true' : 'false' }}"
+            >
+                قبلی
+            </a>
+
+            <a 
+                href="{{ $dailyReports->nextPageUrl() ?? '#' }}" 
+                class="btn btn-sm btn-outline-primary {{ !$dailyReports->hasMorePages() ? 'disabled' : '' }}"
+                aria-disabled="{{ !$dailyReports->hasMorePages() ? 'true' : 'false' }}"
+            >
+                بعدی
+            </a>
+        </div>
+
+        <div class="text-muted small">
+            صفحه {{ $dailyReports->currentPage() }} از {{ $dailyReports->lastPage() }}
+        </div>
     </div>
+
 </div>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('table tbody tr').forEach(row => {
+            row.addEventListener('dblclick', function() {
+                const reportId = this.dataset.id;
+                if (reportId) {
+                    window.location.href = `/admin/daily-concrete-sales/${reportId}`;
+                }
+            });
+        });
+    });
+</script> 
 
 @endcomponent
