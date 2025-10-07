@@ -55,7 +55,6 @@
                                     {{ \Morilog\Jalali\Jalalian::fromCarbon(\Carbon\Carbon::parse($report->report_date))->format('Y/m/d') }}
                                 </td>
 
-
                                 <td>{{ number_format($report->total_volume, 2) }}</td>
                             </tr>
                         @empty
