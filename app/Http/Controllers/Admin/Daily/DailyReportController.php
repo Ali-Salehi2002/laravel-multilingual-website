@@ -11,12 +11,13 @@ use Morilog\Jalali\Jalalian;
 
 class DailyReportController extends Controller
 {
-   public function index()
+    public function index()
     {
         // Get today's date
         $today = now()->toDateString();
 
-        $reports = DailyReport::latest()->paginate(15);
+        // Sort by report_date (newest first)
+        $reports = DailyReport::orderByDesc('report_date')->paginate(15);
         
         return view('admin.daily.daily_reports.index', compact('reports'));
     }
