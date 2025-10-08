@@ -20,6 +20,7 @@ return new class extends Migration
             // Performance columns
             $table->string('compressor_tanker')->nullable(); // کمپرسور و تانکر (string)
             $table->decimal('service_2', 10, 2)->default(0); // سرویس 2 (decimal)$table->decimal('quantity', 10, 2)->default(0);           // مقدار
+            $table->decimal('quantity', 10, 2)->default(0);
             $table->decimal('nakhl_taqi_2', 10, 2)->default(0);       // نخل تقی (again)
             $table->decimal('shirino_2', 10, 2)->default(0);         // شیرینو (again)
 

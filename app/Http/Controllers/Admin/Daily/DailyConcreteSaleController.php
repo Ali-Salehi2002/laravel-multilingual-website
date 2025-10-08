@@ -54,7 +54,7 @@ class DailyConcreteSaleController extends Controller
         return view('admin.daily.daily_concrete_sales.create', compact('dailyReports', 'selectedReport'));
     }
 
-   public function store(Request $request)
+    public function store(Request $request)
     {
         // Validate request
         $request->validate([
