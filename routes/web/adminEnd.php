@@ -113,7 +113,7 @@ Route::prefix('users/{user}/permissions')->name('users.permissions.')->group(fun
     Route::get('/', [UserPermissionController::class, 'editUserPermissions'])->name('edit');
     Route::post('/', [UserPermissionController::class, 'updateUserPermissions'])->name('update');
 });
-
+ 
 // 📅 Daily Reports Hub
 Route::get('/daily-reports/hub', [DailyReportController::class, 'hub'])->name('daily-reports.hub');
 
