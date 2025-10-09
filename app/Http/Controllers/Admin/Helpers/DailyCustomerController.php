@@ -8,6 +8,20 @@ use Illuminate\Http\Request;
 
 class DailyCustomerController extends Controller
 {
+    public function __construct()
+{
+    // Only users with 'Adding-customers-daily' can access create/store
+    $this->middleware('can:Adding-customers-daily')->only(['create', 'store']);
+
+    // Only users with 'Editing-daily-customers' can access edit/update
+    $this->middleware('can:Editing-daily-customers')->only(['edit', 'update']);
+
+    // Only users with 'Eliminate-daily-customers' can access destroy
+    $this->middleware('can:Eliminate-daily-customers')->only(['destroy']);
+
+    // Viewing customers should be permission-controlled if needed
+    // For example: $this->middleware('can:Viewing-daily-customers')->only(['index', 'picker', 'search']);
+}
    public function index(Request $request)
     {
         $query = DailyCustomer::query();
@@ -54,7 +68,6 @@ class DailyCustomerController extends Controller
             ->route('daily-customers.index')
             ->with('success', 'مشتری با موفقیت ذخیره شد.');
     }
-
 
     public function edit(DailyCustomer $daily_customer)
     {
