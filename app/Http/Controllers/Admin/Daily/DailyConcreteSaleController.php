@@ -44,7 +44,7 @@ class DailyConcreteSaleController extends Controller
             ->only(['weeklySalesReport']);
         
         // 🔹 Detailed sales report by customer
-        $this->middleware('can:setailed-sales-report-by-customer')
+        $this->middleware('can:Daily-sales-report-of-concrete')
             ->only(['report']);
     }
     public function index()
