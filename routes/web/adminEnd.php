@@ -24,7 +24,6 @@ use App\Http\Controllers\Admin\Daily\{
     DailyReportController,
     DailyPersonnelController,
     DailyFoodController,
-    DailyInventoryController,
     DailyInputMaterialController,
     DailyConcreteSaleController,
     DailyMachineryController,
@@ -117,11 +116,16 @@ Route::prefix('users/{user}/permissions')->name('users.permissions.')->group(fun
 // 📅 Daily Reports Hub
 Route::get('/daily-reports/hub', [DailyReportController::class, 'hub'])->name('daily-reports.hub');
 
+// 🔍 Reports & Imports
+Route::prefix('daily-concrete-sales')->name('daily-concrete-sales.')->group(function () {
+    Route::get('/report', [DailyConcreteSaleController::class, 'report'])->name('report');
+    Route::post('/import', [DailyConcreteSaleController::class, 'import'])->name('import');
+});
+
 // 📊 Daily Modules
 Route::resources([
     'daily-personnels'          => DailyPersonnelController::class,
     'daily-foods'               => DailyFoodController::class,
-    'daily-inventories'         => DailyInventoryController::class,
     'daily-input-materials'     => DailyInputMaterialController::class,
     'daily-concrete-sales'      => DailyConcreteSaleController::class,
     'daily-machineries'         => DailyMachineryController::class,
@@ -129,12 +133,6 @@ Route::resources([
 ]);
 
 Route::resources( ['daily-reports'             => DailyReportController::class,]);
-
-// 🔍 Reports & Imports
-Route::prefix('daily-concrete-sales')->name('daily-concrete-sales.')->group(function () {
-    Route::get('/report', [DailyConcreteSaleController::class, 'report'])->name('report');
-    Route::post('/import', [DailyConcreteSaleController::class, 'import'])->name('import');
-});
 
 Route::get('/reports/monthly-user', [DailyConcreteSaleController::class, 'monthlyUserReport'])
     ->name('reports.monthly-user');
