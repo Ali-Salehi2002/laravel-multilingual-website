@@ -10,84 +10,49 @@ use Illuminate\Support\Str;
 
 class AdminController extends Controller
 {
-public function index()
-{
-    $user = auth()->user();
+    public function index()
+    {
+        $user = auth()->user(); 
 
-    // 1. Get all permissions with valid URLs
-    $permissions = Permission::whereNotNull('url')
-        ->where('url', '!=', '')
-        ->get();
+        // 1. Get all permissions with valid URLs
+        $permissions = Permission::whereNotNull('url')
+            ->where('url', '!=', '')
+            ->get();
 
-    // 2. Keep only those user can access
-    $userPermissions = $permissions->filter(fn($p) => $user->hasAnyPermissionInTree($p));
+        // 2. Keep only those user can access
+        $userPermissions = $permissions->filter(fn($p) => $user->hasAnyPermissionInTree($p));
 
-    // 3. Group by "resource base" (everything except the last dot segment)
-    $grouped = [];
-
-    foreach ($userPermissions as $perm) {
-        $parts = explode('.', $perm->url);
-
-        if (count($parts) > 1) {
-            $action = array_pop($parts);            // last segment = action
-            $base = implode('.', $parts);          // everything else = base
-        } else {
-            $action = null;                        // no action present
-            $base = $perm->url;
+        // 3. First pass: identify which bases have .create permissions
+        $basesWithCreate = [];
+        foreach ($userPermissions as $perm) {
+            $baseParts = explode('.', $perm->url);
+            $base = $baseParts[0] ?? $perm->url;
+            $action = $baseParts[1] ?? null;
+            
+            if ($action === 'create') {
+                $basesWithCreate[$base] = true;
+            }
         }
 
-        // ensure group exists
-        if (!isset($grouped[$base])) {
-            $grouped[$base] = []; // map action => Permission
-        }
-
-        // store permission keyed by action (use action or unique key for null)
-        $key = $action ?? '__no_action__';
-        $grouped[$base][$key] = $perm;
-    }
-
-    // 4. Build final collection:
-    //    Prefer .create, else .index, but keep other actions too (so nothing is lost)
-    $final = collect();
-
-    foreach ($grouped as $base => $actions) {
-        // pick primary: create > index > first available
-        if (isset($actions['create'])) {
-            $final->push($actions['create']);
-        } elseif (isset($actions['index'])) {
-            $final->push($actions['index']);
-        } else {
-            // pick first action as primary (so each base shows at least one item)
-            $first = reset($actions);
-            if ($first) $final->push($first);
-        }
-
-        // then push remaining actions (so user sees all permissions)
-        foreach ($actions as $key => $perm) {
-            // skip the already pushed primary
-            if (
-                (isset($actions['create']) && $perm === $actions['create']) ||
-                (isset($actions['index'])  && $perm === $actions['index'] && !isset($actions['create']))
-            ) {
+        // 4. Second pass: build the final list
+        $unique = [];
+        foreach ($userPermissions as $perm) {
+            $baseParts = explode('.', $perm->url);
+            $base = $baseParts[0] ?? $perm->url;
+            $action = $baseParts[1] ?? null;
+            
+            // Skip .index if .create exists for this base
+            if ($action === 'index' && isset($basesWithCreate[$base])) {
                 continue;
             }
-
-            // avoid pushing duplicate object references
-            if (!$final->contains(fn($x) => $x->id === $perm->id)) {
-                $final->push($perm);
-            }
+            
+            $unique[$perm->url] = $perm;
         }
+
+        // 5. Return the final set
+        $userPermissions = collect(array_values($unique));
+
+        return view('admin.index', compact('userPermissions', 'user'));
     }
-
-    // optional: keep deterministic order (by url)
-    $final = $final->sortBy('url')->values();
-
-    return view('admin.index', [
-        'userPermissions' => $final,
-        'user' => $user,
-    ]);
-}
-
-
 
 } 
