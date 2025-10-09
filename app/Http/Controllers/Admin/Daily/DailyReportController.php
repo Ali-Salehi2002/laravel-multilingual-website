@@ -96,7 +96,8 @@ class DailyReportController extends Controller
             'personnels',
             'foods',
             'inventories',
-            'inputIngredients',
+            'dailyInputMaterials', 
+            'compressorTankerPerformances',
             'concreteSales',
             'machineries',
             'breakdowns'
@@ -112,7 +113,8 @@ class DailyReportController extends Controller
             'personnels',
             'foods',
             'inventories',
-            'inputIngredients',
+            'dailyInputMaterials',
+            'compressorTankerPerformances',
             'concreteSales',
             'machineries',
             'Breakdowns'
