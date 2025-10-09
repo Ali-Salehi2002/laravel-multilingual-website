@@ -20,13 +20,15 @@ class SalesController extends Controller
         $this->middleware('can:See-sales-opportunities')->only(['index', 'show']);
         
         // Only users with 'Create-sales-opportunities' can access create/store
-        $this->middleware('can:Create-sales-opportunities')->only(['create', 'store']);
+        $this->middleware('can:Create-sales-opportunities')->only(['create', 'store','followupsCreate','followupsStore']);
 
         // Only users with 'Edit-sales-opportunities' can access edit/update
         $this->middleware('can:Edit-sales-opportunities')->only(['edit', 'update']);
 
         // Only users with 'Eliminate-sales-opportunities' can access destroy
         $this->middleware('can:Eliminate-sales-opportunities')->only(['destroy']);
+        
+        $this->middleware('can:final-sales-opportunities')->only(['finalResult', 'updateFinalResult']);
     }
 
 
@@ -82,7 +84,7 @@ class SalesController extends Controller
     /**
      * Store a newly created resource in storage.
      */
- public function store(Request $request)
+     public function store(Request $request)
 {
     // Format dates
     if ($request->filled('negotiation_date')) {
@@ -181,7 +183,8 @@ class SalesController extends Controller
 
     /**
      * Display the specified resource.
-     */public function show(Sale $sale, Request $request)
+     */
+    public function show(Sale $sale, Request $request)
     {
         $finalResult = $request->input('final_result'); // keep same filter
 
@@ -425,6 +428,5 @@ class SalesController extends Controller
 
         return view('admin.sales.letter', compact('sale', 'responsible'));
     }
-
 
 }

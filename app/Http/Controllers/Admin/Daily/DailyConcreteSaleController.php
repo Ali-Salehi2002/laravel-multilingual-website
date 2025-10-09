@@ -17,6 +17,36 @@ use Morilog\Jalali\Jalalian;
 
 class DailyConcreteSaleController extends Controller
 {
+    public function __construct()
+    {
+        // 🔹 Viewing permissions
+        $this->middleware('can:seein-selling-concrete')
+            ->only(['index', 'show']);
+        
+        // 🔹 Creating sales (manual or import)
+        $this->middleware('can:Selling-concrete')
+            ->only(['create', 'store', 'import']);
+        
+        // 🔹 Editing existing daily sales
+        $this->middleware('can:Edit-Daily-Sales')
+            ->only(['edit', 'update']);
+        
+        // 🔹 Deleting daily sales
+        $this->middleware('can:Delete-daily-sales')
+            ->only(['destroy']);
+        
+        // 🔹 Monthly sales summary / chart
+        $this->middleware('can:Monthly-Sales-Report')
+            ->only(['yearlyReport', 'monthlyUserReport']);
+        
+        // 🔹 Weekly concrete sales chart/report
+        $this->middleware('can:weekly-concrete-sales')
+            ->only(['weeklySalesReport']);
+        
+        // 🔹 Detailed sales report by customer
+        $this->middleware('can:setailed-sales-report-by-customer')
+            ->only(['report']);
+    }
     public function index()
     {
         // Use the actual relation name: concreteSales
