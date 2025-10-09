@@ -153,9 +153,6 @@ Route::prefix('customer-picker')->name('customer.picker.')->group(function () {
     Route::get('/search', [DailyCustomerController::class, 'search'])->name('search');
 });
 
-Route::get('/daily-concrete-sales/{dailyReport}', [DailyConcreteSaleController::class, 'show'])
-    ->name('daily-concrete-sales.show');
-
 Route::get('/reports/yearly-report', [DailyConcreteSaleController::class, 'yearlyReport'])
     ->name('daily-concrete-sales.yearly-report');
 

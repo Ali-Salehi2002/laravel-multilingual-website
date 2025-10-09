@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Http\Controllers\Admin\Daily\DailyInputMaterialController;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -34,11 +35,14 @@ class DailyReport extends Model
         return $this->hasMany(DailyInventory::class);
     }
 
-    public function inputIngredients()
+    public function dailyInputMaterials()
     {
-        return $this->hasMany(DailyInputIngredient::class);
+        return $this->hasMany(DailyInputMaterial::class);
     }
-
+    public function compressorTankerPerformances()
+    {
+        return $this->hasMany(CompressorTankerPerformance::class);
+    }
     public function concreteSales()
     {
         return $this->hasMany(DailyConcreteSale::class);

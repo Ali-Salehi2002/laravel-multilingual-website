@@ -1245,3 +1245,47 @@ input:-webkit-autofill:active {
             height: 200px; /* taller for mobile */
         }
     }
+
+/*--------------------------------------------------------------
+#  daily index 
+--------------------------------------------------------------*/
+      /* === Scoped Styles for Daily Reports Page === */
+    .daily-report-card {
+        border-radius: 1rem !important;
+    }
+
+    /* Table Style */
+    #dailyReportTable td, #dailyReportTable th {
+        border-color: #eef1f4 !important;
+    }
+
+    /* Clickable rows */
+    .daily-report-row {
+        cursor: pointer;
+        transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .daily-report-row:hover {
+        background-color: #f3f8ff !important;
+        box-shadow: inset 0 0 0 9999px rgba(0, 100, 255, 0.05);
+    }
+
+    /* Buttons and Inputs */
+    .daily-report-btn {
+        transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .daily-report-btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(0, 123, 255, 0.15);
+    }
+
+    .daily-report-input {
+        border: 1px solid #dce3ec !important;
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 768px) {
+        .daily-report-btn.btn-lg {
+            font-size: 0.9rem;
+            padding: 0.6rem 1.2rem;
+        }
+    }

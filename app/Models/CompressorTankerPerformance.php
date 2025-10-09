@@ -18,6 +18,7 @@ class CompressorTankerPerformance extends Model
         'daily_report_id',
         'compressor_tanker',
         'service_2',
+        'quantity',
         'nakhl_taqi_2',
         'shirino_2',
     ];

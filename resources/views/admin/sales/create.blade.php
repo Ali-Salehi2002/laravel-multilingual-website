@@ -439,7 +439,7 @@ document.addEventListener("keydown", function (event) {
 
         wrapper.appendChild(newItem);
         responsibleIndex++;
-    });
+    }); 
 
     // Remove responsible (but keep at least 1)
     document.getElementById('responsibles-wrapper').addEventListener('click', function (e) {
