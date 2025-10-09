@@ -22,27 +22,49 @@ class AdminController extends Controller
         // 2. Keep only those user can access
         $userPermissions = $permissions->filter(fn($p) => $user->hasAnyPermissionInTree($p));
 
-        // 3. Only replace ".index" with ".create" of same base
-        $unique = [];
+        // 3. Normalize: always prefer ".create" over ".index"
+        $grouped = [];
 
         foreach ($userPermissions as $perm) {
-            $baseParts = explode('.', $perm->url);
-            $base = $baseParts[0] ?? $perm->url;
-            $action = $baseParts[1] ?? null;
+            $parts = explode('.', $perm->url);
+            $base = $parts[0] ?? $perm->url;
+            $action = $parts[1] ?? null;
 
-            if (!isset($unique[$perm->url])) {
-                // if ".create" and we already stored ".index" of same base → replace it
-                if ($action === 'create' && isset($unique[$base . '.index'])) {
-                    unset($unique[$base . '.index']);
-                }
-                $unique[$perm->url] = $perm;
+            // Initialize group if needed
+            if (!isset($grouped[$base])) {
+                $grouped[$base] = [
+                    'index' => null,
+                    'create' => null,
+                ];
+            }
+
+            // Store by type
+            if ($action === 'create') {
+                $grouped[$base]['create'] = $perm;
+            } elseif ($action === 'index') {
+                $grouped[$base]['index'] = $perm;
+            } else {
+                // other actions (optional)
+                $grouped[$base][$action ?? 'other'] = $perm;
             }
         }
 
-        // 4. Return the final set (preserve insertion order)
-        $userPermissions = collect(array_values($unique));
+        // 4. Pick .create if available, else .index
+        $final = collect();
 
-        return view('admin.index', compact('userPermissions', 'user'));
+        foreach ($grouped as $base => $actions) {
+            if ($actions['create']) {
+                $final->push($actions['create']);
+            } elseif ($actions['index']) {
+                $final->push($actions['index']);
+            }
+        }
+
+        return view('admin.index', [
+            'userPermissions' => $final,
+            'user' => $user,
+        ]);
     }
+
 
 } 
