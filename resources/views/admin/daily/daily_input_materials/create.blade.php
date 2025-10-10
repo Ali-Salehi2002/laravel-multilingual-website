@@ -1,6 +1,19 @@
 @component('admin.layouts.content', ['title' => 'ایجاد مواد و مصالح ورودی'])
 <div class="container my-4" dir="rtl">
+    <!-- Header Card -->
+    <div class="daily-report-card card border-0 shadow-sm rounded-4 mb-4 text-center p-4">
+        <div class="card-body d-flex flex-column align-items-center gap-3">
+            <h3 class="fw-bold text-primary mb-1">مواد و مصالح ورودی</h3>
 
+            <!-- Create Button -->
+            <div class="d-flex flex-wrap justify-content-center gap-2 mt-2">
+                <a href="{{ route('daily-input-materials.index') }}" 
+                   class="btn btn-primary btn-lg rounded-pill px-4 shadow-sm fw-semibold daily-report-btn">
+                    <i class="bi bi-plus-circle me-1"></i>  لیست گزارش ها 
+                </a>
+            </div>
+        </div>
+    </div>
     {{-- Show validation errors --}}
     @if ($errors->any())
         <div class="alert alert-danger alert-dismissible fade show mb-4" role="alert">
@@ -58,7 +71,7 @@
                             <td><input type="number" name="materials[0][nakhl_taqi_1]" class="form-control calc-material" step="0.01"></td>
                             <td><input type="number" name="materials[0][shirino_1]" class="form-control calc-material" step="0.01"></td>
                             <td><input type="number" name="materials[0][total_1]" class="form-control total-field" readonly></td>
-                            <td><button type="button" class="btn btn-sm btn-danger removeRow">حذف</button></td>
+                            <td><button type="button" class="btn btn-sm btn-danger removeRow ">حذف</button></td>
                         </tr>
                     </tbody>
                 </table>

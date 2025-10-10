@@ -5,11 +5,6 @@
     <!-- Page Header -->
     <div class="daily-reports-header d-flex justify-content-between align-items-center mb-4">
         <h2 class="fw-bold mb-0 text-primary">گزارش‌های روزانه</h2>
-        @can('creating-daily-reports')
-            <a href="{{ route('daily-reports.create') }}" class="btn btn-primary rounded-pill px-4 shadow-sm">
-                <i class="bi bi-plus-circle me-1"></i> گزارش جدید
-            </a>
-        @endcan
     </div>
 
     <!-- Reports Card -->

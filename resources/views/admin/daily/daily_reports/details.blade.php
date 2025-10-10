@@ -125,8 +125,8 @@
     </div>
     @endif
 
-    {{-- مواد اولیه --}}
-    @if($report->inputIngredients->count())
+    {{-- مواد اولیه (Daily Input Materials) --}}
+    @if($report->dailyInputMaterials->count())
     <div class="card section-card">
         <div class="card-body">
             <h5 class="card-title">مواد اولیه</h5>
@@ -134,27 +134,21 @@
                 <table class="table table-bordered table-sm text-center mb-0">
                     <thead>
                         <tr>
-                            <th>نام آیتم</th>
+                            <th>تأمین‌کننده</th>
                             <th>واحد</th>
-                            <th>مقدار</th>
+                            <th>سرویس</th>
                             <th>نخل تقی</th>
                             <th>شیرینو</th>
-                            <th>استفاده تانکر</th>
-                            <th>درصد حمل شرکت</th>
-                            <th>درصد حمل مشتری</th>
                         </tr>
                     </thead>
                     <tbody>
-                        @foreach($report->inputIngredients as $ingredient)
+                        @foreach($report->dailyInputMaterials as $material)
                         <tr>
-                            <td class="align-middle">{{ $ingredient->item_name }}</td>
-                            <td class="align-middle">{{ $ingredient->unit }}</td>
-                            <td class="align-middle">{{ $ingredient->quantity }}</td>
-                            <td class="align-middle">{{ $ingredient->nakhl_taqi_qty }}</td>
-                            <td class="align-middle">{{ $ingredient->shirino_qty }}</td>
-                            <td class="align-middle">{{ $ingredient->tanker_usage }}</td>
-                            <td class="align-middle">{{ $ingredient->transport_percent_company }}</td>
-                            <td class="align-middle">{{ $ingredient->transport_percent_customer }}</td>
+                            <td class="align-middle">{{ $material->supplier->name ?? '-' }}</td>
+                            <td class="align-middle">{{ $material->unit }}</td>
+                            <td class="align-middle">{{ $material->service_1 }}</td>
+                            <td class="align-middle">{{ $material->nakhl_taqi_1 }}</td>
+                            <td class="align-middle">{{ $material->shirino_1 }}</td>
                         </tr>
                         @endforeach
                     </tbody>
@@ -163,6 +157,41 @@
         </div>
     </div>
     @endif
+
+
+    {{-- عملکرد کمپرسور و تانکر (Compressor & Tanker Performances) --}}
+    @if($report->compressorTankerPerformances->count())
+    <div class="card section-card mt-4">
+        <div class="card-body">
+            <h5 class="card-title">عملکرد کمپرسور و تانکر</h5>
+            <div class="table-responsive">
+                <table class="table table-bordered table-sm text-center mb-0">
+                    <thead>
+                        <tr>
+                            <th>نام دستگاه</th>
+                            <th>سرویس</th>
+                            <th>مقدار</th>
+                            <th>نخل تقی</th>
+                            <th>شیرینو</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($report->compressorTankerPerformances as $performance)
+                        <tr>
+                            <td class="align-middle">{{ $performance->compressor_tanker }}</td>
+                            <td class="align-middle">{{ $performance->service_2 }}</td>
+                            <td class="align-middle">{{ $performance->quantity }}</td>
+                            <td class="align-middle">{{ $performance->nakhl_taqi_2 }}</td>
+                            <td class="align-middle">{{ $performance->shirino_2 }}</td>
+                        </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    @endif
+
 
     {{-- فروش بتن --}}
     @if($report->concreteSales->count())
@@ -272,7 +301,8 @@
         $report->personnels->count() ||
         $report->foods->count() ||
         $report->inventories->count() ||
-        $report->inputIngredients->count() ||
+        $report->dailyInputMaterials->count() ||
+        $report->compressorTankerPerformances->count() ||
         $report->concreteSales->count() ||
         $report->machineries->count() ||
         $report->breakdowns->count()

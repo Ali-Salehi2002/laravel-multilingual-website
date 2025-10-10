@@ -8,6 +8,21 @@ use Illuminate\Http\Request;
 
 class ProductForSaleController extends Controller
 {
+    public function __construct()
+    {
+        // Only users with 'Add-sales-opportunity-products' can access create/store
+        $this->middleware('can:Add-sales-opportunity-products')->only(['create', 'store']);
+
+        // Only users with 'Edit-sales-opportunity-products' can access edit/update
+        $this->middleware('can:Edit-sales-opportunity-products')->only(['edit', 'update']);
+
+        // Only users with 'Remove-sales-opportunity-products' can access destroy
+        $this->middleware('can:Remove-sales-opportunity-products')->only(['destroy']);
+
+        // Viewing products is assumed open, but can be restricted if needed
+        // $this->middleware('can:View-sales-opportunity-products')->only(['index']);
+    }
+
    public function index()
     {
         $products = ProductForSale::all();

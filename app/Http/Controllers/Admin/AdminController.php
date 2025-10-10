@@ -22,24 +22,34 @@ class AdminController extends Controller
         // 2. Keep only those user can access
         $userPermissions = $permissions->filter(fn($p) => $user->hasAnyPermissionInTree($p));
 
-        // 3. Only replace ".index" with ".create" of same base
-        $unique = [];
-
+        // 3. First pass: identify which bases have .create permissions
+        $basesWithCreate = [];
         foreach ($userPermissions as $perm) {
             $baseParts = explode('.', $perm->url);
             $base = $baseParts[0] ?? $perm->url;
             $action = $baseParts[1] ?? null;
-
-            if (!isset($unique[$perm->url])) {
-                // if ".create" and we already stored ".index" of same base → replace it
-                if ($action === 'create' && isset($unique[$base . '.index'])) {
-                    unset($unique[$base . '.index']);
-                }
-                $unique[$perm->url] = $perm;
+            
+            if ($action === 'create') {
+                $basesWithCreate[$base] = true;
             }
         }
 
-        // 4. Return the final set (preserve insertion order)
+        // 4. Second pass: build the final list
+        $unique = [];
+        foreach ($userPermissions as $perm) {
+            $baseParts = explode('.', $perm->url);
+            $base = $baseParts[0] ?? $perm->url;
+            $action = $baseParts[1] ?? null;
+            
+            // Skip .index if .create exists for this base
+            if ($action === 'index' && isset($basesWithCreate[$base])) {
+                continue;
+            }
+            
+            $unique[$perm->url] = $perm;
+        }
+
+        // 5. Return the final set
         $userPermissions = collect(array_values($unique));
 
         return view('admin.index', compact('userPermissions', 'user'));

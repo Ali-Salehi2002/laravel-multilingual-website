@@ -2,31 +2,28 @@
 
 <div class="row" dir="rtl"> 
     <div class="col-12">
+        <div class="modern-card">
+            <div class="modern-card__header">
+                <div class="d-flex flex-column align-items-center gap-3">
+                    <!-- Title -->
+                    <h3 class="modern-card__title">فرصت‌های فروش</h3>
 
-            <div class="card shadow-sm border-0 rounded-3 sale-card">
-                <div class="card-header bg-white border-0 text-center">
-                    <div class="d-flex flex-column align-items-center gap-3">
-                        
-                        <!-- Title -->
-                        <h3 class="card-title fw-bold text-dark mb-0">فرصت‌های فروش</h3>
-
-                        <!-- Buttons -->
-                        <div class="d-flex flex-wrap justify-content-center gap-2">
-                            @can('Create-sales-opportunities')
-                                <a href="{{ route('sales.create') }}" 
-                                class="btn btn-primary btn-lg px-4 rounded-pill">
-                                ایجاد فرصت فروش 
-                                </a>
-                            @endcan
-                        </div>
-                    </div> 
-                </div>
+                    <!-- Buttons -->
+                    <div class="modern-card__actions">
+                        @can('Create-sales-opportunities')
+                            <a href="{{ route('sales.create') }}" 
+                            class="btn btn-primary btn-lg px-4 btn-modern">
+                            ایجاد فرصت فروش 
+                            </a>
+                        @endcan
+                    </div>
+                </div> 
             </div>
 
-            <!-- /.card-header -->
-            <div class="table-responsive">
-                <table class="table align-middle text-center sales-table">
-                    <thead class="table-light">
+            <!-- Table -->
+            <div class="modern-table-container">
+                <table class="modern-table">
+                    <thead>
                         <tr>
                             <th>ثبت کننده</th>
                             <th>نام شرکت</th>
@@ -48,95 +45,88 @@
                                         بیگیری
                                     @endif
                                 </td>
-                                <td class="text-nowrap">
-                                    <a href="{{ route('sales.show', $sale->id) }}" class="btn btn-primary btn-sm">نمایش</a>
-                                    <div class="btn-group">
-                                        <button type="button" class="btn btn-secondary btn-sm p-1" data-bs-toggle="dropdown" aria-expanded="false">
+                               <td class="text-nowrap">
+                                <div class="action-buttons">
+                                    <a href="{{ route('sales.show', $sale->id) }}" class="btn btn-primary btn-sm btn-modern">نمایش</a>
+                                    <div class="btn-group dropdown-modern">
+                                        <button type="button" class="btn btn-edit" data-bs-toggle="dropdown" aria-expanded="false">
                                             <i data-feather="edit"></i>
                                         </button>
                                         <ul class="dropdown-menu dropdown-menu-end">
                                             @can('Create-sales-opportunities')
-                                                <li><a class="dropdown-item" href="{{ route('followups.create', ['sale' => $sale->id]) }}">افزودن پیگیری</a></li>
+                                                <li><a class="dropdown-item" href="{{ route('followups.create', ['sale' => $sale->id]) }}">
+                                                    <i data-feather="plus" width="16" height="16"></i>
+                                                    افزودن پیگیری
+                                                </a></li>
                                                 <li><hr class="dropdown-divider"></li>
                                             @endcan
                                             @can('final-sales-opportunities')
-                                                <li><a href="#" class="dropdown-item final-result-option" data-value="lost">فرصت از دست رفته</a></li>
-                                                <li><a href="#" class="dropdown-item final-result-option" data-value="sold">منجر به فروش</a></li>
+                                                <li><a href="#" class="dropdown-item final-result-option" data-value="lost">
+                                                    <i data-feather="x-circle" width="16" height="16"></i>
+                                                    فرصت از دست رفته
+                                                </a></li>
+                                                <li><a href="#" class="dropdown-item final-result-option" data-value="sold">
+                                                    <i data-feather="check-circle" width="16" height="16"></i>
+                                                    منجر به فروش
+                                                </a></li>
                                                 <li><hr class="dropdown-divider"></li>
                                             @endcan
-                                            @can('Edit-sales-opportunities')<li><a class="dropdown-item" href="{{ route('sales.edit', $sale->id) }}">ویرایش</a></li>@endcan
-                                                <li><a class="dropdown-item" href="{{ route('letter.show', $sale->id) }}" target="_blank">نامه همکاری</a></li>
+                                            @can('Edit-sales-opportunities')
+                                                <li><a class="dropdown-item" href="{{ route('sales.edit', $sale->id) }}">
+                                                    <i data-feather="edit-2" width="16" height="16"></i>
+                                                    ویرایش
+                                                </a></li>
+                                            @endcan
+                                            <li><a class="dropdown-item" href="{{ route('letter.show', $sale->id) }}" target="_blank">
+                                                <i data-feather="file-text" width="16" height="16"></i>
+                                                نامه همکاری
+                                            </a></li>
                                             @can('Eliminate-sales-opportunities')
-                                            <li>
-                                                <form action="{{ route('sales.destroy', $sale->id) }}" method="POST" onsubmit="return confirm('آیا مطمئن هستید که می‌خواهید این مورد حذف شود؟');">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="submit" class="dropdown-item text-danger">حذف</button>
-                                                </form>
-                                            </li>
+                                                <li>
+                                                    <form action="{{ route('sales.destroy', $sale->id) }}" method="POST" onsubmit="return confirm('آیا مطمئن هستید که می‌خواهید این مورد حذف شود؟');">
+                                                        @csrf
+                                                        @method('DELETE')
+                                                        <button type="submit" class="dropdown-item text-danger">
+                                                            <i data-feather="trash-2" width="16" height="16"></i>
+                                                            حذف
+                                                        </button>
+                                                    </form>
+                                                </li>
                                             @endcan
                                         </ul>
                                     </div>
-                                </td>
+                                </div>
+                            </td>
                             </tr>
                         @endforeach
                     </tbody>
                 </table>
             </div>
 
-
-                <!-- Reason popup -->
-                <div class="card p-3 shadow-sm" id="reasonPopup" style="display:none; position:absolute; z-index:9999;">
-                    <form id="reasonForm" action="{{ route('sales.final.update', $sale->id) }}" method="POST">
-                        @csrf
-                        <input type="hidden" name="final_result" id="popup_final_result">
-
-                        <div class="mb-2">
-                            <label for="popup_reason">دلیل</label>
-                            <select name="reason" id="popup_reason" class="form-control">
-                                <option value="">انتخاب دلیل...</option>
-                                @foreach($reasons as $reason)
-                                    <option value="{{ $reason }}">{{ $reason }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-
-                        <button type="submit" class="btn btn-success btn-sm">ثبت</button>
-                        <button type="button" class="btn btn-secondary btn-sm" id="cancelReason">انصراف</button>
-                    </form>
+            <!-- Pagination -->
+            <div class="modern-pagination">
+                <div class="modern-pagination__nav">
+                    <a 
+                        href="{{ $sales->previousPageUrl() ?? '#' }}" 
+                        class="btn btn-sm btn-outline-primary {{ $sales->onFirstPage() ? 'disabled' : '' }}"
+                    >
+                        قبلی
+                    </a>
+                    <a 
+                        href="{{ $sales->nextPageUrl() ?? '#' }}" 
+                        class="btn btn-sm btn-outline-primary {{ !$sales->hasMorePages() ? 'disabled' : '' }}"
+                    >
+                        بعدی
+                    </a>
                 </div>
-
-                <div class="card-footer d-flex flex-column align-items-start">
-                    <div class="card-footer d-flex flex-column align-items-start">
-                        <div class="mb-1">
-                            <a 
-                                href="{{ $sales->previousPageUrl() ?? '#' }}" 
-                                class="btn btn-sm btn-outline-primary {{ $sales->onFirstPage() ? 'disabled' : '' }}"
-                                aria-disabled="{{ $sales->onFirstPage() ? 'true' : 'false' }}"
-                            >
-                                قبلی
-                            </a>
-
-                            <a 
-                                href="{{ $sales->nextPageUrl() ?? '#' }}" 
-                                class="btn btn-sm btn-outline-primary {{ !$sales->hasMorePages() ? 'disabled' : '' }}"
-                                aria-disabled="{{ !$sales->hasMorePages() ? 'true' : 'false' }}"
-                            >
-                                بعدی
-                            </a>
-                        </div>
-
-                        <div class="text-muted small">
-                            صفحه {{ $sales->currentPage() }} از {{ $sales->lastPage() }}
-                        </div>
-                    </div>
-
-
-            <!-- /.card-body -->
+                <div class="modern-pagination__info">
+                    صفحه {{ $sales->currentPage() }} از {{ $sales->lastPage() }}
+                </div>
+            </div>
         </div>
-        <!-- /.card -->
     </div>
 </div>
+
 
 <script>
 $(document).ready(function() {

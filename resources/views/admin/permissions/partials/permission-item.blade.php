@@ -39,10 +39,7 @@
         <div class="permission-content text-end flex-grow-1 me-3">
             <div class="d-flex flex-column">
                 <div class="fw-bold">{{ $permission->label ?? $permission->name }}</div>
-                <small class="text-muted">ID: {{ $permission->id }}</small>
-                @if(!empty($permission->url))
-                    <div class="small"><a href="{{ $permission->url }}" target="_blank" class="text-decoration-none">{{ $permission->url }}</a></div>
-                @endif
+                <div class="small mt-2">{{ $permission->name }}</div>
             </div>
         </div>
     </div>
