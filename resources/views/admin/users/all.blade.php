@@ -19,7 +19,6 @@
                         <div class="btn-group-sm mr-1">
                                 <a href="{{ route('users.create') }}" class="btn btn-info">ایجاد کاربر جدید</a>
                    
-                                <a href="{{ request()->fullUrlWithQuery(['admin' => 1])  }}" class="btn btn-warning">کاربران مدیر</a>
                         </div>
                     </div>
                 </div>
@@ -40,14 +39,9 @@
                                     <td>{{ $user->name }}</td>
                                     <td>{{ $user->email }}</td>
                                     <td class="d-flex">
-                                            <form action="{{ route('users.destroy' , ['user' => $user->id]) }}" method="POST">
-                                                @csrf
-                                                @method('DELETE')
-                                                <button type="submit" class="btn btn-sm btn-danger ml-1">حذف</button>
-                                            </form>
                                       
-                                            <a href="{{ route('users.edit' , ['user' => $user->id]) }}" class="btn btn-sm btn-primary ml-1">ویرایش</a>
-                                            <a href="{{ route('users.permissions.edit', ['user' => $user->id]) }}" class="btn btn-sm btn-warning">
+                                            <a href="{{ route('users.edit' , ['user' => $user->id]) }}" class="btn btn-sm btn-primary m-1">ویرایش</a>
+                                            <a href="{{ route('users.permissions.edit', ['user' => $user->id]) }}" class="btn btn-sm btn-warning m-1">
                                                 دسترسی‌ها
                                             </a>                            
                                     </td>
