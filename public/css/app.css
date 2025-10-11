@@ -1255,7 +1255,6 @@ input:-webkit-autofill:active {
 /*--------------------------------------------------------------
 #  Modern Card Component - Reusable
 --------------------------------------------------------------*/
-/* Modern Card Component - Reusable */
 .modern-card {
     background: #ffffff;
     border-radius: 12px;
@@ -1506,7 +1505,6 @@ input:-webkit-autofill:active {
     
     /* Ensure text remains readable */
     .modern-table td {
-        word-break: break-word;
         min-width: 50px;
         line-height: 1.3;
     }
@@ -1628,19 +1626,4 @@ input:-webkit-autofill:active {
 /* Icon spacing */
 .btn-modern i {
     margin-left: 0.25rem;
-}
-
-/* Dark mode button adjustments */
-@media (prefers-color-scheme: dark) {
-    .btn-warning.btn-modern {
-        background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
-    }
-    
-    .btn-danger.btn-modern {
-        background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
-    }
-    
-    .btn-secondary.btn-modern {
-        background: linear-gradient(135deg, #4b5563 0%, #374151 100%);
-    }
 }
