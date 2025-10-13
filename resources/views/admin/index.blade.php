@@ -10,7 +10,7 @@
                         <i data-feather="{{ $permission->icon ?? 'grid' }}"></i>
       
                         {{-- Badge for tender-comments.create --}}
-                        @if($permission->name === 'tenders.index' && $uncommentedTendersCount > 0)
+                        @if($permission->name === 'tenders.view' && $uncommentedTendersCount > 0)
                             <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
                                 {{ $uncommentedTendersCount }}
                             </span>
