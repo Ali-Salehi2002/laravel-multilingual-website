@@ -31,7 +31,9 @@ class TenderCommentController extends Controller
 
         TenderComment::create($data);
 
-        return back()->with('success', 'نظر با موفقیت ثبت شد.');
+        alert()->success('موفق', 'نظر شما با موفقیت ثبت شد');
+
+        return back();
     }
 
     public function update(Request $request, TenderComment $tenderComment)
@@ -43,12 +45,16 @@ class TenderCommentController extends Controller
 
         $tenderComment->update($data);
 
-        return back()->with('success', 'نظر بروزرسانی شد.');
+        alert()->success('موفق', 'نظر شما با موفقیت بروزرسانی شد');
+
+        return back();
     }
 
     public function destroy(TenderComment $tenderComment)
     {
         $tenderComment->delete();
-        return back()->with('success', 'نظر حذف شد.');
+
+        alert()->warning('موفق', 'نظر حذف شد');
+        return back();
     }
 }

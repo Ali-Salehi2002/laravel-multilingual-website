@@ -60,6 +60,9 @@ use Morilog\Jalali\Jalalian;
                             <th>پاسخ</th>
                             <th>توضیح</th>
                             <th>تاریخ ثبت</th>
+                            @can('tender-comments.delete')
+                                <th> اقدامات </th>
+                            @endcan
                         </tr>
                     </thead>
                     <tbody>
@@ -76,8 +79,21 @@ use Morilog\Jalali\Jalalian;
                                 </td>
                                 <td>{{ $comment->explanation }}</td>
                                 <td>{{ $comment->created_at ? Jalalian::fromDateTime($comment->created_at)->format('Y/m/d') : '-' }}</td>
+                                @can('tender-comments.delete')
+                                    <td>
+                                        <form action="{{ route('tender-comments.destroy', $comment->id) }}" method="POST" 
+                                            onsubmit="return confirm('آیا از حذف این نظر مطمئن هستید؟')" 
+                                            class="d-inline">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill">
+                                                <i data-feather="trash-2"></i>
+                                            </button>
+                                        </form>
+                                    </td>
+                                @endcan
                             </tr>
-                        @endforeach
+                        @endforeach 
                     </tbody>
                 </table>
             </div>
