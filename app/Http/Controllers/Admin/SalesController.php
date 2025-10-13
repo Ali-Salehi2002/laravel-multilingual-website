@@ -59,7 +59,7 @@ class SalesController extends Controller
         // Sort by the "closest upcoming date" (next_followup_date or next_negotiation_date)
         $query->orderByRaw('
             COALESCE(follow_ups_max_next_followup_date, next_negotiation_date) ASC
-        '); 
+        ');  
 
         // Paginate
         $sales = $query->paginate(10);
@@ -84,100 +84,102 @@ class SalesController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-     public function store(Request $request)
-{
-    // Format dates
-    if ($request->filled('negotiation_date')) {
-        $request->merge([
-            'negotiation_date' => Jalalian::fromFormat('Y/m/d', $request->negotiation_date)
-                ->toCarbon()
-                ->format('Y-m-d'),
-        ]);
-    }
-
-    if ($request->filled('next_negotiation_date')) {
-        $request->merge([
-            'next_negotiation_date' => Jalalian::fromFormat('Y/m/d', $request->next_negotiation_date)
-                ->toCarbon()
-                ->format('Y-m-d'),
-        ]);
-    }
-
-    // Filter out empty product rows
-    $requestedProducts = array_filter($request->requested_products ?? []);
-
-    // Validate
-    $data = $request->validate([
-        'company_name' => 'required|string|max:255',
-        'address' => 'required|string|max:500',
-        'negotiation_start' => 'nullable|string|max:500',
-        'main_negotiation' => 'nullable|string',
-        'negotiation_date' => [
-            'required',
-            'date',
-            'after_or_equal:' . now()->subDays(2)->toDateString(),
-            'before_or_equal:' . now()->toDateString()
-        ],
-        'next_negotiation_date' => ['nullable','date','after_or_equal:negotiation_date'],
-        'total_price' => 'nullable|numeric',
-
-        // New: validate responsibles
-        'responsibles' => 'required|array|min:1',
-        'responsibles.*.responsible_name' => 'required|string|max:255',
-        'responsibles.*.phone' => 'required|string|max:20',
-
-        'requested_products'   => 'nullable|array',
-        'requested_products.*' => 'nullable|exists:product_for_sales,id',
-        'volume_type'          => 'nullable|array',
-        'volume_type.*'        => 'nullable|string',
-        'volume'               => 'nullable|array',
-        'volume.*'             => 'nullable|numeric',
-        'unit_price'           => 'nullable|array',
-        'unit_price.*'         => 'nullable|numeric',
-
-        'followups' => 'array',
-    ]);
-
-    // Create the sale (exclude responsibles from mass assignment)
-    $saleData = collect($data)->except('responsibles')->toArray();
-    $sale = auth()->user()->sales()->create($saleData);
-
-    // Attach products
-    foreach ($requestedProducts as $index => $productId) {
-        $sale->products()->create([
-            'requested_product' => $productId,
-            'volume_type' => $request->volume_type[$index] ?? null,
-            'volume' => $request->volume[$index] ?? 0,
-            'unit_price' => $request->unit_price[$index] ?? 0,
-        ]);
-    }
-
-    // Attach followups
-    foreach ($request->followups ?? [] as $followup) {
-        if ($followup) {
-            $sale->followups()->create([
-                'followup_text' => $followup,
+    public function store(Request $request)
+    {   
+        // Format dates
+        if ($request->filled('negotiation_date')) {
+            $request->merge([
+                'negotiation_date' => Jalalian::fromFormat('Y/m/d', $request->negotiation_date)
+                    ->toCarbon()
+                    ->format('Y-m-d'),
             ]);
         }
-    }
 
-    // Attach responsibles
-    foreach ($data['responsibles'] as $responsible) {
-        $sale->responsibles()->create($responsible);
-
-        // Optional: send SMS per responsible
-        try {
-            $token = !empty(trim($responsible['responsible_name']))
-                ? preg_replace('/\s+/', '-', trim($responsible['responsible_name']))
-                : 'نامشخص';
-
-            Kavenegar::VerifyLookup($responsible['phone'], $token, null, null, "pishro");
-        } catch (\Exception $e) {
-            // ignore or log
+        if ($request->filled('next_negotiation_date')) {
+            $request->merge([
+                'next_negotiation_date' => Jalalian::fromFormat('Y/m/d', $request->next_negotiation_date)
+                    ->toCarbon()
+                    ->format('Y-m-d'),
+            ]);
         }
-    }
 
-    return redirect()->route('sales.index');
+        // Filter out empty product rows
+        $requestedProducts = array_filter($request->requested_products ?? []);
+
+        // Validate
+        $data = $request->validate([
+            'company_name' => 'required|string|max:255',
+            'address' => 'required|string|max:500',
+            'negotiation_start' => 'nullable|string|max:500',
+            'main_negotiation' => 'nullable|string',
+            'negotiation_date' => [
+                'required',
+                'date',
+                'after_or_equal:' . now()->subDays(2)->toDateString(),
+                'before_or_equal:' . now()->toDateString()
+            ],
+            'next_negotiation_date' => ['nullable','date','after_or_equal:negotiation_date'],
+            'total_price' => 'nullable|numeric',
+
+            // New: validate responsibles
+            'responsibles' => 'required|array|min:1',
+            'responsibles.*.responsible_name' => 'required|string|max:255',
+            'responsibles.*.phone' => 'required|string|max:20',
+
+            'requested_products'   => 'nullable|array',
+            'requested_products.*' => 'nullable|exists:product_for_sales,id',
+            'volume_type'          => 'nullable|array',
+            'volume_type.*'        => 'nullable|string',
+            'volume'               => 'nullable|array',
+            'volume.*'             => 'nullable|numeric',
+            'unit_price'           => 'nullable|array',
+            'unit_price.*'         => 'nullable|numeric',
+
+            'followups' => 'array',
+        ]);
+
+        // Create the sale (exclude responsibles from mass assignment)
+        $saleData = collect($data)->except('responsibles')->toArray();
+        $sale = auth()->user()->sales()->create($saleData);
+
+        // Attach products
+        foreach ($requestedProducts as $index => $productId) {
+            $sale->products()->create([
+                'requested_product' => $productId,
+                'volume_type' => $request->volume_type[$index] ?? null,
+                'volume' => $request->volume[$index] ?? 0,
+                'unit_price' => $request->unit_price[$index] ?? 0,
+            ]);
+        }
+
+        // Attach followups
+        foreach ($request->followups ?? [] as $followup) {
+            if ($followup) {
+                $sale->followups()->create([
+                    'followup_text' => $followup,
+                ]);
+            }
+        }
+
+        // Attach responsibles
+        foreach ($data['responsibles'] as $responsible) {
+            $sale->responsibles()->create($responsible);
+
+            // Optional: send SMS per responsible
+            try {
+                $token = !empty(trim($responsible['responsible_name']))
+                    ? preg_replace('/\s+/', '-', trim($responsible['responsible_name']))
+                    : 'نامشخص';
+
+                Kavenegar::VerifyLookup($responsible['phone'], $token, null, null, "pishro");
+            } catch (\Exception $e) {
+                // ignore or log
+            }
+        }
+
+        alert()->success('موفق', 'ثبت فرصت فروش با موفقیت انجام شد.');
+
+        return redirect()->route('sales.index');
     }
 
 
@@ -339,6 +341,8 @@ class SalesController extends Controller
             $sale->responsibles()->create($responsible);
         }
     
+        alert()->success('موفق', 'ویرایش فرصت فروش با موفقیت انجام شد.');
+
         return redirect()->route('sales.index');
     }
 
@@ -354,9 +358,10 @@ class SalesController extends Controller
         // delete sale
         $sale->delete();  
 
-        return redirect()->route('sales.index')
-            ->with('success', 'فروش با موفقیت حذف شد.');
-        }
+        alert()->success('موفق', 'حذف فرصت فروش با موفقیت انجام شد.');
+
+        return redirect()->route('sales.index');
+    }
     public function followupsCreate(Sale $sale)
         {
             return view('admin.sales.followups', compact('sale'));
@@ -364,7 +369,7 @@ class SalesController extends Controller
 
     // Store the follow-up
     public function followupsStore(Request $request, Sale $sale)
-        {
+    {
              if ($request->filled('followup_date')) {
                 $request->merge([
                     'followup_date' => Jalalian::fromFormat('Y/m/d', $request->followup_date)
@@ -394,16 +399,19 @@ class SalesController extends Controller
             // Save the follow-up
             $sale->followUps()->create($data);
 
+            alert()->success('موفق', 'ایجاد پیگیری فرصت فروش با موفقیت انجام شد.');
+
            return redirect()->route('sales.index');
-        }
+    }
+
     public function finalResult(Sale $sale)
-        {
+    {
             $reasons = \App\Models\Sale::whereNotNull('reason')
             ->distinct()
             ->pluck('reason');
 
             return view('admin.sales.final', compact('sale', 'reasons'));
-        }
+    }
 
     public function updateFinalResult(Request $request, Sale $sale)
         {
@@ -418,6 +426,8 @@ class SalesController extends Controller
             ]);
 
             $sale->update($data);
+
+            alert()->success('موفق', ' اعلام نتیجه نهایی با موفقیت انجام شد.');
 
           return redirect()->route('sales.index');
         }

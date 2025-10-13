@@ -170,7 +170,7 @@ $(document).ready(function() {
             }).then((result) => {
                 if (result.isConfirmed) {
                     const form = $('<form>', {
-                        action: "{{ route('sales.final.update', $sale->id) }}",
+                        action: "{{ isset($sale) ? route('sales.final.update', $sale->id) : '' }}"
                         method: 'POST'
                     }).append('@csrf')
                       .append($('<input>', { type: 'hidden', name: 'final_result', value: 'lost' }))
@@ -193,7 +193,7 @@ $(document).ready(function() {
             }).then((result) => {
                 if (result.isConfirmed) {
                     const form = $('<form>', {
-                        action: "{{ route('sales.final.update', $sale->id) }}",
+                        action: "{{ isset($sale) ? route('sales.final.update', $sale->id) : '' }}"
                         method: 'POST'
                     }).append('@csrf')
                       .append($('<input>', { type: 'hidden', name: 'final_result', value: 'sold' }))
