@@ -31,7 +31,7 @@ class TenderController extends Controller
         return view('admin.tenders.create');
     }
 
-   public function store(Request $request)
+    public function store(Request $request)
     {
         // Validate input
         $data = $request->validate([
@@ -64,8 +64,9 @@ class TenderController extends Controller
         // Create tender
         $tender = Tender::create($data);
 
-        return redirect()->route('tenders.index', $tender->id)
-                        ->with('success', 'مناقصه با موفقیت ایجاد شد.');
+        alert()->success('موفق', 'مناقصه با موفقیت ایجاد شد');
+
+        return redirect()->route('tenders.index', $tender->id);
     }
 
     public function show(Tender $tender)
@@ -107,8 +108,16 @@ class TenderController extends Controller
             $data['pdf_path'] = $path;
         }
 
-        $tender->update($data);
 
+        // Convert Jalali dates to Gregorian
+        if (!empty($data['document_receive_date'])) {
+            $data['document_receive_date'] = Jalalian::fromFormat('Y/m/d', $data['document_receive_date'])->toCarbon();
+        }
+        if (!empty($data['proposal_deadline'])) {
+            $data['proposal_deadline'] = Jalalian::fromFormat('Y/m/d', $data['proposal_deadline'])->toCarbon();
+        }
+
+        // Handle PDF upload if exists
         if ($request->hasFile('pdf_path')) {
             $file = $request->file('pdf_path');
             if ($file->getClientOriginalExtension() !== 'pdf') {
@@ -126,7 +135,11 @@ class TenderController extends Controller
             $tender->pdf_path = $path;
         }
 
-        return redirect()->route('tenders.index')->with('success', 'مناقصه با موفقیت ویرایش شد.');
+        $tender->update($data);
+
+        alert()->success('موفق', 'مناقصه با موفقیت ویرایش شد');
+        
+        return redirect()->route('tenders.index');
     }
 
     public function destroy(Tender $tender)

@@ -30,9 +30,9 @@
                     <tr>
                         <th>عنوان</th>
                         <th>کارفرما</th>
-                        <th>مبلغ (تومان)</th>
-                        <th>تاریخ دریافت اسناد</th>
-                        <th>مهلت ارایه پیشنهاد</th>
+                        <th>مبلغ (ریال)</th>
+                        <th>مهلت دریافت اسناد</th>
+                        <th>مهلت ارسال پاکت های پیشنهاد</th>
                         <th>عملیات</th>
                     </tr>
                 </thead>
@@ -42,8 +42,12 @@
                             <td>{{ $tender->title }}</td>
                             <td>{{ $tender->employer }}</td>
                             <td>{{ number_format($tender->amount) }}</td>
-                            <td>{{ $tender->document_receive_date }}</td>
-                            <td>{{ $tender->proposal_deadline }}</td>
+                            <td>
+                                {{ \Morilog\Jalali\Jalalian::fromDateTime($tender->document_receive_date)->format('Y/m/d') }}
+                            </td>
+                            <td>
+                                {{ \Morilog\Jalali\Jalalian::fromDateTime($tender->proposal_deadline)->format('Y/m/d') }}
+                            </td>
                             <td>
                                <div class="d-flex justify-content-center gap-2">
                                     @can('tenders.view')

@@ -30,7 +30,7 @@
             <h5 class="mb-0 fw-semibold text-center">فرم ویرایش مناقصه</h5>
         </div>
 
-        <form action="{{ route('tenders.update', $tender->id) }}" method="POST" class="p-4">
+        <form action="{{ route('tenders.update', $tender->id) }}" method="POST" class="p-4"  enctype="multipart/form-data">
             @csrf
             @method('PUT')
 
@@ -54,7 +54,7 @@
 
                 <!-- Amount -->
                 <div class="col-md-6">
-                    <label for="amount" class="form-label fw-semibold">مبلغ (تومان)</label>
+                    <label for="amount" class="form-label fw-semibold">مبلغ (ریال)</label>
                     <input type="number" name="amount" id="amount" step="0.01"
                            value="{{ old('amount', $tender->amount) }}"
                            class="form-control rounded-pill text-center shadow-sm" placeholder="مثلاً 25000000">
@@ -72,11 +72,11 @@
 
                 @php
                     use Morilog\Jalali\Jalalian;
-                @endphp
+                @endphp 
 
                 <!-- Document Receive Date -->
                 <div class="col-md-6">
-                    <label for="document_receive_date" class="form-label fw-semibold">تاریخ دریافت اسناد</label>
+                    <label for="document_receive_date" class="form-label fw-semibold">مهلت دریافت اسناد</label>
                     <input type="text" name="document_receive_date"
                         id="document_receive_date" data-jdp
                         value="{{ old('document_receive_date', $tender->document_receive_date ? Jalalian::fromDateTime($tender->document_receive_date)->format('Y/m/d') : '') }}"
@@ -85,11 +85,28 @@
 
                 <!-- Proposal Deadline -->
                 <div class="col-md-6">
-                    <label for="proposal_deadline" class="form-label fw-semibold">مهلت ارایه پیشنهاد قیمت</label>
+                    <label for="proposal_deadline" class="form-label fw-semibold">مهلت ارسال پاکت های پیشنهاد</label>
                     <input type="text" name="proposal_deadline"
                         id="proposal_deadline" data-jdp
                         value="{{ old('proposal_deadline', $tender->proposal_deadline ? Jalalian::fromDateTime($tender->proposal_deadline)->format('Y/m/d') : '') }}"
                         class="form-control rounded-pill text-center shadow-sm">
+                </div>
+
+                <!-- PDF Upload -->
+                <div class="col-md-12">
+                    <label for="pdf_path" class="form-label fw-semibold">فایل PDF مناقصه</label>
+                    
+                    @if($tender->pdf_path)
+                        <div class="mb-2">
+                            <a href="{{ asset('storage/' . $tender->pdf_path) }}" target="_blank" class="btn btn-outline-danger rounded-pill px-4">
+                                <i data-feather="file-text"></i> مشاهده فایل موجود
+                            </a>
+                        </div>
+                    @endif
+
+                    <input type="file" name="pdf_path" id="pdf_path" 
+                        class="form-control rounded-pill shadow-sm"
+                        accept="application/pdf">
                 </div>
 
 

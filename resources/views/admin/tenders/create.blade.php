@@ -53,7 +53,7 @@
 
                 <!-- Amount -->
                 <div class="col-md-6">
-                    <label for="amount" class="form-label fw-semibold">مبلغ (تومان)</label>
+                    <label for="amount" class="form-label fw-semibold">مبلغ (ریال)</label>
                     <input type="number" name="amount" id="amount" step="0.01"
                            value="{{ old('amount') }}"
                            class="form-control rounded-pill text-center shadow-sm" placeholder="مثلاً 25000000">
@@ -71,7 +71,7 @@
 
                 <!-- Document Receive Date -->
                 <div class="col-md-6">
-                    <label for="document_receive_date" class="form-label fw-semibold">تاریخ دریافت اسناد</label>
+                    <label for="document_receive_date" class="form-label fw-semibold">مهلت دریافت اسناد</label>
                     <input type="text" name="document_receive_date"
                            id="document_receive_date" data-jdp
                            value="{{ old('document_receive_date') }}"
@@ -80,7 +80,7 @@
 
                 <!-- Proposal Deadline -->
                 <div class="col-md-6">
-                    <label for="proposal_deadline" class="form-label fw-semibold">مهلت ارایه پیشنهاد قیمت</label>
+                    <label for="proposal_deadline" class="form-label fw-semibold">مهلت ارسال پاکت های پیشنهاد </label>
                     <input type="text" name="proposal_deadline"
                            id="proposal_deadline" data-jdp
                            value="{{ old('proposal_deadline') }}"
