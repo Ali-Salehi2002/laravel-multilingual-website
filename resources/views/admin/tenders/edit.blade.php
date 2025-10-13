@@ -128,7 +128,7 @@
 {{-- Jalali Datepicker --}}
 <script>
 if (typeof jalaliDatepicker !== 'undefined') {
-    jalaliDatepicker.startWatch({ minDate: "attr", maxDate: "today" });
+    jalaliDatepicker.startWatch({ minDate: "attr", maxDate: "attr" });
 }
 </script>
 <script>

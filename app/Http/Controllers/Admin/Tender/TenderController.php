@@ -24,16 +24,18 @@ class TenderController extends Controller
     {
         $query = Tender::query();
 
-        // Sorting logic
-        $sort = $request->get('sort', 'id');
+        // Sorting logic (default: document_receive_date DESC)
+        $sort = $request->get('sort', 'document_receive_date');
         $direction = $request->get('direction', 'desc');
 
         if (in_array($sort, ['title', 'employer', 'amount', 'document_receive_date', 'proposal_deadline'])) {
-            // Handle Persian alphabetical sort safely
             $query->orderBy($sort, $direction);
         }
 
-        $tenders = $query->paginate(10)->appends(['sort' => $sort, 'direction' => $direction]);
+        $tenders = $query->paginate(10)->appends([
+            'sort' => $sort,
+            'direction' => $direction,
+        ]);
 
         return view('admin.tenders.index', compact('tenders'));
     }
