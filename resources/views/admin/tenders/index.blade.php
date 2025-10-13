@@ -25,7 +25,7 @@
     <!-- Table -->
     <div class="card border-0 shadow-sm rounded-4">
         <div class="card-body table-responsive">
-            <table class="table table-striped align-middle text-center">
+            <table class="table align-middle text-center">
                 <thead class="table-light">
                     <tr>
                         <th>
