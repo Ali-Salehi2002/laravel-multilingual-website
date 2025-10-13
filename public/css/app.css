@@ -1731,3 +1731,7 @@ input:-webkit-autofill:active {
 .text-muted.opacity-25 {
     opacity: 0.25 !important;
 }
+
+ .highlight-warning {
+        background-color: #fff8e1 !important;
+    }

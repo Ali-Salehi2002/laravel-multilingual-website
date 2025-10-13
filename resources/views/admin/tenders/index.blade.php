@@ -100,8 +100,7 @@
                             $hasCommented = $tender->comments->where('user_id', auth()->id())->isNotEmpty();
                         @endphp
 
-                        <tr @if($userCanComment && !$hasCommented) style="background-color: #fff8e1;" @endif>
-                            <td>{{ $tender->title }}</td>
+                        <tr @class(['highlight-warning' => $userCanComment && !$hasCommented])> 
                             <td>{{ $tender->employer }}</td>
                             <td>{{ number_format($tender->amount) }}</td>
                             <td>{{ \Morilog\Jalali\Jalalian::fromDateTime($tender->document_receive_date)->format('Y/m/d') }}</td>
