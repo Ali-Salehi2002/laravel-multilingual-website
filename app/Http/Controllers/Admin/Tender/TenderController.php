@@ -33,6 +33,11 @@ class TenderController extends Controller
 
     public function store(Request $request)
     {
+        // Remove commas so numeric validation passes
+        $request->merge([
+            'amount' => $request->amount ? str_replace(',', '', $request->amount) : null,
+        ]);
+
         // Validate input
         $data = $request->validate([
             'title' => 'required|string|max:255',
@@ -87,6 +92,11 @@ class TenderController extends Controller
 
     public function update(Request $request, Tender $tender)
     {
+        // Remove commas so numeric validation passes
+        $request->merge([
+            'amount' => $request->amount ? str_replace(',', '', $request->amount) : null,
+        ]);
+        
         $data = $request->validate([
             'title' => 'required|string|max:255',
             'employer' => 'required|string|max:255',
