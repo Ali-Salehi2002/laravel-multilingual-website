@@ -18,7 +18,7 @@ class TenderCommentController extends Controller
             'explanation' => 'nullable|string',
         ]);
 
-        $data['user_id'] = Auth::id();
+        $data['user_id'] = Auth::user()->id;
 
         TenderComment::create($data);
 

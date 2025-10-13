@@ -68,7 +68,7 @@ use Morilog\Jalali\Jalalian;
                                 <td>{{ $index + 1 }}</td>
                                 <td>{{ $comment->user?->name ?? '---' }}</td>
                                 <td>
-                                    @if($comment->yes_no)
+                                    @if($comment->approved)
                                         <span class="badge bg-success">بله</span>
                                     @else
                                         <span class="badge bg-danger">خیر</span>
@@ -84,6 +84,46 @@ use Morilog\Jalali\Jalalian;
         @else
             <p class="text-muted py-3">هیچ نظری برای این مناقصه ثبت نشده است.</p>
         @endif
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4 p-4 mt-4">
+        <h5 class="fw-semibold mb-3">
+            {{ $userComment ? 'ویرایش نظر شما' : 'ثبت نظر جدید' }}
+        </h5>
+
+        <form action="{{ $userComment ? route('tender-comments.update', $userComment->id) : route('tender-comments.store') }}"
+            method="POST" class="d-flex flex-wrap align-items-start gap-3">
+            @csrf
+            @if($userComment)
+                @method('PUT')
+            @endif
+
+            <input type="hidden" name="tender_id" value="{{ $tender->id }}">
+
+            <!-- Approved (Yes/No) -->
+            <div class="flex-grow-0" style="min-width: 120px;">
+                <label class="form-label fw-semibold">پاسخ شما</label>
+                <select name="approved" class="form-select rounded-pill text-center">
+                    <option value="1" {{ ($userComment?->approved ?? old('approved')) == 1 ? 'selected' : '' }}>بله</option>
+                    <option value="0" {{ ($userComment?->approved ?? old('approved')) == 0 ? 'selected' : '' }}>خیر</option>
+                </select>
+            </div>
+
+            <!-- Explanation -->
+            <div class="flex-grow-1">
+                <label class="form-label fw-semibold">توضیح (اختیاری)</label>
+                <input type="text" name="explanation" class="form-control rounded-pill"
+                    placeholder="توضیح خود را وارد کنید" 
+                    value="{{ $userComment?->explanation ?? old('explanation') }}">
+            </div>
+
+            <!-- Submit -->
+            <div class="flex-grow-0 align-self-end">
+                <button type="submit" class="btn btn-success rounded-pill px-4">
+                    {{ $userComment ? 'بروزرسانی نظر' : 'ثبت نظر' }}
+                </button>
+            </div>
+        </form>
     </div>
 
 </div>

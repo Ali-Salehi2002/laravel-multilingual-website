@@ -60,8 +60,13 @@ class TenderController extends Controller
 
     public function show(Tender $tender)
     {
-        $tender->load(['creator', 'comments.user']);
-        return view('admin.tenders.show', compact('tender'));
+        // Eager-load comments with users
+        $tender->load('comments.user');
+
+        // Get current user's comment if exists
+        $userComment = $tender->comments->firstWhere('user_id', auth()->user()->id);
+
+        return view('admin.tenders.show', compact('tender', 'userComment'));
     }
 
     public function edit(Tender $tender)
