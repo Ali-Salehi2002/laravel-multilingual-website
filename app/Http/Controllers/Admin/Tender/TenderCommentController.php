@@ -10,6 +10,15 @@ use Illuminate\Support\Facades\Auth;
 
 class TenderCommentController extends Controller
 {
+
+    public function __construct()
+    {
+        // Apply permissions middleware
+        $this->middleware('can:tender_comments.create')->only(['store']);
+        $this->middleware('can:tender_comments.edit')->only(['update']);
+        $this->middleware('can:tender_comments.delete')->only(['destroy']);
+    }
+
     public function store(Request $request)
     {
         $data = $request->validate([

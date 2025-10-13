@@ -6,10 +6,12 @@
     <div class="card border-0 shadow-sm rounded-4 mb-4">
         <div class="card-body d-flex flex-wrap justify-content-between align-items-center">
             <h3 class="fw-bold text-primary mb-2 mb-md-0">لیست مناقصات</h3>
-            <a href="{{ route('tenders.create') }}" 
-               class="btn btn-success rounded-pill px-4">
-                <i class="bi bi-plus-circle"></i> افزودن مناقصه جدید
-            </a>
+            @can('tenders.create')
+                <a href="{{ route('tenders.create') }}" 
+                   class="btn btn-success rounded-pill px-4">
+                    <i class="bi bi-plus-circle"></i> افزودن مناقصه جدید
+                </a>
+            @endcan
         </div>
     </div>
 
@@ -44,24 +46,32 @@
                             <td>{{ $tender->proposal_deadline }}</td>
                             <td>
                                <div class="d-flex justify-content-center gap-2">
-                                    <a href="{{ route('tenders.show', $tender->id) }}" 
-                                    class="btn btn-sm btn-outline-info rounded-pill" 
-                                    title="نمایش جزئیات">
-                                        <i data-feather="eye"></i>
-                                    </a>
-                                    <a href="{{ route('tenders.edit', $tender->id) }}" 
-                                    class="btn btn-sm btn-outline-primary rounded-pill">
-                                        <i data-feather="edit"></i>
-                                    </a>
-                                    <form action="{{ route('tenders.destroy', $tender->id) }}" 
-                                        method="POST" 
-                                        onsubmit="return confirm('آیا از حذف این مناقصه مطمئن هستید؟')">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill">
-                                            <i data-feather="trash-2"></i>
-                                        </button>
-                                    </form>
+                                    @can('tenders.view')
+                                        <a href="{{ route('tenders.show', $tender->id) }}" 
+                                           class="btn btn-sm btn-outline-info rounded-pill" 
+                                           title="نمایش جزئیات">
+                                            <i data-feather="eye"></i>
+                                        </a>
+                                    @endcan
+
+                                    @can('tenders.edit')
+                                        <a href="{{ route('tenders.edit', $tender->id) }}" 
+                                           class="btn btn-sm btn-outline-primary rounded-pill">
+                                            <i data-feather="edit"></i>
+                                        </a>
+                                    @endcan
+
+                                    @can('tenders.delete')
+                                        <form action="{{ route('tenders.destroy', $tender->id) }}" 
+                                            method="POST" 
+                                            onsubmit="return confirm('آیا از حذف این مناقصه مطمئن هستید؟')">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill">
+                                                <i data-feather="trash-2"></i>
+                                            </button>
+                                        </form>
+                                    @endcan
                                 </div>
                             </td>
                         </tr>

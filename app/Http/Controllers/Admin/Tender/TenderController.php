@@ -10,6 +10,16 @@ use Illuminate\Support\Facades\Storage;
 
 class TenderController extends Controller
 {
+
+    public function __construct()
+    {
+        // Apply permissions middleware
+        $this->middleware('can:tenders.view')->only(['index', 'show']);
+        $this->middleware('can:tenders.create')->only(['create', 'store']);
+        $this->middleware('can:tenders.edit')->only(['edit', 'update']);
+        $this->middleware('can:tenders.delete')->only(['destroy']);
+    }
+
     public function index()
     {
         $tenders = Tender::with('creator')->latest()->paginate(10);
