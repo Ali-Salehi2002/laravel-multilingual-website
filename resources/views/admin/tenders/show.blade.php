@@ -12,13 +12,11 @@ use Morilog\Jalali\Jalalian;
             <h3 class="fw-bold text-primary mb-2 mb-md-0">جزئیات مناقصه</h3>
             <!-- PDF button -->
             @if($tender->pdf_path)
-                @can('tenders.view_pdf')
                     <a href="{{ asset('storage/' . $tender->pdf_path) }}" 
                        target="_blank" 
                        class="btn btn-outline-danger rounded-pill px-4">
                         <i data-feather="file-text"></i> مشاهده فایل PDF
                     </a>
-                @endcan
             @endif
             <a href="{{ route('tenders.index') }}" class="btn btn-outline-secondary rounded-pill px-4">
                 بازگشت به لیست مناقصات
