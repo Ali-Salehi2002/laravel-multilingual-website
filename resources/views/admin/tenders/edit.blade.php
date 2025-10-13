@@ -55,9 +55,10 @@
                 <!-- Amount -->
                 <div class="col-md-6">
                     <label for="amount" class="form-label fw-semibold">مبلغ (ریال)</label>
-                    <input type="number" name="amount" id="amount" step="0.01"
-                           value="{{ old('amount', $tender->amount) }}"
-                           class="form-control rounded-pill text-center shadow-sm" placeholder="مثلاً 25000000">
+                    <input type="text" name="amount" id="amount"
+                        value="{{ old('amount', number_format($tender->amount)) }}"
+                        class="form-control rounded-pill text-center shadow-sm"
+                        placeholder="مثلاً 25,000,000">
                 </div>
 
                 <!-- Stage Type -->
@@ -130,5 +131,15 @@ if (typeof jalaliDatepicker !== 'undefined') {
     jalaliDatepicker.startWatch({ minDate: "attr", maxDate: "today" });
 }
 </script>
+<script>
+const amountInput = document.getElementById('amount');
 
+// Format with commas as thousands separator while typing
+amountInput.addEventListener('input', (e) => {
+    let value = e.target.value.replace(/,/g, ''); // remove existing commas
+    if (!isNaN(value) && value !== '') {
+        e.target.value = Number(value).toLocaleString('en-US'); // use 'fa-IR' for Persian
+    }
+});
+</script>
 @endcomponent
