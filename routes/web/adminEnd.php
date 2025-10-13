@@ -35,6 +35,10 @@ use App\Http\Controllers\Admin\Helpers\{
     ProductForSaleController,
     SupplierController,
 };
+use App\Http\Controllers\Admin\Tender\{
+    TenderController,
+    TenderCommentController,
+};
 /*
 |--------------------------------------------------------------------------
 | Admin Routes
@@ -156,3 +160,6 @@ Route::get('/reports/yearly-report', [DailyConcreteSaleController::class, 'yearl
 
     Route::get('/reports/weekly-concrete-sales', [DailyConcreteSaleController::class, 'weeklySalesReport'])
     ->name('weekly-concrete-sales.report');
+
+Route::resource('tenders', TenderController::class);
+Route::resource('tender-comments', TenderCommentController::class)->only(['store', 'update', 'destroy']);
