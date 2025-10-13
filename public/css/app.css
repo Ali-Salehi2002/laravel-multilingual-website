@@ -1723,3 +1723,11 @@ input:-webkit-autofill:active {
     }
     
   }
+
+  .icon-sort {
+    width: 14px;
+    height: 14px;
+}
+.text-muted.opacity-25 {
+    opacity: 0.25 !important;
+}
