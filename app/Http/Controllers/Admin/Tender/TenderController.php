@@ -20,9 +20,21 @@ class TenderController extends Controller
         $this->middleware('can:tenders.delete')->only(['destroy']);
     }
 
-    public function index()
+    public function index(Request $request)
     {
-        $tenders = Tender::with('creator')->latest()->paginate(10);
+        $query = Tender::query();
+
+        // Sorting logic
+        $sort = $request->get('sort', 'id');
+        $direction = $request->get('direction', 'desc');
+
+        if (in_array($sort, ['title', 'employer', 'amount', 'document_receive_date', 'proposal_deadline'])) {
+            // Handle Persian alphabetical sort safely
+            $query->orderBy($sort, $direction);
+        }
+
+        $tenders = $query->paginate(10)->appends(['sort' => $sort, 'direction' => $direction]);
+
         return view('admin.tenders.index', compact('tenders'));
     }
 

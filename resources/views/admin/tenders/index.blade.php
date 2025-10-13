@@ -28,14 +28,71 @@
             <table class="table table-striped align-middle text-center">
                 <thead class="table-light">
                     <tr>
-                        <th>عنوان</th>
-                        <th>کارفرما</th>
-                        <th>مبلغ (ریال)</th>
-                        <th>مهلت دریافت اسناد</th>
-                        <th>مهلت ارسال پاکت های پیشنهاد</th>
+                        <th>
+                            <a href="{{ route('tenders.index', ['sort' => 'title', 'direction' => request('direction') === 'asc' ? 'desc' : 'asc']) }}"
+                            class="text-decoration-none text-dark d-inline-flex align-items-center gap-1">
+                                عنوان
+                                @if(request('sort') === 'title')
+                                    <i data-feather="{{ request('direction') === 'asc' ? 'chevron-up' : 'chevron-down' }}" class="icon-sort"></i>
+                                @else
+                                    <i data-feather="chevron-up" class="icon-sort text-muted opacity-25"></i>
+                                @endif
+                            </a>
+                        </th>
+
+                        <th>
+                            <a href="{{ route('tenders.index', ['sort' => 'employer', 'direction' => request('direction') === 'asc' ? 'desc' : 'asc']) }}"
+                            class="text-decoration-none text-dark d-inline-flex align-items-center gap-1">
+                                کارفرما
+                                @if(request('sort') === 'employer')
+                                    <i data-feather="{{ request('direction') === 'asc' ? 'chevron-up' : 'chevron-down' }}" class="icon-sort"></i>
+                                @else
+                                    <i data-feather="chevron-up" class="icon-sort text-muted opacity-25"></i>
+                                @endif
+                            </a>
+                        </th>
+
+                        <th>
+                            <a href="{{ route('tenders.index', ['sort' => 'amount', 'direction' => request('direction') === 'asc' ? 'desc' : 'asc']) }}"
+                            class="text-decoration-none text-dark d-inline-flex align-items-center gap-1">
+                                مبلغ (ریال)
+                                @if(request('sort') === 'amount')
+                                    <i data-feather="{{ request('direction') === 'asc' ? 'chevron-up' : 'chevron-down' }}" class="icon-sort"></i>
+                                @else
+                                    <i data-feather="chevron-up" class="icon-sort text-muted opacity-25"></i>
+                                @endif
+                            </a>
+                        </th>
+
+                        <th>
+                            <a href="{{ route('tenders.index', ['sort' => 'document_receive_date', 'direction' => request('direction') === 'asc' ? 'desc' : 'asc']) }}"
+                            class="text-decoration-none text-dark d-inline-flex align-items-center gap-1">
+                                مهلت دریافت اسناد
+                                @if(request('sort') === 'document_receive_date')
+                                    <i data-feather="{{ request('direction') === 'asc' ? 'chevron-up' : 'chevron-down' }}" class="icon-sort"></i>
+                                @else
+                                    <i data-feather="chevron-up" class="icon-sort text-muted opacity-25"></i>
+                                @endif
+                            </a>
+                        </th>
+
+                        <th>
+                            <a href="{{ route('tenders.index', ['sort' => 'proposal_deadline', 'direction' => request('direction') === 'asc' ? 'desc' : 'asc']) }}"
+                            class="text-decoration-none text-dark d-inline-flex align-items-center gap-1">
+                                مهلت ارسال پاکت‌های پیشنهاد
+                                @if(request('sort') === 'proposal_deadline')
+                                    <i data-feather="{{ request('direction') === 'asc' ? 'chevron-up' : 'chevron-down' }}" class="icon-sort"></i>
+                                @else
+                                    <i data-feather="chevron-up" class="icon-sort text-muted opacity-25"></i>
+                                @endif
+                            </a>
+                        </th>
+
                         <th>عملیات</th>
                     </tr>
                 </thead>
+
+
                 <tbody>
                     @forelse($tenders as $index => $tender)
                         <tr>
