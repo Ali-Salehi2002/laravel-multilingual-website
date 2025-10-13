@@ -7,6 +7,7 @@ use App\Models\Permission;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
+use App\Models\Tender;
 
 class AdminController extends Controller
 {
@@ -52,7 +53,15 @@ class AdminController extends Controller
         // 5. Return the final set
         $userPermissions = collect(array_values($unique));
 
-        return view('admin.index', compact('userPermissions', 'user'));
+        $uncommentedTendersCount = 0;
+
+        if ($user->can('tender-comments.create')) {
+            $uncommentedTendersCount = Tender::whereDoesntHave('comments', function ($query) use ($user) {
+                $query->where('user_id', $user->id);
+            })->count();
+        }
+        
+        return view('admin.index', compact('userPermissions', 'user' , 'uncommentedTendersCount'));
     }
 
 } 

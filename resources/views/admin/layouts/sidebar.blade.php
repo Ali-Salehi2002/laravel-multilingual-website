@@ -56,21 +56,6 @@
             	<i class="align-middle" data-feather="trash-2"></i> <span class="align-middle"> بازیابی </span>
             </a>
 		</li>
-		@can('show-users')
-			<li class="sidebar-item {{ in_array(Route::currentRouteName(), ['users.index', 'users.create', 'users.edit']) ? 'active' : '' }}">
-				<a class="sidebar-link" href="{{ route('users.index') }}">
-					<i class="align-middle" data-feather="users"></i>
-					<span class="align-middle">کاربران</span>
-				</a>
-			</li>
-		@endcan
-
-		<li class="sidebar-item {{ Route::currentRouteName() === 'permissions.index' ? 'active' : '' }}">
-			<a class="sidebar-link" href="{{ route('permissions.index') }}">
-				<i class="align-middle" data-feather="lock"></i>
-				<span class="align-middle">همه دسترسی‌ها</span>
-			</a>
-		</li>
 
 		@endcan
 
