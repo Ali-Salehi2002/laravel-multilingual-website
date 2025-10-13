@@ -85,7 +85,7 @@
                                 @else
                                     <i data-feather="chevron-up" class="icon-sort text-muted opacity-25"></i>
                                 @endif
-                            </a>
+                            </a> 
                         </th>
 
                         <th>عملیات</th>
@@ -95,29 +95,30 @@
 
                 <tbody>
                     @forelse($tenders as $index => $tender)
-                        <tr>
+                        @php
+                            $userCanComment = auth()->user()->can('tender-comments.create');
+                            $hasCommented = $tender->comments->where('user_id', auth()->id())->isNotEmpty();
+                        @endphp
+
+                        <tr @if($userCanComment && !$hasCommented) style="background-color: #fff8e1;" @endif>
                             <td>{{ $tender->title }}</td>
                             <td>{{ $tender->employer }}</td>
                             <td>{{ number_format($tender->amount) }}</td>
+                            <td>{{ \Morilog\Jalali\Jalalian::fromDateTime($tender->document_receive_date)->format('Y/m/d') }}</td>
+                            <td>{{ \Morilog\Jalali\Jalalian::fromDateTime($tender->proposal_deadline)->format('Y/m/d') }}</td>
                             <td>
-                                {{ \Morilog\Jalali\Jalalian::fromDateTime($tender->document_receive_date)->format('Y/m/d') }}
-                            </td>
-                            <td>
-                                {{ \Morilog\Jalali\Jalalian::fromDateTime($tender->proposal_deadline)->format('Y/m/d') }}
-                            </td>
-                            <td>
-                               <div class="d-flex justify-content-center gap-2">
+                                <div class="d-flex justify-content-center gap-2">
                                     @can('tenders.view')
                                         <a href="{{ route('tenders.show', $tender->id) }}" 
-                                           class="btn btn-sm btn-outline-info rounded-pill" 
-                                           title="نمایش جزئیات">
+                                        class="btn btn-sm btn-outline-info rounded-pill" 
+                                        title="نمایش جزئیات">
                                             <i data-feather="eye"></i>
                                         </a>
                                     @endcan
 
                                     @can('tenders.edit')
                                         <a href="{{ route('tenders.edit', $tender->id) }}" 
-                                           class="btn btn-sm btn-outline-primary rounded-pill">
+                                        class="btn btn-sm btn-outline-primary rounded-pill">
                                             <i data-feather="edit"></i>
                                         </a>
                                     @endcan
@@ -141,6 +142,7 @@
                             <td colspan="10" class="text-muted py-4">هیچ مناقصه‌ای ثبت نشده است.</td>
                         </tr>
                     @endforelse
+
                 </tbody>
             </table>
         </div>
