@@ -79,7 +79,7 @@
                         <th>
                             <a href="{{ route('tenders.index', ['sort' => 'proposal_deadline', 'direction' => request('direction') === 'asc' ? 'desc' : 'asc']) }}"
                             class="text-decoration-none text-dark d-inline-flex align-items-center gap-1">
-                                مهلت ارسال پاکت‌های پیشنهاد
+                                مهلت ارسال پاکت‌های پیشنهاد 
                                 @if(request('sort') === 'proposal_deadline')
                                     <i data-feather="{{ request('direction') === 'asc' ? 'chevron-up' : 'chevron-down' }}" class="icon-sort"></i>
                                 @else

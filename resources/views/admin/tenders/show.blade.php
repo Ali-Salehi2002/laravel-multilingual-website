@@ -30,17 +30,17 @@ use Morilog\Jalali\Jalalian;
         <div class="row g-3">
             <div class="col-md-6"><strong>عنوان:</strong> {{ $tender->title }}</div>
             <div class="col-md-6"><strong>کارفرما:</strong> {{ $tender->employer }}</div>
-            <div class="col-md-6"><strong>مبلغ:</strong> {{ number_format($tender->amount) }} تومان</div>
+            <div class="col-md-6"><strong>مبلغ:</strong> {{ number_format($tender->amount) }} ریال</div>
             <div class="col-md-6">
                 <strong>نوع مناقصه:</strong>
                 {{ $tender->is_two_stage ? 'دو مرحله‌ای' : 'تک مرحله‌ای' }}
             </div>
             <div class="col-md-6">
-                <strong>تاریخ دریافت اسناد:</strong>
+                <strong>مهلت دریافت اسناد:</strong>
                 {{ $tender->document_receive_date ? Jalalian::fromDateTime($tender->document_receive_date)->format('Y/m/d') : '-' }}
             </div>
             <div class="col-md-6">
-                <strong>مهلت ارایه پیشنهاد:</strong>
+                <strong>مهلت ارسال پاکت‌های پیشنهاد:</strong>
                 {{ $tender->proposal_deadline ? Jalalian::fromDateTime($tender->proposal_deadline)->format('Y/m/d') : '-' }}
             </div>
         </div>
