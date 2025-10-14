@@ -1,77 +1,119 @@
 @component('admin.layouts.content', ['title' => 'مواد و مصالح ورودی'])
-<div class="container my-4" dir="rtl">
 
-    <!-- Header Card -->
-    <div class="daily-report-card card border-0 shadow-sm rounded-4 mb-4 text-center p-4">
-        <div class="card-body d-flex flex-column align-items-center gap-3">
-            <h3 class="fw-bold text-primary mb-1">مواد و مصالح ورودی</h3>
-            <p class="text-muted small mb-0">لیست گزارش‌های مربوط به مواد اولیه و عملکرد کمپرسور و تانکر</p>
+<div class="row" dir="rtl">
+    <div class="col-12">
+        <div class="modern-card">
+            <!-- Header -->
+            <div class="modern-card__header">
+                <div class="d-flex flex-column align-items-center gap-3">
+                    <h3 class="modern-card__title">مواد و مصالح ورودی</h3>
+                    <p class="text-muted small mb-0">
+                        لیست گزارش‌های مربوط به مواد اولیه و عملکرد کمپرسور و تانکر
+                    </p>
 
-            <!-- Create Button -->
-            <div class="d-flex flex-wrap justify-content-center gap-2 mt-2">
-                <a href="{{ route('daily-input-materials.create') }}" 
-                   class="btn btn-primary btn-lg rounded-pill px-4 shadow-sm fw-semibold daily-report-btn">
-                    <i class="bi bi-plus-circle me-1"></i> ایجاد گزارش جدید
-                </a>
+                    <!-- Create Button -->
+                    @can('Create-daily-input-materials')
+                        <div class="modern-card__actions">
+                            <a href="{{ route('daily-input-materials.create') }}" 
+                               class="btn btn-primary btn-lg px-4 btn-modern">
+                                <i data-feather="plus-circle"></i> ایجاد گزارش جدید
+                            </a>
+                        </div>
+                    @endcan
+                </div>
             </div>
-        </div>
-    </div>
 
-    <div class="card shadow-sm border-0">
-        <div class="card-body table-responsive">
-            <table class="table table-hover align-middle text-center">
-                <thead class="table-light">
-                    <tr>
-                        <th>تاریخ گزارش</th>
-                        <th>وضعیت</th> {{-- optional: counts --}}
-                        <th style="width:220px">اقدامات</th>
-                    </tr>
-                </thead> 
-                <tbody>
-                    @forelse($reports as $report)
+            <!-- Table -->
+            <div class="modern-table-container">
+                <table class="modern-table">
+                    <thead>
                         <tr>
-                            <td class="fw-semibold">
-                                {{ \Morilog\Jalali\Jalalian::fromDateTime($report->report_date)->format('Y/m/d') }}
-                            </td>
-
-                            <td>
-                                {{-- optional: show counts if you used withCount --}}
-                                <small class="text-muted">
-                                    مواد: {{ $report->daily_input_materials_count ?? 0 }}
-                                    —
-                                    کمپرسور: {{ $report->compressor_tanker_performances_count ?? 0 }}
-                                </small>
-                            </td>
-
-                            <td>
-                                @can('seeing-of-incoming-materials-and-supplies')
-                                    <a href="{{ route('daily-input-materials.show', $report->id) }}" class="btn btn-sm btn-outline-secondary px-3">مشاهده</a>   
-                                @endcan
-
-                                @can('edit-of-incoming-materials-and-supplies')
-                                    <a href="{{ route('daily-input-materials.edit', $report->id) }}" class="btn btn-sm btn-primary px-3 mx-1">ویرایش</a>                                   
-                                @endcan
-                                @can('removing-of-incoming-materials-and-supplies')
-                                    <form action="{{ route('daily-input-materials.destroy', $report->id) }}" method="POST" class="d-inline-block mt-2" onsubmit="return confirm('آیا از حذف این گزارش مطمئن هستید؟ این کار قابل بازگشت نیست.');">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="btn btn-sm btn-danger px-3">حذف</button>
-                                    </form>
-                                @endcan
-                            </td>
+                            <th>تاریخ گزارش</th>
+                            <th>وضعیت</th>
+                            <th style="width:220px;">اقدامات</th>
                         </tr>
-                    @empty
-                        <tr>
-                            <td colspan="3">هیچ گزارشی برای نمایش وجود ندارد.</td>
-                        </tr>
-                    @endforelse
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        @forelse($reports as $report)
+                            <tr>
+                                <td>
+                                    {{ \Morilog\Jalali\Jalalian::fromDateTime($report->report_date)->format('Y/m/d') }}
+                                </td>
+                                <td>
+                                    <small class="text-muted">
+                                        مواد و مصالح ورودی: {{ $report->daily_input_materials_count ?? 0 }} —
+                                        ماشین آلات: {{ $report->compressor_tanker_performances_count ?? 0 }}
+                                    </small>
+                                </td>
+                                <td class="text-nowrap">
+                                    <div class="action-buttons">
+                                        @can('seeing-of-incoming-materials-and-supplies')
+                                            <a href="{{ route('daily-input-materials.show', $report->id) }}" 
+                                               class="btn btn-secondary btn-sm btn-modern">
+                                                <i data-feather="eye"></i> مشاهده
+                                            </a>
+                                        @endcan
 
-            <div class="d-flex justify-content-center mt-3">
-                {{ $reports->links() }}
+                                        @can('edit-of-incoming-materials-and-supplies')
+                                            <a href="{{ route('daily-input-materials.edit', $report->id) }}" 
+                                               class="btn btn-primary btn-sm btn-modern">
+                                                <i data-feather="edit-2"></i> ویرایش
+                                            </a>
+                                        @endcan
+
+                                        @can('removing-of-incoming-materials-and-supplies')
+                                            <form action="{{ route('daily-input-materials.destroy', $report->id) }}" 
+                                                  method="POST" class="d-inline"
+                                                  onsubmit="return confirm('آیا از حذف این گزارش مطمئن هستید؟ این کار قابل بازگشت نیست.');">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="btn btn-danger btn-sm btn-modern">
+                                                    <i data-feather="trash-2"></i> حذف
+                                                </button>
+                                            </form>
+                                        @endcan
+                                    </div>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="3" class="text-muted py-4 text-center">
+                                    هیچ گزارشی برای نمایش وجود ندارد.
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            <div class="modern-pagination">
+                <div class="modern-pagination__nav">
+                    <a 
+                        href="{{ $reports->previousPageUrl() ?? '#' }}" 
+                        class="btn btn-sm btn-outline-primary {{ $reports->onFirstPage() ? 'disabled' : '' }}">
+                        قبلی
+                    </a>
+                    <a 
+                        href="{{ $reports->nextPageUrl() ?? '#' }}" 
+                        class="btn btn-sm btn-outline-primary {{ !$reports->hasMorePages() ? 'disabled' : '' }}">
+                        بعدی
+                    </a>
+                </div>
+                <div class="modern-pagination__info">
+                    صفحه {{ $reports->currentPage() }} از {{ $reports->lastPage() }}
+                </div>
             </div>
         </div>
     </div>
 </div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        if (typeof feather !== 'undefined') {
+            feather.replace();
+        }
+    });
+</script>
+
 @endcomponent

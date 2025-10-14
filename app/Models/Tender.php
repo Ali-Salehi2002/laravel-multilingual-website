@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Tender extends Model
+{
+    use HasFactory;
+
+    protected $fillable = [
+        'title', 'employer', 'amount', 'is_two_stage',
+        'document_receive_date', 'proposal_deadline', 'status', 'user_id' ,'pdf_path',
+    ];
+
+    public function comments()
+    {
+        return $this->hasMany(TenderComment::class);
+    }
+
+    public function creator()
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
+}

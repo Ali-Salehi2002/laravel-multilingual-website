@@ -39,6 +39,24 @@
                 <h3 class="card-title">فرصت فروش جدید</h3>
             </div>
 
+            <!-- Step Indicator -->
+            <div class="modern-step-indicator">
+                    <div class="modern-step active" data-step="1">
+                        <div class="modern-step-circle">1</div>
+                        <span class="modern-step-label">اطلاعات اولیه</span>
+                    </div>
+                    <div class="modern-step" data-step="2">
+                        <div class="modern-step-circle">2</div>
+                        <div class="modern-step-line"></div>
+                        <span class="modern-step-label">محصولات</span>
+                    </div>
+                    <div class="modern-step" data-step="3">
+                        <div class="modern-step-circle">3</div>
+                        <div class="modern-step-line"></div>
+                        <span class="modern-step-label">مذاکرات</span>
+                    </div>
+                </div>
+
             <form id="multiStepForm" action="{{ route('sales.store') }}" method="POST" enctype="multipart/form-data" class="sales-form">
                 @csrf
 
@@ -275,6 +293,18 @@
         }
     });
 
+        // Update step indicators
+        document.querySelectorAll('.modern-step').forEach((stepEl, index) => {
+            const stepNumber = parseInt(stepEl.dataset.step);
+            stepEl.classList.remove('active', 'completed');
+            
+            if (stepNumber < step) {
+                stepEl.classList.add('completed');
+            } else if (stepNumber === step) {
+                stepEl.classList.add('active');
+            }
+        });
+
     // Control buttons
     document.getElementById('prevBtn').style.display = step === 1 ? 'none' : 'inline-block';
     document.getElementById('nextBtn').style.display = step === totalSteps ? 'none' : 'inline-block';
@@ -298,7 +328,6 @@
 
     // init
     showStep(currentStep);
-
 </script>
 
 <script>
