@@ -70,11 +70,15 @@ use Morilog\Jalali\Jalalian;
                             <tr>
                                 <td>{{ $index + 1 }}</td>
                                 <td>{{ $comment->user?->name ?? '---' }}</td>
-                                <td>
+                                <td class="text-center">
                                     @if($comment->approved)
-                                        <span class="badge bg-success">بله</span>
+                                        <span class="badge bg-success">
+                                            <i data-feather="check"></i>
+                                        </span>
                                     @else
-                                        <span class="badge bg-danger">خیر</span>
+                                        <span class="badge bg-danger">
+                                            <i data-feather="x"></i>
+                                        </span>
                                     @endif
                                 </td>
                                 <td>{{ $comment->explanation }}</td>
@@ -102,6 +106,51 @@ use Morilog\Jalali\Jalalian;
         @endif
     </div>
 
+    <!-- Tender Status Update -->
+    @can('tenders.update')
+        <div class="card border-0 shadow-sm rounded-4 mb-4">
+            <div class="card-body p-4">
+
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-semibold mb-0 text-primary d-flex align-items-center gap-2">
+                        <i data-feather="refresh-cw" class="text-primary"></i>
+                        به‌روزرسانی وضعیت مناقصه
+                    </h5>
+
+                    <!-- Show current status as a badge -->
+                    <span class="badge px-3 py-2 fs-6 
+                        {{ $tender->status === 'in_progress' ? 'bg-warning text-dark' : 'bg-success' }}">
+                        {{ $tender->status === 'in_progress' ? 'در حال بررسی' : ($tender->status === 'concluded' ? 'خاتمه یافته' : $tender->status) }}
+                    </span>
+                </div>
+
+                <form action="{{ route('tenders.update-status', $tender->id) }}" method="POST" class="row g-3 align-items-end">
+                    @csrf
+                    @method('PUT')
+
+                    <div class="col-md-8">
+                        <label class="form-label fw-semibold">انتخاب یا افزودن وضعیت جدید</label>
+                        <select name="status" class="form-select status-select rounded-pill text-center" style="width: 100%;">
+                            @foreach($previousStatuses as $status)
+                                <option value="{{ $status }}" {{ $tender->status === $status ? 'selected' : '' }}>
+                                    {{ $status === 'in_progress' ? 'در حال بررسی' : ($status === 'concluded' ? 'خاتمه یافته' : $status) }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <div class="col-md-4 text-end">
+                        <button type="submit" class="btn btn-success rounded-pill px-4 d-flex align-items-center justify-content-center gap-2 w-100">
+                            <i data-feather="save"></i>
+                            ذخیره تغییرات
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    @endcan
+
+
     <!-- User Comment Form -->
     @can('tender-comments.create')
         <div class="card border-0 shadow-sm rounded-4 p-4 mt-4">
@@ -122,8 +171,12 @@ use Morilog\Jalali\Jalalian;
                 <div class="flex-grow-0" style="min-width: 120px;">
                     <label class="form-label fw-semibold">پاسخ شما</label>
                     <select name="approved" class="form-select rounded-pill text-center">
-                        <option value="1" {{ ($userComment?->approved ?? old('approved')) == 1 ? 'selected' : '' }}>بله</option>
-                        <option value="0" {{ ($userComment?->approved ?? old('approved')) == 0 ? 'selected' : '' }}>خیر</option>
+                        <option value="1" {{ ($userComment?->approved ?? old('approved')) == 1 ? 'selected' : '' }}>
+                            ✔
+                        </option>
+                        <option value="0" {{ ($userComment?->approved ?? old('approved')) == 0 ? 'selected' : '' }}>
+                            ✖
+                        </option>
                     </select>
                 </div>
 
@@ -146,5 +199,15 @@ use Morilog\Jalali\Jalalian;
     @endcan
 
 </div>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        feather.replace();
 
+        $('.status-select').select2({
+            tags: true, // allow adding new status
+            placeholder: 'انتخاب یا افزودن وضعیت جدید',
+            dir: "rtl"
+        });
+    });
+</script>
 @endcomponent

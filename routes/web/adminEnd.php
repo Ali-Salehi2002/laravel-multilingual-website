@@ -163,3 +163,5 @@ Route::get('/reports/yearly-report', [DailyConcreteSaleController::class, 'yearl
 
 Route::resource('tenders', TenderController::class);
 Route::resource('tender-comments', TenderCommentController::class)->only(['store', 'update', 'destroy']);
+Route::put('/tenders/{tender}/update-status', [TenderController::class, 'updateStatus'])
+    ->name('tenders.update-status');
