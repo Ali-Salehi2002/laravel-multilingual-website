@@ -116,35 +116,41 @@ use Morilog\Jalali\Jalalian;
 
 
     <!-- Tender Status Update -->
-    @can('tenders.update')
-        <div class="card border-0 shadow-sm rounded-4 mb-4">
-            <div class="card-body p-4">
+    @php
+        $uniqueCommentersCount = $tender->comments->pluck('user_id')->unique()->count();
+    @endphp
 
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h5 class="fw-semibold mb-0 text-primary d-flex align-items-center gap-2">
-                        <i data-feather="refresh-cw" class="text-primary"></i>
-                        به‌روزرسانی وضعیت مناقصه
-                    </h5>
+    @if($uniqueCommentersCount >= 4)
+        @can('tenders.update')
+            <div class="card border-0 shadow-sm rounded-4 mb-4">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="fw-semibold mb-0 text-primary d-flex align-items-center gap-2">
+                            <i data-feather="refresh-cw" class="text-primary"></i>
+                            به‌روزرسانی وضعیت مناقصه
+                        </h5>
 
-                    <!-- Show current status as a badge -->
-                    <span class="badge px-3 py-2 fs-6 
-                        {{ $tender->status === 'in_progress' ? 'bg-warning text-dark' : 'bg-success' }}">
-                        {{ $tender->status === 'in_progress' ? 'در حال بررسی' : ($tender->status === 'concluded' ? 'خاتمه یافته' : $tender->status) }}
-                    </span>
+                        <span class="badge px-3 py-2 fs-6 
+                            {{ $tender->status === 'in_progress' ? 'bg-warning text-dark' : 'bg-success' }}">
+                            {{ $tender->status === 'in_progress' ? 'در حال بررسی' : ($tender->status === 'concluded' ? 'خاتمه یافته' : $tender->status) }}
+                        </span>
+                    </div>
+
+                    <form action="{{ route('tenders.update-status', $tender->id) }}" method="POST" class="row g-3 align-items-end">
+                        @csrf 
+                        @method('PUT')
+
+                        <select name="status" class="form-select rounded-pill text-center" style="width: 200px;">
+                            <option value="in_progress" {{ $tender->status === 'in_progress' ? 'selected' : '' }}>در حال بررسی</option>
+                            <option value="approved" {{ $tender->status === 'approved' ? 'selected' : '' }}>تایید شده</option>
+                        </select>
+
+                        <button type="submit" class="btn btn-success rounded-pill px-4">ذخیره</button>
+                    </form>
                 </div>
-
-                <form action="{{ route('tenders.update-status', $tender->id) }}" method="POST" class="row g-3 align-items-end">
-                    @csrf 
-                    @method('PUT')
-
-                <select name="status" class="form-select rounded-pill text-center" style="width: 200px;">
-                    <option value="in_progress" {{ $tender->status === 'in_progress' ? 'selected' : '' }}>در حال بررسی</option>
-                    <option value="approved" {{ $tender->status === 'approved' ? 'selected' : '' }}>تایید شده</option>
-                </select>
-
-                <button type="submit" class="btn btn-success rounded-pill px-4">ذخیره</button>
-            </form>
-    @endcan
+            </div>
+        @endcan
+    @endif
 
     <!-- User Comment Form -->
     @can('tender-comments.create')

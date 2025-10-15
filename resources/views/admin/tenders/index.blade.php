@@ -124,12 +124,27 @@
                                 @php
                                     $userCanComment = auth()->user()->can('tender-comments.create');
                                     $hasCommented = $tender->comments->where('user_id', auth()->user()->id)->isNotEmpty();
+                                    $uniqueCommentersCount = $tender->comments->pluck('user_id')->unique()->count();
                                 @endphp
 
-                                {{-- Tender Row --}}
-                                <tr @if($userCanComment && !$hasCommented) style="background-color: #fdff90;" @endif
-                                    @can('tenders.update') class="tender-row" data-bs-toggle="collapse" data-bs-target="#comments-{{ $tender->id }}" style="cursor:pointer;" @endcan
-                                >
+                                    @php
+                                    @endphp
+
+                                    <tr 
+                                        @if($uniqueCommentersCount >= 4)
+                                            style="background-color: #c9ffc9; cursor:pointer;"
+                                        @elseif($userCanComment && !$hasCommented)
+                                            style="background-color: #fdff90; cursor:pointer;"
+                                        @else
+                                            style="cursor:pointer;"
+                                        @endif
+                                        @can('tenders.update')
+                                            class="tender-row"
+                                            data-bs-toggle="collapse"
+                                            data-bs-target="#comments-{{ $tender->id }}"
+                                        @endcan
+                                    >
+
                                     <td>{{ $tender->title }}</td>
                                     <td>{{ $tender->employer }}</td>
                                     <td>{{ number_format($tender->amount) }}</td>
