@@ -90,13 +90,18 @@ class TenderController extends Controller
 
     public function show(Tender $tender)
     {
+        $previousStatuses = Tender::distinct()
+        ->pluck('status')
+        ->filter()
+        ->values();
+        
         // Eager-load comments with users
         $tender->load('comments.user');
 
         // Get current user's comment if exists
         $userComment = $tender->comments->firstWhere('user_id', auth()->user()->id);
 
-        return view('admin.tenders.show', compact('tender', 'userComment'));
+        return view('admin.tenders.show', compact('tender', 'userComment','previousStatuses'));
     }
 
     public function edit(Tender $tender)
@@ -171,4 +176,17 @@ class TenderController extends Controller
         $tender->delete();
         return redirect()->route('tenders.index')->with('success', 'مناقصه حذف شد.');
     }
+    public function updateStatus(Request $request, Tender $tender)
+    {
+        $request->validate([
+            'status' => 'required|string|max:255',
+        ]);
+
+        $tender->update(['status' => $request->status]);
+
+        alert()->success('موفق', 'وضعیت مناقصه با موفقیت بروزرسانی شد');
+
+        return back();
+    }
+
 }
