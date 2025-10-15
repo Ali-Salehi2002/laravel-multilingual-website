@@ -142,8 +142,8 @@
                                                 </a>
                                             @endcan
                                             @can('tenders.controle')
-                                                @if($tender->status === 'approved')
-                                                    <a href="{{ route('tenders.controle.show', $tender->id) }}" 
+                                                @if(in_array($tender->status, ['approved', 'participated', 'won']))
+                                                    <a href="{{ route('tender_controles.show', $tender->id) }}" 
                                                     class="btn btn-sm btn-outline-success rounded-pill" 
                                                     title="کنترل مناقصه">
                                                         <i data-feather="clipboard"></i>
@@ -176,24 +176,43 @@
                                     <td colspan="5" class="p-0 border-0">
                                         <div class="comment-wrapper">
                                             <div class="collapse comment-collapse" id="comments-{{ $tender->id }}">
-                                                <div class="p-2 small text-muted bg-light">
+                                                <div class="p-2 bg-light border-top">
                                                     @if($tender->comments->count() > 0)
-                                                        @foreach($tender->comments as $comment)
-                                                            <div class="border-bottom py-1">
-                                                                <strong>{{ $comment->user?->name ?? '---' }}</strong>:
-                                                                {{ Str::limit($comment->explanation, 100) }}
-                                                                <span class="text-secondary d-block small">
-                                                                    {{ \Morilog\Jalali\Jalalian::fromDateTime($comment->created_at)->format('Y/m/d') }}
-                                                                    @if($comment->approved)
-                                                                        <span class="badge bg-success ms-1">تایید شده</span>
-                                                                    @else
-                                                                        <span class="badge bg-danger ms-1">رد شده</span>
-                                                                    @endif
-                                                                </span>
-                                                            </div>
-                                                        @endforeach
+                                                        <div class="compact-comments">
+                                                            @foreach($tender->comments as $comment)
+                                                                <div class="d-flex align-items-center gap-3 py-2 px-3 border-bottom">
+                                                                    {{-- User --}}
+                                                                    <div class="flex-shrink-0" style="width: 100px;">
+                                                                        <span class="small text-dark">{{ $comment->user?->name ?? '---' }}</span>
+                                                                    </div>
+                                                                    
+                                                                    {{-- Comment --}}
+                                                                    <div class="flex-grow-1">
+                                                                        <span class="small text-muted">{{ Str::limit($comment->explanation, 60) }}</span>
+                                                                    </div>
+                                                                    
+                                                                    {{-- Date --}}
+                                                                    <div class="flex-shrink-0" style="width: 80px;">
+                                                                        <span class="small text-muted">
+                                                                            {{ \Morilog\Jalali\Jalalian::fromDateTime($comment->updated_at)->format('m/d') }}
+                                                                        </span>
+                                                                    </div>
+                                                                    
+                                                                    {{-- Status --}}
+                                                                    <div class="flex-shrink-0">
+                                                                        @if($comment->approved)
+                                                                            <span class="text-success" title="تایید شده">✓</span>
+                                                                        @else
+                                                                            <span class="text-danger" title="رد شده">✗</span>
+                                                                        @endif
+                                                                    </div>
+                                                                </div>
+                                                            @endforeach
+                                                        </div>
                                                     @else
-                                                        هیچ نظری ثبت نشده است.
+                                                        <div class="text-center py-2">
+                                                            <span class="small text-muted">هیچ نظری ثبت نشده است</span>
+                                                        </div>
                                                     @endif
                                                 </div>
                                             </div>
@@ -201,7 +220,6 @@
                                     </td>
                                 </tr>
                             @endcan
-
 
                             @empty
                                 <tr>

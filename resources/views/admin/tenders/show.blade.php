@@ -65,13 +65,16 @@ use Morilog\Jalali\Jalalian;
                             <th>توضیح</th>
                             <th>تاریخ ثبت</th>
                             @can('tender-comments.delete')
-                                <th> اقدامات </th>
+                                <th>اقدامات</th>
                             @endcan
                         </tr>
                     </thead>
                     <tbody>
                         @foreach($tender->comments as $index => $comment)
-                            <tr>
+                            @php
+                                $isLatest = $loop->first; // newest comment
+                            @endphp
+                            <tr class="{{ $isLatest ? '' : 'text-muted' }}">
                                 <td>{{ $index + 1 }}</td>
                                 <td>{{ $comment->user?->name ?? '---' }}</td>
                                 <td class="text-center">
@@ -86,12 +89,12 @@ use Morilog\Jalali\Jalalian;
                                     @endif
                                 </td>
                                 <td>{{ $comment->explanation }}</td>
-                              <td>{{ $comment->updated_at ? Jalalian::fromDateTime($comment->updated_at)->format('Y/m/d') : '-' }}</td>
+                                <td>{{ Jalalian::fromDateTime($comment->updated_at)->format('Y/m/d') }}</td>
 
                                 @can('tender-comments.delete')
                                     <td>
-                                        <form action="{{ route('tender-comments.destroy', $comment->id) }}" method="POST" 
-                                            onsubmit="return confirm('آیا از حذف این نظر مطمئن هستید؟')" 
+                                        <form action="{{ route('tender-comments.destroy', $comment->id) }}" method="POST"
+                                            onsubmit="return confirm('آیا از حذف این نظر مطمئن هستید؟')"
                                             class="d-inline">
                                             @csrf
                                             @method('DELETE')
@@ -102,7 +105,7 @@ use Morilog\Jalali\Jalalian;
                                     </td>
                                 @endcan
                             </tr>
-                        @endforeach 
+                        @endforeach
                     </tbody>
                 </table>
             </div>
@@ -110,6 +113,7 @@ use Morilog\Jalali\Jalalian;
             <p class="text-muted py-3">هیچ نظری برای این مناقصه ثبت نشده است.</p>
         @endif
     </div>
+
 
     <!-- Tender Status Update -->
     @can('tenders.update')
@@ -140,65 +144,39 @@ use Morilog\Jalali\Jalalian;
 
                 <button type="submit" class="btn btn-success rounded-pill px-4">ذخیره</button>
             </form>
-        @endif
     @endcan
 
     <!-- User Comment Form -->
     @can('tender-comments.create')
-        <div class="card border-0 shadow-sm rounded-4 p-4 mt-4">
-            <h5 class="fw-semibold mb-3">
-                {{ $userComment ? 'ویرایش نظر شما' : 'ثبت نظر جدید' }}
-            </h5>
+        @if($tender->status === 'in_progress')
+            <div class="card border-0 shadow-sm rounded-4 p-4 mt-4">
+                <h5 class="fw-semibold mb-3">ثبت نظر جدید</h5>
 
-            <form action="{{ $userComment ? route('tender-comments.update', $userComment->id) : route('tender-comments.store') }}"
-                method="POST" class="d-flex flex-wrap align-items-start gap-3">
-                @csrf
-                @if($userComment)
-                    @method('PUT')
-                @endif
+                <form action="{{ route('tender-comments.store') }}" method="POST" class="d-flex flex-wrap align-items-start gap-3">
+                    @csrf
+                    <input type="hidden" name="tender_id" value="{{ $tender->id }}">
 
-                <input type="hidden" name="tender_id" value="{{ $tender->id }}">
+                    <div class="flex-grow-0" style="min-width: 120px;">
+                        <label class="form-label fw-semibold">پاسخ شما</label>
+                        <select name="approved" class="form-select rounded-pill text-center">
+                            <option value="1" {{ old('approved') == 1 ? 'selected' : '' }}>✔</option>
+                            <option value="0" {{ old('approved') == 0 ? 'selected' : '' }}>✖</option>
+                        </select>
+                    </div>
 
-                <!-- Approved (Yes/No) -->
-                <div class="flex-grow-0" style="min-width: 120px;">
-                    <label class="form-label fw-semibold">پاسخ شما</label>
-                    <select name="approved" class="form-select rounded-pill text-center">
-                        <option value="1" {{ ($userComment?->approved ?? old('approved')) == 1 ? 'selected' : '' }}>
-                            ✔
-                        </option>
-                        <option value="0" {{ ($userComment?->approved ?? old('approved')) == 0 ? 'selected' : '' }}>
-                            ✖
-                        </option>
-                    </select>
-                </div>
+                    <div class="flex-grow-1">
+                        <label class="form-label fw-semibold">توضیح (اختیاری)</label>
+                        <input type="text" name="explanation" class="form-control rounded-pill" placeholder="توضیح خود را وارد کنید" value="{{ old('explanation') }}">
+                    </div>
 
-                <!-- Explanation -->
-                <div class="flex-grow-1">
-                    <label class="form-label fw-semibold">
-                        توضیح 
-                        @if($userComment)
-                            <span class="text-danger">*</span>
-                        @endif
-                        ({{ $userComment ? 'الزامی هنگام ویرایش' : 'اختیاری' }})
-                    </label>
-                    <input type="text" 
-                        name="explanation" 
-                        class="form-control rounded-pill"
-                        placeholder="توضیح خود را وارد کنید"
-                        value="{{ $userComment?->explanation ?? old('explanation') }}"
-                        @if($userComment) required @endif>
-                </div>
-
-
-                <!-- Submit -->
-                <div class="flex-grow-0 align-self-end">
-                    <button type="submit" class="btn btn-success rounded-pill px-4">
-                        {{ $userComment ? 'بروزرسانی نظر' : 'ثبت نظر' }}
-                    </button>
-                </div>
-            </form>
-        </div>
+                    <div class="flex-grow-0 align-self-end">
+                        <button type="submit" class="btn btn-success rounded-pill px-4">ثبت نظر جدید</button>
+                    </div>
+                </form>
+            </div>
+        @endif
     @endcan
+
 
 </div>
 @endcomponent

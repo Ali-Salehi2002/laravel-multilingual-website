@@ -167,6 +167,5 @@ Route::resource('tender-comments', TenderCommentController::class)->only(['store
 Route::put('/tenders/{tender}/update-status', [TenderController::class, 'updateStatus'])
     ->name('tenders.update-status');
 
-  Route::resource('tenders.controle', TenderControleController::class)
-        ->parameters(['controle' => 'tender'])
-        ->only(['show', 'store', 'edit', 'update']);
+Route::resource('tender_controles', TenderControleController::class)->only(['store', 'update']);
+Route::get('tender_controles/{tender}', [TenderControleController::class, 'show'])->name('tender_controles.show');
