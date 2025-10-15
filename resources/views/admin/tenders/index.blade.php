@@ -11,10 +11,9 @@
                     @php
                         $userId = auth()->id();
                         $dbStatuses = [
-                            'in_progress' => 'در حال انجام',
-                            'approved' => 'تایید شده',
+                            'approved' => 'تایید جهت برآورد',
                             'rejected' => 'تایید نشده',
-                            'participated' => 'مناقصات شرکت شده',
+                            'participated' => 'برآورد شده',
                             'won' => 'مناقصات برنده شده',
                         ];
                     @endphp
@@ -29,11 +28,11 @@
                         @if($hasInProgress)
                             <a href="{{ route('tenders.index', array_merge(request()->only('sort','direction'), ['status' => 'not_reviewed'])) }}"
                             class="list-group-item list-group-item-action rounded-pill mb-2 {{ request('status') === 'not_reviewed' ? 'active' : '' }}">
-                                بررسی نشده
+                                اظهار نظر نشده
                             </a>
                             <a href="{{ route('tenders.index', array_merge(request()->only('sort','direction'), ['status' => 'reviewed'])) }}"
                             class="list-group-item list-group-item-action rounded-pill mb-2 {{ request('status') === 'reviewed' ? 'active' : '' }}">
-                                بررسی شده
+                                اظهار نظر شده
                             </a>
                         @endif
 
@@ -142,6 +141,16 @@
                                                     <i data-feather="eye"></i>
                                                 </a>
                                             @endcan
+                                            @can('tenders.controle')
+                                                @if($tender->status === 'approved')
+                                                    <a href="{{ route('tenders.controle.show', $tender->id) }}" 
+                                                    class="btn btn-sm btn-outline-success rounded-pill" 
+                                                    title="کنترل مناقصه">
+                                                        <i data-feather="clipboard"></i>
+                                                    </a>
+                                                @endif
+                                            @endcan
+
                                             @can('tenders.edit')
                                                 <a href="{{ route('tenders.edit', $tender->id) }}" class="btn btn-sm btn-outline-primary rounded-pill">
                                                     <i data-feather="edit"></i>
@@ -159,39 +168,39 @@
                                             @endcan
                                         </div>
                                     </td>
-                                </tr>
+                                </tr> 
 
-                        {{-- Collapsible Comments --}}
-                        @can('tenders.update')
-                            <tr>
-                                <td colspan="5" class="p-0 border-0">
-                                    <div class="comment-wrapper">
-                                        <div class="collapse comment-collapse" id="comments-{{ $tender->id }}">
-                                            <div class="p-2 small text-muted bg-light">
-                                                @if($tender->comments->count() > 0)
-                                                    @foreach($tender->comments as $comment)
-                                                        <div class="border-bottom py-1">
-                                                            <strong>{{ $comment->user?->name ?? '---' }}</strong>:
-                                                            {{ Str::limit($comment->explanation, 100) }}
-                                                            <span class="text-secondary d-block small">
-                                                                {{ \Morilog\Jalali\Jalalian::fromDateTime($comment->created_at)->format('Y/m/d') }}
-                                                                @if($comment->approved)
-                                                                    <span class="badge bg-success ms-1">تایید شده</span>
-                                                                @else
-                                                                    <span class="badge bg-danger ms-1">رد شده</span>
-                                                                @endif
-                                                            </span>
-                                                        </div>
-                                                    @endforeach
-                                                @else
-                                                    هیچ نظری ثبت نشده است.
-                                                @endif
+                            {{-- Collapsible Comments --}}
+                            @can('tenders.update')
+                                <tr>
+                                    <td colspan="5" class="p-0 border-0">
+                                        <div class="comment-wrapper">
+                                            <div class="collapse comment-collapse" id="comments-{{ $tender->id }}">
+                                                <div class="p-2 small text-muted bg-light">
+                                                    @if($tender->comments->count() > 0)
+                                                        @foreach($tender->comments as $comment)
+                                                            <div class="border-bottom py-1">
+                                                                <strong>{{ $comment->user?->name ?? '---' }}</strong>:
+                                                                {{ Str::limit($comment->explanation, 100) }}
+                                                                <span class="text-secondary d-block small">
+                                                                    {{ \Morilog\Jalali\Jalalian::fromDateTime($comment->created_at)->format('Y/m/d') }}
+                                                                    @if($comment->approved)
+                                                                        <span class="badge bg-success ms-1">تایید شده</span>
+                                                                    @else
+                                                                        <span class="badge bg-danger ms-1">رد شده</span>
+                                                                    @endif
+                                                                </span>
+                                                            </div>
+                                                        @endforeach
+                                                    @else
+                                                        هیچ نظری ثبت نشده است.
+                                                    @endif
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
-                                </td>
-                            </tr>
-                        @endcan
+                                    </td>
+                                </tr>
+                            @endcan
 
 
                             @empty

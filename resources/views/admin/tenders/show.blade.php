@@ -86,7 +86,8 @@ use Morilog\Jalali\Jalalian;
                                     @endif
                                 </td>
                                 <td>{{ $comment->explanation }}</td>
-                                <td>{{ $comment->created_at ? Jalalian::fromDateTime($comment->created_at)->format('Y/m/d') : '-' }}</td>
+                              <td>{{ $comment->updated_at ? Jalalian::fromDateTime($comment->updated_at)->format('Y/m/d') : '-' }}</td>
+
                                 @can('tender-comments.delete')
                                     <td>
                                         <form action="{{ route('tender-comments.destroy', $comment->id) }}" method="POST" 
@@ -158,11 +159,21 @@ use Morilog\Jalali\Jalalian;
 
                 <!-- Explanation -->
                 <div class="flex-grow-1">
-                    <label class="form-label fw-semibold">توضیح (اختیاری)</label>
-                    <input type="text" name="explanation" class="form-control rounded-pill"
-                        placeholder="توضیح خود را وارد کنید" 
-                        value="{{ $userComment?->explanation ?? old('explanation') }}">
+                    <label class="form-label fw-semibold">
+                        توضیح 
+                        @if($userComment)
+                            <span class="text-danger">*</span>
+                        @endif
+                        ({{ $userComment ? 'الزامی هنگام ویرایش' : 'اختیاری' }})
+                    </label>
+                    <input type="text" 
+                        name="explanation" 
+                        class="form-control rounded-pill"
+                        placeholder="توضیح خود را وارد کنید"
+                        value="{{ $userComment?->explanation ?? old('explanation') }}"
+                        @if($userComment) required @endif>
                 </div>
+
 
                 <!-- Submit -->
                 <div class="flex-grow-0 align-self-end">

@@ -23,4 +23,9 @@ class Tender extends Model
     {
         return $this->belongsTo(User::class, 'user_id');
     }
+
+    public function tenderControle()
+    {
+        return $this->hasOne(\App\Models\TenderControle::class);
+    }
 }

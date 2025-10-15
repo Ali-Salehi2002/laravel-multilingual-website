@@ -206,6 +206,7 @@ class TenderController extends Controller
         $tender->delete();
         return redirect()->route('tenders.index')->with('success', 'مناقصه حذف شد.');
     }
+
     public function updateStatus(Request $request, Tender $tender)
     {
         $request->validate([

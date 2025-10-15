@@ -38,6 +38,7 @@ use App\Http\Controllers\Admin\Helpers\{
 use App\Http\Controllers\Admin\Tender\{
     TenderController,
     TenderCommentController,
+    TenderControleController
 };
 /*
 |--------------------------------------------------------------------------
@@ -165,3 +166,7 @@ Route::resource('tenders', TenderController::class);
 Route::resource('tender-comments', TenderCommentController::class)->only(['store', 'update', 'destroy']);
 Route::put('/tenders/{tender}/update-status', [TenderController::class, 'updateStatus'])
     ->name('tenders.update-status');
+
+  Route::resource('tenders.controle', TenderControleController::class)
+        ->parameters(['controle' => 'tender'])
+        ->only(['show', 'store', 'edit', 'update']);
