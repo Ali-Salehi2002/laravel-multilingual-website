@@ -24,25 +24,49 @@ class TenderController extends Controller
     {
         $query = Tender::query();
 
-        // Sorting logic (default: document_receive_date DESC)
-        $sort = $request->get('sort', 'document_receive_date');
-        $direction = $request->get('direction', 'desc');
+        // Optional: filter by status
+        if ($request->filled('status')) {
+            $status = $request->status;
 
-        if (in_array($sort, ['title', 'employer', 'amount', 'document_receive_date', 'proposal_deadline'])) {
+            if ($status === 'reviewed') {
+                // in_progress tenders where user has commented
+                $query->where('status', 'in_progress')
+                    ->whereHas('comments', fn($q) => $q->where('user_id', auth()->user()->id));
+            } elseif ($status === 'not_reviewed') {
+                // in_progress tenders where user has NOT commented
+                $query->where('status', 'in_progress')
+                    ->whereDoesntHave('comments', fn($q) => $q->where('user_id', auth()->user()->id));
+            } else {
+                // DB statuses
+                $query->where('status', $status);
+            }
+        }
+
+
+        // Sorting logic
+        $sort = $request->get('sort', 'created_at');
+        $direction = $request->get('direction', 'desc');
+        if (in_array($sort, ['title','employer','amount','document_receive_date','proposal_deadline','created_at'])) {
             $query->orderBy($sort, $direction);
         }
 
-        $tenders = $query->paginate(10)->appends([
-            'sort' => $sort,
-            'direction' => $direction,
-        ]);
+        // Eager-load comments (optional: limit or filter)
+        $tenders = $query->with(['comments' => function($q) {
+            $q->latest()->take(5); // last 5 comments, or adjust as needed
+        }])->paginate(10)->appends($request->all());
 
         return view('admin.tenders.index', compact('tenders'));
     }
 
+
+
     public function create()
     {
-        return view('admin.tenders.create');
+        $paymentMethods = \App\Models\Tender::whereNotNull('payment_method')
+        ->distinct()
+        ->pluck('payment_method');
+    
+        return view('admin.tenders.create', compact('paymentMethods'));
     }
 
     public function store(Request $request)
@@ -61,7 +85,8 @@ class TenderController extends Controller
             'document_receive_date' => 'nullable|date',
             'proposal_deadline' => 'nullable|date',
             'pdf_path' => 'nullable|file|mimes:pdf|max:10240', // max 10MB
-        ]);
+            'payment_method' => 'nullable|string|max:255',
+        ]); 
 
         // Convert Jalali dates to Gregorian
         if (!empty($data['document_receive_date'])) {
@@ -106,7 +131,11 @@ class TenderController extends Controller
 
     public function edit(Tender $tender)
     {
-        return view('admin.tenders.edit', compact('tender'));
+        $paymentMethods = \App\Models\Tender::whereNotNull('payment_method')
+        ->distinct()
+        ->pluck('payment_method');
+
+        return view('admin.tenders.edit', compact('tender','paymentMethods'));
     }
 
     public function update(Request $request, Tender $tender)
@@ -124,6 +153,7 @@ class TenderController extends Controller
             'document_receive_date' => 'nullable|string',
             'proposal_deadline' => 'nullable|string',
             'pdf_path' => 'nullable|file|mimes:pdf|max:10240',
+            'payment_method' => 'nullable|string|max:255',
         ]);
 
         if ($request->hasFile('pdf_path')) {
@@ -176,6 +206,7 @@ class TenderController extends Controller
         $tender->delete();
         return redirect()->route('tenders.index')->with('success', 'مناقصه حذف شد.');
     }
+
     public function updateStatus(Request $request, Tender $tender)
     {
         $request->validate([

@@ -43,6 +43,10 @@ use Morilog\Jalali\Jalalian;
                 <strong>مهلت ارسال پاکت‌های پیشنهاد:</strong>
                 {{ $tender->proposal_deadline ? Jalalian::fromDateTime($tender->proposal_deadline)->format('Y/m/d') : '-' }}
             </div>
+            <div class="col-md-6">
+                <strong>نحوه پرداخت کارفرما:</strong>
+                {{ $tender->payment_method ?? '—' }}
+            </div>
         </div>
     </div>
 
@@ -82,7 +86,8 @@ use Morilog\Jalali\Jalalian;
                                     @endif
                                 </td>
                                 <td>{{ $comment->explanation }}</td>
-                                <td>{{ $comment->created_at ? Jalalian::fromDateTime($comment->created_at)->format('Y/m/d') : '-' }}</td>
+                              <td>{{ $comment->updated_at ? Jalalian::fromDateTime($comment->updated_at)->format('Y/m/d') : '-' }}</td>
+
                                 @can('tender-comments.delete')
                                     <td>
                                         <form action="{{ route('tender-comments.destroy', $comment->id) }}" method="POST" 
@@ -128,28 +133,15 @@ use Morilog\Jalali\Jalalian;
                     @csrf 
                     @method('PUT')
 
-                    <div class="col-md-8">
-                        <label class="form-label fw-semibold">انتخاب یا افزودن وضعیت جدید</label>
-                        <select name="status" class="form-select status-select rounded-pill text-center" style="width: 100%;">
-                            @foreach($previousStatuses as $status)
-                                <option value="{{ $status }}" {{ $tender->status === $status ? 'selected' : '' }}>
-                                    {{ $status === 'in_progress' ? 'در حال بررسی' : ($status === 'concluded' ? 'خاتمه یافته' : $status) }}
-                                </option>
-                            @endforeach
-                        </select>
-                    </div>
+                <select name="status" class="form-select rounded-pill text-center" style="width: 200px;">
+                    <option value="in_progress" {{ $tender->status === 'in_progress' ? 'selected' : '' }}>در حال بررسی</option>
+                    <option value="approved" {{ $tender->status === 'approved' ? 'selected' : '' }}>تایید شده</option>
+                </select>
 
-                    <div class="col-md-4 text-end">
-                        <button type="submit" class="btn btn-success rounded-pill px-4 d-flex align-items-center justify-content-center gap-2 w-100">
-                            <i data-feather="save"></i>
-                            ذخیره تغییرات
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </div>
+                <button type="submit" class="btn btn-success rounded-pill px-4">ذخیره</button>
+            </form>
+        @endif
     @endcan
-
 
     <!-- User Comment Form -->
     @can('tender-comments.create')
@@ -182,11 +174,21 @@ use Morilog\Jalali\Jalalian;
 
                 <!-- Explanation -->
                 <div class="flex-grow-1">
-                    <label class="form-label fw-semibold">توضیح (اختیاری)</label>
-                    <input type="text" name="explanation" class="form-control rounded-pill"
-                        placeholder="توضیح خود را وارد کنید" 
-                        value="{{ $userComment?->explanation ?? old('explanation') }}">
+                    <label class="form-label fw-semibold">
+                        توضیح 
+                        @if($userComment)
+                            <span class="text-danger">*</span>
+                        @endif
+                        ({{ $userComment ? 'الزامی هنگام ویرایش' : 'اختیاری' }})
+                    </label>
+                    <input type="text" 
+                        name="explanation" 
+                        class="form-control rounded-pill"
+                        placeholder="توضیح خود را وارد کنید"
+                        value="{{ $userComment?->explanation ?? old('explanation') }}"
+                        @if($userComment) required @endif>
                 </div>
+
 
                 <!-- Submit -->
                 <div class="flex-grow-0 align-self-end">
@@ -199,15 +201,4 @@ use Morilog\Jalali\Jalalian;
     @endcan
 
 </div>
-<script>
-    document.addEventListener('DOMContentLoaded', () => {
-        feather.replace();
-
-        $('.status-select').select2({
-            tags: true, // allow adding new status
-            placeholder: 'انتخاب یا افزودن وضعیت جدید',
-            dir: "rtl"
-        });
-    });
-</script>
 @endcomponent

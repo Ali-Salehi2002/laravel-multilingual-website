@@ -11,7 +11,7 @@ class Tender extends Model
 
     protected $fillable = [
         'title', 'employer', 'amount', 'is_two_stage',
-        'document_receive_date', 'proposal_deadline', 'status', 'user_id' ,'pdf_path',
+        'document_receive_date', 'proposal_deadline', 'status', 'user_id' ,'pdf_path','payment_method',
     ];
 
     public function comments()
@@ -22,5 +22,10 @@ class Tender extends Model
     public function creator()
     {
         return $this->belongsTo(User::class, 'user_id');
+    }
+
+    public function tenderControle()
+    {
+        return $this->hasOne(\App\Models\TenderControle::class);
     }
 }
