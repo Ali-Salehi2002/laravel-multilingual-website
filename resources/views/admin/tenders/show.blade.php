@@ -7,7 +7,7 @@ use Morilog\Jalali\Jalalian;
 <div class="container-fluid py-4" dir="rtl">
 
     <!-- Header -->
-    <div class="card border-0 shadow-sm rounded-4 mb-4">
+    <div class="card border-0 shadow-sm rounded-4">
         <div class="card-body d-flex flex-wrap justify-content-between align-items-center">
             <h3 class="fw-bold text-primary mb-2 mb-md-0">جزئیات مناقصه</h3>
             <!-- PDF button -->
@@ -21,11 +21,11 @@ use Morilog\Jalali\Jalalian;
             <a href="{{ route('tenders.index') }}" class="btn btn-outline-secondary rounded-pill px-4">
                 بازگشت به لیست مناقصات
             </a>
-        </div>
+        </div> 
     </div>
 
     <!-- Tender Info -->
-    <div class="card border-0 shadow-sm rounded-4 mb-4 p-4">
+    <div class="card border-0 shadow-sm rounded-4 p-4">
         <h5 class="fw-semibold mb-3">اطلاعات اصلی مناقصه</h5>
         <div class="row g-3">
             <div class="col-md-6"><strong>عنوان:</strong> {{ $tender->title }}</div>
@@ -50,12 +50,17 @@ use Morilog\Jalali\Jalalian;
         </div>
     </div>
 
-    <!-- Comments Section -->
-    <div class="card border-0 shadow-sm rounded-4 p-4">
-        <h5 class="fw-semibold mb-3">نظرات کاربران</h5>
+    <!-- Comments + Status Update Combined -->
+    @php
+        $uniqueCommentersCount = $tender->comments->pluck('user_id')->unique()->count();
+    @endphp
 
+    <div class="card border-0 shadow-sm rounded-4 p-4">
+        <h5 class="fw-semibold mb-3">نظرات کاربران و وضعیت مناقصه</h5>
+
+        <!-- Comments Table -->
         @if($tender->comments->count() > 0)
-            <div class="table-responsive">
+            <div class="table-responsive mb-4">
                 <table class="table table-hover text-center align-middle">
                     <thead class="table-light">
                         <tr>
@@ -71,21 +76,14 @@ use Morilog\Jalali\Jalalian;
                     </thead>
                     <tbody>
                         @foreach($tender->comments as $index => $comment)
-                            @php
-                                $isLatest = $loop->first; // newest comment
-                            @endphp
-                            <tr class="{{ $isLatest ? '' : 'text-muted' }}">
+                            <tr class="{{ $loop->first ? '' : 'text-muted' }}">
                                 <td>{{ $index + 1 }}</td>
                                 <td>{{ $comment->user?->name ?? '---' }}</td>
                                 <td class="text-center">
                                     @if($comment->approved)
-                                        <span class="badge bg-success">
-                                            <i data-feather="check"></i>
-                                        </span>
+                                        <span class="badge bg-success"><i data-feather="check"></i></span>
                                     @else
-                                        <span class="badge bg-danger">
-                                            <i data-feather="x"></i>
-                                        </span>
+                                        <span class="badge bg-danger"><i data-feather="x"></i></span>
                                     @endif
                                 </td>
                                 <td>{{ $comment->explanation }}</td>
@@ -94,8 +92,7 @@ use Morilog\Jalali\Jalalian;
                                 @can('tender-comments.delete')
                                     <td>
                                         <form action="{{ route('tender-comments.destroy', $comment->id) }}" method="POST"
-                                            onsubmit="return confirm('آیا از حذف این نظر مطمئن هستید؟')"
-                                            class="d-inline">
+                                            onsubmit="return confirm('آیا از حذف این نظر مطمئن هستید؟')" class="d-inline">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill">
@@ -112,51 +109,39 @@ use Morilog\Jalali\Jalalian;
         @else
             <p class="text-muted py-3">هیچ نظری برای این مناقصه ثبت نشده است.</p>
         @endif
+
+        <!-- Status Update -->
+        @if($uniqueCommentersCount >= 4)
+            @can('tenders.update')
+                <form action="{{ route('tenders.update-status', $tender->id) }}" method="POST" class="d-flex gap-3 justify-content-start">
+                    @csrf
+                    @method('PUT')
+                    <label>شرکت در مناقصه :</label>
+                    <input type="hidden" name="status" value="approved" id="status-approved">
+                    <input type="hidden" name="status" value="rejected" id="status-rejected">
+
+                    <button type="submit" name="status" value="approved" class="btn btn-outline-success rounded-pill px-4">
+                        ✔
+                    </button>
+
+                    <button type="submit" name="status" value="rejected" class="btn btn-outline-danger rounded-pill px-4">
+                         ✖
+                    </button>
+                </form>
+            @endcan
+        @endif
     </div>
 
-
-    <!-- Tender Status Update -->
-    @php
-        $uniqueCommentersCount = $tender->comments->pluck('user_id')->unique()->count();
-    @endphp
-
-    @if($uniqueCommentersCount >= 4)
-        @can('tenders.update')
-            <div class="card border-0 shadow-sm rounded-4 mb-4">
-                <div class="card-body p-4">
-                    <div class="d-flex justify-content-between align-items-center mb-3">
-                        <h5 class="fw-semibold mb-0 text-primary d-flex align-items-center gap-2">
-                            <i data-feather="refresh-cw" class="text-primary"></i>
-                            به‌روزرسانی وضعیت مناقصه
-                        </h5>
-
-                        <span class="badge px-3 py-2 fs-6 
-                            {{ $tender->status === 'in_progress' ? 'bg-warning text-dark' : 'bg-success' }}">
-                            {{ $tender->status === 'in_progress' ? 'در حال بررسی' : ($tender->status === 'concluded' ? 'خاتمه یافته' : $tender->status) }}
-                        </span>
-                    </div>
-
-                    <form action="{{ route('tenders.update-status', $tender->id) }}" method="POST" class="row g-3 align-items-end">
-                        @csrf 
-                        @method('PUT')
-
-                        <select name="status" class="form-select rounded-pill text-center" style="width: 200px;">
-                            <option value="in_progress" {{ $tender->status === 'in_progress' ? 'selected' : '' }}>در حال بررسی</option>
-                            <option value="approved" {{ $tender->status === 'approved' ? 'selected' : '' }}>تایید شده</option>
-                        </select>
-
-                        <button type="submit" class="btn btn-success rounded-pill px-4">ذخیره</button>
-                    </form>
-                </div>
-            </div>
-        @endcan
-    @endif
 
     <!-- User Comment Form -->
     @can('tender-comments.create')
         @if($tender->status === 'in_progress')
             <div class="card border-0 shadow-sm rounded-4 p-4 mt-4">
                 <h5 class="fw-semibold mb-3">ثبت نظر جدید</h5>
+
+                @php
+                    $hasUserComment = $tender->comments->contains('user_id', auth()->user()->id);
+                @endphp
 
                 <form action="{{ route('tender-comments.store') }}" method="POST" class="d-flex flex-wrap align-items-start gap-3">
                     @csrf
@@ -170,9 +155,24 @@ use Morilog\Jalali\Jalalian;
                         </select>
                     </div>
 
-                    <div class="flex-grow-1">
-                        <label class="form-label fw-semibold">توضیح (اختیاری)</label>
-                        <input type="text" name="explanation" class="form-control rounded-pill" placeholder="توضیح خود را وارد کنید" value="{{ old('explanation') }}">
+                   <div class="flex-grow-1">
+                        <label class="form-label fw-semibold">
+                            توضیح
+                            @if($hasUserComment)
+                                <span class="text-danger small"> (الزامی)</span>
+                            @else
+                                <span class="text-muted small"> (اختیاری )</span>
+                            @endif
+                        </label>
+
+                        <input
+                            type="text"
+                            name="explanation"
+                            class="form-control rounded-pill"
+                            placeholder="توضیح خود را وارد کنید"
+                            value="{{ old('explanation') }}"
+                            {{ $hasUserComment ? 'required' : '' }}
+                        >
                     </div>
 
                     <div class="flex-grow-0 align-self-end">
@@ -182,6 +182,39 @@ use Morilog\Jalali\Jalalian;
             </div>
         @endif
     @endcan
+    <!-- Navigation Between Tenders (RTL-friendly) -->
+    @php
+        $previousTender = \App\Models\Tender::where('id', '<', $tender->id)->orderBy('id', 'desc')->first();
+        $nextTender = \App\Models\Tender::where('id', '>', $tender->id)->orderBy('id', 'asc')->first();
+    @endphp
+
+    <div class="tender-navigation mt-5 d-flex justify-content-between align-items-center" dir="rtl">
+        <!-- Previous on the right -->
+        <div>
+            @if($previousTender)
+                <a href="{{ route('tenders.show', $previousTender->id) }}" class="btn btn-outline-primary rounded-pill px-4">
+                     → مناقصه قبلی
+                </a>
+            @else
+                <button class="btn btn-outline-secondary rounded-pill px-4" disabled>
+                     → مناقصه قبلی
+                </button>
+            @endif
+        </div>
+
+        <!-- Next on the left -->
+        <div>
+            @if($nextTender)
+                <a href="{{ route('tenders.show', $nextTender->id) }}" class="btn btn-outline-primary rounded-pill px-4">
+                    مناقصه بعدی ←
+                </a>
+            @else
+                <button class="btn btn-outline-secondary rounded-pill px-4" disabled>
+                    مناقصه بعدی ←
+                </button>
+            @endif
+        </div>
+    </div>
 
 
 </div>

@@ -1739,7 +1739,7 @@ input:-webkit-autofill:active {
     }
 
 /*--------------------------------------------------------------
-#  Tender
+#  Tender all
 --------------------------------------------------------------*/
 .comment-collapse {
     height: 0;
@@ -1760,3 +1760,6 @@ input:-webkit-autofill:active {
     border-radius: 0 4px 4px 0;
     background-color: #fffde1; /* soft warning background */
 }
+/*--------------------------------------------------------------
+#  Tender show
+--------------------------------------------------------------*/
