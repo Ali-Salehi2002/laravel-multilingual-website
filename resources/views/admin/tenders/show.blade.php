@@ -125,7 +125,7 @@ use Morilog\Jalali\Jalalian;
                 </div>
 
                 <form action="{{ route('tenders.update-status', $tender->id) }}" method="POST" class="row g-3 align-items-end">
-                    @csrf
+                    @csrf 
                     @method('PUT')
 
                     <div class="col-md-8">
