@@ -5,7 +5,7 @@ use Morilog\Jalali\Jalalian;
 
 <div class="container py-4" dir="rtl">
 
-    <h4 class="mb-4">کنترل مناقصه: {{ $tender->title }}</h4>
+    <h4 class="mb-4"> مناقصه : {{ $tender->title }}</h4>
 
     <div class="card border-0 shadow-sm rounded-4 mb-4">
         <div class="card-body">
@@ -13,15 +13,7 @@ use Morilog\Jalali\Jalalian;
             {{-- Header --}}
             <div class="d-flex justify-content-between align-items-center mb-3">
                 <div class="d-flex align-items-center gap-2">
-                    <h5 class="mb-0 fw-semibold">وضعیت کنترل</h5>
-                    @if($controle && $controle->exists)
-                        <small class="text-muted">
-                            آخرین بروزرسانی:
-                            {{ $controle->updated_at ? Jalalian::fromDateTime($controle->updated_at)->format('Y/m/d H:i') : '-' }}
-                        </small>
-                    @else
-                        <small class="text-muted">هنوز کنترلی ثبت نشده است.</small>
-                    @endif
+                    <h5 class="mb-0 fw-semibold"> کنترل مناقصه</h5>
                 </div>
 
                 <div>
@@ -46,10 +38,10 @@ use Morilog\Jalali\Jalalian;
                     <table class="table table-bordered align-middle text-center">
                         <thead class="table-light">
                             <tr>
-                                <th>ارسال اسناد</th>
-                                <th>توضیح ارسال اسناد</th>
-                                <th>برنده شدن</th>
-                                <th>توضیح برنده شدن</th>
+                                <th> آیا اسناد ارسال شد؟ </th>
+                                <th>توضیح</th>
+                                <th> آیا برنده شدیم ؟ </th>
+                                <th>توضیح  </th>
                             </tr>
                         </thead>
                         <tbody>
