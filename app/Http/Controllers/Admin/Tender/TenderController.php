@@ -24,11 +24,11 @@ class TenderController extends Controller
     {
         $query = Tender::query();
 
-        // Sorting logic (default: document_receive_date DESC)
-        $sort = $request->get('sort', 'document_receive_date');
+        // Sorting logic (default: created_at DESC)
+        $sort = $request->get('sort', 'created_at');
         $direction = $request->get('direction', 'desc');
 
-        if (in_array($sort, ['title', 'employer', 'amount', 'document_receive_date', 'proposal_deadline'])) {
+        if (in_array($sort, ['title', 'employer', 'amount', 'document_receive_date', 'proposal_deadline', 'created_at'])) {
             $query->orderBy($sort, $direction);
         }
 
@@ -38,7 +38,7 @@ class TenderController extends Controller
         ]);
 
         return view('admin.tenders.index', compact('tenders'));
-    }
+    } 
 
     public function create()
     {
