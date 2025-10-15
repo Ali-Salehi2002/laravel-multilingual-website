@@ -35,7 +35,7 @@ class TenderController extends Controller
         $tenders = $query->paginate(10)->appends([
             'sort' => $sort,
             'direction' => $direction,
-        ]);
+        ]); 
 
         return view('admin.tenders.index', compact('tenders'));
     } 
