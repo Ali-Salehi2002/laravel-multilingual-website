@@ -93,8 +93,23 @@
                         class="form-control rounded-pill text-center shadow-sm">
                 </div>
 
+                <div class="col-md-6">
+                    <label for="payment_method" class="form-label fw-semibold">نحوه پرداخت کارفرما</label>
+                    <select name="payment_method"
+                            id="payment_method"
+                            class="form-select rounded-pill text-center shadow-sm">
+                        <option value="">انتخاب یا وارد کنید...</option>
+                        @foreach($paymentMethods as $method)
+                            <option value="{{ $method }}"
+                                {{ old('payment_method', $tender->payment_method ?? '') == $method ? 'selected' : '' }}>
+                                {{ $method }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+
                 <!-- PDF Upload -->
-                <div class="col-md-12">
+                <div class="col-md-6">
                     <label for="pdf_path" class="form-label fw-semibold">فایل PDF مناقصه</label>
                     
                     @if($tender->pdf_path)
@@ -142,4 +157,15 @@ amountInput.addEventListener('input', (e) => {
     }
 });
 </script>
+<script>
+    $(document).ready(function() {
+        $('#payment_method').select2({
+            tags: true, // allow entering new values
+            placeholder: "انتخاب یا وارد کنید...",
+            allowClear: true,
+            width: '100%'
+        });
+    });
+</script>
+
 @endcomponent

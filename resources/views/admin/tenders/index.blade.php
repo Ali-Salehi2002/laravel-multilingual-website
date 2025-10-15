@@ -1,153 +1,251 @@
 @component('admin.layouts.content', ['title' => 'لیست مناقصات'])
 
-<div class="container-fluid py-4" dir="rtl">
+<div class="container-fluid py-3" dir="rtl">
+    <div class="row g-3">
 
-    <!-- Header -->
-    <div class="card border-0 shadow-sm rounded-4 mb-4">
-        <div class="card-body d-flex flex-wrap justify-content-between align-items-center">
-            <h3 class="fw-bold text-primary mb-2 mb-md-0">لیست مناقصات</h3>
-            @can('tenders.create')
-                <a href="{{ route('tenders.create') }}" 
-                   class="btn btn-success rounded-pill px-4">
-                    <i class="bi bi-plus-circle"></i> افزودن مناقصه جدید
-                </a>
-            @endcan
-        </div>
-    </div>
+        <!-- Sidebar / Filter Section -->
+        <div class="col-lg-3">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-body py-3 px-3">
+                    <h6 class="fw-bold mb-3 text-primary">فیلتر بر اساس وضعیت</h6>
+                    @php
+                        $userId = auth()->id();
+                        $dbStatuses = [
+                            'in_progress' => 'در حال انجام',
+                            'approved' => 'تایید شده',
+                            'rejected' => 'تایید نشده',
+                            'participated' => 'مناقصات شرکت شده',
+                            'won' => 'مناقصات برنده شده',
+                        ];
+                    @endphp
 
-    <!-- Flash Messages -->
-    @if (session('success'))
-        <div class="alert alert-success rounded-4 shadow-sm">
-            {{ session('success') }}
-        </div>
-    @endif
+                    <div class="list-group small">
 
-    <!-- Table -->
-    <div class="card border-0 shadow-sm rounded-4">
-        <div class="card-body table-responsive">
-            <table class="table align-middle text-center">
-                <thead class="table-light">
-                    <tr>
-                        <th>
-                            <a href="{{ route('tenders.index', ['sort' => 'title', 'direction' => request('direction') === 'asc' ? 'desc' : 'asc']) }}"
-                            class="text-decoration-none text-dark d-inline-flex align-items-center gap-1">
-                                عنوان
-                                @if(request('sort') === 'title')
-                                    <i data-feather="{{ request('direction') === 'asc' ? 'chevron-up' : 'chevron-down' }}" class="icon-sort"></i>
-                                @else
-                                    <i data-feather="chevron-up" class="icon-sort text-muted opacity-25"></i>
-                                @endif
-                            </a>
-                        </th>
-
-                        <th>
-                            <a href="{{ route('tenders.index', ['sort' => 'employer', 'direction' => request('direction') === 'asc' ? 'desc' : 'asc']) }}"
-                            class="text-decoration-none text-dark d-inline-flex align-items-center gap-1">
-                                کارفرما
-                                @if(request('sort') === 'employer')
-                                    <i data-feather="{{ request('direction') === 'asc' ? 'chevron-up' : 'chevron-down' }}" class="icon-sort"></i>
-                                @else
-                                    <i data-feather="chevron-up" class="icon-sort text-muted opacity-25"></i>
-                                @endif
-                            </a>
-                        </th>
-
-                        <th>
-                            <a href="{{ route('tenders.index', ['sort' => 'amount', 'direction' => request('direction') === 'asc' ? 'desc' : 'asc']) }}"
-                            class="text-decoration-none text-dark d-inline-flex align-items-center gap-1">
-                                مبلغ (ریال)
-                                @if(request('sort') === 'amount')
-                                    <i data-feather="{{ request('direction') === 'asc' ? 'chevron-up' : 'chevron-down' }}" class="icon-sort"></i>
-                                @else
-                                    <i data-feather="chevron-up" class="icon-sort text-muted opacity-25"></i>
-                                @endif
-                            </a>
-                        </th>
-
-                        <th>
-                            <a href="{{ route('tenders.index', ['sort' => 'document_receive_date', 'direction' => request('direction') === 'asc' ? 'desc' : 'asc']) }}"
-                            class="text-decoration-none text-dark d-inline-flex align-items-center gap-1">
-                                مهلت دریافت اسناد
-                                @if(request('sort') === 'document_receive_date')
-                                    <i data-feather="{{ request('direction') === 'asc' ? 'chevron-up' : 'chevron-down' }}" class="icon-sort"></i>
-                                @else
-                                    <i data-feather="chevron-up" class="icon-sort text-muted opacity-25"></i>
-                                @endif
-                            </a>
-                        </th>
-
-                        <th>
-                            <a href="{{ route('tenders.index', ['sort' => 'proposal_deadline', 'direction' => request('direction') === 'asc' ? 'desc' : 'asc']) }}"
-                            class="text-decoration-none text-dark d-inline-flex align-items-center gap-1">
-                                مهلت ارسال پاکت‌های پیشنهاد 
-                                @if(request('sort') === 'proposal_deadline')
-                                    <i data-feather="{{ request('direction') === 'asc' ? 'chevron-up' : 'chevron-down' }}" class="icon-sort"></i>
-                                @else
-                                    <i data-feather="chevron-up" class="icon-sort text-muted opacity-25"></i>
-                                @endif
-                            </a> 
-                        </th>
-
-                        <th>عملیات</th>
-                    </tr>
-                </thead>
-
-
-                <tbody>
-                    @forelse($tenders as $index => $tender)
+                        {{-- Dynamic review statuses for in_progress --}}
                         @php
-                            $userCanComment = auth()->user()->can('tender-comments.create');
-                            $hasCommented = $tender->comments->where('user_id', auth()->id())->isNotEmpty();
+                            $hasInProgress = \App\Models\Tender::where('status', 'in_progress')->exists();
                         @endphp
 
-                        <tr @if($userCanComment && !$hasCommented) style="background-color: #fff8e1;" @endif>
-                            <td>{{ $tender->title }}</td>
-                            <td>{{ $tender->employer }}</td>
-                            <td>{{ number_format($tender->amount) }}</td>
-                            <td>{{ \Morilog\Jalali\Jalalian::fromDateTime($tender->document_receive_date)->format('Y/m/d') }}</td>
-                            <td>{{ \Morilog\Jalali\Jalalian::fromDateTime($tender->proposal_deadline)->format('Y/m/d') }}</td>
-                            <td>
-                                <div class="d-flex justify-content-center gap-2">
-                                    @can('tenders.view')
-                                        <a href="{{ route('tenders.show', $tender->id) }}" 
-                                        class="btn btn-sm btn-outline-info rounded-pill" 
-                                        title="نمایش جزئیات">
-                                            <i data-feather="eye"></i>
-                                        </a>
-                                    @endcan
+                        @if($hasInProgress)
+                            <a href="{{ route('tenders.index', array_merge(request()->only('sort','direction'), ['status' => 'not_reviewed'])) }}"
+                            class="list-group-item list-group-item-action rounded-pill mb-2 {{ request('status') === 'not_reviewed' ? 'active' : '' }}">
+                                بررسی نشده
+                            </a>
+                            <a href="{{ route('tenders.index', array_merge(request()->only('sort','direction'), ['status' => 'reviewed'])) }}"
+                            class="list-group-item list-group-item-action rounded-pill mb-2 {{ request('status') === 'reviewed' ? 'active' : '' }}">
+                                بررسی شده
+                            </a>
+                        @endif
 
-                                    @can('tenders.edit')
-                                        <a href="{{ route('tenders.edit', $tender->id) }}" 
-                                        class="btn btn-sm btn-outline-primary rounded-pill">
-                                            <i data-feather="edit"></i>
-                                        </a>
-                                    @endcan
+                        {{-- Actual DB statuses --}}
+                        @foreach($dbStatuses as $value => $label)
+                            <a href="{{ route('tenders.index', array_merge(request()->only('sort','direction'), ['status' => $value])) }}"
+                            class="list-group-item list-group-item-action rounded-pill mb-2 {{ request('status') === $value ? 'active' : '' }}">
+                                {{ $label }}
+                            </a>
+                        @endforeach
+                    </div>
 
-                                    @can('tenders.delete')
-                                        <form action="{{ route('tenders.destroy', $tender->id) }}" 
-                                            method="POST" 
-                                            onsubmit="return confirm('آیا از حذف این مناقصه مطمئن هستید؟')">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill">
-                                                <i data-feather="trash-2"></i>
-                                            </button>
-                                        </form>
-                                    @endcan
-                                </div>
-                            </td>
-                        </tr>
-                    @empty
-                        <tr>
-                            <td colspan="10" class="text-muted py-4">هیچ مناقصه‌ای ثبت نشده است.</td>
-                        </tr>
-                    @endforelse
 
-                </tbody>
-            </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-lg-9">
+
+            <!-- Header -->
+            <div class="card border-0 shadow-sm rounded-4 mb-3">
+                <div class="card-body d-flex justify-content-between align-items-center py-2">
+                    <h5 class="fw-bold text-primary m-0">لیست مناقصات</h5>
+                    @can('tenders.create')
+                        <a href="{{ route('tenders.create') }}" class="btn btn-success btn-sm rounded-pill px-3">
+                            <i class="bi bi-plus-circle"></i> افزودن
+                        </a>
+                    @endcan
+                </div>
+            </div>
+
+            <!-- Table -->
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body table-responsive p-2">
+                    <table class="table table-sm align-middle text-center m-0">
+                        <thead class="table-light small">
+                            <tr>
+                                <th>
+                                    <a href="{{ route('tenders.index', array_merge(request()->only('status'), ['sort' => 'title', 'direction' => request('direction') === 'asc' ? 'desc' : 'asc'])) }}"
+                                       class="text-decoration-none text-dark d-inline-flex align-items-center gap-1">
+                                        عنوان
+                                        @if(request('sort') === 'title')
+                                            <i data-feather="{{ request('direction') === 'asc' ? 'chevron-up' : 'chevron-down' }}" class="icon-sort"></i>
+                                        @else
+                                            <i data-feather="chevron-up" class="icon-sort text-muted opacity-25"></i>
+                                        @endif
+                                    </a>
+                                </th>
+                                <th>
+                                    <a href="{{ route('tenders.index', array_merge(request()->only('status'), ['sort' => 'employer', 'direction' => request('direction') === 'asc' ? 'desc' : 'asc'])) }}"
+                                       class="text-decoration-none text-dark d-inline-flex align-items-center gap-1">
+                                        کارفرما
+                                        @if(request('sort') === 'employer')
+                                            <i data-feather="{{ request('direction') === 'asc' ? 'chevron-up' : 'chevron-down' }}" class="icon-sort"></i>
+                                        @else
+                                            <i data-feather="chevron-up" class="icon-sort text-muted opacity-25"></i>
+                                        @endif
+                                    </a>
+                                </th>
+                                <th>
+                                    <a href="{{ route('tenders.index', array_merge(request()->only('status'), ['sort' => 'amount', 'direction' => request('direction') === 'asc' ? 'desc' : 'asc'])) }}"
+                                       class="text-decoration-none text-dark d-inline-flex align-items-center gap-1">
+                                        مبلغ (ریال)
+                                        @if(request('sort') === 'amount')
+                                            <i data-feather="{{ request('direction') === 'asc' ? 'chevron-up' : 'chevron-down' }}" class="icon-sort"></i>
+                                        @else
+                                            <i data-feather="chevron-up" class="icon-sort text-muted opacity-25"></i>
+                                        @endif
+                                    </a>
+                                </th>
+                                <th>
+                                    <a href="{{ route('tenders.index', array_merge(request()->only('status'), ['sort' => 'document_receive_date', 'direction' => request('direction') === 'asc' ? 'desc' : 'asc'])) }}"
+                                       class="text-decoration-none text-dark d-inline-flex align-items-center gap-1">
+                                        مهلت دریافت اسناد
+                                        @if(request('sort') === 'document_receive_date')
+                                            <i data-feather="{{ request('direction') === 'asc' ? 'chevron-up' : 'chevron-down' }}" class="icon-sort"></i>
+                                        @else
+                                            <i data-feather="chevron-up" class="icon-sort text-muted opacity-25"></i>
+                                        @endif
+                                    </a>
+                                </th>
+                                <th>عملیات</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @forelse($tenders as $tender)
+                                @php
+                                    $userCanComment = auth()->user()->can('tender-comments.create');
+                                    $hasCommented = $tender->comments->where('user_id', auth()->user()->id)->isNotEmpty();
+                                @endphp
+
+                                {{-- Tender Row --}}
+                                <tr @if($userCanComment && !$hasCommented) style="background-color: #fdff90;" @endif
+                                    @can('tenders.update') class="tender-row" data-bs-toggle="collapse" data-bs-target="#comments-{{ $tender->id }}" style="cursor:pointer;" @endcan
+                                >
+                                    <td>{{ $tender->title }}</td>
+                                    <td>{{ $tender->employer }}</td>
+                                    <td>{{ number_format($tender->amount) }}</td>
+                                    <td>{{ \Morilog\Jalali\Jalalian::fromDateTime($tender->document_receive_date)->format('Y/m/d') }}</td>
+                                    <td>
+                                        <div class="d-flex justify-content-center gap-1">
+                                            @can('tenders.view')
+                                                <a href="{{ route('tenders.show', $tender->id) }}" class="btn btn-sm btn-outline-info rounded-pill">
+                                                    <i data-feather="eye"></i>
+                                                </a>
+                                            @endcan
+                                            @can('tenders.edit')
+                                                <a href="{{ route('tenders.edit', $tender->id) }}" class="btn btn-sm btn-outline-primary rounded-pill">
+                                                    <i data-feather="edit"></i>
+                                                </a>
+                                            @endcan
+                                            @can('tenders.delete')
+                                                <form action="{{ route('tenders.destroy', $tender->id) }}" method="POST"
+                                                      onsubmit="return confirm('آیا از حذف این مناقصه مطمئن هستید؟')">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill">
+                                                        <i data-feather="trash-2"></i>
+                                                    </button>
+                                                </form>
+                                            @endcan
+                                        </div>
+                                    </td>
+                                </tr>
+
+                        {{-- Collapsible Comments --}}
+                        @can('tenders.update')
+                            <tr>
+                                <td colspan="5" class="p-0 border-0">
+                                    <div class="comment-wrapper">
+                                        <div class="collapse comment-collapse" id="comments-{{ $tender->id }}">
+                                            <div class="p-2 small text-muted bg-light">
+                                                @if($tender->comments->count() > 0)
+                                                    @foreach($tender->comments as $comment)
+                                                        <div class="border-bottom py-1">
+                                                            <strong>{{ $comment->user?->name ?? '---' }}</strong>:
+                                                            {{ Str::limit($comment->explanation, 100) }}
+                                                            <span class="text-secondary d-block small">
+                                                                {{ \Morilog\Jalali\Jalalian::fromDateTime($comment->created_at)->format('Y/m/d') }}
+                                                                @if($comment->approved)
+                                                                    <span class="badge bg-success ms-1">تایید شده</span>
+                                                                @else
+                                                                    <span class="badge bg-danger ms-1">رد شده</span>
+                                                                @endif
+                                                            </span>
+                                                        </div>
+                                                    @endforeach
+                                                @else
+                                                    هیچ نظری ثبت نشده است.
+                                                @endif
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        @endcan
+
+
+                            @empty
+                                <tr>
+                                    <td colspan="5" class="text-muted py-3">هیچ مناقصه‌ای ثبت نشده است.</td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+
+                    {{-- Pagination --}}
+                    <div class="mt-2 d-flex justify-content-end">
+                        {{ $tenders->links() }}
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
-
 </div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const rows = document.querySelectorAll('.tender-row');
+
+    rows.forEach(row => {
+        row.addEventListener('click', function () {
+            const targetId = this.dataset.bsTarget || this.getAttribute('data-bs-target');
+            const collapseEl = document.querySelector(targetId);
+            if (!collapseEl) return;
+
+            if (collapseEl.classList.contains('open')) {
+                // close
+                collapseEl.style.height = collapseEl.scrollHeight + 'px';
+                requestAnimationFrame(() => {
+                    collapseEl.style.height = '0px';
+                });
+                collapseEl.addEventListener('transitionend', () => {
+                    collapseEl.classList.remove('open');
+                }, { once: true });
+            } else {
+                // open
+                collapseEl.classList.add('open');
+                const height = collapseEl.scrollHeight;
+                collapseEl.style.height = '0px';
+                requestAnimationFrame(() => {
+                    collapseEl.style.height = height + 'px';
+                });
+                collapseEl.addEventListener('transitionend', () => {
+                    collapseEl.style.height = 'auto';
+                }, { once: true });
+            }
+        });
+    });
+});
+</script>
 
 @endcomponent
+

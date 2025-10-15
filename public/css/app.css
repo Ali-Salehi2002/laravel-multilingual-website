@@ -1737,3 +1737,26 @@ input:-webkit-autofill:active {
  .highlight-warning {
         background-color: #fff8e1 !important;
     }
+
+/*--------------------------------------------------------------
+#  Tender
+--------------------------------------------------------------*/
+.comment-collapse {
+    height: 0;
+    overflow: hidden;
+    transition: height 0.4s ease;
+}
+
+.tender-row {
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.tender-row:hover {
+    background-color: #fff9c4;
+}
+.comment-collapse > div {
+    border-left: 3px solid #ffc107; /* golden warning color fence */
+    border-radius: 0 4px 4px 0;
+    background-color: #fffde1; /* soft warning background */
+}
