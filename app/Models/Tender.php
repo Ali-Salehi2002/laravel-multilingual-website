@@ -26,6 +26,6 @@ class Tender extends Model
 
     public function tenderControle()
     {
-        return $this->hasOne(\App\Models\TenderControle::class);
+        return $this->hasOne(TenderControle::class);
     }
 }

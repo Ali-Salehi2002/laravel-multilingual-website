@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignId('tender_id')->constrained()->onDelete('cascade'); // if you have a tenders table
             $table->boolean('documents_sent')->default(false);
             $table->text('documents_explanation')->nullable();
-            $table->boolean('won')->default(false);
+            $table->boolean('won')->nullable();
             $table->text('won_explanation')->nullable();
             $table->timestamps();
         });

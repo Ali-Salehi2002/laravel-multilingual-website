@@ -24,7 +24,12 @@ class TenderController extends Controller
     {
         $query = Tender::query();
 
-        // Optional: filter by status
+        // Set default status to 'not_reviewed' if no status is provided
+        if (!$request->filled('status')) {
+            $request->merge(['status' => 'not_reviewed']);
+        }
+
+        // Filter by status 
         if ($request->filled('status')) {
             $status = $request->status;
 
@@ -42,7 +47,6 @@ class TenderController extends Controller
             }
         }
 
-
         // Sorting logic
         $sort = $request->get('sort', 'created_at');
         $direction = $request->get('direction', 'desc');
@@ -51,9 +55,7 @@ class TenderController extends Controller
         }
 
         // Eager-load comments (optional: limit or filter)
-        $tenders = $query->with(['comments' => function($q) {
-            $q->latest()->take(5); // last 5 comments, or adjust as needed
-        }])->paginate(10)->appends($request->all());
+        $tenders = $query->with('comments')->paginate(10)->appends($request->all());
 
         return view('admin.tenders.index', compact('tenders'));
     }

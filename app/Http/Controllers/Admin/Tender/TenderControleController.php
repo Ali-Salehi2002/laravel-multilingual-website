@@ -11,8 +11,8 @@ class TenderControleController extends Controller
 {
     public function show(Tender $tender)
     {
-        if ( $tender->status !== 'approved') {
-            abort(403, 'این مناقصه هنوز تایید نشده است.');
+        if (!in_array($tender->status, ['approved', 'participated', 'won'])) {
+            abort(403, 'این مناقصه در مرحله قابل کنترل نیست.');
         }
 
         $controle = $tender->tenderControle ?? new TenderControle();
@@ -20,40 +20,75 @@ class TenderControleController extends Controller
         return view('admin.tenders.controle.show', compact('tender', 'controle'));
     }
 
-    public function store(Request $request, Tender $tender)
-    {
-        $request->validate([
-            'documents_sent' => 'required|boolean',
-            'documents_explanation' => 'nullable|string|max:1000',
-            'won' => 'required|boolean',
-            'won_explanation' => 'nullable|string|max:1000',
-        ]);
+ public function store(Request $request)
+{
+    $data = $request->validate([
+        'tender_id' => 'required|exists:tenders,id',
+        'documents_sent' => 'required|boolean',
+        'documents_explanation' => 'nullable|string|max:1000',
+        'won' => 'nullable|boolean', // This allows null, true (1), or false (0)
+        'won_explanation' => 'nullable|string|max:1000',
+    ]);
 
-        // Use the tender->tenderControle relationship to create or update
-        if ($tender->tenderControle) {
-            // Update existing record
-            $tender->tenderControle->update($request->only([
-                'documents_sent',
-                'documents_explanation',
-                'won',
-                'won_explanation',
-            ]));
+    // Convert empty string to null for 'won' field
+    $data['won'] = $data['won'] === '' ? null : $data['won'];
+
+    $tender = Tender::findOrFail($data['tender_id']);
+
+    $tender->tenderControle()->updateOrCreate(
+        ['tender_id' => $tender->id],
+        $data
+    );
+
+    // Determine tender status based on your logic
+    if ($data['documents_sent'] == 0) {
+        $tender->status = 'approved';
+    } else {
+        if ($data['won'] === 1) {
+            $tender->status = 'won';
+        } elseif ($data['won'] === 0) {
+            $tender->status = 'lost';
         } else {
-            // Create new record
-            $tender->tenderControle()->create($request->only([
-                'documents_sent',
-                'documents_explanation',
-                'won',
-                'won_explanation',
-            ]));
+            $tender->status = 'participated';
         }
-
-        return redirect()->route('tenders.controle.show', $tender);
     }
 
-    public function destroy(TenderControle $controle)
-    {
-        $controle->delete();
-        return redirect()->back()->with('success', 'اطلاعات کنترل مناقصه حذف شد.');
+    $tender->save();
+
+    return redirect()->route('tenders.index')->with('success', 'کنترل مناقصه با موفقیت ذخیره شد.');
+}
+
+public function update(Request $request, TenderControle $tender_controle)
+{
+    $data = $request->validate([
+        'documents_sent' => 'required|boolean',
+        'documents_explanation' => 'nullable|string|max:1000',
+        'won' => 'nullable|boolean',
+        'won_explanation' => 'nullable|string|max:1000',
+    ]);
+
+    // Convert empty string to null for 'won' field
+    $data['won'] = $data['won'] === '' ? null : $data['won'];
+
+    $tender_controle->update($data);
+    $tender = $tender_controle->tender;
+
+    // Determine tender status based on your logic
+    if ($data['documents_sent'] == 0) {
+        $tender->status = 'approved';
+    } else {
+        if ($data['won'] == 1) {
+            $tender->status = 'won';
+        } elseif ($data['won'] == 0) {
+            $tender->status = 'lost';
+        } else {
+            $tender->status = 'participated';
+        }
     }
+
+    $tender->save();
+
+    return redirect()->route('tenders.index')->with('success', 'کنترل مناقصه با موفقیت بروزرسانی شد.');
+}
+
 }
