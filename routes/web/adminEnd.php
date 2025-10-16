@@ -34,6 +34,7 @@ use App\Http\Controllers\Admin\Helpers\{
     HelperController,
     ProductForSaleController,
     SupplierController,
+    MachineryController,
 };
 use App\Http\Controllers\Admin\Tender\{
     TenderController,
@@ -169,3 +170,4 @@ Route::put('/tenders/{tender}/update-status', [TenderController::class, 'updateS
 
 Route::resource('tender_controles', TenderControleController::class)->only(['store', 'update']);
 Route::get('tender_controles/{tender}', [TenderControleController::class, 'show'])->name('tender_controles.show');
+Route::resource('machineries', MachineryController::class);
