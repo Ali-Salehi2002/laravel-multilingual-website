@@ -26,7 +26,12 @@
                         @endphp
 
                         @if($hasInProgress)
-
+                            <a href="{{ route('tenders.index', array_merge(request()->only('sort','direction'), ['status' => 'not_reviewed'])) }}"
+                            class="list-group-item list-group-item-action rounded-pill mb-2 {{ request('status') === 'not_reviewed' ? 'active' : '' }}">
+                                اظهار نظر نشده
+                            </a>
+                            <a href="{{ route('tenders.index', array_merge(request()->only('sort','direction'), ['status' => 'reviewed'])) }}"
+                            class="list-group-item list-group-item-action rounded-pill mb-2 {{ request('status') === 'reviewed' ? 'active' : '' }}">
                                 اظهار نظر شده
                             </a>
                         @endif
