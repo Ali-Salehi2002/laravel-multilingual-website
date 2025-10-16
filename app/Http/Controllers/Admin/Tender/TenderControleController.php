@@ -20,75 +20,79 @@ class TenderControleController extends Controller
         return view('admin.tenders.controle.show', compact('tender', 'controle'));
     }
 
- public function store(Request $request)
-{
-    $data = $request->validate([
-        'tender_id' => 'required|exists:tenders,id',
-        'documents_sent' => 'required|boolean',
-        'documents_explanation' => 'nullable|string|max:1000',
-        'won' => 'nullable|boolean', // This allows null, true (1), or false (0)
-        'won_explanation' => 'nullable|string|max:1000',
-    ]);
+    public function store(Request $request)
+    {
+        $data = $request->validate([
+            'tender_id' => 'required|exists:tenders,id',
+            'documents_sent' => 'required|boolean',
+            'documents_explanation' => 'nullable|string|max:1000',
+            'won' => 'nullable|boolean', // This allows null, true (1), or false (0)
+            'won_explanation' => 'nullable|string|max:1000',
+        ]);
 
-    // Convert empty string to null for 'won' field
-    $data['won'] = $data['won'] === '' ? null : $data['won'];
+        // Convert empty string to null for 'won' field
+        $data['won'] = $data['won'] === '' ? null : $data['won'];
 
-    $tender = Tender::findOrFail($data['tender_id']);
+        $tender = Tender::findOrFail($data['tender_id']);
 
-    $tender->tenderControle()->updateOrCreate(
-        ['tender_id' => $tender->id],
-        $data
-    );
+        $tender->tenderControle()->updateOrCreate(
+            ['tender_id' => $tender->id],
+            $data
+        );
 
-    // Determine tender status based on your logic
-    if ($data['documents_sent'] == 0) {
-        $tender->status = 'approved';
-    } else {
-        if ($data['won'] === 1) {
-            $tender->status = 'won';
-        } elseif ($data['won'] === 0) {
-            $tender->status = 'lost';
+        // Determine tender status based on your logic
+        if ($data['documents_sent'] == 0) {
+            $tender->status = 'approved';
         } else {
-            $tender->status = 'participated';
+            if ($data['won'] === 1) {
+                $tender->status = 'won';
+            } elseif ($data['won'] === 0) {
+                $tender->status = 'lost';
+            } else {
+                $tender->status = 'participated';
+            }
         }
+
+        $tender->save();
+        
+        alert()->success('موفق', 'تغییر شما با موفقیت ثبت شد');
+
+        return back();
     }
 
-    $tender->save();
+    public function update(Request $request, TenderControle $tender_controle)
+    {
+        $data = $request->validate([
+            'documents_sent' => 'required|boolean',
+            'documents_explanation' => 'nullable|string|max:1000',
+            'won' => 'nullable|boolean',
+            'won_explanation' => 'nullable|string|max:1000',
+        ]);
 
-    return redirect()->route('tenders.index')->with('success', 'کنترل مناقصه با موفقیت ذخیره شد.');
-}
+        // Convert empty string to null for 'won' field
+        $data['won'] = $data['won'] === '' ? null : $data['won'];
 
-public function update(Request $request, TenderControle $tender_controle)
-{
-    $data = $request->validate([
-        'documents_sent' => 'required|boolean',
-        'documents_explanation' => 'nullable|string|max:1000',
-        'won' => 'nullable|boolean',
-        'won_explanation' => 'nullable|string|max:1000',
-    ]);
+        $tender_controle->update($data);
+        $tender = $tender_controle->tender;
 
-    // Convert empty string to null for 'won' field
-    $data['won'] = $data['won'] === '' ? null : $data['won'];
-
-    $tender_controle->update($data);
-    $tender = $tender_controle->tender;
-
-    // Determine tender status based on your logic
-    if ($data['documents_sent'] == 0) {
-        $tender->status = 'approved';
-    } else {
-        if ($data['won'] == 1) {
-            $tender->status = 'won';
-        } elseif ($data['won'] == 0) {
-            $tender->status = 'lost';
+        // Determine tender status based on your logic
+        if ($data['documents_sent'] == 0) {
+            $tender->status = 'approved';
         } else {
-            $tender->status = 'participated';
+            if ($data['won'] == 1) {
+                $tender->status = 'won';
+            } elseif ($data['won'] == 0) {
+                $tender->status = 'lost';
+            } else {
+                $tender->status = 'participated';
+            }
         }
+
+        $tender->save();
+
+        alert()->success('موفق', 'تغییر شما با موفقیت ثبت شد');
+
+        return back();
     }
-
-    $tender->save();
-
-    return redirect()->route('tenders.index')->with('success', 'کنترل مناقصه با موفقیت بروزرسانی شد.');
-}
 
 }

@@ -4,7 +4,7 @@
     <div class="row g-3">
 
         <!-- Sidebar / Filter Section -->
-        <div class="col-lg-3">
+        <div class="col-lg-2">
             <div class="card border-0 shadow-sm rounded-4 h-100">
                 <div class="card-body py-3 px-3">
                     <h6 class="fw-bold mb-3 text-primary">فیلتر بر اساس وضعیت</h6>
@@ -51,7 +51,7 @@
         </div>
 
         <!-- Main Content -->
-        <div class="col-lg-9">
+        <div class="col-lg-10">
 
             <!-- Header -->
             <div class="card border-0 shadow-sm rounded-4 mb-3">
