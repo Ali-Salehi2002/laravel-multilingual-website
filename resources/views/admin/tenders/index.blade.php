@@ -36,6 +36,11 @@
                             </a>
                         @endif
 
+                        <a href="{{ route('tenders.reviewed') }}"
+                            class="list-group-item list-group-item-action rounded-pill mb-2 {{ request()->routeIs('tenders.reviewed') ? 'active' : '' }}">
+                                مشاهده نظرات
+                        </a>
+
                         {{-- Actual DB statuses --}}
                         @foreach($dbStatuses as $value => $label)
                             <a href="{{ route('tenders.index', array_merge(request()->only('sort','direction'), ['status' => $value])) }}"
@@ -43,6 +48,7 @@
                                 {{ $label }}
                             </a>
                         @endforeach
+
                     </div>
 
 
@@ -93,8 +99,7 @@
                                         @endif
                                     </a>
                                 </th>
-
-                                @if(request('status') !== 'in_progress')
+                                @if(!in_array(request('status'), ['not_reviewed', 'reviewed']))
                                     <th>
                                         مبلغ (ریال)<br>
                                         مهلت دریافت اسناد
@@ -158,8 +163,8 @@
 
                                     <td>{{ $tender->title }}</td>
                                     <td>{{ $tender->employer }}</td>
-                                    <td>
-                                        @if($tender->status !== 'in_progress')
+                                    <td class="text-center">
+                                        @if(!in_array(request('status'), ['not_reviewed', 'reviewed']))
                                             {{ number_format($tender->amount) }}<br>
                                             {{ $tender->document_receive_date ? \Morilog\Jalali\Jalalian::fromDateTime($tender->document_receive_date)->format('Y/m/d') : '-' }}
                                         @else
@@ -167,15 +172,16 @@
                                         @endif
                                     </td>
 
-                                    @if($tender->status !== 'in_progress')
-                                        <td>
+                                    @if(!in_array(request('status'), ['not_reviewed', 'reviewed']))
+                                        <td class="text-center">
                                             {{ $tender->proposal_deadline ? \Morilog\Jalali\Jalalian::fromDateTime($tender->proposal_deadline)->format('Y/m/d') : '-' }}
                                         </td>
                                     @else
-                                        <td>
+                                        <td class="text-center">
                                             {{ $tender->document_receive_date ? \Morilog\Jalali\Jalalian::fromDateTime($tender->document_receive_date)->format('Y/m/d') : '-' }}
                                         </td>
                                     @endif
+
                                     <td>
                                         <div class="d-flex justify-content-center gap-1">
                                             @can('tenders.view')
