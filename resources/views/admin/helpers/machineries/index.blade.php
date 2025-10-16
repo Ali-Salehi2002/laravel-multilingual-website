@@ -51,28 +51,30 @@
                 </tbody>
             </table>
 
-            <div class="modern-pagination d-flex justify-content-between align-items-center mt-3">
-                <div class="modern-pagination__nav">
-                    <a 
-                        href="{{ $tenders->previousPageUrl() ?? '#' }}" 
-                        class="btn btn-sm btn-outline-primary {{ $tenders->onFirstPage() ? 'disabled' : '' }}"
-                    >
-                        قبلی
-                    </a>
-
-                    <a 
-                        href="{{ $tenders->nextPageUrl() ?? '#' }}" 
-                        class="btn btn-sm btn-outline-primary {{ !$tenders->hasMorePages() ? 'disabled' : '' }}"
-                    >
-                        بعدی
-                    </a>
-                </div>
-
-                <div class="modern-pagination__info text-muted small">
-                    صفحه {{ $tenders->currentPage() }} از {{ $tenders->lastPage() }}
-                </div>
-            </div>
+            {{ $machineries->links() }}
         </div>
     </div>
 </div>
+<div class="modern-pagination d-flex justify-content-between align-items-center mt-3">
+    <div class="modern-pagination__nav">
+        <a 
+            href="{{ $machineries->previousPageUrl() ?? '#' }}" 
+            class="btn btn-sm btn-outline-primary {{ $machineries->onFirstPage() ? 'disabled' : '' }}"
+        >
+            قبلی
+        </a>
+
+        <a 
+            href="{{ $machineries->nextPageUrl() ?? '#' }}" 
+            class="btn btn-sm btn-outline-primary {{ !$machineries->hasMorePages() ? 'disabled' : '' }}"
+        >
+            بعدی
+        </a>
+    </div>
+
+    <div class="modern-pagination__info text-muted small">
+        صفحه {{ $machineries->currentPage() }} از {{ $machineries->lastPage() }}
+    </div>
+</div>
+
 @endcomponent
