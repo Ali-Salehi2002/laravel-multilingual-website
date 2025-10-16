@@ -40,19 +40,18 @@ class TenderControleController extends Controller
             $data
         );
 
-        // Determine tender status based on your logic
-        if ($data['documents_sent'] == 0) {
+        // New status logic
+        // Priority: won/lost, then participated/approved
+        if ($data['won'] === 1) {
+            $tender->status = 'won';
+        } elseif ($data['won'] === 0) {
+            $tender->status = 'lost';
+        } elseif ($data['won'] === null && $data['documents_sent'] == 0) {
             $tender->status = 'approved';
-        } else {
-            if ($data['won'] === 1) {
-                $tender->status = 'won';
-            } elseif ($data['won'] === 0) {
-                $tender->status = 'lost';
-            } else {
-                $tender->status = 'participated';
-            }
+        } elseif ($data['won'] === null && $data['documents_sent'] == 1) {
+            $tender->status = 'participated';
         }
-
+        
         $tender->save();
         
         alert()->success('موفق', 'تغییر شما با موفقیت ثبت شد');
@@ -69,23 +68,23 @@ class TenderControleController extends Controller
             'won_explanation' => 'nullable|string|max:1000',
         ]);
 
+
         // Convert empty string to null for 'won' field
         $data['won'] = $data['won'] === '' ? null : $data['won'];
 
         $tender_controle->update($data);
         $tender = $tender_controle->tender;
 
-        // Determine tender status based on your logic
-        if ($data['documents_sent'] == 0) {
+        // New status logic
+        // Priority: won/lost, then participated/approved
+        if ($data['won'] == 1) {
+            $tender->status = 'won';
+        } elseif ($data['won'] == 0) {
+            $tender->status = 'lost';
+        } elseif ($data['won'] === null && $data['documents_sent'] == 0) {
             $tender->status = 'approved';
-        } else {
-            if ($data['won'] == 1) {
-                $tender->status = 'won';
-            } elseif ($data['won'] == 0) {
-                $tender->status = 'lost';
-            } else {
-                $tender->status = 'participated';
-            }
+        } elseif ($data['won'] === null && $data['documents_sent'] == 1) {
+            $tender->status = 'participated';
         }
 
         $tender->save();
