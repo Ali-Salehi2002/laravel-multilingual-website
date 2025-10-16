@@ -18,10 +18,11 @@ use Morilog\Jalali\Jalalian;
                         <i data-feather="file-text"></i> مشاهده فایل PDF
                     </a>
             @endif
-            <a href="{{ route('tenders.index') }}" class="btn btn-outline-secondary rounded-pill px-4">
+           <a href="{{ route('tenders.index', ['status' => $tender->status]) }}" 
+            class="btn btn-outline-secondary rounded-pill px-4">
                 بازگشت به لیست مناقصات
             </a>
-        </div> 
+        </div>  
     </div>
 
     <!-- Tender Info -->
@@ -182,40 +183,49 @@ use Morilog\Jalali\Jalalian;
             </div>
         @endif
     @endcan
-    <!-- Navigation Between Tenders (RTL-friendly) -->
+
+    <!-- Navigation Between Tenders (Filtered by Same Status) -->
     @php
-        $previousTender = \App\Models\Tender::where('id', '<', $tender->id)->orderBy('id', 'desc')->first();
-        $nextTender = \App\Models\Tender::where('id', '>', $tender->id)->orderBy('id', 'asc')->first();
+        $previousTender = \App\Models\Tender::where('status', $tender->status)
+            ->where('id', '<', $tender->id)
+            ->orderBy('id', 'desc')
+            ->first();
+
+        $nextTender = \App\Models\Tender::where('status', $tender->status)
+            ->where('id', '>', $tender->id)
+            ->orderBy('id', 'asc')
+            ->first();
     @endphp
 
-    <div class="tender-navigation mt-5 d-flex justify-content-between align-items-center" dir="rtl">
-        <!-- Previous on the right -->
-        <div>
+    <div class="modern-pagination d-flex justify-content-between align-items-center mt-4" dir="rtl">
+        <div class="modern-pagination__nav d-flex gap-2">
+            <!-- Previous Button -->
             @if($previousTender)
-                <a href="{{ route('tenders.show', $previousTender->id) }}" class="btn btn-outline-primary rounded-pill px-4">
-                     → مناقصه قبلی
+                <a href="{{ route('tenders.show', $previousTender->id) }}" 
+                class="btn btn-sm btn-outline-primary rounded-pill px-4">
+                      قبلی
                 </a>
             @else
-                <button class="btn btn-outline-secondary rounded-pill px-4" disabled>
-                     → مناقصه قبلی
+                <button class="btn btn-sm btn-outline-secondary rounded-pill px-4" disabled>
+                      قبلی
                 </button>
             @endif
-        </div>
 
-        <!-- Next on the left -->
-        <div>
+            <!-- Next Button -->
             @if($nextTender)
-                <a href="{{ route('tenders.show', $nextTender->id) }}" class="btn btn-outline-primary rounded-pill px-4">
-                    مناقصه بعدی ←
+                <a href="{{ route('tenders.show', $nextTender->id) }}" 
+                class="btn btn-sm btn-outline-primary rounded-pill px-4">
+                     بعدی 
                 </a>
             @else
-                <button class="btn btn-outline-secondary rounded-pill px-4" disabled>
-                    مناقصه بعدی ←
+                <button class="btn btn-sm btn-outline-secondary rounded-pill px-4" disabled>
+                     بعدی 
                 </button>
             @endif
         </div>
     </div>
 
 
-</div>
+
+</div> 
 @endcomponent
