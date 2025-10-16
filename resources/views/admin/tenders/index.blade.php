@@ -70,10 +70,10 @@
                 <div class="card-body table-responsive p-2">
                     <table class="table table-sm align-middle text-center m-0">
                         <thead class="table-light small">
-                            <tr>
+                            <tr> 
                                 <th>
                                     <a href="{{ route('tenders.index', array_merge(request()->only('status'), ['sort' => 'title', 'direction' => request('direction') === 'asc' ? 'desc' : 'asc'])) }}"
-                                       class="text-decoration-none text-dark d-inline-flex align-items-center gap-1">
+                                    class="text-decoration-none text-dark d-inline-flex align-items-center gap-1">
                                         عنوان
                                         @if(request('sort') === 'title')
                                             <i data-feather="{{ request('direction') === 'asc' ? 'chevron-up' : 'chevron-down' }}" class="icon-sort"></i>
@@ -84,7 +84,7 @@
                                 </th>
                                 <th>
                                     <a href="{{ route('tenders.index', array_merge(request()->only('status'), ['sort' => 'employer', 'direction' => request('direction') === 'asc' ? 'desc' : 'asc'])) }}"
-                                       class="text-decoration-none text-dark d-inline-flex align-items-center gap-1">
+                                    class="text-decoration-none text-dark d-inline-flex align-items-center gap-1">
                                         کارفرما
                                         @if(request('sort') === 'employer')
                                             <i data-feather="{{ request('direction') === 'asc' ? 'chevron-up' : 'chevron-down' }}" class="icon-sort"></i>
@@ -93,31 +93,42 @@
                                         @endif
                                     </a>
                                 </th>
-                                <th>
-                                    <a href="{{ route('tenders.index', array_merge(request()->only('status'), ['sort' => 'amount', 'direction' => request('direction') === 'asc' ? 'desc' : 'asc'])) }}"
-                                       class="text-decoration-none text-dark d-inline-flex align-items-center gap-1">
-                                        مبلغ (ریال)
-                                        @if(request('sort') === 'amount')
-                                            <i data-feather="{{ request('direction') === 'asc' ? 'chevron-up' : 'chevron-down' }}" class="icon-sort"></i>
-                                        @else
-                                            <i data-feather="chevron-up" class="icon-sort text-muted opacity-25"></i>
-                                        @endif
-                                    </a>
-                                </th>
-                                <th>
-                                    <a href="{{ route('tenders.index', array_merge(request()->only('status'), ['sort' => 'document_receive_date', 'direction' => request('direction') === 'asc' ? 'desc' : 'asc'])) }}"
-                                       class="text-decoration-none text-dark d-inline-flex align-items-center gap-1">
+
+                                @if(request('status') !== 'in_progress')
+                                    <th>
+                                        مبلغ (ریال)<br>
                                         مهلت دریافت اسناد
-                                        @if(request('sort') === 'document_receive_date')
-                                            <i data-feather="{{ request('direction') === 'asc' ? 'chevron-up' : 'chevron-down' }}" class="icon-sort"></i>
-                                        @else
-                                            <i data-feather="chevron-up" class="icon-sort text-muted opacity-25"></i>
-                                        @endif
-                                    </a>
-                                </th>
+                                    </th>
+                                    <th>مهلت ارسال پاکت‌های پیشنهاد</th>
+                                @else
+                                    <th>
+                                        <a href="{{ route('tenders.index', array_merge(request()->only('status'), ['sort' => 'amount', 'direction' => request('direction') === 'asc' ? 'desc' : 'asc'])) }}"
+                                        class="text-decoration-none text-dark d-inline-flex align-items-center gap-1">
+                                            مبلغ (ریال)
+                                            @if(request('sort') === 'amount')
+                                                <i data-feather="{{ request('direction') === 'asc' ? 'chevron-up' : 'chevron-down' }}" class="icon-sort"></i>
+                                            @else
+                                                <i data-feather="chevron-up" class="icon-sort text-muted opacity-25"></i>
+                                            @endif
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <a href="{{ route('tenders.index', array_merge(request()->only('status'), ['sort' => 'document_receive_date', 'direction' => request('direction') === 'asc' ? 'desc' : 'asc'])) }}"
+                                        class="text-decoration-none text-dark d-inline-flex align-items-center gap-1">
+                                            مهلت دریافت اسناد
+                                            @if(request('sort') === 'document_receive_date')
+                                                <i data-feather="{{ request('direction') === 'asc' ? 'chevron-up' : 'chevron-down' }}" class="icon-sort"></i>
+                                            @else
+                                                <i data-feather="chevron-up" class="icon-sort text-muted opacity-25"></i>
+                                            @endif
+                                        </a>
+                                    </th>
+                                @endif
+
                                 <th>عملیات</th>
                             </tr>
                         </thead>
+
 
                         <tbody>
                             @forelse($tenders as $tender)
@@ -147,8 +158,24 @@
 
                                     <td>{{ $tender->title }}</td>
                                     <td>{{ $tender->employer }}</td>
-                                    <td>{{ number_format($tender->amount) }}</td>
-                                    <td>{{ \Morilog\Jalali\Jalalian::fromDateTime($tender->document_receive_date)->format('Y/m/d') }}</td>
+                                    <td>
+                                        @if($tender->status !== 'in_progress')
+                                            {{ number_format($tender->amount) }}<br>
+                                            {{ $tender->document_receive_date ? \Morilog\Jalali\Jalalian::fromDateTime($tender->document_receive_date)->format('Y/m/d') : '-' }}
+                                        @else
+                                            {{ number_format($tender->amount) }}
+                                        @endif
+                                    </td>
+
+                                    @if($tender->status !== 'in_progress')
+                                        <td>
+                                            {{ $tender->proposal_deadline ? \Morilog\Jalali\Jalalian::fromDateTime($tender->proposal_deadline)->format('Y/m/d') : '-' }}
+                                        </td>
+                                    @else
+                                        <td>
+                                            {{ $tender->document_receive_date ? \Morilog\Jalali\Jalalian::fromDateTime($tender->document_receive_date)->format('Y/m/d') : '-' }}
+                                        </td>
+                                    @endif
                                     <td>
                                         <div class="d-flex justify-content-center gap-1">
                                             @can('tenders.view')
@@ -186,7 +213,6 @@
                                 </tr> 
 
                             {{-- Collapsible Comments --}}
-                            @can('tenders.update')
                                 <tr class="tender-row" data-bs-target="#comments-{{ $tender->id }}" style="cursor: pointer;">
                                     <td colspan="5" class="p-0 border-0">
                                         <div class="comment-wrapper">
@@ -229,34 +255,35 @@
                                                         <p class="text-center text-muted">هیچ نظری ثبت نشده است</p>
                                                     @endif
 
+                                                    
                                                     {{-- Approve/Reject buttons --}}
-                                                    @php
-                                                        $uniqueCommentersCount = $tender->comments->pluck('user_id')->unique()->count();
-                                                    @endphp
 
-                                                    @if($uniqueCommentersCount >= 4)
-                                                        <form action="{{ route('tenders.update-status', $tender->id) }}" method="POST" class="d-flex gap-2 justify-content-start pb-1">
-                                                            @csrf
-                                                            @method('PUT')
+                                                    @can('tenders.update')
+                                                        @php
+                                                            $uniqueCommentersCount = $tender->comments->pluck('user_id')->unique()->count();
+                                                        @endphp
+                                                        @if($uniqueCommentersCount >= 4)
+                                                            <form action="{{ route('tenders.update-status', $tender->id) }}" method="POST" class="d-flex gap-2 justify-content-start pb-1">
+                                                                @csrf
+                                                                @method('PUT')
 
-                                                            <label class="me-2">شرکت در مناقصه :</label>
+                                                                <label class="me-2">شرکت در مناقصه :</label>
 
-                                                            <button type="submit" name="status" value="approved" class="btn btn-outline-success rounded-pill px-3">
-                                                                ✔
-                                                            </button>
+                                                                <button type="submit" name="status" value="approved" class="btn btn-outline-success rounded-pill px-3">
+                                                                    ✔
+                                                                </button>
 
-                                                            <button type="submit" name="status" value="rejected" class="btn btn-outline-danger rounded-pill px-3">
-                                                                ✖
-                                                            </button>
-                                                        </form>
-                                                    @endif
-
+                                                                <button type="submit" name="status" value="rejected" class="btn btn-outline-danger rounded-pill px-3">
+                                                                    ✖
+                                                                </button>
+                                                            </form>
+                                                        @endif
+                                                    @endcan
                                                 </div>
                                             </div>
                                         </div>
                                     </td>
                                 </tr>
-                            @endcan
 
                             @empty
                                 <tr>
