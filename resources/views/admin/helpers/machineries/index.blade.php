@@ -51,7 +51,27 @@
                 </tbody>
             </table>
 
-            {{ $machineries->links() }}
+            <div class="modern-pagination d-flex justify-content-between align-items-center mt-3">
+                <div class="modern-pagination__nav">
+                    <a 
+                        href="{{ $tenders->previousPageUrl() ?? '#' }}" 
+                        class="btn btn-sm btn-outline-primary {{ $tenders->onFirstPage() ? 'disabled' : '' }}"
+                    >
+                        قبلی
+                    </a>
+
+                    <a 
+                        href="{{ $tenders->nextPageUrl() ?? '#' }}" 
+                        class="btn btn-sm btn-outline-primary {{ !$tenders->hasMorePages() ? 'disabled' : '' }}"
+                    >
+                        بعدی
+                    </a>
+                </div>
+
+                <div class="modern-pagination__info text-muted small">
+                    صفحه {{ $tenders->currentPage() }} از {{ $tenders->lastPage() }}
+                </div>
+            </div>
         </div>
     </div>
 </div>
