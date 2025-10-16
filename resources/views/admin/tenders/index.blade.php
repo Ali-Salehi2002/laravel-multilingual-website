@@ -26,12 +26,7 @@
                         @endphp
 
                         @if($hasInProgress)
-                            <a href="{{ route('tenders.index', array_merge(request()->only('sort','direction'), ['status' => 'not_reviewed'])) }}"
-                            class="list-group-item list-group-item-action rounded-pill mb-2 {{ request('status') === 'not_reviewed' ? 'active' : '' }}">
-                                اظهار نظر نشده
-                            </a>
-                            <a href="{{ route('tenders.index', array_merge(request()->only('sort','direction'), ['status' => 'reviewed'])) }}"
-                            class="list-group-item list-group-item-action rounded-pill mb-2 {{ request('status') === 'reviewed' ? 'active' : '' }}">
+
                                 اظهار نظر شده
                             </a>
                         @endif
@@ -66,6 +61,10 @@
                     @can('tenders.create')
                         <a href="{{ route('tenders.create') }}" class="btn btn-success btn-sm rounded-pill px-3">
                             <i class="bi bi-plus-circle"></i> افزودن
+                        </a>
+                        <a href="{{ route('tenders.export.html', ['status' => request('status', 'in_progress')]) }}"
+                            class="btn btn-outline-danger btn-sm rounded-pill px-3" target="_blank">
+                            <i class="bi bi-file-earmark-pdf"></i> خروجی PDF
                         </a>
                     @endcan
                 </div>
