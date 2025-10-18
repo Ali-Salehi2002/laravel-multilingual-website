@@ -3,54 +3,38 @@
 <div class="container-fluid py-3" dir="rtl">
     <div class="row g-3">
 
-        <!-- Sidebar / Filter Section -->
+        <!-- Sidebar / Filter Section --> 
         <div class="col-lg-2">
             <div class="card border-0 shadow-sm rounded-4 h-100">
                 <div class="card-body py-3 px-3">
                     <h6 class="fw-bold mb-3 text-primary">فیلتر بر اساس وضعیت</h6>
-                    @php
-                        $userId = auth()->id();
-                        $dbStatuses = [
-                            'approved' => 'تایید جهت برآورد',
-                            'rejected' => 'تایید نشده',
-                            'participated' => 'برآورد شده',
-                            'won' => 'مناقصات برنده شده',
-                        ];
-                    @endphp
-
+                
                     <div class="list-group small">
-
-                        {{-- Dynamic review statuses for in_progress --}}
-                        @php
-                            $hasInProgress = \App\Models\Tender::where('status', 'in_progress')->exists();
-                        @endphp
-
                         @if($hasInProgress)
                             <a href="{{ route('tenders.index', array_merge(request()->only('sort','direction'), ['status' => 'not_reviewed'])) }}"
-                            class="list-group-item list-group-item-action rounded-pill mb-2 {{ request('status') === 'not_reviewed' ? 'active' : '' }}">
-                                اظهار نظر نشده
+                            class="list-group-item list-group-item-action rounded-pill mb-2 {{ $status === 'not_reviewed' ? 'active' : '' }}">
+                                اظهار نظر نشده ({{ $statusCounts['not_reviewed'] }})
                             </a>
+
                             <a href="{{ route('tenders.index', array_merge(request()->only('sort','direction'), ['status' => 'reviewed'])) }}"
-                            class="list-group-item list-group-item-action rounded-pill mb-2 {{ request('status') === 'reviewed' ? 'active' : '' }}">
-                                اظهار نظر شده
+                            class="list-group-item list-group-item-action rounded-pill mb-2 {{ $status === 'reviewed' ? 'active' : '' }}">
+                                اظهار نظر شده ({{ $statusCounts['reviewed'] }})
                             </a>
                         @endif
 
                         <a href="{{ route('tenders.reviewed') }}"
-                            class="list-group-item list-group-item-action rounded-pill mb-2 {{ request()->routeIs('tenders.reviewed') ? 'active' : '' }}">
-                                مشاهده نظرات
+                        class="list-group-item list-group-item-action rounded-pill mb-2 {{ request()->routeIs('tenders.reviewed') ? 'active' : '' }}">
+                            مشاهده نظرات
                         </a>
 
-                        {{-- Actual DB statuses --}}
-                        @foreach($dbStatuses as $value => $label)
-                            <a href="{{ route('tenders.index', array_merge(request()->only('sort','direction'), ['status' => $value])) }}"
-                            class="list-group-item list-group-item-action rounded-pill mb-2 {{ request('status') === $value ? 'active' : '' }}">
-                                {{ $label }}
+                        {{-- DB statuses --}}
+                        @foreach($dbStatuses as $key => $label)
+                            <a href="{{ route('tenders.index', array_merge(request()->only('sort','direction'), ['status' => $key])) }}"
+                            class="list-group-item list-group-item-action rounded-pill mb-2 {{ $status === $key ? 'active' : '' }}">
+                                {{ $label }} ({{ $statusCounts[$key] }})
                             </a>
                         @endforeach
-
                     </div>
-
 
                 </div>
             </div>

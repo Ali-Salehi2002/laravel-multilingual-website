@@ -20,47 +20,69 @@ class TenderController extends Controller
         $this->middleware('can:tenders.delete')->only(['destroy']);
     }
 
-    public function index(Request $request)
+  public function index(Request $request)
     {
+        $userId = auth()->user()->id;
         $query = Tender::query();
 
-        // Set default status to 'not_reviewed' if no status is provided
-        if (!$request->filled('status')) {
-            $request->merge(['status' => 'not_reviewed']);
+        // Define DB statuses
+        $dbStatuses = [
+            'approved' => 'تایید جهت برآورد',
+            'rejected' => 'تایید نشده',
+            'participated' => 'برآورد شده',
+            'won' => 'مناقصات برنده شده',
+        ];
+
+        // Default status
+        $status = $request->status ?? 'not_reviewed';
+
+        // Filter by status
+        if ($status === 'reviewed') {
+            $query->where('status', 'in_progress')
+                ->whereHas('tenderComments', fn($q) => $q->where('user_id', $userId));
+        } elseif ($status === 'not_reviewed') {
+            $query->where('status', 'in_progress')
+                ->whereDoesntHave('tenderComments', fn($q) => $q->where('user_id', $userId));
+        } elseif (array_key_exists($status, $dbStatuses)) {
+            $query->where('status', $status);
         }
 
-        // Filter by status 
-        if ($request->filled('status')) {
-            $status = $request->status;
-
-            if ($status === 'reviewed') {
-                // in_progress tenders where user has commented
-                $query->where('status', 'in_progress')
-                    ->whereHas('tenderComments', fn($q) => $q->where('user_id', auth()->user()->id));
-            } elseif ($status === 'not_reviewed') {
-                // in_progress tenders where user has NOT commented
-                $query->where('status', 'in_progress')
-                    ->whereDoesntHave('tenderComments', fn($q) => $q->where('user_id', auth()->user()->id));
-            } else {
-                // DB statuses
-                $query->where('status', $status);
-            }
-        }
-
-        // Sorting logic
+        // Sorting
         $sort = $request->get('sort', 'created_at');
         $direction = $request->get('direction', 'desc');
         if (in_array($sort, ['title','employer','amount','document_receive_date','proposal_deadline','created_at'])) {
             $query->orderBy($sort, $direction);
         }
 
-        // Eager-load comments (optional: limit or filter)
+        // Eager load comments
         $tenders = $query->with('tenderComments')->paginate(10)->appends($request->all());
 
-        return view('admin.tenders.index', compact('tenders'));
+        // --- Sidebar data ---
+        // Check if there are in_progress tenders
+        $hasInProgress = Tender::where('status', 'in_progress')->exists();
+
+        // Count tenders for each status
+        $statusCounts = [
+            'not_reviewed' => Tender::where('status', 'in_progress')
+                                ->whereDoesntHave('tenderComments', fn($q) => $q->where('user_id', $userId))
+                                ->count(),
+            'reviewed' => Tender::where('status', 'in_progress')
+                                ->whereHas('tenderComments', fn($q) => $q->where('user_id', $userId))
+                                ->count(),
+        ];
+
+        foreach ($dbStatuses as $key => $label) {
+            $statusCounts[$key] = Tender::where('status', $key)->count();
+        }
+
+        return view('admin.tenders.index', compact(
+            'tenders',
+            'dbStatuses',
+            'statusCounts',
+            'hasInProgress',
+            'status'
+        ));
     }
-
-
 
     public function create()
     {
