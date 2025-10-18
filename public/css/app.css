@@ -1783,3 +1783,11 @@ input:-webkit-autofill:active {
 .option-red input:checked {
     accent-color: #dc3545;
 }
+.table-bold-border,
+.table-bold-border th,
+.table-bold-border td {
+    border: 1px solid black !important;
+}
+.table-bold-border th {
+    font-weight: 600;
+}
