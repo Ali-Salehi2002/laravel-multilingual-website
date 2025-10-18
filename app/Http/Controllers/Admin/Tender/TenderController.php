@@ -88,6 +88,8 @@ class TenderController extends Controller
             'proposal_deadline' => 'nullable|date',
             'pdf_path' => 'nullable|file|mimes:pdf|max:10240', // max 10MB
             'payment_method' => 'nullable|string|max:255',
+            'taadil' => 'nullable|boolean',               // تعدیل
+            'pish_pardakht' => 'nullable|boolean',       // پیش‌پرداخت
         ]); 
 
         // Convert Jalali dates to Gregorian
@@ -178,6 +180,8 @@ class TenderController extends Controller
             'proposal_deadline' => 'nullable|string',
             'pdf_path' => 'nullable|file|mimes:pdf|max:10240',
             'payment_method' => 'nullable|string|max:255',
+            'taadil' => 'nullable|boolean',               // تعدیل
+            'pish_pardakht' => 'nullable|boolean',       // پیش‌پرداخت
         ]);
 
         if ($request->hasFile('pdf_path')) {

@@ -48,6 +48,14 @@ use Morilog\Jalali\Jalalian;
                 <strong>نحوه پرداخت کارفرما:</strong>
                 {{ $tender->payment_method ?? '—' }}
             </div>
+            
+            <div class="col-md-6">
+                <strong>تعدیل:</strong> {{ is_null($tender->taadil) ? '— نامشخص —' : ($tender->taadil ? 'دارد' : 'ندارد') }}
+            </div>
+
+            <div class="col-md-6">
+                <strong>پیش‌پرداخت:</strong> {{ is_null($tender->pish_pardakht) ? '— نامشخص —' : ($tender->pish_pardakht ? 'دارد' : 'ندارد') }}
+            </div>
         </div>
     </div>
 
