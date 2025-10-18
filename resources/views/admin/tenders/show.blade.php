@@ -53,14 +53,14 @@ use Morilog\Jalali\Jalalian;
 
     <!-- Comments + Status Update Combined -->
     @php
-        $uniqueCommentersCount = $tender->comments->pluck('user_id')->unique()->count();
+        $uniqueCommentersCount = $tender->tenderComments->pluck('user_id')->unique()->count();
     @endphp
 
     <div class="card border-0 shadow-sm rounded-4 p-4">
         <h5 class="fw-semibold mb-3">نظرات کاربران و وضعیت مناقصه</h5>
 
         <!-- Comments Table -->
-        @if($tender->comments->count() > 0)
+        @if($tender->tenderComments->count() > 0)
             <div class="table-responsive mb-4">
                 <table class="table table-hover text-center align-middle">
                     <thead class="table-light">
@@ -76,7 +76,7 @@ use Morilog\Jalali\Jalalian;
                         </tr>
                     </thead>
                     <tbody>
-                        @foreach($tender->comments as $index => $comment)
+                        @foreach($tender->tenderComments as $index => $comment)
                             <tr class="{{ $loop->first ? '' : 'text-muted' }}">
                                 <td>{{ $index + 1 }}</td>
                                 <td>{{ $comment->user?->name ?? '---' }}</td>
@@ -141,7 +141,7 @@ use Morilog\Jalali\Jalalian;
                 <h5 class="fw-semibold mb-3">ثبت نظر جدید</h5>
 
                 @php
-                    $hasUserComment = $tender->comments->contains('user_id', auth()->user()->id);
+                    $hasUserComment = $tender->tenderComments->contains('user_id', auth()->user()->id);
                 @endphp
 
                 <form action="{{ route('tender-comments.store') }}" method="POST" class="d-flex flex-wrap align-items-start gap-3">

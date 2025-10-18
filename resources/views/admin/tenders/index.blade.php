@@ -143,8 +143,8 @@
                             @forelse($tenders as $tender)
                                 @php
                                     $userCanComment = auth()->user()->can('tender-comments.create');
-                                    $hasCommented = $tender->comments->where('user_id', auth()->user()->id)->isNotEmpty();
-                                    $uniqueCommentersCount = $tender->comments->pluck('user_id')->unique()->count();
+                                    $hasCommented = $tender->tenderComments->where('user_id', auth()->user()->id)->isNotEmpty();
+                                    $uniqueCommentersCount = $tender->tenderComments->pluck('user_id')->unique()->count();
                                 @endphp
 
                                     @php
@@ -231,7 +231,7 @@
 
                                                     {{-- Compact User Status Table --}}
                                                     @php
-                                                        $latestComments = $tender->comments
+                                                        $latestComments = $tender->tenderComments
                                                             ->groupBy('user_id')
                                                             ->map(fn($comments) => $comments->sortByDesc('updated_at')->first());
                                                     @endphp
@@ -270,7 +270,7 @@
 
                                                     @can('tenders.update')
                                                         @php
-                                                            $uniqueCommentersCount = $tender->comments->pluck('user_id')->unique()->count();
+                                                            $uniqueCommentersCount = $tender->tenderComments->pluck('user_id')->unique()->count();
                                                         @endphp
                                                         @if($uniqueCommentersCount >= 4)
                                                             <form action="{{ route('tenders.update-status', $tender->id) }}" method="POST" class="d-flex gap-2 justify-content-start pb-1">

@@ -36,11 +36,11 @@ class TenderController extends Controller
             if ($status === 'reviewed') {
                 // in_progress tenders where user has commented
                 $query->where('status', 'in_progress')
-                    ->whereHas('comments', fn($q) => $q->where('user_id', auth()->user()->id));
+                    ->whereHas('tenderComments', fn($q) => $q->where('user_id', auth()->user()->id));
             } elseif ($status === 'not_reviewed') {
                 // in_progress tenders where user has NOT commented
                 $query->where('status', 'in_progress')
-                    ->whereDoesntHave('comments', fn($q) => $q->where('user_id', auth()->user()->id));
+                    ->whereDoesntHave('tenderComments', fn($q) => $q->where('user_id', auth()->user()->id));
             } else {
                 // DB statuses
                 $query->where('status', $status);
@@ -55,7 +55,7 @@ class TenderController extends Controller
         }
 
         // Eager-load comments (optional: limit or filter)
-        $tenders = $query->with('comments')->paginate(10)->appends($request->all());
+        $tenders = $query->with('tenderComments')->paginate(10)->appends($request->all());
 
         return view('admin.tenders.index', compact('tenders'));
     }
@@ -123,10 +123,10 @@ class TenderController extends Controller
         ->values();
         
         // Eager-load comments with users
-        $tender->load('comments.user');
+        $tender->load('tenderComments.user');
 
         // Get current user's comment if exists
-        $userComment = $tender->comments->firstWhere('user_id', auth()->user()->id);
+        $userComment = $tender->tenderComments->firstWhere('user_id', auth()->user()->id);
 
         return view('admin.tenders.show', compact('tender', 'userComment','previousStatuses'));
     }
@@ -231,7 +231,7 @@ class TenderController extends Controller
             $status = 'in_progress';
         }
 
-        $tenders = Tender::with(['comments.user'])
+        $tenders = Tender::with(['tenderComments.user'])
             ->where('status', $status)
             ->orderBy('title')
             ->get();

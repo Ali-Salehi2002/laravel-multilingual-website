@@ -97,13 +97,21 @@ class TenderControleController extends Controller
     public function reviewed(Request $request)
     {
         // Get all tenders that are in_progress and have at least one comment
-        $tenders = Tender::with('comments.user')
-            ->where('status', 'in_progress')
-            ->whereHas('comments')
-            ->orderBy($request->input('sort', 'title'), $request->input('direction', 'asc'))
-            ->paginate(10);
+            $tenders = Tender::with(['tenderComments' => function ($query) {
+            $query->select('id', 'tender_id', 'user_id', 'approved', 'explanation', 'created_at')
+                ->whereIn('id', function ($subQuery) {
+                    $subQuery->selectRaw('MAX(id)')
+                            ->from('tender_comments')
+                            ->groupBy('user_id', 'tender_id');
+                })
+                ->latest('created_at');
+        }, 'tenderComments.user'])
+        ->where('status', 'in_progress')
+        ->whereHas('tenderComments')
+        ->orderBy(request('sort', 'title'), request('direction', 'asc'))
+        ->paginate(10);
 
         return view('admin.tenders.reviewed', compact('tenders'));
-    }
+    }  
 
 }

@@ -86,8 +86,8 @@ use Morilog\Jalali\Jalalian;
                             : '-' }}
                     </td>
                     <td class="comments">
-                        @if($tender->comments->count())
-                            @foreach($tender->comments as $comment)
+                        @if($tender->tendercomments->count())
+                            @foreach($tender->tendercomments as $comment)
                                 <span>
                                     {{ $comment->user->name ?? '-' }}:
                                     @if($comment->approved)

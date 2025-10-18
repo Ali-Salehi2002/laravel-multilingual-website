@@ -56,7 +56,7 @@ class AdminController extends Controller
         $uncommentedTendersCount = 0;
 
         if ($user->can('tender-comments.create')) {
-            $uncommentedTendersCount = Tender::whereDoesntHave('comments', function ($query) use ($user) {
+            $uncommentedTendersCount = Tender::whereDoesntHave('tenderComments', function ($query) use ($user) {
                 $query->where('user_id', $user->id);
             })->count();
         }

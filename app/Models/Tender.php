@@ -14,7 +14,7 @@ class Tender extends Model
         'document_receive_date', 'proposal_deadline', 'status', 'user_id' ,'pdf_path','payment_method',
     ];
 
-    public function comments()
+    public function tenderComments()
     {
         return $this->hasMany(TenderComment::class);
     }

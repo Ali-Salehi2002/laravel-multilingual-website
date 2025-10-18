@@ -8,41 +8,54 @@
                 <thead class="table-light small">
                     <tr>
                         <th>عنوان مناقصه</th>
+
                         @php
-                            // Collect all unique usernames who have commented
+                            // جمع‌آوری نام تمام کاربران یکتا که نظر داده‌اند
                             $allUsers = collect();
                             foreach($tenders as $t) {
-                                $allUsers = $allUsers->merge($t->comments->pluck('user.name'));
+                                $allUsers = $allUsers->merge($t->tenderComments->pluck('user.name'));
                             }
-                            $allUsers = $allUsers->unique();
+                            $allUsers = $allUsers->unique()->values();
                         @endphp
+
                         @foreach($allUsers as $username)
                             <th>{{ $username }}</th>
                         @endforeach
                     </tr>
                 </thead>
+
                 <tbody>
                     @forelse($tenders as $tender)
                         <tr>
-                            <td>{{ $tender->title }}</td>
+                            <td class="fw-semibold">{{ $tender->title }}</td>
+
                             @foreach($allUsers as $username)
                                 @php
-                                    $comment = $tender->comments->firstWhere('user.name', $username);
+                                    // پیدا کردن آخرین نظر کاربر برای این مناقصه
+                                    $comment = $tender->tenderComments
+                                        ->where('user.name', $username)
+                                        ->sortByDesc('created_at')
+                                        ->first();
                                 @endphp
+
                                 <td class="text-center">
                                     @if($comment)
                                         @if($comment->approved)
-                                            <span class="badge bg-success"><i data-feather="check"></i></span>
+                                            <span class="badge bg-success d-inline-flex align-items-center gap-1">
+                                                <i data-feather="check" class="small"></i> 
+                                            </span>
                                         @else
-                                            <span class="badge bg-danger"><i data-feather="x"></i></span>
+                                            <span class="badge bg-danger d-inline-flex align-items-center gap-1">
+                                                <i data-feather="x" class="small"></i> 
+                                            </span>
                                         @endif
                                     @else
-                                        —
+                                        <span class="text-muted">—</span>
                                     @endif
                                 </td>
                             @endforeach
-
                         </tr>
+
                     @empty
                         <tr>
                             <td colspan="{{ $allUsers->count() + 1 }}" class="text-muted py-3">
@@ -57,11 +70,11 @@
             <div class="modern-pagination d-flex justify-content-between align-items-center mt-3">
                 <div class="modern-pagination__nav">
                     <a href="{{ $tenders->previousPageUrl() ?? '#' }}" 
-                        class="btn btn-sm btn-outline-primary {{ $tenders->onFirstPage() ? 'disabled' : '' }}">
+                       class="btn btn-sm btn-outline-primary {{ $tenders->onFirstPage() ? 'disabled' : '' }}">
                         قبلی
                     </a>
                     <a href="{{ $tenders->nextPageUrl() ?? '#' }}" 
-                        class="btn btn-sm btn-outline-primary {{ !$tenders->hasMorePages() ? 'disabled' : '' }}">
+                       class="btn btn-sm btn-outline-primary {{ !$tenders->hasMorePages() ? 'disabled' : '' }}">
                         بعدی
                     </a>
                 </div>
