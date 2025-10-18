@@ -41,6 +41,9 @@ use App\Http\Controllers\Admin\Tender\{
     TenderCommentController,
     TenderControleController
 };
+use App\Http\Controllers\Admin\Machin\{
+    MachineServiceController,
+};
 /*
 |--------------------------------------------------------------------------
 | Admin Routes
@@ -174,3 +177,5 @@ Route::get('tender_controles/{tender}', [TenderControleController::class, 'show'
 Route::resource('machineries', MachineryController::class);
 Route::get('tenders/export/html', [TenderController::class, 'exportHtml'])
     ->name('tenders.export.html');
+    
+Route::resource('machine-services', MachineServiceController::class);
