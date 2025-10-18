@@ -4,6 +4,19 @@
 
     <div class="card border-0 shadow-sm rounded-4">
         <div class="card-body table-responsive p-2">
+                    
+            {{-- Header --}}
+            <div class="d-flex justify-content-between align-items-center m-3">
+                <div class="d-flex align-items-center gap-2">
+                    <h5 class="mb-0 fw-semibold">  نظرات </h5>
+                </div>
+
+                <a href="{{ route('tenders.index', ['status' => 'not_reviewed']) }}" 
+                class="btn btn-outline-secondary rounded-pill px-4">
+                    بازگشت به لیست مناقصات
+                </a>
+            </div>
+
             <table class="table table-sm align-middle text-center m-0">
                 <thead class="table-light small">
                     <tr>
