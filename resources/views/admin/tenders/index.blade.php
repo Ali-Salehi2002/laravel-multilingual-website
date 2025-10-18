@@ -43,21 +43,46 @@
         <!-- Main Content -->
         <div class="col-lg-10">
 
-            <!-- Header -->
-            <div class="card border-0 shadow-sm rounded-4 mb-3">
-                <div class="card-body d-flex justify-content-between align-items-center py-2">
-                    <h5 class="fw-bold text-primary m-0">لیست مناقصات</h5>
-                    @can('tenders.create')
-                        <a href="{{ route('tenders.create') }}" class="btn btn-success btn-sm rounded-pill px-3">
-                            <i class="bi bi-plus-circle"></i> افزودن
-                        </a>
-                        <a href="{{ route('tenders.export.html', ['status' => request('status', 'in_progress')]) }}"
-                            class="btn btn-outline-danger btn-sm rounded-pill px-3" target="_blank">
-                            <i class="bi bi-file-earmark-pdf"></i> خروجی PDF
-                        </a>
-                    @endcan
+     <!-- Header -->
+<div class="card border-0 shadow-sm rounded-4 mb-3">
+    <div class="card-body d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center py-2 gap-2">
+
+        <!-- Title -->
+        <h5 class="fw-bold text-primary m-0">لیست مناقصات</h5>
+
+        <!-- Right controls: search + buttons -->
+        <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center gap-2 w-100 w-md-auto">
+
+            <!-- Search form -->
+            <form method="GET" class="d-flex flex-grow-1 flex-md-grow-0 gap-1" action="{{ route('tenders.index') }}">
+                <input type="hidden" name="status" value="{{ $status }}">
+                <input type="hidden" name="sort" value="{{ request('sort') }}">
+                <input type="hidden" name="direction" value="{{ request('direction') }}">
+                <input type="text" name="search" value="{{ $search ?? '' }}"
+                       class="form-control form-control-sm rounded-pill text-center flex-grow-1"
+                       placeholder="جستجو در عنوان و کارفرما">
+                <button type="submit" class="btn btn-sm btn-primary rounded-pill d-flex align-items-center gap-1">
+                    <i data-feather="search"></i>
+                </button>
+            </form>
+
+            <!-- Action buttons -->
+            @can('tenders.create')
+                <div class="d-flex flex-wrap gap-1">
+                    <a href="{{ route('tenders.create') }}" class="btn btn-success btn-sm rounded-pill px-3 d-flex align-items-center gap-1">
+                        <i class="bi bi-plus-circle"></i> افزودن
+                    </a>
+                    <a href="{{ route('tenders.export.html', ['status' => $status]) }}"
+                        class="btn btn-outline-danger btn-sm rounded-pill px-3 d-flex align-items-center gap-1" target="_blank">
+                        <i class="bi bi-file-earmark-pdf"></i> خروجی PDF
+                    </a>
                 </div>
-            </div>
+            @endcan
+
+        </div>
+    </div>
+</div>
+
 
             <!-- Table -->
             <div class="card border-0 shadow-sm rounded-4">

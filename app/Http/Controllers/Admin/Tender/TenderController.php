@@ -20,10 +20,19 @@ class TenderController extends Controller
         $this->middleware('can:tenders.delete')->only(['destroy']);
     }
 
-  public function index(Request $request)
+    public function index(Request $request)
     {
-        $userId = auth()->user()->id;
+        $userId = auth()->id();
         $query = Tender::query();
+
+        // Search filter
+        $search = $request->get('search');
+        if ($search) {
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'like', "%{$search}%")
+                ->orWhere('employer', 'like', "%{$search}%");
+            });
+        }
 
         // Define DB statuses
         $dbStatuses = [
@@ -57,11 +66,8 @@ class TenderController extends Controller
         // Eager load comments
         $tenders = $query->with('tenderComments')->paginate(10)->appends($request->all());
 
-        // --- Sidebar data ---
-        // Check if there are in_progress tenders
+        // Sidebar data
         $hasInProgress = Tender::where('status', 'in_progress')->exists();
-
-        // Count tenders for each status
         $statusCounts = [
             'not_reviewed' => Tender::where('status', 'in_progress')
                                 ->whereDoesntHave('tenderComments', fn($q) => $q->where('user_id', $userId))
@@ -70,17 +76,12 @@ class TenderController extends Controller
                                 ->whereHas('tenderComments', fn($q) => $q->where('user_id', $userId))
                                 ->count(),
         ];
-
         foreach ($dbStatuses as $key => $label) {
             $statusCounts[$key] = Tender::where('status', $key)->count();
         }
 
         return view('admin.tenders.index', compact(
-            'tenders',
-            'dbStatuses',
-            'statusCounts',
-            'hasInProgress',
-            'status'
+            'tenders', 'dbStatuses', 'statusCounts', 'hasInProgress', 'status', 'search'
         ));
     }
 
