@@ -78,9 +78,10 @@
             <!-- Table -->
             <div class="card border-0 shadow-sm rounded-4">
                 <div class="card-body table-responsive p-2">
-                    <table class="table table-sm align-middle text-center m-0">
+                    <table class="table table-bordered table-sm align-middle text-center m-0">
                         <thead class="table-light small">
                             <tr> 
+                                <th>#</th>
                                 <th>
                                     <a href="{{ route('tenders.index', array_merge(request()->only('status'), ['sort' => 'title', 'direction' => request('direction') === 'asc' ? 'desc' : 'asc'])) }}"
                                     class="text-decoration-none text-dark d-inline-flex align-items-center gap-1">
@@ -164,7 +165,8 @@
                                             data-bs-target="#comments-{{ $tender->id }}"
                                         @endcan
                                     >
-
+                                     {{-- Row number --}}
+                                    <td class="fw-semibold">{{ $loop->iteration }}</td>
                                     <td>{{ $tender->title }}</td>
                                     <td>{{ $tender->employer }}</td>
                                     <td class="text-center">
@@ -242,7 +244,9 @@
                                                                 <thead class="table-light">
                                                                     <tr>
                                                                         @foreach($latestComments as $comment)
-                                                                            <th>{{ $comment->user?->name ?? '---' }}</th>
+                                                                            <th>
+                                                                                {{ preg_replace('/^(آقای|رسول|مهندس|دکتر)\s*/u', '', $comment->user?->name ?? '---') }}
+                                                                            </th>
                                                                         @endforeach
                                                                     </tr>
                                                                 </thead>

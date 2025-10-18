@@ -32,7 +32,9 @@
                         @endphp
 
                         @foreach($allUsers as $username)
-                            <th>{{ $username }}</th>
+                            <th>
+                                {{ preg_replace('/^(آقای|رسول|مهندس|دکتر)\s*/u', '', $username ?? '---') }}
+                            </th>
                         @endforeach
                     </tr>
                 </thead>
