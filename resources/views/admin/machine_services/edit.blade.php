@@ -29,7 +29,7 @@
                                 @foreach($machineries as $machinery)
                                     <option value="{{ $machinery->id }}"
                                         {{ old('machinery_id', $machineService->machinery_id) == $machinery->id ? 'selected' : '' }}>
-                                        {{ $machinery->plate }}
+                                        {{ $machinery->name }}
                                     </option>
                                 @endforeach
                             </select>
