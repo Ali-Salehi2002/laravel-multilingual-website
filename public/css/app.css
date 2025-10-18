@@ -1763,3 +1763,23 @@ input:-webkit-autofill:active {
 /*--------------------------------------------------------------
 #  Tender show
 --------------------------------------------------------------*/
+.option-green {
+    background-color: #e6f7ed;
+    border-color: #28a745;
+}
+.option-red {
+    background-color: #fdecea;
+    border-color: #dc3545;
+}
+.option-green input:checked + span {
+    color: #fff;
+}
+.option-red input:checked + span {
+    color: #fff;
+}
+.option-green input:checked {
+    accent-color: #28a745;
+}
+.option-red input:checked {
+    accent-color: #dc3545;
+}

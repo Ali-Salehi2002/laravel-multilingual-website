@@ -16,7 +16,6 @@
                 <thead class="table-light">
                     <tr>
                         <th>شناسه</th>
-                        <th>نوع وسیله</th>
                         <th>نام</th>
                         <th>پلاک</th>
                         <th>عملیات</th>
@@ -26,7 +25,6 @@
                     @forelse($machineries as $machinery)
                         <tr>
                             <td>{{ $machinery->id }}</td>
-                            <td>{{ $machinery->type }}</td>
                             <td>{{ $machinery->name }}</td>
                             <td>{{ $machinery->plate }}</td>
                             <td>

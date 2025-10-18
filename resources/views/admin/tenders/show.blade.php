@@ -205,14 +205,39 @@ use Morilog\Jalali\Jalalian;
                     @csrf
                     <input type="hidden" name="tender_id" value="{{ $tender->id }}">
 
-                    <div class="flex-grow-0" style="min-width: 120px;">
-                        <label class="form-label fw-semibold">پاسخ شما</label>
-                        <select name="approved" class="form-select rounded-pill text-center">
-                            <option value="1" {{ old('approved') == 1 ? 'selected' : '' }}>✔</option>
-                            <option value="0" {{ old('approved') == 0 ? 'selected' : '' }}>✖</option>
-                        </select>
-                    </div>
+                <div class="flex-grow-0" style="min-width: 180px;">
+                    <label class="form-label fw-semibold d-block text-center mb-2">پاسخ شما</label>
 
+                    <div class="d-flex flex-column gap-2">
+
+                        <!-- Agree -->
+                        <label for="approved_yes" 
+                            class="d-flex align-items-center justify-content-center rounded-pill py-2 border shadow-sm option-green"
+                            style="cursor: pointer; transition: all 0.2s;"
+                            onmouseover="this.style.transform='scale(1.03)';"
+                            onmouseout="this.style.transform='scale(1)';"
+                        >
+                            <input class="form-check-input mx-2" type="radio" 
+                                name="approved" id="approved_yes" value="1"
+                                {{ old('approved') == 1 ? 'checked' : '' }}>
+                            <span class="fw-semibold text-success">موافق هستم</span>
+                        </label>
+
+                        <!-- Disagree -->
+                        <label for="approved_no" 
+                            class="d-flex align-items-center justify-content-center rounded-pill py-2 border shadow-sm option-red"
+                            style="cursor: pointer; transition: all 0.2s;"
+                            onmouseover="this.style.transform='scale(1.03)';"
+                            onmouseout="this.style.transform='scale(1)';"
+                        >
+                            <input class="form-check-input mx-2" type="radio" 
+                                name="approved" id="approved_no" value="0"
+                                {{ old('approved') === '0' ? 'checked' : '' }}>
+                            <span class="fw-semibold text-danger">موافق نیستم</span>
+                        </label>
+
+                    </div>
+                </div>
                    <div class="flex-grow-1">
                         <label class="form-label fw-semibold">
                             توضیح
