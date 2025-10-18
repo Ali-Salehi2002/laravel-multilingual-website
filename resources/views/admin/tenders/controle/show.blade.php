@@ -16,11 +16,10 @@ use Morilog\Jalali\Jalalian;
                     <h5 class="mb-0 fw-semibold"> کنترل مناقصه</h5>
                 </div>
 
-                <div>
-                    <a href="{{ route('tenders.show', $tender->id) }}" class="btn btn-sm btn-outline-secondary rounded-pill">
-                        بازگشت به مناقصه
-                    </a>
-                </div>
+                <a href="{{ route('tenders.index', ['status' => $tender->status]) }}" 
+                class="btn btn-outline-secondary rounded-pill px-4">
+                    بازگشت به لیست مناقصات
+                </a>
             </div>
 
             @can('tenders.controle')
@@ -74,21 +73,16 @@ use Morilog\Jalali\Jalalian;
                                 {{-- Won --}}
                                 <td>
                                     <div class="d-flex justify-content-center gap-3">
-                                        <label class="d-flex align-items-center gap-1 cursor-pointer">
-                                            <input type="radio" name="won" value="1"
-                                                @checked(old('won', $controle?->won) === 1)>
-                                            <span class="text-success fs-4">✔</span>
-                                        </label>
-                                        <label class="d-flex align-items-center gap-1 cursor-pointer">
-                                            <input type="radio" name="won" value="0"
-                                                @checked(old('won', $controle?->won) === 0)>
-                                            <span class="text-danger fs-4">✖</span>
-                                        </label>
-                                        <label class="d-flex align-items-center gap-1 cursor-pointer">
-                                            <input type="radio" name="won" value="" 
-                                                @checked(old('won', $controle?->won) === null)>
-                                            <span class="text-secondary fs-4">─</span>
-                                        </label>
+                                            <label class="d-flex align-items-center gap-1 cursor-pointer">
+                                                <input type="radio" name="won" value="1"
+                                                    @checked(old('won', $controle?->won) === 1)>
+                                                <span class="text-success fs-4">✔</span>
+                                            </label>
+                                            <label class="d-flex align-items-center gap-1 cursor-pointer">
+                                                <input type="radio" name="won" value="0"
+                                                    @checked(old('won', $controle?->won) === 0)>
+                                                <span class="text-danger fs-4">✖</span>
+                                            </label>
                                     </div>
                                     @error('won')
                                         <div class="text-danger small mt-1">{{ $message }}</div>

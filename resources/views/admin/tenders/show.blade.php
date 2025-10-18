@@ -18,10 +18,11 @@ use Morilog\Jalali\Jalalian;
                         <i data-feather="file-text"></i> مشاهده فایل PDF
                     </a>
             @endif
-            <a href="{{ route('tenders.index') }}" class="btn btn-outline-secondary rounded-pill px-4">
+           <a href="{{ route('tenders.index', ['status' => $tender->status]) }}" 
+            class="btn btn-outline-secondary rounded-pill px-4">
                 بازگشت به لیست مناقصات
             </a>
-        </div> 
+        </div>  
     </div>
 
     <!-- Tender Info -->
@@ -47,51 +48,107 @@ use Morilog\Jalali\Jalalian;
                 <strong>نحوه پرداخت کارفرما:</strong>
                 {{ $tender->payment_method ?? '—' }}
             </div>
+            
+            <div class="col-md-6">
+                <strong>تعدیل:</strong> {{ is_null($tender->taadil) ? '— نامشخص —' : ($tender->taadil ? 'دارد' : 'ندارد') }}
+            </div>
+
+            <div class="col-md-6">
+                <strong>پیش‌پرداخت:</strong> {{ is_null($tender->pish_pardakht) ? '— نامشخص —' : ($tender->pish_pardakht ? 'دارد' : 'ندارد') }}
+            </div>
         </div>
     </div>
 
     <!-- Comments + Status Update Combined -->
     @php
-        $uniqueCommentersCount = $tender->comments->pluck('user_id')->unique()->count();
+        $uniqueCommentersCount = $tender->tenderComments->pluck('user_id')->unique()->count();
     @endphp
 
     <div class="card border-0 shadow-sm rounded-4 p-4">
         <h5 class="fw-semibold mb-3">نظرات کاربران و وضعیت مناقصه</h5>
 
         <!-- Comments Table -->
-        @if($tender->comments->count() > 0)
+        @if($groupedComments->count() > 0)
             <div class="table-responsive mb-4">
-                <table class="table table-hover text-center align-middle">
+                <table class="table table-hover align-middle text-center">
                     <thead class="table-light">
                         <tr>
-                            <th>ردیف</th>
+                            <th style="width: 60px;">#</th>
                             <th>کاربر</th>
-                            <th>پاسخ</th>
-                            <th>توضیح</th>
-                            <th>تاریخ ثبت</th>
+                            <th>پاسخ‌ها</th>
+                            <th>آخرین تاریخ</th>
                             @can('tender-comments.delete')
                                 <th>اقدامات</th>
                             @endcan
                         </tr>
                     </thead>
                     <tbody>
-                        @foreach($tender->comments as $index => $comment)
-                            <tr class="{{ $loop->first ? '' : 'text-muted' }}">
-                                <td>{{ $index + 1 }}</td>
-                                <td>{{ $comment->user?->name ?? '---' }}</td>
-                                <td class="text-center">
-                                    @if($comment->approved)
-                                        <span class="badge bg-success"><i data-feather="check"></i></span>
-                                    @else
-                                        <span class="badge bg-danger"><i data-feather="x"></i></span>
-                                    @endif
-                                </td>
-                                <td>{{ $comment->explanation }}</td>
-                                <td>{{ Jalalian::fromDateTime($comment->updated_at)->format('Y/m/d') }}</td>
+                        @foreach($groupedComments as $index => $group)
+                            @php 
+                                $latest = $group['latest'];
+                                $older = $group['older'];
+                            @endphp
 
+                            <tr>
+                                {{-- Row number --}}
+                                <td class="fw-semibold">{{ $loop->iteration }}</td>
+
+                                {{-- User --}}
+                                <td class="fw-semibold">
+                                    <div class="d-flex flex-column align-items-center">
+                                        <div>{{ preg_replace('/^(آقای|رسول|مهندس|دکتر)\s*/u', '', $latest->user?->name ?? '---') }}</div>
+                                        
+                                    </div>
+                                </td>
+
+                                {{-- Unified comment cell --}}
+                                <td class="text-start" style="vertical-align: middle;">
+                                    {{-- Latest comment --}}
+                                    <div class="border rounded-3 p-2 mb-2 bg-light">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span>
+                                                @if($latest->approved)
+                                                    <span class="badge bg-success me-1"><i data-feather="check"></i></span>
+                                                @else
+                                                    <span class="badge bg-danger me-1"><i data-feather="x"></i></span>
+                                                @endif
+                                                {{ $latest->explanation }}
+                                            </span>
+                                            <small class="text-muted">
+                                                {{ Jalalian::fromDateTime($latest->updated_at)->format('Y/m/d') }}
+                                            </small>
+                                        </div>
+                                    </div>
+
+                                    {{-- Older comments (crossed full width) --}}
+                                    @foreach($older as $old)
+                                        <div class="border rounded-3 p-2 mb-2 position-relative text-decoration-line-through opacity-75">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <span>
+                                                    @if($old->approved)
+                                                        <span class="badge bg-success me-1"><i data-feather="check"></i></span>
+                                                    @else
+                                                        <span class="badge bg-danger me-1"><i data-feather="x"></i></span>
+                                                    @endif
+                                                    {{ $old->explanation }}
+                                                </span>
+                                                <small class="text-muted">
+                                                    {{ Jalalian::fromDateTime($old->updated_at)->format('Y/m/d') }}
+                                                </small>
+                                            </div>
+                                            {{-- line through full row --}}
+                                            <div style="position:absolute;top:50%;left:0;width:100%;height:1px;background-color:#999;opacity:0.5;"></div>
+                                        </div>
+                                    @endforeach
+                                </td>
+
+                                {{-- Latest comment date --}}
+                                <td>{{ Jalalian::fromDateTime($latest->updated_at)->format('Y/m/d') }}</td>
+
+                                {{-- Actions --}}
                                 @can('tender-comments.delete')
                                     <td>
-                                        <form action="{{ route('tender-comments.destroy', $comment->id) }}" method="POST"
+                                        <form action="{{ route('tender-comments.destroy', $latest->id) }}" method="POST"
                                             onsubmit="return confirm('آیا از حذف این نظر مطمئن هستید؟')" class="d-inline">
                                             @csrf
                                             @method('DELETE')
@@ -107,8 +164,9 @@ use Morilog\Jalali\Jalalian;
                 </table>
             </div>
         @else
-            <p class="text-muted py-3">هیچ نظری برای این مناقصه ثبت نشده است.</p>
+            <p class="text-muted text-center my-3">هیچ نظری ثبت نشده است.</p>
         @endif
+
 
         <!-- Status Update -->
         @if($uniqueCommentersCount >= 4)
@@ -140,21 +198,46 @@ use Morilog\Jalali\Jalalian;
                 <h5 class="fw-semibold mb-3">ثبت نظر جدید</h5>
 
                 @php
-                    $hasUserComment = $tender->comments->contains('user_id', auth()->user()->id);
+                    $hasUserComment = $tender->tenderComments->contains('user_id', auth()->user()->id);
                 @endphp
 
                 <form action="{{ route('tender-comments.store') }}" method="POST" class="d-flex flex-wrap align-items-start gap-3">
                     @csrf
                     <input type="hidden" name="tender_id" value="{{ $tender->id }}">
 
-                    <div class="flex-grow-0" style="min-width: 120px;">
-                        <label class="form-label fw-semibold">پاسخ شما</label>
-                        <select name="approved" class="form-select rounded-pill text-center">
-                            <option value="1" {{ old('approved') == 1 ? 'selected' : '' }}>✔</option>
-                            <option value="0" {{ old('approved') == 0 ? 'selected' : '' }}>✖</option>
-                        </select>
-                    </div>
+                <div class="flex-grow-0" style="min-width: 180px;">
+                    <label class="form-label fw-semibold d-block text-center mb-2">پاسخ شما</label>
 
+                    <div class="d-flex flex-column gap-2">
+
+                        <!-- Agree -->
+                        <label for="approved_yes" 
+                            class="d-flex align-items-center justify-content-center rounded-pill py-2 border shadow-sm option-green"
+                            style="cursor: pointer; transition: all 0.2s;"
+                            onmouseover="this.style.transform='scale(1.03)';"
+                            onmouseout="this.style.transform='scale(1)';"
+                        >
+                            <input class="form-check-input mx-2" type="radio" 
+                                name="approved" id="approved_yes" value="1"
+                                {{ old('approved') == 1 ? 'checked' : '' }}>
+                            <span class="fw-semibold text-success">موافق هستم</span>
+                        </label>
+
+                        <!-- Disagree -->
+                        <label for="approved_no" 
+                            class="d-flex align-items-center justify-content-center rounded-pill py-2 border shadow-sm option-red"
+                            style="cursor: pointer; transition: all 0.2s;"
+                            onmouseover="this.style.transform='scale(1.03)';"
+                            onmouseout="this.style.transform='scale(1)';"
+                        >
+                            <input class="form-check-input mx-2" type="radio" 
+                                name="approved" id="approved_no" value="0"
+                                {{ old('approved') === '0' ? 'checked' : '' }}>
+                            <span class="fw-semibold text-danger">موافق نیستم</span>
+                        </label>
+
+                    </div>
+                </div>
                    <div class="flex-grow-1">
                         <label class="form-label fw-semibold">
                             توضیح
@@ -182,40 +265,49 @@ use Morilog\Jalali\Jalalian;
             </div>
         @endif
     @endcan
-    <!-- Navigation Between Tenders (RTL-friendly) -->
+
+    <!-- Navigation Between Tenders (Filtered by Same Status) -->
     @php
-        $previousTender = \App\Models\Tender::where('id', '<', $tender->id)->orderBy('id', 'desc')->first();
-        $nextTender = \App\Models\Tender::where('id', '>', $tender->id)->orderBy('id', 'asc')->first();
+        $previousTender = \App\Models\Tender::where('status', $tender->status)
+            ->where('id', '<', $tender->id)
+            ->orderBy('id', 'desc')
+            ->first();
+
+        $nextTender = \App\Models\Tender::where('status', $tender->status)
+            ->where('id', '>', $tender->id)
+            ->orderBy('id', 'asc')
+            ->first();
     @endphp
 
-    <div class="tender-navigation mt-5 d-flex justify-content-between align-items-center" dir="rtl">
-        <!-- Previous on the right -->
-        <div>
+    <div class="modern-pagination d-flex justify-content-between align-items-center mt-4" dir="rtl">
+        <div class="modern-pagination__nav d-flex gap-2">
+            <!-- Previous Button -->
             @if($previousTender)
-                <a href="{{ route('tenders.show', $previousTender->id) }}" class="btn btn-outline-primary rounded-pill px-4">
-                     → مناقصه قبلی
+                <a href="{{ route('tenders.show', $previousTender->id) }}" 
+                class="btn btn-sm btn-outline-primary rounded-pill px-4">
+                      قبلی
                 </a>
             @else
-                <button class="btn btn-outline-secondary rounded-pill px-4" disabled>
-                     → مناقصه قبلی
+                <button class="btn btn-sm btn-outline-secondary rounded-pill px-4" disabled>
+                      قبلی
                 </button>
             @endif
-        </div>
 
-        <!-- Next on the left -->
-        <div>
+            <!-- Next Button -->
             @if($nextTender)
-                <a href="{{ route('tenders.show', $nextTender->id) }}" class="btn btn-outline-primary rounded-pill px-4">
-                    مناقصه بعدی ←
+                <a href="{{ route('tenders.show', $nextTender->id) }}" 
+                class="btn btn-sm btn-outline-primary rounded-pill px-4">
+                     بعدی 
                 </a>
             @else
-                <button class="btn btn-outline-secondary rounded-pill px-4" disabled>
-                    مناقصه بعدی ←
+                <button class="btn btn-sm btn-outline-secondary rounded-pill px-4" disabled>
+                     بعدی 
                 </button>
             @endif
         </div>
     </div>
 
 
-</div>
+
+</div> 
 @endcomponent

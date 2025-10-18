@@ -1,0 +1,152 @@
+<?php
+
+namespace App\Http\Controllers\Admin\Machin;
+
+use App\Models\MachineService;
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use App\Models\Machinery;
+use Morilog\Jalali\Jalalian;
+
+class MachineServiceController extends Controller
+{
+     public function index()
+    {
+        $services = MachineService::with('machinery')->latest()->paginate(10);
+        return view('admin.machine_services.index', compact('services'));
+    }
+
+    public function create()
+    {
+        $machineries = Machinery::all();
+        return view('admin.machine_services.create', compact('machineries'));
+    }
+
+    public function store(Request $request)
+    {
+        $data = $request->validate([
+            'machinery_id' => 'required|exists:machineries,id',
+            'previous_date' => 'nullable|string',
+            'next_date' => 'required|string',
+            'previous_km' => 'nullable|integer',
+            'next_km' => 'required|integer',
+            'oil_filter_change' => 'boolean',
+            'oil_change' => 'boolean',
+            'fuel_filter_check' => 'boolean',
+            'fuel_filter_change' => 'boolean',
+            'gearbox_oil_check' => 'boolean',
+            'gearbox_oil_change' => 'boolean',
+            'differential_oil_check' => 'boolean',
+            'differential_oil_change' => 'boolean',
+            'belt_check' => 'boolean',
+            'belt_change' => 'boolean',
+            'brake_oil_check' => 'boolean',
+            'steering_oil_check' => 'boolean',
+            'steering_oil_change' => 'boolean',
+            'water' => 'boolean',
+            'antifreeze' => 'boolean',
+            'air_filter_housing_change' => 'boolean',
+            'engine_air_filter_change' => 'boolean',
+            'air_filter_check' => 'boolean',
+            'greasing' => 'boolean',
+            'tire_pressure' => 'boolean',
+        ]);
+
+        // Convert Jalali to Gregorian before saving
+        if (!empty($data['previous_date'])) {
+            $data['previous_date'] = Jalalian::fromFormat('Y/m/d', $data['previous_date'])->toCarbon();
+        }
+        if (!empty($data['next_date'])) {
+            $data['next_date'] = Jalalian::fromFormat('Y/m/d', $data['next_date'])->toCarbon();
+        }
+
+        MachineService::create($data);
+
+        alert()->success('موفق', 'فرم شما با موفقیت ثبت شد');
+
+        return redirect()->route('machine-services.index');
+    }
+
+    public function show(MachineService $machineService)
+    {
+        return view('admin.machine_services.show', compact('machineService'));
+    }
+
+    public function edit(MachineService $machineService)
+    {
+        $machineries = Machinery::all();
+
+        $checkboxes = [
+            'oil_filter_change', 
+            'oil_change', 
+            'fuel_filter_check',
+            'fuel_filter_change',
+            'gearbox_oil_check',
+            'gearbox_oil_change',
+            'differential_oil_check',
+            'differential_oil_change',
+            'belt_check',
+            'belt_change',
+            'brake_oil_check',
+            'steering_oil_check',
+            'steering_oil_change',
+            'water',
+            'antifreeze',
+            'air_filter_box_change',
+            'engine_air_filter_change',
+            'air_filter_check',
+            'greasing',
+            'tire_pressure',
+        ];
+
+        return view('admin.machine_services.edit', compact('machineService', 'machineries', 'checkboxes'));
+    }
+
+    public function update(Request $request, MachineService $machineService)
+    {
+        $data = $request->validate([
+            'machinery_id' => 'required|exists:machineries,id',
+            'previous_date' => 'nullable|string',
+            'next_date' => 'required|string',
+            'previous_km' => 'nullable|integer',
+            'next_km' => 'required|integer',
+            'oil_filter_change' => 'boolean',
+            'oil_change' => 'boolean',
+            'fuel_filter_check' => 'boolean',
+            'fuel_filter_change' => 'boolean',
+            'gearbox_oil_check' => 'boolean',
+            'gearbox_oil_change' => 'boolean',
+            'differential_oil_check' => 'boolean',
+            'differential_oil_change' => 'boolean',
+            'belt_check' => 'boolean',
+            'belt_change' => 'boolean',
+            'brake_oil_check' => 'boolean',
+            'steering_oil_check' => 'boolean',
+            'steering_oil_change' => 'boolean',
+            'water' => 'boolean',
+            'antifreeze' => 'boolean',
+            'air_filter_housing_change' => 'boolean',
+            'engine_air_filter_change' => 'boolean',
+            'air_filter_check' => 'boolean',
+            'greasing' => 'boolean',
+            'tire_pressure' => 'boolean',
+        ]);
+
+        if (!empty($data['previous_date'])) {
+        $data['previous_date'] = Jalalian::fromFormat('Y/m/d', $data['previous_date'])->toCarbon();
+        }
+        if (!empty($data['next_date'])) {
+            $data['next_date'] = Jalalian::fromFormat('Y/m/d', $data['next_date'])->toCarbon();
+        }
+
+        $machineService->update($data);
+
+        return redirect()->route('machine-services.index')->with('success', 'سرویس با موفقیت بروزرسانی شد.');
+    }
+
+    public function destroy(MachineService $machineService)
+    {
+        $machineService->delete();
+        return redirect()->route('admin.machine_services.index')->with('success', 'سرویس حذف شد.');
+    }
+}

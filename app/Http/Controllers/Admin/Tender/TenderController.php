@@ -22,45 +22,68 @@ class TenderController extends Controller
 
     public function index(Request $request)
     {
+        $userId = auth()->id();
         $query = Tender::query();
 
-        // Set default status to 'not_reviewed' if no status is provided
-        if (!$request->filled('status')) {
-            $request->merge(['status' => 'not_reviewed']);
+        // Search filter
+        $search = $request->get('search');
+        if ($search) {
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'like', "%{$search}%")
+                ->orWhere('employer', 'like', "%{$search}%");
+            });
         }
 
-        // Filter by status 
-        if ($request->filled('status')) {
-            $status = $request->status;
+        // Define DB statuses
+        $dbStatuses = [
+            'approved' => 'تایید جهت برآورد',
+            'rejected' => 'تایید نشده',
+            'participated' => 'برآورد شده',
+            'won' => 'مناقصات برنده شده',
+        ];
 
-            if ($status === 'reviewed') {
-                // in_progress tenders where user has commented
-                $query->where('status', 'in_progress')
-                    ->whereHas('comments', fn($q) => $q->where('user_id', auth()->user()->id));
-            } elseif ($status === 'not_reviewed') {
-                // in_progress tenders where user has NOT commented
-                $query->where('status', 'in_progress')
-                    ->whereDoesntHave('comments', fn($q) => $q->where('user_id', auth()->user()->id));
-            } else {
-                // DB statuses
-                $query->where('status', $status);
-            }
+        // Default status
+        $status = $request->status ?? 'not_reviewed';
+
+        // Filter by status
+        if ($status === 'reviewed') {
+            $query->where('status', 'in_progress')
+                ->whereHas('tenderComments', fn($q) => $q->where('user_id', $userId));
+        } elseif ($status === 'not_reviewed') {
+            $query->where('status', 'in_progress')
+                ->whereDoesntHave('tenderComments', fn($q) => $q->where('user_id', $userId));
+        } elseif (array_key_exists($status, $dbStatuses)) {
+            $query->where('status', $status);
         }
 
-        // Sorting logic
+        // Sorting
         $sort = $request->get('sort', 'created_at');
         $direction = $request->get('direction', 'desc');
         if (in_array($sort, ['title','employer','amount','document_receive_date','proposal_deadline','created_at'])) {
             $query->orderBy($sort, $direction);
         }
 
-        // Eager-load comments (optional: limit or filter)
-        $tenders = $query->with('comments')->paginate(10)->appends($request->all());
+        // Eager load comments
+        $tenders = $query->with('tenderComments')->paginate(10)->appends($request->all());
 
-        return view('admin.tenders.index', compact('tenders'));
+        // Sidebar data
+        $hasInProgress = Tender::where('status', 'in_progress')->exists();
+        $statusCounts = [
+            'not_reviewed' => Tender::where('status', 'in_progress')
+                                ->whereDoesntHave('tenderComments', fn($q) => $q->where('user_id', $userId))
+                                ->count(),
+            'reviewed' => Tender::where('status', 'in_progress')
+                                ->whereHas('tenderComments', fn($q) => $q->where('user_id', $userId))
+                                ->count(),
+        ];
+        foreach ($dbStatuses as $key => $label) {
+            $statusCounts[$key] = Tender::where('status', $key)->count();
+        }
+
+        return view('admin.tenders.index', compact(
+            'tenders', 'dbStatuses', 'statusCounts', 'hasInProgress', 'status', 'search'
+        ));
     }
-
-
 
     public function create()
     {
@@ -88,6 +111,8 @@ class TenderController extends Controller
             'proposal_deadline' => 'nullable|date',
             'pdf_path' => 'nullable|file|mimes:pdf|max:10240', // max 10MB
             'payment_method' => 'nullable|string|max:255',
+            'taadil' => 'nullable|boolean',               // تعدیل
+            'pish_pardakht' => 'nullable|boolean',       // پیش‌پرداخت
         ]); 
 
         // Convert Jalali dates to Gregorian
@@ -118,18 +143,40 @@ class TenderController extends Controller
     public function show(Tender $tender)
     {
         $previousStatuses = Tender::distinct()
-        ->pluck('status')
-        ->filter()
-        ->values();
-        
-        // Eager-load comments with users
-        $tender->load('comments.user');
+            ->pluck('status')
+            ->filter()
+            ->values();
 
-        // Get current user's comment if exists
-        $userComment = $tender->comments->firstWhere('user_id', auth()->user()->id);
+        // Load all comments with user relationship
+        $tender->load(['tenderComments.user']);
 
-        return view('admin.tenders.show', compact('tender', 'userComment','previousStatuses'));
+        // Group comments by user, newest first
+        $groupedComments = $tender->tenderComments
+            ->sortByDesc('created_at')
+            ->groupBy('user_id')
+            ->map(function ($comments) {
+                $latest = $comments->first();
+                $older = $comments->slice(1); // all except latest
+                return [
+                    'latest' => $latest,
+                    'older' => $older,
+                ];
+            });
+
+        // Get current user's latest comment if exists
+        $userComment = $tender->tenderComments
+            ->where('user_id', auth()->id())
+            ->sortByDesc('created_at')
+            ->first();
+
+        return view('admin.tenders.show', compact(
+            'tender',
+            'userComment',
+            'previousStatuses',
+            'groupedComments'
+        ));
     }
+
 
     public function edit(Tender $tender)
     {
@@ -156,6 +203,8 @@ class TenderController extends Controller
             'proposal_deadline' => 'nullable|string',
             'pdf_path' => 'nullable|file|mimes:pdf|max:10240',
             'payment_method' => 'nullable|string|max:255',
+            'taadil' => 'nullable|boolean',               // تعدیل
+            'pish_pardakht' => 'nullable|boolean',       // پیش‌پرداخت
         ]);
 
         if ($request->hasFile('pdf_path')) {
@@ -220,6 +269,23 @@ class TenderController extends Controller
         alert()->success('موفق', 'وضعیت مناقصه با موفقیت بروزرسانی شد');
 
         return back();
+    }
+
+    public function exportHtml(Request $request)
+    {
+        $status = $request->get('status', 'in_progress');
+
+        // Map virtual statuses to actual DB value
+        if (in_array($status, ['not_reviewed', 'reviewed'])) {
+            $status = 'in_progress';
+        }
+
+        $tenders = Tender::with(['tenderComments.user'])
+            ->where('status', $status)
+            ->orderBy('title')
+            ->get();
+
+        return view('admin.tenders.export-html', compact('tenders', 'status'));
     }
 
 }

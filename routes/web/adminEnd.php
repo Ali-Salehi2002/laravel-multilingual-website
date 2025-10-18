@@ -34,11 +34,15 @@ use App\Http\Controllers\Admin\Helpers\{
     HelperController,
     ProductForSaleController,
     SupplierController,
+    MachineryController,
 };
 use App\Http\Controllers\Admin\Tender\{
     TenderController,
     TenderCommentController,
     TenderControleController
+};
+use App\Http\Controllers\Admin\Machin\{
+    MachineServiceController,
 };
 /*
 |--------------------------------------------------------------------------
@@ -167,5 +171,11 @@ Route::resource('tender-comments', TenderCommentController::class)->only(['store
 Route::put('/tenders/{tender}/update-status', [TenderController::class, 'updateStatus'])
     ->name('tenders.update-status');
 
+Route::get('tender_controles/reviewed', [TenderControleController::class, 'reviewed'])->name('tenders.reviewed');
 Route::resource('tender_controles', TenderControleController::class)->only(['store', 'update']);
 Route::get('tender_controles/{tender}', [TenderControleController::class, 'show'])->name('tender_controles.show');
+Route::resource('machineries', MachineryController::class);
+Route::get('tenders/export/html', [TenderController::class, 'exportHtml'])
+    ->name('tenders.export.html');
+    
+Route::resource('machine-services', MachineServiceController::class);

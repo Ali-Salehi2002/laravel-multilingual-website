@@ -3,77 +3,97 @@
 <div class="container-fluid py-3" dir="rtl">
     <div class="row g-3">
 
-        <!-- Sidebar / Filter Section -->
-        <div class="col-lg-3">
+        <!-- Sidebar / Filter Section --> 
+        <div class="col-lg-2">
             <div class="card border-0 shadow-sm rounded-4 h-100">
                 <div class="card-body py-3 px-3">
                     <h6 class="fw-bold mb-3 text-primary">فیلتر بر اساس وضعیت</h6>
-                    @php
-                        $userId = auth()->id();
-                        $dbStatuses = [
-                            'approved' => 'تایید جهت برآورد',
-                            'rejected' => 'تایید نشده',
-                            'participated' => 'برآورد شده',
-                            'won' => 'مناقصات برنده شده',
-                        ];
-                    @endphp
-
+                
                     <div class="list-group small">
-
-                        {{-- Dynamic review statuses for in_progress --}}
-                        @php
-                            $hasInProgress = \App\Models\Tender::where('status', 'in_progress')->exists();
-                        @endphp
-
                         @if($hasInProgress)
                             <a href="{{ route('tenders.index', array_merge(request()->only('sort','direction'), ['status' => 'not_reviewed'])) }}"
-                            class="list-group-item list-group-item-action rounded-pill mb-2 {{ request('status') === 'not_reviewed' ? 'active' : '' }}">
-                                اظهار نظر نشده
+                            class="list-group-item list-group-item-action rounded-pill mb-2 {{ $status === 'not_reviewed' ? 'active' : '' }}">
+                                اظهار نظر نشده ({{ $statusCounts['not_reviewed'] }})
                             </a>
+
                             <a href="{{ route('tenders.index', array_merge(request()->only('sort','direction'), ['status' => 'reviewed'])) }}"
-                            class="list-group-item list-group-item-action rounded-pill mb-2 {{ request('status') === 'reviewed' ? 'active' : '' }}">
-                                اظهار نظر شده
+                            class="list-group-item list-group-item-action rounded-pill mb-2 {{ $status === 'reviewed' ? 'active' : '' }}">
+                                اظهار نظر شده ({{ $statusCounts['reviewed'] }})
                             </a>
                         @endif
 
-                        {{-- Actual DB statuses --}}
-                        @foreach($dbStatuses as $value => $label)
-                            <a href="{{ route('tenders.index', array_merge(request()->only('sort','direction'), ['status' => $value])) }}"
-                            class="list-group-item list-group-item-action rounded-pill mb-2 {{ request('status') === $value ? 'active' : '' }}">
-                                {{ $label }}
+                        <a href="{{ route('tenders.reviewed') }}"
+                        class="list-group-item list-group-item-action rounded-pill mb-2 {{ request()->routeIs('tenders.reviewed') ? 'active' : '' }}">
+                            مشاهده نظرات
+                        </a>
+
+                        {{-- DB statuses --}}
+                        @foreach($dbStatuses as $key => $label)
+                            <a href="{{ route('tenders.index', array_merge(request()->only('sort','direction'), ['status' => $key])) }}"
+                            class="list-group-item list-group-item-action rounded-pill mb-2 {{ $status === $key ? 'active' : '' }}">
+                                {{ $label }} ({{ $statusCounts[$key] }})
                             </a>
                         @endforeach
                     </div>
-
 
                 </div>
             </div>
         </div>
 
         <!-- Main Content -->
-        <div class="col-lg-9">
+        <div class="col-lg-10">
 
-            <!-- Header -->
-            <div class="card border-0 shadow-sm rounded-4 mb-3">
-                <div class="card-body d-flex justify-content-between align-items-center py-2">
-                    <h5 class="fw-bold text-primary m-0">لیست مناقصات</h5>
+        <!-- Header -->
+        <div class="card border-0 shadow-sm rounded-4 mb-3">
+            <div class="card-body d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center py-2 gap-2">
+
+                <!-- Title -->
+                <h5 class="fw-bold text-primary m-0">لیست مناقصات</h5>
+
+                <!-- Right controls: search + buttons -->
+                <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center gap-2 w-100 w-md-auto">
+
+                    <!-- Search form -->
+                    <form method="GET" class="d-flex flex-grow-1 flex-md-grow-0 gap-1" action="{{ route('tenders.index') }}">
+                        <input type="hidden" name="status" value="{{ $status }}">
+                        <input type="hidden" name="sort" value="{{ request('sort') }}">
+                        <input type="hidden" name="direction" value="{{ request('direction') }}">
+                        <input type="text" name="search" value="{{ $search ?? '' }}"
+                            class="form-control form-control-sm rounded-pill text-center flex-grow-1"
+                            placeholder="جستجو در عنوان و کارفرما">
+                        <button type="submit" class="btn btn-sm btn-primary rounded-pill d-flex align-items-center gap-1">
+                            <i data-feather="search"></i>
+                        </button>
+                    </form>
+
+                    <!-- Action buttons -->
                     @can('tenders.create')
-                        <a href="{{ route('tenders.create') }}" class="btn btn-success btn-sm rounded-pill px-3">
-                            <i class="bi bi-plus-circle"></i> افزودن
-                        </a>
+                        <div class="d-flex flex-wrap gap-1">
+                            <a href="{{ route('tenders.create') }}" class="btn btn-success btn-sm rounded-pill px-3 d-flex align-items-center gap-1">
+                                <i class="bi bi-plus-circle"></i> افزودن
+                            </a>
+                            <a href="{{ route('tenders.export.html', ['status' => $status]) }}"
+                                class="btn btn-outline-danger btn-sm rounded-pill px-3 d-flex align-items-center gap-1" target="_blank">
+                                <i class="bi bi-file-earmark-pdf"></i> خروجی PDF
+                            </a>
+                        </div>
                     @endcan
+
                 </div>
             </div>
+        </div>
+
 
             <!-- Table -->
             <div class="card border-0 shadow-sm rounded-4">
                 <div class="card-body table-responsive p-2">
-                    <table class="table table-sm align-middle text-center m-0">
+                    <table class="table table-bold-border table-sm align-middle text-center m-0">
                         <thead class="table-light small">
-                            <tr>
+                            <tr> 
+                                <th>#</th>
                                 <th>
                                     <a href="{{ route('tenders.index', array_merge(request()->only('status'), ['sort' => 'title', 'direction' => request('direction') === 'asc' ? 'desc' : 'asc'])) }}"
-                                       class="text-decoration-none text-dark d-inline-flex align-items-center gap-1">
+                                    class="text-decoration-none text-dark d-inline-flex align-items-center gap-1">
                                         عنوان
                                         @if(request('sort') === 'title')
                                             <i data-feather="{{ request('direction') === 'asc' ? 'chevron-up' : 'chevron-down' }}" class="icon-sort"></i>
@@ -84,7 +104,7 @@
                                 </th>
                                 <th>
                                     <a href="{{ route('tenders.index', array_merge(request()->only('status'), ['sort' => 'employer', 'direction' => request('direction') === 'asc' ? 'desc' : 'asc'])) }}"
-                                       class="text-decoration-none text-dark d-inline-flex align-items-center gap-1">
+                                    class="text-decoration-none text-dark d-inline-flex align-items-center gap-1">
                                         کارفرما
                                         @if(request('sort') === 'employer')
                                             <i data-feather="{{ request('direction') === 'asc' ? 'chevron-up' : 'chevron-down' }}" class="icon-sort"></i>
@@ -93,38 +113,48 @@
                                         @endif
                                     </a>
                                 </th>
-                                <th>
-                                    <a href="{{ route('tenders.index', array_merge(request()->only('status'), ['sort' => 'amount', 'direction' => request('direction') === 'asc' ? 'desc' : 'asc'])) }}"
-                                       class="text-decoration-none text-dark d-inline-flex align-items-center gap-1">
-                                        مبلغ (ریال)
-                                        @if(request('sort') === 'amount')
-                                            <i data-feather="{{ request('direction') === 'asc' ? 'chevron-up' : 'chevron-down' }}" class="icon-sort"></i>
-                                        @else
-                                            <i data-feather="chevron-up" class="icon-sort text-muted opacity-25"></i>
-                                        @endif
-                                    </a>
-                                </th>
-                                <th>
-                                    <a href="{{ route('tenders.index', array_merge(request()->only('status'), ['sort' => 'document_receive_date', 'direction' => request('direction') === 'asc' ? 'desc' : 'asc'])) }}"
-                                       class="text-decoration-none text-dark d-inline-flex align-items-center gap-1">
+                                @if(!in_array(request('status'), ['not_reviewed', 'reviewed']))
+                                    <th>
+                                        مبلغ (ریال)<br>
                                         مهلت دریافت اسناد
-                                        @if(request('sort') === 'document_receive_date')
-                                            <i data-feather="{{ request('direction') === 'asc' ? 'chevron-up' : 'chevron-down' }}" class="icon-sort"></i>
-                                        @else
-                                            <i data-feather="chevron-up" class="icon-sort text-muted opacity-25"></i>
-                                        @endif
-                                    </a>
-                                </th>
+                                    </th>
+                                    <th>مهلت ارسال پاکت‌های پیشنهاد</th>
+                                @else
+                                    <th>
+                                        <a href="{{ route('tenders.index', array_merge(request()->only('status'), ['sort' => 'amount', 'direction' => request('direction') === 'asc' ? 'desc' : 'asc'])) }}"
+                                        class="text-decoration-none text-dark d-inline-flex align-items-center gap-1">
+                                            مبلغ (ریال)
+                                            @if(request('sort') === 'amount')
+                                                <i data-feather="{{ request('direction') === 'asc' ? 'chevron-up' : 'chevron-down' }}" class="icon-sort"></i>
+                                            @else
+                                                <i data-feather="chevron-up" class="icon-sort text-muted opacity-25"></i>
+                                            @endif
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <a href="{{ route('tenders.index', array_merge(request()->only('status'), ['sort' => 'document_receive_date', 'direction' => request('direction') === 'asc' ? 'desc' : 'asc'])) }}"
+                                        class="text-decoration-none text-dark d-inline-flex align-items-center gap-1">
+                                            مهلت دریافت اسناد
+                                            @if(request('sort') === 'document_receive_date')
+                                                <i data-feather="{{ request('direction') === 'asc' ? 'chevron-up' : 'chevron-down' }}" class="icon-sort"></i>
+                                            @else
+                                                <i data-feather="chevron-up" class="icon-sort text-muted opacity-25"></i>
+                                            @endif
+                                        </a>
+                                    </th>
+                                @endif
+
                                 <th>عملیات</th>
                             </tr>
                         </thead>
+
 
                         <tbody>
                             @forelse($tenders as $tender)
                                 @php
                                     $userCanComment = auth()->user()->can('tender-comments.create');
-                                    $hasCommented = $tender->comments->where('user_id', auth()->user()->id)->isNotEmpty();
-                                    $uniqueCommentersCount = $tender->comments->pluck('user_id')->unique()->count();
+                                    $hasCommented = $tender->tenderComments->where('user_id', auth()->user()->id)->isNotEmpty();
+                                    $uniqueCommentersCount = $tender->tenderComments->pluck('user_id')->unique()->count();
                                 @endphp
 
                                     @php
@@ -144,11 +174,29 @@
                                             data-bs-target="#comments-{{ $tender->id }}"
                                         @endcan
                                     >
-
+                                     {{-- Row number --}}
+                                    <td class="fw-semibold">{{ $loop->iteration }}</td>
                                     <td>{{ $tender->title }}</td>
                                     <td>{{ $tender->employer }}</td>
-                                    <td>{{ number_format($tender->amount) }}</td>
-                                    <td>{{ \Morilog\Jalali\Jalalian::fromDateTime($tender->document_receive_date)->format('Y/m/d') }}</td>
+                                    <td class="text-center">
+                                        @if(!in_array(request('status'), ['not_reviewed', 'reviewed']))
+                                            {{ number_format($tender->amount) }}<hr class="m-1">
+                                            {{ $tender->document_receive_date ? \Morilog\Jalali\Jalalian::fromDateTime($tender->document_receive_date)->format('Y/m/d') : '-' }}
+                                        @else
+                                            {{ number_format($tender->amount) }}
+                                        @endif
+                                    </td>
+
+                                    @if(!in_array(request('status'), ['not_reviewed', 'reviewed']))
+                                        <td class="text-center">
+                                            {{ $tender->proposal_deadline ? \Morilog\Jalali\Jalalian::fromDateTime($tender->proposal_deadline)->format('Y/m/d') : '-' }}
+                                        </td>
+                                    @else
+                                        <td class="text-center">
+                                            {{ $tender->document_receive_date ? \Morilog\Jalali\Jalalian::fromDateTime($tender->document_receive_date)->format('Y/m/d') : '-' }}
+                                        </td>
+                                    @endif
+
                                     <td>
                                         <div class="d-flex justify-content-center gap-1">
                                             @can('tenders.view')
@@ -186,16 +234,15 @@
                                 </tr> 
 
                             {{-- Collapsible Comments --}}
-                            @can('tenders.update')
                                 <tr class="tender-row" data-bs-target="#comments-{{ $tender->id }}" style="cursor: pointer;">
-                                    <td colspan="5" class="p-0 border-0">
+                                    <td colspan="6" class="p-0 border-0">
                                         <div class="comment-wrapper">
                                             <div class="collapse comment-collapse" id="comments-{{ $tender->id }}">
                                                 <div class=" bg-light border-top">
 
                                                     {{-- Compact User Status Table --}}
                                                     @php
-                                                        $latestComments = $tender->comments
+                                                        $latestComments = $tender->tenderComments
                                                             ->groupBy('user_id')
                                                             ->map(fn($comments) => $comments->sortByDesc('updated_at')->first());
                                                     @endphp
@@ -206,7 +253,9 @@
                                                                 <thead class="table-light">
                                                                     <tr>
                                                                         @foreach($latestComments as $comment)
-                                                                            <th>{{ $comment->user?->name ?? '---' }}</th>
+                                                                            <th>
+                                                                                {{ preg_replace('/^(آقای|رسول|مهندس|دکتر)\s*/u', '', $comment->user?->name ?? '---') }}
+                                                                            </th>
                                                                         @endforeach
                                                                     </tr>
                                                                 </thead>
@@ -229,34 +278,35 @@
                                                         <p class="text-center text-muted">هیچ نظری ثبت نشده است</p>
                                                     @endif
 
+                                                    
                                                     {{-- Approve/Reject buttons --}}
-                                                    @php
-                                                        $uniqueCommentersCount = $tender->comments->pluck('user_id')->unique()->count();
-                                                    @endphp
 
-                                                    @if($uniqueCommentersCount >= 4)
-                                                        <form action="{{ route('tenders.update-status', $tender->id) }}" method="POST" class="d-flex gap-2 justify-content-start pb-1">
-                                                            @csrf
-                                                            @method('PUT')
+                                                    @can('tenders.update')
+                                                        @php
+                                                            $uniqueCommentersCount = $tender->tenderComments->pluck('user_id')->unique()->count();
+                                                        @endphp
+                                                        @if($uniqueCommentersCount >= 4)
+                                                            <form action="{{ route('tenders.update-status', $tender->id) }}" method="POST" class="d-flex gap-2 justify-content-start pb-1">
+                                                                @csrf
+                                                                @method('PUT')
 
-                                                            <label class="me-2">شرکت در مناقصه :</label>
+                                                                <label class="me-2">شرکت در مناقصه :</label>
 
-                                                            <button type="submit" name="status" value="approved" class="btn btn-outline-success rounded-pill px-3">
-                                                                ✔
-                                                            </button>
+                                                                <button type="submit" name="status" value="approved" class="btn btn-outline-success rounded-pill px-3">
+                                                                    ✔
+                                                                </button>
 
-                                                            <button type="submit" name="status" value="rejected" class="btn btn-outline-danger rounded-pill px-3">
-                                                                ✖
-                                                            </button>
-                                                        </form>
-                                                    @endif
-
+                                                                <button type="submit" name="status" value="rejected" class="btn btn-outline-danger rounded-pill px-3">
+                                                                    ✖
+                                                                </button>
+                                                            </form>
+                                                        @endif
+                                                    @endcan
                                                 </div>
                                             </div>
                                         </div>
                                     </td>
                                 </tr>
-                            @endcan
 
                             @empty
                                 <tr>

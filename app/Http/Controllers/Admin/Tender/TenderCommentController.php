@@ -18,7 +18,7 @@ class TenderCommentController extends Controller
         $this->middleware('can:tender-comments.edit')->only(['update']);
         $this->middleware('can:tender-comments.delete')->only(['destroy']);
     } 
-
+ 
     public function store(Request $request)
     {
         $data = $request->validate([

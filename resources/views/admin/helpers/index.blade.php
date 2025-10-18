@@ -52,6 +52,16 @@
       </a>
     @endcan
 
+    @can('view-machineries')
+      <a href="{{ route('machineries.index') }}" class="helper" aria-label="ماشین آلات و تجهیزات">
+        <span class="icon icon--success" aria-hidden="true">
+          <i data-feather="tool" style="width:1.35rem;height:1.35rem;"></i>
+        </span>
+        <span class="title">ماشین آلات و تجهیزات</span>
+        <span class="subtitle">لیست و مدیریت وسایل و تجهیزات</span>
+      </a>
+    @endcan
+
   </div>
 </div>
 @endcomponent

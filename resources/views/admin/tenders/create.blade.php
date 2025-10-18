@@ -89,6 +89,24 @@
                 </div>
                 
                 <div class="col-md-6">
+                    <label for="taadil" class="form-label fw-semibold">تعدیل</label>
+                    <select name="taadil" id="taadil" class="form-select rounded-pill shadow-sm text-center">
+                        <option value="" {{ old('taadil', $tender->taadil ?? '') === null ? 'selected' : '' }}>— نامشخص —</option>
+                        <option value="1" {{ old('taadil', $tender->taadil ?? '') === 1 ? 'selected' : '' }}>دارد</option>
+                        <option value="0" {{ old('taadil', $tender->taadil ?? '') === 0 ? 'selected' : '' }}>ندارد</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="pish_pardakht" class="form-label fw-semibold">پیش‌پرداخت</label>
+                    <select name="pish_pardakht" id="pish_pardakht" class="form-select rounded-pill shadow-sm text-center">
+                        <option value="" {{ old('pish_pardakht', $tender->pish_pardakht ?? '') === null ? 'selected' : '' }}>— نامشخص —</option>
+                        <option value="1" {{ old('pish_pardakht', $tender->pish_pardakht ?? '') === 1 ? 'selected' : '' }}>دارد</option>
+                        <option value="0" {{ old('pish_pardakht', $tender->pish_pardakht ?? '') === 0 ? 'selected' : '' }}>ندارد</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
                     <label for="payment_method" class="form-label fw-semibold">نحوه پرداخت کارفرما</label>
                     <select name="payment_method"
                             id="payment_method"
