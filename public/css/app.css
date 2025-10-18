@@ -1791,3 +1791,20 @@ input:-webkit-autofill:active {
 .table-bold-border th {
     font-weight: 600;
 }
+/*--------------------------------------------------------------
+#  machin maintenence 
+--------------------------------------------------------------*/
+    /* make checkbox appear on left of text in RTL */
+    label.d-inline-flex {
+        flex-direction: row-reverse;
+        justify-content: flex-start;
+    }
+    input.form-check-input {
+        margin-inline-start: 4px;
+        width: 18px;
+        height: 18px;
+    }
+    table td {
+        padding-top: 6px !important;
+        padding-bottom: 6px !important;
+    }

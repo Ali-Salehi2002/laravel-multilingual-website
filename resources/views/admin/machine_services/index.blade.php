@@ -1,6 +1,6 @@
 @component('admin.layouts.content', ['title' => 'مدیریت داده‌های کمکی'])
 
-<div class="card border-0 shadow-sm rounded-4 mb-3">
+<div class="card border-0 shadow-sm rounded-4 mb-3" dir="rtl">
     <div class="card-body d-flex justify-content-between align-items-center py-2 flex-wrap gap-2">
         <h5 class="fw-bold text-primary m-0">لیست سرویس‌ها</h5>
 
@@ -14,7 +14,7 @@
     </div>
 </div>
 
-<div class="card border-0 shadow-sm rounded-4">
+<div class="card border-0 shadow-sm rounded-4" dir="rtl">
     <div class="card-body table-responsive p-2">
         <table class="table table-bordered table-sm align-middle text-center m-0">
             <thead class="table-light small">
