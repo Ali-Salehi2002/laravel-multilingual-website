@@ -60,39 +60,86 @@ use Morilog\Jalali\Jalalian;
         <h5 class="fw-semibold mb-3">نظرات کاربران و وضعیت مناقصه</h5>
 
         <!-- Comments Table -->
-        @if($tender->tenderComments->count() > 0)
+        @if($groupedComments->count() > 0)
             <div class="table-responsive mb-4">
-                <table class="table table-hover text-center align-middle">
+                <table class="table table-hover align-middle text-center">
                     <thead class="table-light">
                         <tr>
-                            <th>ردیف</th>
+                            <th style="width: 60px;">#</th>
                             <th>کاربر</th>
-                            <th>پاسخ</th>
-                            <th>توضیح</th>
-                            <th>تاریخ ثبت</th>
+                            <th>پاسخ‌ها</th>
+                            <th>آخرین تاریخ</th>
                             @can('tender-comments.delete')
                                 <th>اقدامات</th>
                             @endcan
                         </tr>
                     </thead>
                     <tbody>
-                        @foreach($tender->tenderComments as $index => $comment)
-                            <tr class="{{ $loop->first ? '' : 'text-muted' }}">
-                                <td>{{ $index + 1 }}</td>
-                                <td>{{ $comment->user?->name ?? '---' }}</td>
-                                <td class="text-center">
-                                    @if($comment->approved)
-                                        <span class="badge bg-success"><i data-feather="check"></i></span>
-                                    @else
-                                        <span class="badge bg-danger"><i data-feather="x"></i></span>
-                                    @endif
-                                </td>
-                                <td>{{ $comment->explanation }}</td>
-                                <td>{{ Jalalian::fromDateTime($comment->updated_at)->format('Y/m/d') }}</td>
+                        @foreach($groupedComments as $index => $group)
+                            @php 
+                                $latest = $group['latest'];
+                                $older = $group['older'];
+                            @endphp
 
+                            <tr>
+                                {{-- Row number --}}
+                                <td class="fw-semibold">{{ $loop->iteration }}</td>
+
+                                {{-- User --}}
+                                <td class="fw-semibold">
+                                    <div class="d-flex flex-column align-items-center">
+                                        <div>{{ $latest->user?->name ?? '---' }}</div>
+                                    </div>
+                                </td>
+
+                                {{-- Unified comment cell --}}
+                                <td class="text-start" style="vertical-align: middle;">
+                                    {{-- Latest comment --}}
+                                    <div class="border rounded-3 p-2 mb-2 bg-light">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span>
+                                                @if($latest->approved)
+                                                    <span class="badge bg-success me-1"><i data-feather="check"></i></span>
+                                                @else
+                                                    <span class="badge bg-danger me-1"><i data-feather="x"></i></span>
+                                                @endif
+                                                {{ $latest->explanation }}
+                                            </span>
+                                            <small class="text-muted">
+                                                {{ Jalalian::fromDateTime($latest->updated_at)->format('Y/m/d') }}
+                                            </small>
+                                        </div>
+                                    </div>
+
+                                    {{-- Older comments (crossed full width) --}}
+                                    @foreach($older as $old)
+                                        <div class="border rounded-3 p-2 mb-2 position-relative text-decoration-line-through opacity-75">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <span>
+                                                    @if($old->approved)
+                                                        <span class="badge bg-success me-1"><i data-feather="check"></i></span>
+                                                    @else
+                                                        <span class="badge bg-danger me-1"><i data-feather="x"></i></span>
+                                                    @endif
+                                                    {{ $old->explanation }}
+                                                </span>
+                                                <small class="text-muted">
+                                                    {{ Jalalian::fromDateTime($old->updated_at)->format('Y/m/d') }}
+                                                </small>
+                                            </div>
+                                            {{-- line through full row --}}
+                                            <div style="position:absolute;top:50%;left:0;width:100%;height:1px;background-color:#999;opacity:0.5;"></div>
+                                        </div>
+                                    @endforeach
+                                </td>
+
+                                {{-- Latest comment date --}}
+                                <td>{{ Jalalian::fromDateTime($latest->updated_at)->format('Y/m/d') }}</td>
+
+                                {{-- Actions --}}
                                 @can('tender-comments.delete')
                                     <td>
-                                        <form action="{{ route('tender-comments.destroy', $comment->id) }}" method="POST"
+                                        <form action="{{ route('tender-comments.destroy', $latest->id) }}" method="POST"
                                             onsubmit="return confirm('آیا از حذف این نظر مطمئن هستید؟')" class="d-inline">
                                             @csrf
                                             @method('DELETE')
@@ -108,8 +155,9 @@ use Morilog\Jalali\Jalalian;
                 </table>
             </div>
         @else
-            <p class="text-muted py-3">هیچ نظری برای این مناقصه ثبت نشده است.</p>
+            <p class="text-muted text-center my-3">هیچ نظری ثبت نشده است.</p>
         @endif
+
 
         <!-- Status Update -->
         @if($uniqueCommentersCount >= 4)

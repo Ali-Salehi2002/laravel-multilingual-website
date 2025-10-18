@@ -118,18 +118,40 @@ class TenderController extends Controller
     public function show(Tender $tender)
     {
         $previousStatuses = Tender::distinct()
-        ->pluck('status')
-        ->filter()
-        ->values();
-        
-        // Eager-load comments with users
-        $tender->load('tenderComments.user');
+            ->pluck('status')
+            ->filter()
+            ->values();
 
-        // Get current user's comment if exists
-        $userComment = $tender->tenderComments->firstWhere('user_id', auth()->user()->id);
+        // Load all comments with user relationship
+        $tender->load(['tenderComments.user']);
 
-        return view('admin.tenders.show', compact('tender', 'userComment','previousStatuses'));
+        // Group comments by user, newest first
+        $groupedComments = $tender->tenderComments
+            ->sortByDesc('created_at')
+            ->groupBy('user_id')
+            ->map(function ($comments) {
+                $latest = $comments->first();
+                $older = $comments->slice(1); // all except latest
+                return [
+                    'latest' => $latest,
+                    'older' => $older,
+                ];
+            });
+
+        // Get current user's latest comment if exists
+        $userComment = $tender->tenderComments
+            ->where('user_id', auth()->id())
+            ->sortByDesc('created_at')
+            ->first();
+
+        return view('admin.tenders.show', compact(
+            'tender',
+            'userComment',
+            'previousStatuses',
+            'groupedComments'
+        ));
     }
+
 
     public function edit(Tender $tender)
     {
