@@ -180,7 +180,7 @@
                                     <td>{{ $tender->employer }}</td>
                                     <td class="text-center">
                                         @if(!in_array(request('status'), ['not_reviewed', 'reviewed']))
-                                            {{ number_format($tender->amount) }}<br>
+                                            {{ number_format($tender->amount) }}<hr class="m-1">
                                             {{ $tender->document_receive_date ? \Morilog\Jalali\Jalalian::fromDateTime($tender->document_receive_date)->format('Y/m/d') : '-' }}
                                         @else
                                             {{ number_format($tender->amount) }}
