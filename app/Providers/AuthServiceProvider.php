@@ -6,6 +6,7 @@ namespace App\Providers;
 use App\Models\Permission;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Schema;
 
 class AuthServiceProvider extends ServiceProvider
@@ -32,25 +33,36 @@ class AuthServiceProvider extends ServiceProvider
             }
         });
 
-        if (\Schema::hasTable('permissions')) {
+        if (Schema::hasTable('permissions')) {
             $permissions = cache()->remember('permissions_all', 3600, function () {
-                return \App\Models\Permission::with('children')->whereNull('parent_id')->get();
+                return Permission::with('children')->whereNull('parent_id')->get();
             });
 
             foreach ($permissions as $permission) {
-                $this->registerPermissionAndChildren($permission);
+                try {
+                    $this->registerPermissionAndChildren($permission);
+                } catch (\Throwable $e) {
+                    Log::error('Gate registration failed', [
+                        'permission' => $permission->name,
+                        'error' => $e->getMessage(),
+                    ]);
+                }
             }
 
-            \Log::info('Gates registered', ['count' => count(Gate::abilities())]);
+
+            Log::info('Gates registered', ['count' => count(Gate::abilities())]);
         }
     }
 
     protected function registerPermissionAndChildren($permission)
     {
         // Define a gate for this permission
-        Gate::define($permission->name, function ($user) use ($permission) {
-            return $user->hasAnyPermissionInTree($permission);
-        });
+        if (!Gate::has($permission->name)) {
+            Gate::define($permission->name, function ($user) use ($permission) {
+                return $user->hasAnyPermissionInTree($permission);
+            });
+        }
+
 
         // Recursively register children
         foreach ($permission->children as $child) {
