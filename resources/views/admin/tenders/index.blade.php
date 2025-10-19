@@ -111,7 +111,7 @@
                                         @endif
                                     </a>
                                 </th>
-                                @if(!in_array(request('status'), ['not_reviewed', 'reviewed']))
+                                @if(!in_array(request('status'), ['supervision']))
                                     <th>
                                         مبلغ (ریال)<br>
                                         مهلت دریافت اسناد
@@ -177,7 +177,7 @@
                                     <td>{{ $tender->title }}</td>
                                     <td>{{ $tender->employer }}</td>
                                     <td class="text-center">
-                                        @if(!in_array(request('status'), ['not_reviewed', 'reviewed']))
+                                        @if(!in_array(request('status'), ['supervision']))
                                             {{ number_format($tender->amount) }}<hr class="m-1">
                                             {{ $tender->document_receive_date ? \Morilog\Jalali\Jalalian::fromDateTime($tender->document_receive_date)->format('Y/m/d') : '-' }}
                                         @else
@@ -185,7 +185,7 @@
                                         @endif
                                     </td>
 
-                                    @if(!in_array(request('status'), ['not_reviewed', 'reviewed']))
+                                    @if(!in_array(request('status'), ['supervision']))
                                         <td class="text-center">
                                             {{ $tender->proposal_deadline ? \Morilog\Jalali\Jalalian::fromDateTime($tender->proposal_deadline)->format('Y/m/d') : '-' }}
                                         </td>

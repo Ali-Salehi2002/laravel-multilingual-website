@@ -55,12 +55,17 @@ class TenderController extends Controller
         }
 
         // Sorting
-        $sort = $request->get('sort', 'created_at');
-        $direction = $request->get('direction', 'desc');
-        if (in_array($sort, ['title','employer','amount','document_receive_date','proposal_deadline','created_at'])) {
-            $query->orderBy($sort, $direction);
+        if ($status === 'approved') {
+            $query->orderBy('proposal_deadline', 'asc');
+            $tenders = $query->get();
+        } else {
+            $sort = $request->get('sort', 'created_at');
+            $direction = $request->get('direction', 'desc');
+            if (in_array($sort, ['title','employer','amount','document_receive_date','proposal_deadline','created_at'])) {
+                $query->orderBy($sort, $direction);
+            }
         }
-
+        
         // Eager load comments
         $tenders = $query->with('tenderComments')->get();
 
