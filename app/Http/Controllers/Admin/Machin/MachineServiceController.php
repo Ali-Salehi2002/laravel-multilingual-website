@@ -70,7 +70,7 @@ class MachineServiceController extends Controller
     public function show(MachineService $machineService)
     {
         return view('admin.machine_services.show', compact('machineService'));
-    }
+    } 
 
     public function edit(MachineService $machineService)
     {
