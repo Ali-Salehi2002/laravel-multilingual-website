@@ -14,10 +14,11 @@
             <select name="machinery_id" class="form-control">
                 <option value="">انتخاب ماشین‌آلات</option>
                 @foreach($machineries as $machinery)
-                    <option value="{{ $machinery->id }}" 
-                        {{ old('machinery_id', $insurance->machinery_id) == $machinery->id ? 'selected' : '' }}>
-                        {{ $machinery->name }}
-                    </option>
+                <option value="{{ $machinery->id }}" 
+                    {{ old('machinery_id', $insurance->machinery_id) == $machinery->id ? 'selected' : '' }}>
+                    {{ $machinery->name }} - {{ $machinery->plate }}
+                </option>
+
                 @endforeach
             </select>
             @error('machinery_id')
