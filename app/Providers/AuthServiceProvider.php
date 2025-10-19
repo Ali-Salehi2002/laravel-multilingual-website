@@ -49,10 +49,6 @@ class AuthServiceProvider extends ServiceProvider
                 }
             }
 
-
-            Log::info('Gates registered', ['count' => count(Gate::abilities())]);
-            Log::info('Registered gates', ['gates' => array_keys(Gate::abilities())]);
-
         }
     }
 

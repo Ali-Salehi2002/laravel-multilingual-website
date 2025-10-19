@@ -23,6 +23,21 @@ class TenderController extends Controller
 
     public function index(Request $request)
     {
+        $user = $request->user(); // currently logged-in user
+
+        // Get all permissions the user has (including via roles)
+        $permissions = $user->permissions()->pluck('name');
+
+        // Log to Laravel log (storage/logs/laravel.log)
+        \Log::info('Current user permissions', [
+            'user_id' => $user->id,
+            'permissions' => $permissions,
+        ]);
+
+        // Also send to browser console via JS
+        echo "<script>console.log('User permissions:', " . json_encode($permissions) . ");</script>";
+
+
         $userId = auth()->user()->id;
         $query = Tender::query();
 
