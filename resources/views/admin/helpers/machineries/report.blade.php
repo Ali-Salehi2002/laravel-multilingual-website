@@ -35,13 +35,27 @@
                             </td>
 
                             {{-- Insurance start/end stacked --}}
-                            <td>
+                            @php
+                                $endDate = optional($machinery->latestInsurance)->end_date;
+                                $bgClass = '';
+
+                                if ($endDate) {
+                                    $diffDays = \Carbon\Carbon::parse($endDate)->diffInDays(\Carbon\Carbon::now(), false);
+
+                                    if ($diffDays < 0) {
+                                        $bgClass = 'bg-danger text-white'; // past date
+                                    } elseif ($diffDays <= 10) {
+                                        $bgClass = 'bg-warning'; // less than 10 days left
+                                    }
+                                }
+                            @endphp
+
+                            <td class="{{ $bgClass }}">
                                 <div>
-                                    {{ optional($machinery->latestInsurance)->end_date
-                                        ? \Morilog\Jalali\Jalalian::fromDateTime($machinery->latestInsurance->end_date)->format('Y/m/d')
-                                        : '-' }}
+                                    {{ $endDate ? \Morilog\Jalali\Jalalian::fromDateTime($endDate)->format('Y/m/d') : '-' }}
                                 </div>
                             </td>
+
 
                             {{-- Inspection --}}
                             <td>

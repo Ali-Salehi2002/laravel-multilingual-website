@@ -14,7 +14,7 @@
                         @if($hasInProgress)
                             <a href="{{ route('tenders.index', array_merge(request()->only('sort','direction'), ['status' => 'supervision'])) }}"
                             class="list-group-item list-group-item-action rounded-pill mb-2 {{ $status === 'supervision' ? 'active' : '' }}">
-                                صندوق نظارت ({{ $statusCounts['supervision'] ?? 0 }})
+                                صندوق ورودی ({{ $statusCounts['supervision'] ?? 0 }})
                             </a>
                         @endif
 
