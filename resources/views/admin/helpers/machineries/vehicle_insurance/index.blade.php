@@ -1,14 +1,29 @@
 @component('admin.layouts.content', ['title' => 'لیست بیمه نامه‌های ماشین‌آلات'])
 <div class="container my-4" dir="rtl">
 
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h4>لیست بیمه نامه‌ها</h4>
-        @can('machine-services.edit')
-            <a href="{{ route('vehicle-insurances.create') }}" class="btn btn-sm btn-primary">
-                <i data-feather="plus"></i> ثبت بیمه نامه جدید
-            </a>
-        @endcan
+    <div class="d-flex justify-content-between align-items-center flex-wrap mb-4">
+        <h4 class="fw-bold mb-2 mb-md-0 text-primary">
+            <i data-feather="file-text" class="me-1"></i>
+            لیست بیمه‌نامه‌ها
+        </h4>
+
+        <div class="d-flex flex-wrap gap-2">
+            @can('machine-services.edit')
+                <a href="{{ route('vehicle-insurances.create') }}" class="btn btn-primary d-flex align-items-center gap-1 shadow-sm rounded-pill px-3">
+                    <i data-feather="plus-circle" class="me-1"></i>
+                    <span>ثبت بیمه‌نامه جدید</span>
+                </a>
+            @endcan
+
+            @can('machine-services.edit')
+                <a href="{{ route('vehicle-inspections.index') }}" class="btn btn-outline-secondary d-flex align-items-center gap-1 shadow-sm rounded-pill px-3">
+                    <i data-feather="tool" class="me-1"></i>
+                    <span>ثبت معاینه فنی</span>
+                </a>
+            @endcan
+        </div>
     </div>
+
 
     @if($insurances->count())
     <table class="table table-bordered table-striped text-center">
