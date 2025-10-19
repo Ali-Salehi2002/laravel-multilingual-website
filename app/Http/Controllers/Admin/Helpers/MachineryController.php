@@ -62,4 +62,14 @@ class MachineryController extends Controller
         return redirect()->route('machineries.index')
                          ->with('success', 'ماشین آلات و تجهیزات با موفقیت حذف شد.');
     }
+
+
+    public function hub()
+    {
+        return view('admin.helpers.machineries.hub');
+    }
+    public function dataEntry()
+    {
+        return view('admin.helpers.machineries.data_entry');
+    }
 }

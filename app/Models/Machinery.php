@@ -31,4 +31,10 @@ class Machinery extends Model
     {
         return $this->hasOne(MachineryAdditionalInfo::class);
     }
+
+    public function VehicleInsurance()
+    {
+        return $this->hasMany(VehicleInsurance::class);
+    }
+
 }

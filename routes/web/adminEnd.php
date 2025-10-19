@@ -43,7 +43,8 @@ use App\Http\Controllers\Admin\Tender\{
 };
 use App\Http\Controllers\Admin\Machin\{
     MachineServiceController,
-    MachineryAdditionalInfoController
+    MachineryAdditionalInfoController,
+    VehicleInsuranceController
 };
 /*
 |--------------------------------------------------------------------------
@@ -172,6 +173,10 @@ Route::resource('tender-comments', TenderCommentController::class)->only(['store
 Route::put('/tenders/{tender}/update-status', [TenderController::class, 'updateStatus'])
     ->name('tenders.update-status');
 
+Route::get('/machineries/hub', [MachineryController::class, 'hub'])
+    ->name('machinery.hub');
+Route::get('/machineries/data-entry', [MachineryController::class, 'dataEntry'])->name('machineries.data-entry');
+
 Route::get('tender_controles/reviewed', [TenderControleController::class, 'reviewed'])->name('tenders.reviewed');
 Route::resource('tender_controles', TenderControleController::class)->only(['store', 'update']);
 Route::get('tender_controles/{tender}', [TenderControleController::class, 'show'])->name('tender_controles.show');
@@ -191,3 +196,5 @@ Route::get('{machinery}/additional-info', [MachineryAdditionalInfoController::cl
 // Handle form submission
 Route::post('{machinery}/additional-info', [MachineryAdditionalInfoController::class, 'storeOrUpdate'])
      ->name('additional-info.save');
+
+Route::resource('vehicle-insurances', VehicleInsuranceController::class);
