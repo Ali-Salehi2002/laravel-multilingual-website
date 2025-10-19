@@ -69,8 +69,32 @@ class MachineServiceController extends Controller
 
     public function show(MachineService $machineService)
     {
-        return view('admin.machine_services.show', compact('machineService'));
-    } 
+        $checkboxes = [
+            'oil_filter_change' => 'تعویض فیلتر روغن',
+            'oil_change' => 'تعویض روغن',
+            'fuel_filter_inspect' => 'بازدید صافی سوخت',
+            'fuel_filter_change' => 'تعویض صافی سوخت',
+            'gearbox_oil_check' => 'بازدید سطح روغن گیربکس',
+            'gearbox_oil_change' => 'تعویض روغن گیربکس',
+            'diff_oil_check' => 'بازدید سطح روغن دیفرانسیل',
+            'diff_oil_change' => 'تعویض روغن دیفرانسیل',
+            'belt_check' => 'بازدید تسمه',
+            'belt_change' => 'تعویض تسمه',
+            'brake_oil_check' => 'بازدید سطح روغن ترمز',
+            'steering_oil_check' => 'بازدید سطح روغن فرمان',
+            'steering_oil_change' => 'تعویض روغن فرمان',
+            'water_level' => 'بررسی سطح آب',
+            'antifreeze' => 'ضد یخ',
+            'air_filter_change' => 'تعویض اتاق هواکش',
+            'engine_filter_change' => 'تعویض موتور هواکش',
+            'air_filter_inspect' => 'بازدید هواکش',
+            'grease' => 'گریس کاری',
+            'tire_pressure' => 'تنظیم باد تایرها',
+        ];
+
+        return view('admin.machine_services.show', compact('machineService', 'checkboxes'));
+    }
+
 
     public function edit(MachineService $machineService)
     {
