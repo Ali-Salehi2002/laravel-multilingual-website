@@ -69,11 +69,21 @@ class TenderController extends Controller
         // Eager load comments
         $tenders = $query->with('tenderComments')->get();
 
-        // Sort for supervision: un-commented first, then commented
+        // For supervision status: Split into un-commented and commented
+        $uncommentedTenders = collect();
+        $commentedTenders = collect();
+        
         if ($status === 'supervision') {
-            $tenders = $tenders->sortByDesc(function($tender) use ($userId) {
+            $uncommentedTenders = $tenders->filter(function($tender) use ($userId) {
                 return $tender->tenderComments->where('user_id', $userId)->isEmpty();
             });
+            
+            $commentedTenders = $tenders->filter(function($tender) use ($userId) {
+                return $tender->tenderComments->where('user_id', $userId)->isNotEmpty();
+            });
+            
+            // Merge them with uncommented first
+            $tenders = $uncommentedTenders->merge($commentedTenders);
         }
 
         // Manual pagination to keep it working with Collection
@@ -98,7 +108,8 @@ class TenderController extends Controller
         }
 
         return view('admin.tenders.index', compact(
-            'tenders', 'dbStatuses', 'statusCounts', 'hasInProgress', 'status', 'search'
+            'tenders', 'dbStatuses', 'statusCounts', 'hasInProgress', 'status', 'search',
+            'uncommentedTenders', 'commentedTenders'
         ));
     }
 

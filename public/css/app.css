@@ -1816,6 +1816,14 @@ input:-webkit-autofill:active {
     border-radius: 0 4px 4px 0;
     background-color: #fffde1; /* soft warning background */
 }
+.section-divider td {
+    border-top: 2px solid #dee2e6;
+    border-bottom: 2px solid #dee2e6;
+}
+
+.section-divider:first-child td {
+    border-top: none;
+}
 /*--------------------------------------------------------------
 #  Tender show
 --------------------------------------------------------------*/
