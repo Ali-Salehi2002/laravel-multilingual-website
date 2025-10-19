@@ -11,8 +11,10 @@
 
             <div class="col-md-6">
                 <label class="form-label">سیستم</label>
-                <input type="text" name="system" class="form-control rounded-pill"
-                       value="{{ old('system', $additionalInfo->system) }}">
+                <select name="system" class="form-control rounded-pill">
+                    <option value="خودرو" {{ old('system', $additionalInfo->system) == 'خودرو' ? 'selected' : '' }}>خودرو</option>
+                    <option value="تجهیزات" {{ old('system', $additionalInfo->system) == 'تجهیزات' ? 'selected' : '' }}>تجهیزات</option>
+                </select>
             </div>
 
             <div class="col-md-6">

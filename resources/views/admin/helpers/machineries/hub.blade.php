@@ -19,8 +19,8 @@
       <a href="{{ route('machineries.report') }}" class="helper" aria-label="گزارشات ماشین‌آلات">
         <span class="icon icon--success" aria-hidden="true">
           <i data-feather="bar-chart-2" style="width:1.35rem;height:1.35rem;"></i>
-        </span>
-        <span class="title">گزارشات</span>
+        </span> 
+        <span class="title">گزارش وضعیت بیمه نامه و معاینه فنی</span>
         <span class="subtitle">مشاهده گزارش‌ها و تحلیل داده‌های ماشین‌آلات</span>
       </a>
     @endcan
