@@ -20,7 +20,7 @@
                             <th rowspan="2">#</th>
                             <th colspan="2">مشخصات خودرو</th>
                             <th colspan="2">وضعیت بیمه</th>
-                            <th rowspan="2">تاریخ اعتبار مناقصه</th>
+                            <th rowspan="2">تاریخ اعتبار معاینه فنی</th>
                         </tr>
                         <tr>
                             <th>نام خودرو</th>
@@ -63,10 +63,29 @@
         </div>
     </div>
 
-    <div class="mt-3 d-flex justify-content-center">
-        {{ $machineries->links() }}
+    <div class="modern-pagination d-flex justify-content-between align-items-center mt-3">
+        <div class="modern-pagination__nav">
+            <a 
+                href="{{ $machineries->previousPageUrl() ?? '#' }}" 
+                class="btn btn-sm btn-outline-primary {{ $machineries->onFirstPage() ? 'disabled' : '' }}"
+            >
+                قبلی
+            </a>
+
+            <a 
+                href="{{ $machineries->nextPageUrl() ?? '#' }}" 
+                class="btn btn-sm btn-outline-primary {{ !$machineries->hasMorePages() ? 'disabled' : '' }}"
+            >
+                بعدی
+            </a>
+        </div>
+
+        <div class="modern-pagination__info text-muted small">
+            صفحه {{ $machineries->currentPage() }} از {{ $machineries->lastPage() }}
+        </div>
     </div>
 
+ 
     @else
         <div class="alert alert-light text-center shadow-sm rounded-4 py-3">
             <i data-feather="info" class="me-1"></i>
