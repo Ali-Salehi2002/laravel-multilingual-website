@@ -40,12 +40,13 @@
                                 $bgClass = '';
 
                                 if ($endDate) {
-                                    $diffDays = \Carbon\Carbon::parse($endDate)->diffInDays(\Carbon\Carbon::now(), false);
+                                    $today = \Carbon\Carbon::today();
+                                    $end = \Carbon\Carbon::parse($endDate);
 
-                                    if ($diffDays < 0) {
-                                        $bgClass = 'bg-danger text-white'; // past date
-                                    } elseif ($diffDays <= 10) {
-                                        $bgClass = 'bg-warning'; // less than 10 days left
+                                    if ($end->isPast()) {
+                                        $bgClass = 'bg-danger text-white'; // expired
+                                    } elseif ($today->diffInDays($end) <= 10) {
+                                        $bgClass = 'bg-warning'; // less than or equal to 10 days left
                                     }
                                 }
                             @endphp
