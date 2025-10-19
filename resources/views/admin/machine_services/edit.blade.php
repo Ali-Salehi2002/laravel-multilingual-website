@@ -35,19 +35,24 @@
                             </select>
                         </div>
 
+                        @php
+                            use Morilog\Jalali\Jalalian;
+                        @endphp
+
                         <div class="col-md-2">
                             <label class="form-label">تاریخ قبلی</label>
                             <input type="text" name="previous_date" id="previous_date" data-jdp
-                                   value="{{ old('previous_date', $machineService->previous_date) }}"
-                                   class="form-control text-center rounded-pill shadow-sm">
+                                value="{{ old('previous_date', $machineService->previous_date ? Jalalian::fromDateTime($machineService->previous_date)->format('Y/m/d') : '') }}"
+                                class="form-control text-center rounded-pill shadow-sm">
                         </div>
 
                         <div class="col-md-2">
                             <label class="form-label">تاریخ بعدی</label>
                             <input type="text" name="next_date" id="next_date" data-jdp
-                                   value="{{ old('next_date', $machineService->next_date) }}"
-                                   class="form-control text-center rounded-pill shadow-sm">
+                                value="{{ old('next_date', $machineService->next_date ? Jalalian::fromDateTime($machineService->next_date)->format('Y/m/d') : '') }}"
+                                class="form-control text-center rounded-pill shadow-sm">
                         </div>
+
 
                         <div class="col-md-2">
                             <label class="form-label">کیلومتر قبلی</label>

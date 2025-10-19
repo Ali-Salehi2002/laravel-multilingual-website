@@ -178,4 +178,8 @@ Route::resource('machineries', MachineryController::class);
 Route::get('tenders/export/html', [TenderController::class, 'exportHtml'])
     ->name('tenders.export.html');
     
+Route::get('/machineries/{machinery}/last-service', [MachineServiceController::class, 'lastService'])
+    ->name('machineries.lastService');
+    
 Route::resource('machine-services', MachineServiceController::class);
+

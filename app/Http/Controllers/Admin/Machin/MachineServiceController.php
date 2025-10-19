@@ -171,6 +171,18 @@ class MachineServiceController extends Controller
     public function destroy(MachineService $machineService)
     {
         $machineService->delete();
-        return redirect()->route('admin.machine_services.index')->with('success', 'سرویس حذف شد.');
+        return redirect()->route('machine_services.index')->with('success', 'سرویس حذف شد.');
     }
+
+    public function lastService(Machinery $machinery)
+    {
+        $lastService = $machinery->latestService()->select('next_date', 'next_km')->first();
+
+        if ($lastService) {
+            $lastService->next_date_jalali = Jalalian::fromDateTime($lastService->next_date)->format('Y/m/d');
+        }
+
+        return response()->json($lastService);
+    }
+
 }
