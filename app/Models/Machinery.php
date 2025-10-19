@@ -26,4 +26,9 @@ class Machinery extends Model
     {
         return $this->hasOne(MachineService::class)->latestOfMany('next_date');
     }
+
+    public function additionalInfo()
+    {
+        return $this->hasOne(MachineryAdditionalInfo::class);
+    }
 }

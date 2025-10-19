@@ -43,6 +43,7 @@ use App\Http\Controllers\Admin\Tender\{
 };
 use App\Http\Controllers\Admin\Machin\{
     MachineServiceController,
+    MachineryAdditionalInfoController
 };
 /*
 |--------------------------------------------------------------------------
@@ -183,3 +184,10 @@ Route::get('/machineries/{machinery}/last-service', [MachineServiceController::c
     
 Route::resource('machine-services', MachineServiceController::class);
 
+// Show create/edit form
+Route::get('{machinery}/additional-info', [MachineryAdditionalInfoController::class, 'editOrCreate'])
+     ->name('additional-info.form');
+
+// Handle form submission
+Route::post('{machinery}/additional-info', [MachineryAdditionalInfoController::class, 'storeOrUpdate'])
+     ->name('additional-info.save');

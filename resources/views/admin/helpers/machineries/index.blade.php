@@ -39,6 +39,14 @@
                                         <button class="btn btn-sm btn-danger" onclick="return confirm('آیا مطمئن هستید؟')">حذف</button>
                                     </form>
                                 @endcan
+
+                                {{-- Additional Info create/edit --}}
+                                @can('machine-services.edit')
+                                    <a href="{{ route('additional-info.form', $machinery->id) }}" 
+                                    class="btn btn-sm btn-outline-primary rounded-pill">
+                                        <i data-feather="{{ $machinery->additionalInfo ? 'edit' : 'plus' }}"></i>
+                                    </a>
+                                @endcan
                             </td>
                         </tr>
                     @empty

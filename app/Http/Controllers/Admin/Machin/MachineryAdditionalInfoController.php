@@ -1,0 +1,34 @@
+<?php
+
+namespace App\Http\Controllers\Admin\Machin;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use App\Models\Machinery;
+use App\Models\MachineryAdditionalInfo;
+
+class MachineryAdditionalInfoController extends Controller
+{
+     // Show the form for create/edit
+    public function editOrCreate(Machinery $machinery)
+    {
+        $additionalInfo = $machinery->additionalInfo ?? new MachineryAdditionalInfo();
+        return view('admin.machine_services.additional.form', compact('machinery', 'additionalInfo'));
+    }
+
+    // Handle create or update
+    public function storeOrUpdate(Request $request, Machinery $machinery)
+    {
+        $data = $request->validate([
+            'system' => 'nullable|string|max:255',
+            'model' => 'nullable|string|max:255',
+            'capacity' => 'nullable|string|max:255',
+            'fuel_type' => 'nullable|string|max:255',
+        ]);
+
+        $machinery->additionalInfo()->updateOrCreate([], $data);
+
+        return redirect()->route('machineries.index');
+    }
+
+}
