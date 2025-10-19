@@ -27,45 +27,38 @@ class AuthServiceProvider extends ServiceProvider
     {
         $this->registerPolicies();
 
-        Gate::before(function ($user) {
-            if ($user->isSuperUser()) {
-                return true;
-            }
-        });
-
-        if (Schema::hasTable('permissions')) {
-            $permissions = cache()->remember('permissions_all', 3600, function () {
-                return Permission::with('children')->whereNull('parent_id')->get();
-            });
-
-            foreach ($permissions as $permission) {
-                try {
-                    $this->registerPermissionAndChildren($permission);
-                } catch (\Throwable $e) {
-                    Log::error('Gate registration failed', [
-                        'permission' => $permission->name,
-                        'error' => $e->getMessage(),
-                    ]);
+            Gate::before(function ($user) {
+                if ($user->isSuperUser()) {
+                    return true;
                 }
-            }
-
-        }
-    }
-
-    protected function registerPermissionAndChildren($permission)
-    {
-        // Define a gate for this permission
-        if (!Gate::has($permission->name)) {
-            Gate::define($permission->name, function ($user) use ($permission) {
-                return $user->hasAnyPermissionInTree($permission);
             });
-        }
 
+            if (Schema::hasTable('permissions')) {
+                // Get all permissions including children
+                $permissions = Permission::with('children')->get();
 
-        // Recursively register children
-        foreach ($permission->children as $child) {
-            $this->registerPermissionAndChildren($child);
+                // Flatten all permissions into a single list
+                $allPermissions = collect();
+                $permissions->each(function($permission) use ($allPermissions) {
+                    $allPermissions->push($permission);
+                    if ($permission->children->isNotEmpty()) {
+                        $allPermissions = $allPermissions->merge($permission->children);
+                    }
+                });
+
+                // Remove duplicates just in case
+                $allPermissions = $allPermissions->unique('id');
+
+                foreach ($allPermissions as $permission) {
+                    if (!Gate::has($permission->name)) {
+                        Gate::define($permission->name, function ($user) use ($permission) {
+                            // Only check direct assignment
+                            return $user->permissions()->where('permissions.id', $permission->id)->exists();
+                        });
+                    }
+                }
+
+            }
         }
-    }
 
 }
