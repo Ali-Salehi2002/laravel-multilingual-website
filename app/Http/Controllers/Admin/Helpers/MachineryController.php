@@ -62,4 +62,33 @@ class MachineryController extends Controller
         return redirect()->route('machineries.index')
                          ->with('success', 'ماشین آلات و تجهیزات با موفقیت حذف شد.');
     }
+
+
+    public function hub()
+    {
+        return view('admin.helpers.machineries.hub');
+    }
+    public function dataEntry()
+    {
+        return view('admin.helpers.machineries.data_entry');
+    }
+
+    public function report()
+    {
+        // Get machineries with relationships, filtered by system = 'خودرو', ordered by type and name
+        $machineries = Machinery::with(['latestInsurance', 'latestInspection', 'additionalInfo'])
+            ->whereHas('additionalInfo', function ($query) {
+                $query->where('system', 'خودرو');
+            })
+            ->orderBy('type')   // first order by type
+            ->orderBy('name')   // then by name
+            ->paginate(20);
+
+        // Group by type for the Blade view
+        $machineriesByType = $machineries->groupBy('type');
+
+        return view('admin.helpers.machineries.report', compact('machineries', 'machineriesByType'));
+    }
+
+
 }

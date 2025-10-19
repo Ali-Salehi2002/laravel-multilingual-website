@@ -3,7 +3,7 @@
 <div class="card border-0 shadow-sm rounded-4">
     <div class="card-body">
         <div class="row g-3">
-            <div class="col-md-4"><strong>کد دستگاه:</strong> {{ $machineService->machinery?->plate ?? '-' }}</div>
+            <div class="col-md-4"><strong>نام دستگاه:</strong> {{ $machineService->machinery?->name ?? '-' }}</div>
             <div class="col-md-4"><strong>تاریخ قبلی:</strong> {{ $machineService->previous_date ? \Morilog\Jalali\Jalalian::fromDateTime($machineService->previous_date)->format('Y/m/d') : '-' }}</div>
             <div class="col-md-4"><strong>تاریخ بعدی:</strong> {{ \Morilog\Jalali\Jalalian::fromDateTime($machineService->next_date)->format('Y/m/d') }}</div>
             <div class="col-md-4"><strong>کیلومتر قبلی:</strong> {{ $machineService->previous_km ?? '-' }}</div>

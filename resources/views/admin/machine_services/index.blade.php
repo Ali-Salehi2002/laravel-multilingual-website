@@ -20,7 +20,7 @@
             <thead class="table-light small">
                 <tr>
                     <th>#</th>
-                    <th>کد دستگاه</th>
+                    <th>نام دستگاه</th>
                     <th>تاریخ قبلی</th>
                     <th>تاریخ بعدی</th>
                     <th>کیلومتر قبلی</th>
@@ -32,7 +32,7 @@
                 @forelse($services as $service)
                     <tr>
                         <td>{{ $loop->iteration }}</td>
-                        <td>{{ $service->machinery?->plate ?? '-' }}</td>
+                        <td>{{ $service->machinery?->name ?? '-' }}</td>
                         <td>{{ $service->previous_date ? \Morilog\Jalali\Jalalian::fromDateTime($service->previous_date)->format('Y/m/d') : '-' }}</td>
                         <td>{{ \Morilog\Jalali\Jalalian::fromDateTime($service->next_date)->format('Y/m/d') }}</td>
                         <td>{{ $service->previous_km ?? '-' }}</td>

@@ -1121,17 +1121,28 @@ input:-webkit-autofill:active {
 /*--------------------------------------------------------------
 # helpers panel 
 --------------------------------------------------------------*/
-/* Minimal modern helpers panel - place in your admin CSS */
-.helpers-wrap { direction: rtl; padding: 20px 0; }
+.helpers-wrap {
+  direction: rtl;
+  padding: 20px 0;
+}
 
 .helpers-grid {
   display: grid;
-  gap: 14px;
-  grid-template-columns: repeat(1, minmax(0,1fr));
+  gap: 16px;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
 }
 
-@media (min-width: 576px) { .helpers-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
-@media (min-width: 992px) { .helpers-grid { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+@media (min-width: 576px) {
+  .helpers-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 992px) {
+  .helpers-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
 
 .helper {
   display: flex;
@@ -1139,22 +1150,37 @@ input:-webkit-autofill:active {
   align-items: center;
   justify-content: center;
   text-align: center;
-  background: #fff;
-  border-radius: 12px;
-  padding: 18px 12px;
-  min-height: 140px;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 20px 14px;
+  min-height: 150px;
   box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
-  transition: transform .16s ease, box-shadow .16s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.3s ease;
   color: inherit;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.helper:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 36px rgba(15, 23, 42, 0.12);
+  background: linear-gradient(145deg, #ffffff, #f3f4f6);
   text-decoration: none;
 }
 
-.helper:focus,
-.helper:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 18px 36px rgba(15, 23, 42, 0.09);
-  text-decoration: none;
-  outline: none;
+.helper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(91,141,239,0.08), rgba(110,87,216,0.06));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.helper:hover::before {
+  opacity: 1;
 }
 
 .helper .icon {
@@ -1164,50 +1190,80 @@ input:-webkit-autofill:active {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 28px;
+  font-size: 30px;
   margin-bottom: 10px;
-  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.06);
-  background: linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.02));
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08);
   color: #fff;
+  transition: transform 0.3s ease;
 }
 
-/* small set of neutral color variants (change hexs as you like) */
-.icon--primary { background: linear-gradient(135deg,#5b8def,#6e57d8); }
-.icon--success { background: linear-gradient(135deg,#34c38f,#2bbf84); }
-.icon--muted   { background: linear-gradient(135deg,#9aa4b2,#7f8a99); }
+.helper:hover .icon {
+  transform: scale(1.08);
+}
 
+.icon--primary {
+  background: linear-gradient(135deg, #5b8def, #6e57d8);
+  box-shadow: 0 8px 20px rgba(94, 128, 239, 0.4);
+}
+
+.icon--success {
+  background: linear-gradient(135deg, #34c38f, #2bbf84);
+  box-shadow: 0 8px 20px rgba(43, 191, 132, 0.4);
+}
+
+.icon--muted {
+  background: linear-gradient(135deg, #9aa4b2, #7f8a99);
+  box-shadow: 0 8px 20px rgba(127, 138, 153, 0.4);
+}
+
+.icon--warning {
+  background: linear-gradient(135deg, #f6c344, #f08a24);
+  box-shadow: 0 8px 20px rgba(240, 138, 36, 0.4);
+}
+
+.icon--danger {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  box-shadow: 0 8px 20px rgba(239, 68, 68, 0.4);
+}
+
+.icon--info {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
+}
+
+/* ✏️ Text Styling */
 .helper .title {
-  display:block;
-  font-weight:600;
-  font-size:0.95rem;
+  font-weight: 600;
+  font-size: 1rem;
   color: #0f172a;
 }
 
 .helper .subtitle {
-  margin-top:6px;
-  font-size:0.78rem;
-  color:#637082;
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: #64748b;
 }
 
-/* Tiny utilities */
+/* 🏷️ Badge */
 .helper-badge {
-  display:inline-block;
-  font-size:0.72rem;
-  padding:4px 8px;
-  border-radius:999px;
-  background:rgba(0,0,0,0.05);
-  margin-top:8px;
-  color:#111827;
+  display: inline-block;
+  font-size: 0.72rem;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.05);
+  margin-top: 8px;
+  color: #111827;
 }
-    #weeklySalesChart {
-        height: 100px; /* default for PC */
-    }
 
-    @media (max-width: 768px) {
-        #weeklySalesChart {
-            height: 200px; /* taller for mobile */
-        }
+#weeklySalesChart {
+    height: 100px; /* default for PC */
+}
+
+@media (max-width: 768px) {
+    #weeklySalesChart {
+        height: 200px; /* taller for mobile */
     }
+}
 
 /*--------------------------------------------------------------
 #  daily index 
@@ -1759,6 +1815,14 @@ input:-webkit-autofill:active {
     border-left: 3px solid #ffc107; /* golden warning color fence */
     border-radius: 0 4px 4px 0;
     background-color: #fffde1; /* soft warning background */
+}
+.section-divider td {
+    border-top: 2px solid #dee2e6;
+    border-bottom: 2px solid #dee2e6;
+}
+
+.section-divider:first-child td {
+    border-top: none;
 }
 /*--------------------------------------------------------------
 #  Tender show

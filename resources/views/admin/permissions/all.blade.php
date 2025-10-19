@@ -12,12 +12,15 @@
                     id="tab-{{ $topPermission->id }}"
                     data-bs-toggle="tab"
                     data-bs-target="#permission-{{ $topPermission->id }}"
-                    type="button" role="tab">
+                    data-edit-url="{{ route('permissions.edit', $topPermission->id) }}"
+                    type="button"
+                    role="tab">
                     {{ $topPermission->label ?? $topPermission->name }}
                 </button>
             </li>
         @endforeach
     </ul>
+
 
    <div class="tab-content" id="permissionTabsContent">
         @foreach($permissions->whereNull('parent_id') as $index => $topPermission)
@@ -47,4 +50,26 @@
     </div>
 
 </div>
+<script>
+    document.querySelectorAll('#permissionTabs .nav-link').forEach(tab => {
+        let timer = null;
+
+        tab.addEventListener('click', function(e) {
+            const editUrl = this.dataset.editUrl;
+
+            if (timer) {
+                // Double click detected
+                clearTimeout(timer);
+                timer = null;
+                window.location.href = editUrl;
+            } else {
+                // Single click: wait to see if double-click occurs
+                timer = setTimeout(() => {
+                    timer = null;
+                    // Let Bootstrap handle the tab switch
+                }, 250); // 250ms threshold
+            }
+        });
+    });
+</script>
 @endcomponent

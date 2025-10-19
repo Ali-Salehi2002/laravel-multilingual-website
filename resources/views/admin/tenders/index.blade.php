@@ -1,7 +1,7 @@
 @component('admin.layouts.content', ['title' => 'لیست مناقصات'])
 
 <div class="container-fluid py-3" dir="rtl">
-    <div class="row g-3">
+    <div class="row g-3"> 
 
         <!-- Sidebar / Filter Section --> 
         <div class="col-lg-2">
@@ -10,18 +10,15 @@
                     <h6 class="fw-bold mb-3 text-primary">فیلتر بر اساس وضعیت</h6>
                 
                     <div class="list-group small">
+                        {{-- Supervision / صندوق نظارت --}}
                         @if($hasInProgress)
-                            <a href="{{ route('tenders.index', array_merge(request()->only('sort','direction'), ['status' => 'not_reviewed'])) }}"
-                            class="list-group-item list-group-item-action rounded-pill mb-2 {{ $status === 'not_reviewed' ? 'active' : '' }}">
-                                اظهار نظر نشده ({{ $statusCounts['not_reviewed'] }})
-                            </a>
-
-                            <a href="{{ route('tenders.index', array_merge(request()->only('sort','direction'), ['status' => 'reviewed'])) }}"
-                            class="list-group-item list-group-item-action rounded-pill mb-2 {{ $status === 'reviewed' ? 'active' : '' }}">
-                                اظهار نظر شده ({{ $statusCounts['reviewed'] }})
+                            <a href="{{ route('tenders.index', array_merge(request()->only('sort','direction'), ['status' => 'supervision'])) }}"
+                            class="list-group-item list-group-item-action rounded-pill mb-2 {{ $status === 'supervision' ? 'active' : '' }}">
+                                صندوق ورودی ({{ $statusCounts['supervision'] ?? 0 }})
                             </a>
                         @endif
 
+                        {{-- مشاهده نظرات --}}
                         <a href="{{ route('tenders.reviewed') }}"
                         class="list-group-item list-group-item-action rounded-pill mb-2 {{ request()->routeIs('tenders.reviewed') ? 'active' : '' }}">
                             مشاهده نظرات
@@ -31,7 +28,7 @@
                         @foreach($dbStatuses as $key => $label)
                             <a href="{{ route('tenders.index', array_merge(request()->only('sort','direction'), ['status' => $key])) }}"
                             class="list-group-item list-group-item-action rounded-pill mb-2 {{ $status === $key ? 'active' : '' }}">
-                                {{ $label }} ({{ $statusCounts[$key] }})
+                                {{ $label }} ({{ $statusCounts[$key] ?? 0 }})
                             </a>
                         @endforeach
                     </div>
@@ -39,6 +36,7 @@
                 </div>
             </div>
         </div>
+
 
         <!-- Main Content -->
         <div class="col-lg-10">
@@ -113,7 +111,7 @@
                                         @endif
                                     </a>
                                 </th>
-                                @if(!in_array(request('status'), ['not_reviewed', 'reviewed']))
+                                @if(!in_array(request('status'), ['supervision']))
                                     <th>
                                         مبلغ (ریال)<br>
                                         مهلت دریافت اسناد
@@ -150,36 +148,81 @@
 
 
                         <tbody>
+                            @php
+                                $userId = auth()->user()->id;
+                                $currentPageTenders = $tenders->items();
+                                $hasUncommented = false;
+                                $hasCommented = false;
+                                
+                                // Check if we have both types on current page
+                                foreach ($currentPageTenders as $tender) {
+                                    if ($tender->tenderComments->where('user_id', $userId)->isEmpty()) {
+                                        $hasUncommented = true;
+                                    } else {
+                                        $hasCommented = true;
+                                    }
+                                }
+                                
+                                // Initialize flags for tracking section headers
+                                $uncommentedHeaderShown = false;
+                                $commentedHeaderShown = false;
+                            @endphp
+
+                            @if($status === 'supervision' && $hasUncommented)
+                                <!-- Un-commented Section Header -->
+                                <tr class="section-divider">
+                                    <td colspan="6" class="bg-warning bg-opacity-10 fw-bold text-dark py-2">
+                                        <i class="bi bi-exclamation-circle me-2"></i>
+                                        مناقصات نیازمند بررسی شما
+                                    </td>
+                                </tr>
+                                @php $uncommentedHeaderShown = true; @endphp
+                            @endif
+
                             @forelse($tenders as $tender)
                                 @php
                                     $userCanComment = auth()->user()->can('tender-comments.create');
-                                    $hasCommented = $tender->tenderComments->where('user_id', auth()->user()->id)->isNotEmpty();
+                                    $userHasCommented = $tender->tenderComments->where('user_id', $userId)->isNotEmpty();
                                     $uniqueCommentersCount = $tender->tenderComments->pluck('user_id')->unique()->count();
+                                    
+                                    // Check if we need to show commented section header
+                                    $showCommentedHeader = false;
+                                    if ($status === 'supervision' && $userHasCommented && !$commentedHeaderShown && $uncommentedHeaderShown) {
+                                        $showCommentedHeader = true;
+                                        $commentedHeaderShown = true;
+                                    }
                                 @endphp
 
-                                    @php
-                                    @endphp
+                                <!-- Commented Section Header -->
+                                @if($showCommentedHeader)
+                                    <tr class="section-divider">
+                                        <td colspan="6" class="bg-success bg-opacity-10 fw-bold text-dark py-2">
+                                            <i class="bi bi-check-circle me-2"></i>
+                                            مناقصات بررسی شده توسط شما
+                                        </td>
+                                    </tr>
+                                @endif
 
-                                    <tr 
-                                        @if($uniqueCommentersCount >= 4)
-                                            style="background-color: #c9ffc9; cursor:pointer;"
-                                        @elseif($userCanComment && !$hasCommented)
-                                            style="background-color: #fdff90; cursor:pointer;"
-                                        @else
-                                            style="cursor:pointer;"
-                                        @endif
-                                        @can('tenders.update')
-                                            class="tender-row"
-                                            data-bs-toggle="collapse"
-                                            data-bs-target="#comments-{{ $tender->id }}"
-                                        @endcan
-                                    >
-                                     {{-- Row number --}}
+                                <tr 
+                                    @if($uniqueCommentersCount >= 4)
+                                        style="background-color: #c9ffc9; cursor:pointer;"
+                                    @elseif($userCanComment && !$userHasCommented)
+                                        style="background-color: #fdff90; cursor:pointer;"
+                                    @else
+                                        style="cursor:pointer;"
+                                    @endif
+                                    @can('tenders.update')
+                                        class="tender-row"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#comments-{{ $tender->id }}"
+                                    @endcan
+                                >
+                                    {{-- Row number --}}
                                     <td class="fw-semibold">{{ $loop->iteration }}</td>
                                     <td>{{ $tender->title }}</td>
                                     <td>{{ $tender->employer }}</td>
                                     <td class="text-center">
-                                        @if(!in_array(request('status'), ['not_reviewed', 'reviewed']))
+                                        @if(!in_array(request('status'), ['supervision']))
                                             {{ number_format($tender->amount) }}<hr class="m-1">
                                             {{ $tender->document_receive_date ? \Morilog\Jalali\Jalalian::fromDateTime($tender->document_receive_date)->format('Y/m/d') : '-' }}
                                         @else
@@ -187,7 +230,7 @@
                                         @endif
                                     </td>
 
-                                    @if(!in_array(request('status'), ['not_reviewed', 'reviewed']))
+                                    @if(!in_array(request('status'), ['supervision']))
                                         <td class="text-center">
                                             {{ $tender->proposal_deadline ? \Morilog\Jalali\Jalalian::fromDateTime($tender->proposal_deadline)->format('Y/m/d') : '-' }}
                                         </td>
@@ -221,7 +264,7 @@
                                             @endcan
                                             @can('tenders.delete')
                                                 <form action="{{ route('tenders.destroy', $tender->id) }}" method="POST"
-                                                      onsubmit="return confirm('آیا از حذف این مناقصه مطمئن هستید؟')">
+                                                    onsubmit="return confirm('آیا از حذف این مناقصه مطمئن هستید؟')">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill">
@@ -233,20 +276,19 @@
                                     </td>
                                 </tr> 
 
-                            {{-- Collapsible Comments --}}
+                                {{-- Collapsible Comments --}}
                                 <tr class="tender-row" data-bs-target="#comments-{{ $tender->id }}" style="cursor: pointer;">
                                     <td colspan="6" class="p-0 border-0">
                                         <div class="comment-wrapper">
                                             <div class="collapse comment-collapse" id="comments-{{ $tender->id }}">
                                                 <div class=" bg-light border-top">
-
                                                     {{-- Compact User Status Table --}}
                                                     @php
                                                         $latestComments = $tender->tenderComments
                                                             ->groupBy('user_id')
                                                             ->map(fn($comments) => $comments->sortByDesc('updated_at')->first());
                                                     @endphp
-
+                                                    
                                                     @if($latestComments->count() > 0)
                                                         <div class="table-responsive ">
                                                             <table class="table text-center align-middle compact-user-status-table">
@@ -280,7 +322,6 @@
 
                                                     
                                                     {{-- Approve/Reject buttons --}}
-
                                                     @can('tenders.update')
                                                         @php
                                                             $uniqueCommentersCount = $tender->tenderComments->pluck('user_id')->unique()->count();
@@ -310,7 +351,7 @@
 
                             @empty
                                 <tr>
-                                    <td colspan="5" class="text-muted py-3">هیچ مناقصه‌ای ثبت نشده است.</td>
+                                    <td colspan="6" class="text-muted py-3">هیچ مناقصه‌ای ثبت نشده است.</td>
                                 </tr>
                             @endforelse
                         </tbody>

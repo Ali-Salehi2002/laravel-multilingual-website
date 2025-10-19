@@ -13,4 +13,42 @@ class Machinery extends Model
         'name',
         'plate',
     ];
+
+    public function services()
+    {
+        return $this->hasMany(MachineService::class);
+    }
+
+    /**
+    * Get the latest (most recent) service for this machinery.
+    */
+    public function latestService()
+    {
+        return $this->hasOne(MachineService::class)->latestOfMany('next_date');
+    }
+
+    public function additionalInfo()
+    {
+        return $this->hasOne(MachineryAdditionalInfo::class);
+    }
+
+    public function VehicleInsurance()
+    {
+        return $this->hasMany(VehicleInsurance::class);
+    }
+
+    public function latestInsurance()
+    {
+        // Your VehicleInsurance model uses 'start_date'
+        return $this->hasOne(VehicleInsurance::class)->latestOfMany('start_date');
+    }
+
+    /**
+     * Latest inspection for this machinery.
+     */
+    public function latestInspection()
+    {
+        // Your VehicleInspection model uses 'valid_until'
+        return $this->hasOne(VehicleInspection::class)->latestOfMany('valid_until');
+    }
 }

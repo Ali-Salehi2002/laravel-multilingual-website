@@ -35,19 +35,24 @@
                             </select>
                         </div>
 
+                        @php
+                            use Morilog\Jalali\Jalalian;
+                        @endphp
+
                         <div class="col-md-2">
                             <label class="form-label">تاریخ قبلی</label>
                             <input type="text" name="previous_date" id="previous_date" data-jdp
-                                   value="{{ old('previous_date', $machineService->previous_date) }}"
-                                   class="form-control text-center rounded-pill shadow-sm">
+                                value="{{ old('previous_date', $machineService->previous_date ? Jalalian::fromDateTime($machineService->previous_date)->format('Y/m/d') : '') }}"
+                                class="form-control text-center rounded-pill shadow-sm">
                         </div>
 
                         <div class="col-md-2">
                             <label class="form-label">تاریخ بعدی</label>
                             <input type="text" name="next_date" id="next_date" data-jdp
-                                   value="{{ old('next_date', $machineService->next_date) }}"
-                                   class="form-control text-center rounded-pill shadow-sm">
+                                value="{{ old('next_date', $machineService->next_date ? Jalalian::fromDateTime($machineService->next_date)->format('Y/m/d') : '') }}"
+                                class="form-control text-center rounded-pill shadow-sm">
                         </div>
+
 
                         <div class="col-md-2">
                             <label class="form-label">کیلومتر قبلی</label>
@@ -69,7 +74,7 @@
                 <div class="border rounded-3 p-3 bg-light">
                     <div class="table-responsive">
                         <table class="table table-borderless align-middle small mb-0">
-                            <tbody>
+                           <tbody>
                                 @php
                                     $items = [
                                         'oil_filter_change' => 'تعویض فیلتر روغن',
@@ -93,22 +98,28 @@
                                         'grease' => 'گریس کاری',
                                         'tire_pressure' => 'تنظیم باد تایرها',
                                     ];
-                                    $chunks = array_chunk($items, 3, true);
                                 @endphp
 
-                                @foreach($chunks as $row)
-                                    <tr>
-                                        @foreach($row as $key => $label)
-                                            <td class="text-end">
-                                                <label for="{{ $key }}" class="d-inline-flex align-items-center gap-1">
-                                                    <input class="form-check-input m-0" type="checkbox" name="{{ $key }}" id="{{ $key }}" value="1"
-                                                        {{ old($key, $machineService->$key) ? 'checked' : '' }}>
-                                                    <span>{{ $label }}</span>
-                                                </label>
-                                            </td>
-                                        @endforeach
-                                    </tr>
-                                @endforeach
+                                <tr>
+                                    <td colspan="3" class="p-0">
+                                        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-2 px-2 py-2">
+                                            @foreach($items as $key => $label)
+                                                <div class="col">
+                                                    <label for="{{ $key }}" class="d-flex justify-content-between align-items-center border rounded-3 p-2 small bg-light">
+                                                        <span>{{ $label }}</span>
+                                                        <input
+                                                            class="form-check-input m-0"
+                                                            type="checkbox"
+                                                            name="{{ $key }}"
+                                                            id="{{ $key }}"
+                                                            value="1"
+                                                            {{ old($key, $machineService->$key ?? false) ? 'checked' : '' }}>
+                                                    </label>
+                                                </div>
+                                            @endforeach
+                                        </div>
+                                    </td>
+                                </tr>
                             </tbody>
                         </table>
                     </div>

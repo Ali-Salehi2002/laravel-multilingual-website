@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Tender;
 use Morilog\Jalali\Jalalian;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Pagination\LengthAwarePaginator;
 
 class TenderController extends Controller
 {
@@ -22,7 +23,7 @@ class TenderController extends Controller
 
     public function index(Request $request)
     {
-        $userId = auth()->id();
+        $userId = auth()->user()->id;
         $query = Tender::query();
 
         // Search filter
@@ -43,47 +44,75 @@ class TenderController extends Controller
         ];
 
         // Default status
-        $status = $request->status ?? 'not_reviewed';
+        $status = $request->status ?? 'supervision';
 
         // Filter by status
-        if ($status === 'reviewed') {
-            $query->where('status', 'in_progress')
-                ->whereHas('tenderComments', fn($q) => $q->where('user_id', $userId));
-        } elseif ($status === 'not_reviewed') {
-            $query->where('status', 'in_progress')
-                ->whereDoesntHave('tenderComments', fn($q) => $q->where('user_id', $userId));
+        if ($status === 'supervision') {
+            // Include all in_progress tenders
+            $query->where('status', 'in_progress');
         } elseif (array_key_exists($status, $dbStatuses)) {
             $query->where('status', $status);
         }
 
         // Sorting
-        $sort = $request->get('sort', 'created_at');
-        $direction = $request->get('direction', 'desc');
-        if (in_array($sort, ['title','employer','amount','document_receive_date','proposal_deadline','created_at'])) {
-            $query->orderBy($sort, $direction);
+        if ($status === 'approved') {
+            $query->orderBy('proposal_deadline', 'asc');
+            $tenders = $query->get();
+        } else {
+            $sort = $request->get('sort', 'created_at');
+            $direction = $request->get('direction', 'desc');
+            if (in_array($sort, ['title','employer','amount','document_receive_date','proposal_deadline','created_at'])) {
+                $query->orderBy($sort, $direction);
+            }
+        }
+        
+        // Eager load comments
+        $tenders = $query->with('tenderComments')->get();
+
+        // For supervision status: Split into un-commented and commented
+        $uncommentedTenders = collect();
+        $commentedTenders = collect();
+        
+        if ($status === 'supervision') {
+            $uncommentedTenders = $tenders->filter(function($tender) use ($userId) {
+                return $tender->tenderComments->where('user_id', $userId)->isEmpty();
+            });
+            
+            $commentedTenders = $tenders->filter(function($tender) use ($userId) {
+                return $tender->tenderComments->where('user_id', $userId)->isNotEmpty();
+            });
+            
+            // Merge them with uncommented first
+            $tenders = $uncommentedTenders->merge($commentedTenders);
         }
 
-        // Eager load comments
-        $tenders = $query->with('tenderComments')->paginate(10)->appends($request->all());
+        // Manual pagination to keep it working with Collection
+        $perPage = 10;
+        $currentPage = LengthAwarePaginator::resolveCurrentPage();
+        $currentItems = $tenders->slice(($currentPage - 1) * $perPage, $perPage)->values();
+        $tenders = new \Illuminate\Pagination\LengthAwarePaginator(
+            $currentItems,
+            $tenders->count(),
+            $perPage,
+            $currentPage,
+            ['path' => request()->url(), 'query' => request()->query()]
+        );
 
         // Sidebar data
         $hasInProgress = Tender::where('status', 'in_progress')->exists();
         $statusCounts = [
-            'not_reviewed' => Tender::where('status', 'in_progress')
-                                ->whereDoesntHave('tenderComments', fn($q) => $q->where('user_id', $userId))
-                                ->count(),
-            'reviewed' => Tender::where('status', 'in_progress')
-                                ->whereHas('tenderComments', fn($q) => $q->where('user_id', $userId))
-                                ->count(),
+            'supervision' => Tender::where('status', 'in_progress')->count(),
         ];
         foreach ($dbStatuses as $key => $label) {
             $statusCounts[$key] = Tender::where('status', $key)->count();
         }
 
         return view('admin.tenders.index', compact(
-            'tenders', 'dbStatuses', 'statusCounts', 'hasInProgress', 'status', 'search'
+            'tenders', 'dbStatuses', 'statusCounts', 'hasInProgress', 'status', 'search',
+            'uncommentedTenders', 'commentedTenders'
         ));
     }
+
 
     public function create()
     {

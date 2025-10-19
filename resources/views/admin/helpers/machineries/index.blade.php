@@ -39,6 +39,14 @@
                                         <button class="btn btn-sm btn-danger" onclick="return confirm('آیا مطمئن هستید؟')">حذف</button>
                                     </form>
                                 @endcan
+
+                                {{-- Additional Info create/edit --}}
+                                @can('machine-services.edit')
+                                    <a href="{{ route('additional-info.form', $machinery->id) }}" 
+                                    class="btn btn-sm btn-outline-primary rounded-pill">
+                                        <i data-feather="{{ $machinery->additionalInfo ? 'edit' : 'plus' }}"></i>
+                                    </a>
+                                @endcan
                             </td>
                         </tr>
                     @empty
@@ -49,29 +57,28 @@
                 </tbody>
             </table>
 
-            {{ $machineries->links() }}
+            <div class="modern-pagination d-flex justify-content-between align-items-center mt-3">
+                <div class="modern-pagination__nav">
+                    <a 
+                        href="{{ $machineries->previousPageUrl() ?? '#' }}" 
+                        class="btn btn-sm btn-outline-primary {{ $machineries->onFirstPage() ? 'disabled' : '' }}"
+                    >
+                        قبلی
+                    </a>
+
+                    <a 
+                        href="{{ $machineries->nextPageUrl() ?? '#' }}" 
+                        class="btn btn-sm btn-outline-primary {{ !$machineries->hasMorePages() ? 'disabled' : '' }}"
+                    >
+                        بعدی
+                    </a>
+                </div>
+
+                <div class="modern-pagination__info text-muted small">
+                    صفحه {{ $machineries->currentPage() }} از {{ $machineries->lastPage() }}
+                </div>
+            </div>
         </div>
-    </div>
-</div>
-<div class="modern-pagination d-flex justify-content-between align-items-center mt-3">
-    <div class="modern-pagination__nav">
-        <a 
-            href="{{ $machineries->previousPageUrl() ?? '#' }}" 
-            class="btn btn-sm btn-outline-primary {{ $machineries->onFirstPage() ? 'disabled' : '' }}"
-        >
-            قبلی
-        </a>
-
-        <a 
-            href="{{ $machineries->nextPageUrl() ?? '#' }}" 
-            class="btn btn-sm btn-outline-primary {{ !$machineries->hasMorePages() ? 'disabled' : '' }}"
-        >
-            بعدی
-        </a>
-    </div>
-
-    <div class="modern-pagination__info text-muted small">
-        صفحه {{ $machineries->currentPage() }} از {{ $machineries->lastPage() }}
     </div>
 </div>
 
