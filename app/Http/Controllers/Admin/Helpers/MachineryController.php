@@ -75,16 +75,20 @@ class MachineryController extends Controller
 
     public function report()
     {
-        // Get machineries with relationships, ordered by type and name
+        // Get machineries with relationships, filtered by system = 'خودرو', ordered by type and name
         $machineries = Machinery::with(['latestInsurance', 'latestInspection', 'additionalInfo'])
+            ->whereHas('additionalInfo', function ($query) {
+                $query->where('system', 'خودرو');
+            })
             ->orderBy('type')   // first order by type
             ->orderBy('name')   // then by name
             ->paginate(20);
 
-        // Optionally, you can group them by type in PHP for the Blade view
+        // Group by type for the Blade view
         $machineriesByType = $machineries->groupBy('type');
 
         return view('admin.helpers.machineries.report', compact('machineries', 'machineriesByType'));
     }
+
 
 }
