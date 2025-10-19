@@ -10,18 +10,15 @@
                     <h6 class="fw-bold mb-3 text-primary">فیلتر بر اساس وضعیت</h6>
                 
                     <div class="list-group small">
+                        {{-- Supervision / صندوق نظارت --}}
                         @if($hasInProgress)
-                            <a href="{{ route('tenders.index', array_merge(request()->only('sort','direction'), ['status' => 'not_reviewed'])) }}"
-                            class="list-group-item list-group-item-action rounded-pill mb-2 {{ $status === 'not_reviewed' ? 'active' : '' }}">
-                                اظهار نظر نشده ({{ $statusCounts['not_reviewed'] }})
-                            </a>
-
-                            <a href="{{ route('tenders.index', array_merge(request()->only('sort','direction'), ['status' => 'reviewed'])) }}"
-                            class="list-group-item list-group-item-action rounded-pill mb-2 {{ $status === 'reviewed' ? 'active' : '' }}">
-                                اظهار نظر شده ({{ $statusCounts['reviewed'] }})
+                            <a href="{{ route('tenders.index', array_merge(request()->only('sort','direction'), ['status' => 'supervision'])) }}"
+                            class="list-group-item list-group-item-action rounded-pill mb-2 {{ $status === 'supervision' ? 'active' : '' }}">
+                                صندوق نظارت ({{ $statusCounts['supervision'] ?? 0 }})
                             </a>
                         @endif
 
+                        {{-- مشاهده نظرات --}}
                         <a href="{{ route('tenders.reviewed') }}"
                         class="list-group-item list-group-item-action rounded-pill mb-2 {{ request()->routeIs('tenders.reviewed') ? 'active' : '' }}">
                             مشاهده نظرات
@@ -31,7 +28,7 @@
                         @foreach($dbStatuses as $key => $label)
                             <a href="{{ route('tenders.index', array_merge(request()->only('sort','direction'), ['status' => $key])) }}"
                             class="list-group-item list-group-item-action rounded-pill mb-2 {{ $status === $key ? 'active' : '' }}">
-                                {{ $label }} ({{ $statusCounts[$key] }})
+                                {{ $label }} ({{ $statusCounts[$key] ?? 0 }})
                             </a>
                         @endforeach
                     </div>
@@ -39,6 +36,7 @@
                 </div>
             </div>
         </div>
+
 
         <!-- Main Content -->
         <div class="col-lg-10">

@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Tender;
 use Morilog\Jalali\Jalalian;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Pagination\LengthAwarePaginator;
 
 class TenderController extends Controller
 {
@@ -22,7 +23,7 @@ class TenderController extends Controller
 
     public function index(Request $request)
     {
-        $userId = auth()->id();
+        $userId = auth()->user()->id;
         $query = Tender::query();
 
         // Search filter
@@ -43,15 +44,12 @@ class TenderController extends Controller
         ];
 
         // Default status
-        $status = $request->status ?? 'not_reviewed';
+        $status = $request->status ?? 'supervision';
 
         // Filter by status
-        if ($status === 'reviewed') {
-            $query->where('status', 'in_progress')
-                ->whereHas('tenderComments', fn($q) => $q->where('user_id', $userId));
-        } elseif ($status === 'not_reviewed') {
-            $query->where('status', 'in_progress')
-                ->whereDoesntHave('tenderComments', fn($q) => $q->where('user_id', $userId));
+        if ($status === 'supervision') {
+            // Include all in_progress tenders
+            $query->where('status', 'in_progress');
         } elseif (array_key_exists($status, $dbStatuses)) {
             $query->where('status', $status);
         }
@@ -64,17 +62,31 @@ class TenderController extends Controller
         }
 
         // Eager load comments
-        $tenders = $query->with('tenderComments')->paginate(10)->appends($request->all());
+        $tenders = $query->with('tenderComments')->get();
+
+        // Sort for supervision: un-commented first, then commented
+        if ($status === 'supervision') {
+            $tenders = $tenders->sortByDesc(function($tender) use ($userId) {
+                return $tender->tenderComments->where('user_id', $userId)->isEmpty();
+            });
+        }
+
+        // Manual pagination to keep it working with Collection
+        $perPage = 10;
+        $currentPage = LengthAwarePaginator::resolveCurrentPage();
+        $currentItems = $tenders->slice(($currentPage - 1) * $perPage, $perPage)->values();
+        $tenders = new \Illuminate\Pagination\LengthAwarePaginator(
+            $currentItems,
+            $tenders->count(),
+            $perPage,
+            $currentPage,
+            ['path' => request()->url(), 'query' => request()->query()]
+        );
 
         // Sidebar data
         $hasInProgress = Tender::where('status', 'in_progress')->exists();
         $statusCounts = [
-            'not_reviewed' => Tender::where('status', 'in_progress')
-                                ->whereDoesntHave('tenderComments', fn($q) => $q->where('user_id', $userId))
-                                ->count(),
-            'reviewed' => Tender::where('status', 'in_progress')
-                                ->whereHas('tenderComments', fn($q) => $q->where('user_id', $userId))
-                                ->count(),
+            'supervision' => Tender::where('status', 'in_progress')->count(),
         ];
         foreach ($dbStatuses as $key => $label) {
             $statusCounts[$key] = Tender::where('status', $key)->count();
@@ -84,6 +96,7 @@ class TenderController extends Controller
             'tenders', 'dbStatuses', 'statusCounts', 'hasInProgress', 'status', 'search'
         ));
     }
+
 
     public function create()
     {
