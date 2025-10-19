@@ -14,7 +14,7 @@
         <div class="card-body p-0">
 
             <div class="table-responsive rounded-4">
-                <table class="table table-hover align-middle text-center m-0">
+                <table class="table table-hover table-bordered align-middle text-center m-0">
                     <thead class="table-light fw-semibold">
                         <tr>
                             <th>#</th>
