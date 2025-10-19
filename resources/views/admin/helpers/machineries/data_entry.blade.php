@@ -15,7 +15,7 @@
 
     {{-- ثبت معاینه فنی --}}
     @can('machine-services.edit')
-      <a href="" class="helper" aria-label="ثبت معاینه فنی">
+      <a href="{{ route('vehicle-inspections.index') }}" class="helper" aria-label="ثبت معاینه فنی">
         <span class="icon icon--success" aria-hidden="true">
           <i data-feather="tool" style="width:1.35rem;height:1.35rem;"></i>
         </span>

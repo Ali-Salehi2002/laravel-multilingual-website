@@ -44,7 +44,8 @@ use App\Http\Controllers\Admin\Tender\{
 use App\Http\Controllers\Admin\Machin\{
     MachineServiceController,
     MachineryAdditionalInfoController,
-    VehicleInsuranceController
+    VehicleInsuranceController,
+    VehicleInspectionController
 };
 /*
 |--------------------------------------------------------------------------
@@ -198,3 +199,5 @@ Route::post('{machinery}/additional-info', [MachineryAdditionalInfoController::c
      ->name('additional-info.save');
 
 Route::resource('vehicle-insurances', VehicleInsuranceController::class);
+
+Route::resource('vehicle-inspections', VehicleInspectionController::class);
