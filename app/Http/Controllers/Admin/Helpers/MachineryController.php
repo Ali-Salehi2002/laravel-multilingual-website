@@ -72,4 +72,13 @@ class MachineryController extends Controller
     {
         return view('admin.helpers.machineries.data_entry');
     }
+
+    public function report()
+    {
+        $machineries = Machinery::with(['latestInsurance', 'latestInspection'])
+            ->orderBy('name')
+            ->paginate(20); // paginate or get() depending on your needs
+
+        return view('admin.helpers.machineries.report', compact('machineries'));
+    }
 }

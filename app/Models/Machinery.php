@@ -37,4 +37,18 @@ class Machinery extends Model
         return $this->hasMany(VehicleInsurance::class);
     }
 
+    public function latestInsurance()
+    {
+        // Your VehicleInsurance model uses 'start_date'
+        return $this->hasOne(VehicleInsurance::class)->latestOfMany('start_date');
+    }
+
+    /**
+     * Latest inspection for this machinery.
+     */
+    public function latestInspection()
+    {
+        // Your VehicleInspection model uses 'valid_until'
+        return $this->hasOne(VehicleInspection::class)->latestOfMany('valid_until');
+    }
 }

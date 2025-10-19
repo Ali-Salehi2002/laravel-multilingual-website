@@ -288,7 +288,7 @@
                                                             ->groupBy('user_id')
                                                             ->map(fn($comments) => $comments->sortByDesc('updated_at')->first());
                                                     @endphp
-
+                                                    
                                                     @if($latestComments->count() > 0)
                                                         <div class="table-responsive ">
                                                             <table class="table text-center align-middle compact-user-status-table">

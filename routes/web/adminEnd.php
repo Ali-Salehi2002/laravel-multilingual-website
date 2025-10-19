@@ -174,6 +174,9 @@ Route::resource('tender-comments', TenderCommentController::class)->only(['store
 Route::put('/tenders/{tender}/update-status', [TenderController::class, 'updateStatus'])
     ->name('tenders.update-status');
 
+Route::get('machineries/report', [MachineryController::class, 'report'])
+    ->name('machineries.report');
+
 Route::get('/machineries/hub', [MachineryController::class, 'hub'])
     ->name('machinery.hub');
 Route::get('/machineries/data-entry', [MachineryController::class, 'dataEntry'])->name('machineries.data-entry');
