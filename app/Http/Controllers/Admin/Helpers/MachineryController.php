@@ -75,10 +75,14 @@ class MachineryController extends Controller
 
     public function report()
     {
-        $machineries = Machinery::with(['latestInsurance', 'latestInspection'])
+        $machineries = Machinery::with(['latestInsurance', 'latestInspection', 'additionalInfo'])
+            ->whereHas('additionalInfo', function ($query) {
+                $query->where('system', 'خودرو');
+            })
             ->orderBy('name')
-            ->paginate(20); // paginate or get() depending on your needs
+            ->paginate(20);
 
         return view('admin.helpers.machineries.report', compact('machineries'));
     }
+
 }
