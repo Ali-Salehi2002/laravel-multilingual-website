@@ -17,38 +17,33 @@
                 <table class="table table-hover align-middle text-center m-0">
                     <thead class="table-light fw-semibold">
                         <tr>
-                            <th rowspan="2">#</th>
-                            <th colspan="2">مشخصات خودرو</th>
-                            <th colspan="2">وضعیت بیمه</th>
-                            <th rowspan="2">تاریخ اعتبار معاینه فنی</th>
-                        </tr>
-                        <tr>
-                            <th>نام خودرو</th>
-                            <th>شماره پلاک</th>
-                            <th>تاریخ شروع بیمه</th>
-                            <th>تاریخ پایان بیمه</th>
+                            <th>#</th>
+                            <th>مشخصات خودرو</th>
+                            <th> تاریخ اعتبار بیمه شخص ثالت</th>
+                            <th>تاریخ اعتبار معاینه فنی</th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach($machineries as $machinery)
                         <tr>
-                            <td class="text-muted small">{{ $machinery->id }}</td>
-                            <td class="fw-semibold">{{ $machinery->name ?? '-' }}</td>
-                            <td>{{ $machinery->plate ?? '-' }}</td>
+                             <td>{{ $loop->iteration }}</td>
 
-                            {{-- Latest Insurance --}}
+                            {{-- Name & Plate --}}
                             <td>
-                                {{ optional($machinery->latestInsurance)->start_date 
-                                    ? \Morilog\Jalali\Jalalian::fromDateTime($machinery->latestInsurance->start_date)->format('Y/m/d') 
-                                    : '-' }}
-                            </td>
-                            <td>
-                                {{ optional($machinery->latestInsurance)->end_date 
-                                    ? \Morilog\Jalali\Jalalian::fromDateTime($machinery->latestInsurance->end_date)->format('Y/m/d') 
-                                    : '-' }}
+                                <div class="fw-semibold">{{ $machinery->name ?? '-' }}</div>
+                                <div class="text-muted small">{{ $machinery->plate ?? '-' }}</div>
                             </td>
 
-                            {{-- Latest Inspection / تاریخ اعتبار مناقصه --}}
+                            {{-- Insurance start/end stacked --}}
+                            <td>
+                                <div>
+                                    {{ optional($machinery->latestInsurance)->end_date
+                                        ? \Morilog\Jalali\Jalalian::fromDateTime($machinery->latestInsurance->end_date)->format('Y/m/d')
+                                        : '-' }}
+                                </div>
+                            </td>
+
+                            {{-- Inspection --}}
                             <td>
                                 {{ optional($machinery->latestInspection)->valid_until
                                     ? \Morilog\Jalali\Jalalian::fromDateTime($machinery->latestInspection->valid_until)->format('Y/m/d')
@@ -63,6 +58,7 @@
         </div>
     </div>
 
+    {{-- Pagination --}}
     <div class="modern-pagination d-flex justify-content-between align-items-center mt-3">
         <div class="modern-pagination__nav">
             <a 
@@ -85,7 +81,6 @@
         </div>
     </div>
 
- 
     @else
         <div class="alert alert-light text-center shadow-sm rounded-4 py-3">
             <i data-feather="info" class="me-1"></i>
@@ -103,7 +98,13 @@
         }
         table thead th, table td {
             font-size: 0.8rem;
-            white-space: nowrap;
+            white-space: normal;
+        }
+        table td div {
+            display: block;
+        }
+        table td .text-muted {
+            font-size: 0.75rem;
         }
     }
 </style>
