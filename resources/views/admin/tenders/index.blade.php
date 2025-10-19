@@ -204,7 +204,7 @@
                                 @endif
 
                                 <tr 
-                                    class="tender-row {{ auth()->user()->can('tenders.update') ? '' : '' }}"
+                                    class="tender-row"
                                     style="
                                         @if($uniqueCommentersCount >= 4)
                                             background-color: #c9ffc9; cursor:pointer;
