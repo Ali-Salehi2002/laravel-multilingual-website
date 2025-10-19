@@ -31,7 +31,6 @@
             <tr>
                 <th>ID</th>
                 <th>ماشین‌آلات</th>
-                <th>شماره بیمه نامه</th>
                 <th>بیمه گذار</th>
                 <th>تاریخ شروع</th>
                 <th>تاریخ پایان</th>
@@ -43,7 +42,6 @@
             <tr>
                 <td>{{ $insurance->id }}</td>
                 <td>{{ $insurance->machinery->name ?? '-' }}</td>
-                <td>{{ $insurance->insurance_number ?? '-' }}</td>
                 <td>{{ $insurance->insurer ?? '-' }}</td>
                 <td>
                     {{ $insurance->start_date ? \Morilog\Jalali\Jalalian::fromDateTime($insurance->start_date)->format('Y/m/d') : '-' }}
