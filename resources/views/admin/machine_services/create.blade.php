@@ -67,7 +67,7 @@
                 {{-- --- Section 2: چک‌لیست سرویس (جدولی و فشرده) --- --}}
                 <div class="border rounded-3 p-3 bg-light">
                     <div class="table-responsive">
-                        <table class="table table-borderless align-middle small mb-0">
+                        <table class="table table-borderless align-middle mb-0">
                             <tbody>
                                 @php
                                     $items = [
@@ -92,23 +92,25 @@
                                         'grease' => 'گریس کاری',
                                         'tire_pressure' => 'تنظیم باد تایرها',
                                     ];
-                                    $chunks = array_chunk($items, 3, true);
                                 @endphp
 
-                                @foreach($chunks as $row)
-                                    <tr>
-                                        @foreach($row as $key => $label)
-                                            <td class="text-end">
-                                                <label for="{{ $key }}" class="d-inline-flex align-items-center gap-1">
-                                                    <span>{{ $label }}</span>
-                                                    <input class="form-check-input m-0" type="checkbox" name="{{ $key }}" id="{{ $key }}" value="1"
-                                                           {{ old($key) ? 'checked' : '' }}>
-                                                </label>
-                                            </td>
-                                        @endforeach
-                                    </tr>
-                                @endforeach
+                                <tr>
+                                    <td colspan="3" class="p-0">
+                                        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-2 px-2 py-2">
+                                            @foreach($items as $key => $label)
+                                                <div class="col">
+                                                    <label for="{{ $key }}" class="d-flex justify-content-between align-items-center border rounded-3 p-2 bg-light">
+                                                        <span>{{ $label }}</span>
+                                                        <input class="form-check-input m-0" type="checkbox" name="{{ $key }}" id="{{ $key }}" value="1"
+                                                            {{ old($key) ? 'checked' : '' }}>
+                                                    </label>
+                                                </div>
+                                            @endforeach
+                                        </div>
+                                    </td>
+                                </tr>
                             </tbody>
+
                         </table>
                     </div>
                 </div>
