@@ -15,6 +15,12 @@ class MachineryAdditionalInfo extends Model
         'model',
         'capacity',
         'fuel_type',
+        'city_plate',
+        'serial_plate',
+        'engine_number',
+        'chassis_number',
+        'vin',
+        'car_color',
     ];
 
     public function machinery()

@@ -24,6 +24,12 @@ class MachineryAdditionalInfoController extends Controller
             'model' => 'nullable|string|max:255',
             'capacity' => 'nullable|string|max:255',
             'fuel_type' => 'nullable|string|max:255',
+            'city_plate' => 'nullable|string|max:255',       // شهر پلاک
+            'serial_plate' => 'nullable|string|max:255',     // سریال پلاک
+            'engine_number' => 'nullable|string|max:255',    // شماره موتور
+            'chassis_number' => 'nullable|string|max:255',   // شماره شاسی
+            'vin' => 'nullable|string|max:255',              // VIN
+            'car_color' => 'nullable|string|max:255',        // رنگ خودرو
         ]);
 
         $machinery->additionalInfo()->updateOrCreate([], $data);
