@@ -237,7 +237,7 @@
                                     @else
                                         <td class="text-center">
                                             {{ $tender->document_receive_date ? \Morilog\Jalali\Jalalian::fromDateTime($tender->document_receive_date)->format('Y/m/d') : '-' }}
-                                        </td>
+                                        </td> 
                                     @endif
 
                                     <td>
