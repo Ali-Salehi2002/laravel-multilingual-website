@@ -75,9 +75,11 @@ class User extends Authenticatable
     protected function collectChildrenPermissions(Permission $permission, &$collection)
     {
         foreach ($permission->children as $child) {
-            $collection->push($child->id);
-            if ($child->children()->count()) {
-                $this->collectChildrenPermissions($child, $collection);
+            if (!$collection->contains($child->id)) { // prevent duplicates / loops
+                $collection->push($child->id);
+                if ($child->children->isNotEmpty()) {
+                    $this->collectChildrenPermissions($child, $collection);
+                }
             }
         }
     }

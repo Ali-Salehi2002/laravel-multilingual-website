@@ -204,19 +204,22 @@
                                 @endif
 
                                 <tr 
-                                    @if($uniqueCommentersCount >= 4)
-                                        style="background-color: #c9ffc9; cursor:pointer;"
-                                    @elseif($userCanComment && !$userHasCommented)
-                                        style="background-color: #fdff90; cursor:pointer;"
-                                    @else
-                                        style="cursor:pointer;"
-                                    @endif
-                                    @can('tenders.update')
-                                        class="tender-row"
-                                        data-bs-toggle="collapse"
+                                    class="tender-row"
+                                    style="
+                                        @if($uniqueCommentersCount >= 4)
+                                            background-color: #c9ffc9; cursor:pointer;
+                                        @elseif($userCanComment && !$userHasCommented)
+                                            background-color: #fdff90; cursor:pointer;
+                                        @else
+                                            cursor:pointer;
+                                        @endif
+                                    "
+                                    @if(auth()->user()->can('tenders.update'))
+                                        data-bs-toggle="collapse" 
                                         data-bs-target="#comments-{{ $tender->id }}"
-                                    @endcan
+                                    @endif
                                 >
+
                                     {{-- Row number --}}
                                     <td class="fw-semibold">{{ $loop->iteration }}</td>
                                     <td>{{ $tender->title }}</td>
@@ -247,6 +250,7 @@
                                                     <i data-feather="eye"></i>
                                                 </a>
                                             @endcan
+
                                             @can('tenders.controle')
                                                 @if(in_array($tender->status, ['approved', 'participated', 'won']))
                                                     <a href="{{ route('tender_controles.show', $tender->id) }}" 
@@ -262,6 +266,7 @@
                                                     <i data-feather="edit"></i>
                                                 </a>
                                             @endcan
+
                                             @can('tenders.delete')
                                                 <form action="{{ route('tenders.destroy', $tender->id) }}" method="POST"
                                                     onsubmit="return confirm('آیا از حذف این مناقصه مطمئن هستید؟')">
