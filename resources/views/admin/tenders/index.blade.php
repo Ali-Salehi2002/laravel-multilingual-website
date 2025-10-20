@@ -243,7 +243,7 @@
                                         </td> 
                                     @endif 
 
-                                    <td>
+                                    <td class="tenders-btn">
                                         <div class="d-flex justify-content-center gap-1">
                                             @can('tenders.view')
                                                 <a href="{{ route('tenders.show', $tender->id) }}" class="btn btn-sm btn-outline-info rounded-pill">

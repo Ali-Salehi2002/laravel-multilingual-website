@@ -1510,7 +1510,11 @@ input:-webkit-autofill:active {
     color: #6b7280;
     font-weight: 500;
 }
-
+.tenders-btn a{
+    width: 28px;
+    height: 28px;
+    padding: 0.375rem;
+}
 /* Mobile First Responsive Design */
 @media (max-width: 768px) {
     .modern-card {
