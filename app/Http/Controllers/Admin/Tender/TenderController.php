@@ -315,14 +315,9 @@ class TenderController extends Controller
         return back();
     }
 
-    public function exportHtml(Request $request)
+    public function exportHtml()
     {
-        $status = $request->get('status', 'in_progress');
-
-        // Map virtual statuses to actual DB value
-        if (in_array($status, ['not_reviewed', 'reviewed'])) {
-            $status = 'in_progress';
-        }
+        $status = 'in_progress';
 
         $tenders = Tender::with(['tenderComments.user'])
             ->where('status', $status)

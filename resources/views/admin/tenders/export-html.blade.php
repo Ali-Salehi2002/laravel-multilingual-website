@@ -62,7 +62,7 @@ use Morilog\Jalali\Jalalian;
 
     <a href="#" class="print-btn" onclick="window.print()">چاپ / خروجی PDF</a>
 
-    <h2>گزارش مناقصات ({{ __("statuses.$status") ?? $status }})</h2>
+    <h2>گزارش مناقصات </h2>
 
     <table>
         <thead>
