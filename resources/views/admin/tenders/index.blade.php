@@ -206,18 +206,26 @@
                                 <tr 
                                     class="tender-row"
                                     style="
-                                        @if($uniqueCommentersCount >= 4)
-                                            background-color: #c9ffc9; cursor:pointer;
-                                        @elseif($userCanComment && !$userHasCommented)
-                                            background-color: #fdff90; cursor:pointer;
+                                        @can('tenders.update')
+                                            @if($uniqueCommentersCount >= 4)
+                                                background-color: #c9ffc9; cursor:pointer;
+                                            @elseif($userCanComment && !$userHasCommented)
+                                                background-color: #fdff90; cursor:pointer;
+                                            @else
+                                                cursor:pointer;
+                                            @endif
                                         @else
-                                            cursor:pointer;
-                                        @endif
+                                            @if($userCanComment && !$userHasCommented)
+                                                background-color: #fdff90; cursor:pointer;
+                                            @else
+                                                cursor:pointer;
+                                            @endif
+                                        @endcan
                                     "
-                                    @if(auth()->user()->can('tenders.update'))
-                                        data-bs-toggle="collapse" 
+                                    @can('tenders.update')
+                                        data-bs-toggle="collapse"
                                         data-bs-target="#comments-{{ $tender->id }}"
-                                    @endif
+                                    @endcan
                                 >
 
                                     {{-- Row number --}}

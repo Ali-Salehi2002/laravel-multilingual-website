@@ -11,7 +11,7 @@
                     <h5 class="mb-0 fw-semibold">  نظرات </h5>
                 </div>
 
-                <a href="{{ route('tenders.index', ['status' => 'not_reviewed']) }}" 
+                <a href="{{ route('tenders.index', ['status' => 'supervision']) }}" 
                 class="btn btn-outline-secondary rounded-pill px-4">
                     بازگشت به لیست مناقصات
                 </a>
