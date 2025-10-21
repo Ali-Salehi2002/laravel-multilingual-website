@@ -18,7 +18,7 @@ use Morilog\Jalali\Jalalian;
                         <i data-feather="file-text"></i> مشاهده فایل PDF
                     </a>
             @endif
-           <a href="{{ route('tenders.index', ['status' => $tender->status]) }}" 
+           <a href="{{ route('tenders.index', ['status' => $tender->status === 'in_progress' ? 'supervision' : $tender->status]) }}" 
             class="btn btn-outline-secondary rounded-pill px-4">
                 بازگشت به لیست مناقصات
             </a>
