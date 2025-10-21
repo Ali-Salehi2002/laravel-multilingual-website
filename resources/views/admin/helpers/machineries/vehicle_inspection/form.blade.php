@@ -11,12 +11,12 @@
 
         <div class="mb-3">
             <label class="form-label">ماشین‌آلات</label>
-            <select name="machinery_id" class="form-control">
+            <select name="machinery_id" class="form-control select2">
                 <option value="">انتخاب ماشین‌آلات</option>
                 @foreach($machineries as $machinery)
                     <option value="{{ $machinery->id }}" 
                         {{ old('machinery_id', $inspection->machinery_id) == $machinery->id ? 'selected' : '' }}>
-                        {{ $machinery->name }}
+                        {{ $machinery->name }} - {{ $machinery->plate }}
                     </option>
                 @endforeach
             </select>
@@ -42,8 +42,18 @@
 </div>
 
 <script>
-if (typeof jalaliDatepicker !== 'undefined') {
-    jalaliDatepicker.startWatch({ minDate: "attr", maxDate: "attr" });
-}
+    // Initialize Select2
+    $(document).ready(function() {
+        $('.select2').select2({
+            placeholder: "انتخاب ماشین‌آلات",
+            allowClear: true,
+            width: '100%'
+        });
+    });
+
+    // Jalali datepicker
+    if (typeof jalaliDatepicker !== 'undefined') {
+        jalaliDatepicker.startWatch({ minDate: "attr", maxDate: "attr" });
+    }
 </script>
 @endcomponent
