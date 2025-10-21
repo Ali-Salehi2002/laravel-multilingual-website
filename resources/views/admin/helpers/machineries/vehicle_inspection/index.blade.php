@@ -1,5 +1,5 @@
 @component('admin.layouts.content', ['title' => 'لیست معاینه فنی خودرو'])
-<div class="container my-4">
+<div class="container my-4" dir="rtl">
 
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h4>لیست معاینه فنی خودرو</h4>
