@@ -161,6 +161,7 @@ class TenderController extends Controller
             'mandatory_visit' => 'nullable|boolean',
             'pish_pardakht_percent' => 'nullable|string|max:400',
             'description' => 'nullable|string',
+            'contract_duration' => 'nullable|string',
         ]); 
 
         // Convert Jalali dates to Gregorian
@@ -261,6 +262,7 @@ class TenderController extends Controller
             'mandatory_visit' => 'nullable|boolean',
             'pish_pardakht_percent' => 'nullable|string|max:400',
             'description' => 'nullable|string',
+            'contract_duration' => 'nullable|string',
         ]);
 
         if ($request->hasFile('pdf_path')) {
