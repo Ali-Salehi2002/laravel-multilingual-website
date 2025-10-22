@@ -141,9 +141,6 @@
                                         </a>
                                     </th>
                                 @endif
-                                <th>
-                                    تاریخ بازدید
-                                </th>
                                 <th>عملیات</th>
                             </tr>
                         </thead>
@@ -252,15 +249,6 @@
                                             {{ $tender->document_receive_date ? \Morilog\Jalali\Jalalian::fromDateTime($tender->document_receive_date)->format('Y/m/d') : '-' }}
                                         </td> 
                                     @endif 
-
-                                    <td class="text-center">
-                                        {{ $tender->visit_date ? \Morilog\Jalali\Jalalian::fromDateTime($tender->visit_date)->format('Y/m/d') : '-' }}
-                                        <hr class="m-1">
-                                        {{ isset($tender->mandatory_visit) 
-                                            ? ($tender->mandatory_visit ? 'اجباری' : 'اختیاری') 
-                                            : '-' 
-                                        }}
-                                    </td>
 
                                     <td class="tenders-btn">
                                         <div class="d-flex justify-content-center gap-1">
