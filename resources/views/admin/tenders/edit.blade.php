@@ -172,6 +172,13 @@
                         accept="application/pdf">
                 </div>
 
+                <div class="col-md-12">
+                    <label for="description" class="form-label fw-semibold">توضیحات</label>
+                    <textarea name="description" id="description"
+                            class="form-control shadow-sm"
+                            style="white-space: pre-wrap;"
+                            rows="4">{{ old('description', $tender->description ?? '') }}</textarea>
+                </div>
 
             </div>
 

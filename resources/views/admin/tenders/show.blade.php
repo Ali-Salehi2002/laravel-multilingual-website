@@ -75,6 +75,12 @@ use Morilog\Jalali\Jalalian;
                 <div style="white-space: pre-wrap;">{!! $tender->pish_pardakht_percent ?? '-' !!}</div>
             </div>
 
+            <div class="col-md-12">
+                <strong>توضیحات:</strong>
+                <div style="white-space: pre-wrap;">{!! $tender->description ?? '-' !!}
+                </div>
+            </div>
+
         </div>
     </div>
 
