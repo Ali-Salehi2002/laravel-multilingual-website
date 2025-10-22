@@ -126,8 +126,37 @@
                     </select>
                 </div>
 
-                <!-- PDF Upload -->
+                <!-- Visit Date -->
                 <div class="col-md-6">
+                    <label for="visit_date" class="form-label fw-semibold">تاریخ بازدید</label>
+                    <input type="text" name="visit_date"
+                        id="visit_date" data-jdp
+                        value="{{ old('visit_date', $tender->visit_date ? \Morilog\Jalali\Jalalian::fromDateTime($tender->visit_date)->format('Y/m/d') : '') }}"
+                        class="form-control rounded-pill text-center shadow-sm">
+                </div>
+
+                <!-- Mandatory Visit -->
+                <div class="col-md-6">
+                    <label for="mandatory_visit" class="form-label fw-semibold">بازدید</label>
+                    <select name="mandatory_visit" id="mandatory_visit" class="form-select rounded-pill shadow-sm text-center">
+                        <option value="" {{ old('mandatory_visit', $tender->mandatory_visit ?? '') === '' ? 'selected' : '' }}>— نامشخص —</option>
+                        <option value="1" {{ old('mandatory_visit', $tender->mandatory_visit ?? '') == 1 ? 'selected' : '' }}>اجباری</option>
+                        <option value="0" {{ old('mandatory_visit', $tender->mandatory_visit ?? '') == 0 ? 'selected' : '' }}>اختیاری</option>
+                    </select>
+                </div>
+
+                <!-- Pish Pardakht Percent -->
+                <div class="col-md-6">
+                    <label for="pish_pardakht_percent" class="form-label fw-semibold">درصد پیش پرداخت</label>
+                    <textarea name="pish_pardakht_percent" id="pish_pardakht_percent"
+                            class="form-control rounded-pill text-center shadow-sm"
+                            style="white-space: pre-wrap;"
+                            rows="3">{{ old('pish_pardakht_percent', $tender->pish_pardakht_percent ?? '') }}</textarea>
+                </div>
+
+
+                <!-- PDF Upload -->
+                <div class="col-md-12">
                     <label for="pdf_path" class="form-label fw-semibold">فایل PDF مناقصه</label>
                     
                     @if($tender->pdf_path)

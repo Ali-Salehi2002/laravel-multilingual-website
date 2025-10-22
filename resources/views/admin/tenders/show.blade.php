@@ -54,8 +54,27 @@ use Morilog\Jalali\Jalalian;
             </div>
 
             <div class="col-md-6">
+                <strong>تاریخ بازدید:</strong>
+                {{ $tender->visit_date ? \Morilog\Jalali\Jalalian::fromDateTime($tender->visit_date)->format('Y/m/d') : '-' }}
+            </div>
+
+            <div class="col-md-6">
+                <strong>بازدید:</strong>
+                {{ isset($tender->mandatory_visit) 
+                    ? ($tender->mandatory_visit ? 'اجباری' : 'اختیاری') 
+                    : '-' 
+                }}
+            </div>
+
+            <div class="col-md-6">
                 <strong>پیش‌پرداخت:</strong> {{ is_null($tender->pish_pardakht) ? '— نامشخص —' : ($tender->pish_pardakht ? 'دارد' : 'ندارد') }}
             </div>
+
+            <div class="col-md-6">
+                <strong>درصد پیش پرداخت:</strong>
+                <div style="white-space: pre-wrap;">{!! $tender->pish_pardakht_percent ?? '-' !!}</div>
+            </div>
+
         </div>
     </div>
 

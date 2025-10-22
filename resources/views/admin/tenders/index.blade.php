@@ -141,7 +141,9 @@
                                         </a>
                                     </th>
                                 @endif
-
+                                <th>
+                                    تاریخ بازدید
+                                </th>
                                 <th>عملیات</th>
                             </tr>
                         </thead>
@@ -171,7 +173,7 @@
                             @if($status === 'supervision' && $hasUncommented)
                                 <!-- Un-commented Section Header -->
                                 <tr class="section-divider">
-                                    <td colspan="6" class="bg-warning bg-opacity-10 fw-bold text-dark py-2">
+                                    <td colspan="7" class="bg-warning bg-opacity-10 fw-bold text-dark py-2">
                                         <i class="bi bi-exclamation-circle me-2"></i>
                                         مناقصات نیازمند بررسی شما
                                     </td>
@@ -196,7 +198,7 @@
                                 <!-- Commented Section Header -->
                                 @if($showCommentedHeader)
                                     <tr class="section-divider">
-                                        <td colspan="6" class="bg-success bg-opacity-10 fw-bold text-dark py-2">
+                                        <td colspan="7" class="bg-success bg-opacity-10 fw-bold text-dark py-2">
                                             <i class="bi bi-check-circle me-2"></i>
                                             مناقصات بررسی شده توسط شما
                                         </td>
@@ -251,6 +253,15 @@
                                         </td> 
                                     @endif 
 
+                                    <td class="text-center">
+                                        {{ $tender->visit_date ? \Morilog\Jalali\Jalalian::fromDateTime($tender->visit_date)->format('Y/m/d') : '-' }}
+                                        <hr class="m-1">
+                                        {{ isset($tender->mandatory_visit) 
+                                            ? ($tender->mandatory_visit ? 'اجباری' : 'اختیاری') 
+                                            : '-' 
+                                        }}
+                                    </td>
+
                                     <td class="tenders-btn">
                                         <div class="d-flex justify-content-center gap-1">
                                             @can('tenders.view')
@@ -291,7 +302,7 @@
 
                                 {{-- Collapsible Comments --}}
                                 <tr class="tender-row" data-bs-target="#comments-{{ $tender->id }}" style="cursor: pointer;">
-                                    <td colspan="6" class="p-0 border-0">
+                                    <td colspan="7" class="p-0 border-0">
                                         <div class="comment-wrapper">
                                             <div class="collapse comment-collapse" id="comments-{{ $tender->id }}">
                                                 <div class=" bg-light border-top">
@@ -364,7 +375,7 @@
 
                             @empty
                                 <tr>
-                                    <td colspan="6" class="text-muted py-3">هیچ مناقصه‌ای ثبت نشده است.</td>
+                                    <td colspan="7" class="text-muted py-3">هیچ مناقصه‌ای ثبت نشده است.</td>
                                 </tr>
                             @endforelse
                         </tbody>
