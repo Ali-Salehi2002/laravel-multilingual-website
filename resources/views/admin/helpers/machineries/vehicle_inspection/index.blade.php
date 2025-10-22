@@ -7,7 +7,7 @@
             <i data-feather="plus"></i> ثبت معاینه فنی جدید
         </a>
     </div>
-
+ 
     @if($inspections->count())
     <table class="table table-bordered table-striped text-center">
         <thead> 
