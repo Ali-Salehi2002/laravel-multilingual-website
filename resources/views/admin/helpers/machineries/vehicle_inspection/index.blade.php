@@ -10,7 +10,7 @@
 
     @if($inspections->count())
     <table class="table table-bordered table-striped text-center">
-        <thead>
+        <thead> 
             <tr>
                 <th>ID</th>
                 <th>ماشین‌آلات</th>
