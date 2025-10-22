@@ -307,7 +307,7 @@ class TenderController extends Controller
 
         alert()->success('موفق', 'مناقصه با موفقیت ویرایش شد');
         
-        return redirect()->route('tenders.index');
+        return redirect()->route('tenders.index' , ['status' => $tender->status]);
     }
 
     public function destroy(Tender $tender)
