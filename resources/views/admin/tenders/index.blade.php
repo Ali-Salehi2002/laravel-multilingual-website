@@ -202,7 +202,7 @@
                                                 <span class="value">{{ number_format($tender->amount) }}</span>
                                             </div>
                                             <div class="details-row">
-                                                <span class="label">مهلت دریافت اسناد:</span>
+                                                <span class="label"> دریافت اسناد:</span>
                                                 <span class="value">
                                                     {{ $tender->document_receive_date
                                                         ? \Morilog\Jalali\Jalalian::fromDateTime($tender->document_receive_date)->format('Y/m/d')
@@ -210,7 +210,7 @@
                                                 </span>
                                             </div>
                                             <div class="details-row">
-                                                <span class="label">مهلت ارسال اسناد:</span>
+                                                <span class="label"> ارسال اسناد:</span>
                                                 <span class="value">
                                                     {{ $tender->proposal_deadline
                                                         ? \Morilog\Jalali\Jalalian::fromDateTime($tender->proposal_deadline)->format('Y/m/d')
@@ -222,7 +222,7 @@
 
                                     @if($tender->status === 'approved')
                                         <td class="small">
-                                            {{ $tender->tenderControle->status }}
+                                            {{ $tender->tenderControle->status ?? '' }}
                                         </td>
                                     @endif
 
