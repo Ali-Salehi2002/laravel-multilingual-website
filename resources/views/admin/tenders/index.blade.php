@@ -52,7 +52,7 @@
                 <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center gap-2 w-100 w-md-auto">
 
                     <!-- Search form -->
-                    <form method="GET" class="d-flex flex-grow-1 flex-md-grow-0 gap-1" action="{{ route('tenders.index') }}">
+                    <form method="GET" class="d-flex flex-grow-1 flex-md-grow-0 gap-1 mb-0" action="{{ route('tenders.index') }}">
                         <input type="hidden" name="status" value="{{ $status }}">
                         <input type="hidden" name="sort" value="{{ request('sort') }}">
                         <input type="hidden" name="direction" value="{{ request('direction') }}">

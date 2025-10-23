@@ -9,52 +9,105 @@ use Morilog\Jalali\Jalalian;
     <title>گزارش مناقصات</title>
     <style>
         body {
-            font-family: sans-serif;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
             direction: rtl;
             text-align: right;
             font-size: 13px;
             margin: 20px;
-            background: #fff;
-            color: #000;
+            background: #f9f9f9;
+            color: #1f2937;
         }
+
         h2 {
             text-align: center;
-            margin-bottom: 20px;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
             margin-bottom: 25px;
+            font-weight: 600;
+            font-size: 1.6rem;
+            color: #111827;
         }
-        th, td {
-            border: 1px solid #444;
-            padding: 8px;
-            text-align: center;
-            vertical-align: middle;
-        }
-        th {
-            background-color: #f3f3f3;
-        }
-        .approved { color: green; font-weight: bold; }
-        .rejected { color: red; font-weight: bold; }
-        .comments {
-            font-size: 12px;
-            text-align: center;
-        }
+
         .print-btn {
             display: inline-block;
             padding: 8px 16px;
-            background: #007bff;
+            background: #2563eb;
             color: #fff;
             border-radius: 6px;
             text-decoration: none;
-            margin-bottom: 15px;
+            margin-bottom: 20px;
+            font-weight: 500;
+            transition: background 0.3s;
         }
+
         .print-btn:hover {
-            background: #0056b3;
+            background: #1e40af;
         }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        th, td {
+            padding: 10px 12px;
+            text-align: center;
+            vertical-align: middle;
+            border: 1px solid #d1d5db; /* soft gray border */
+        }
+
+        thead th {
+            background: #f3f4f6;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f9fafb;
+        }
+
+        tbody tr:hover {
+            background: #e5e7eb;
+        }
+
+        .approved {
+            color: #10b981;
+            font-weight: bold;
+        }
+
+        .rejected {
+            color: #ef4444;
+            font-weight: bold;
+        }
+
+        .comments {
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
         @media print {
             .print-btn { display: none; }
+            body {
+                background: #fff;
+                color: #1f2937;
+            }
+            table {
+                background: #fff;
+                border-collapse: collapse;
+            }
+            thead th {
+                background: #f3f4f6;
+            }
+            tbody tr:nth-child(even) {
+                background: #f9fafb;
+            }
+            tbody tr:hover {
+                background: #f9fafb; /* remove hover effect for print */
+            }
+            th, td {
+                border: 1px solid #d1d5db; /* keep all borders */
+            }
         }
     </style>
 </head>
@@ -62,7 +115,7 @@ use Morilog\Jalali\Jalalian;
 
     <a href="#" class="print-btn" onclick="window.print()">چاپ / خروجی PDF</a>
 
-    <h2>گزارش مناقصات </h2>
+    <h2>گزارش مناقصات</h2>
 
     <table>
         <thead>
@@ -94,7 +147,6 @@ use Morilog\Jalali\Jalalian;
                                         {{ $comment->approved ? '✔' : '✖' }}
                                     </span>
                                 </span>
-                                @if(!$loop->last) | @endif
                             @endforeach
                         @else
                             <span class="text-muted">—</span>
