@@ -15,7 +15,7 @@ return new class extends Migration
             $table->enum('status', ['دریافت اسناد', 'در دست برسی'])
                   ->default('دریافت اسناد')
                   ->after('won_explanation');
-        });
+        }); 
     }
 
     /**
