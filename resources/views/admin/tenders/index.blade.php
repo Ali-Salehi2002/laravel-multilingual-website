@@ -222,7 +222,7 @@
 
                                     @if($tender->status === 'approved')
                                         <td class="small">
-                                            {{ $tender->tenderControle->status ?? '' }}
+                                            {{ empty($tender->tenderControle->documents_sent) ? 'دریافت اسناد' : $tender->tenderControle->documents_sent }}
                                         </td>
                                     @endif
 
