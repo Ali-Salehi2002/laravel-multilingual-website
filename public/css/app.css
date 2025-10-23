@@ -704,7 +704,7 @@ input:-webkit-autofill:active {
     inset: 0;
     background: rgba(255, 255, 255, 0.4); /* light overlay */
     border-radius: 0.5rem;
-}
+} 
 
 /*--------------------------------------------------------------
 # Sales create table
