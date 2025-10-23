@@ -1,97 +1,97 @@
-	<nav id="sidebar" class="sidebar js-sidebar">
-	<div class="sidebar-content js-simplebar">
-		<a class="sidebar-brand" href="{{ url('/') }}">
-        <span class="align-middle">Prss</span>
-    </a>
+	<nav id="sidebar" class="w-64 bg-white shadow-lg transform transition-transform duration-300 ease-in-out" dir="rtl">
+	<div class="flex flex-col h-full">
+		<!-- Brand -->
+		<div class="flex items-center justify-between h-16 px-6 bg-blue-600">
+			<a href="{{ url('/') }}" class="text-white text-xl font-bold">
+				Prss
+			</a>
+			<button class="sidebar-toggle text-white hover:text-gray-200 lg:hidden">
+				<i data-feather="x"></i>
+			</button>
+		</div>
 
-	<ul class="sidebar-nav">
-		<li class="sidebar-item {{Route::currentRouteName() == 'admin' ? 'active' : ''}}">
-			<a class="sidebar-link" href="{{ url('admin') }}">
-            	<i class="align-middle" data-feather="sliders"></i> <span class="align-middle">داشبورد</span>
-            </a>
-		</li> 
+		<!-- Navigation -->
+		<div class="flex-1 overflow-y-auto">
+			<ul class="space-y-1 px-3 py-4">
+				<li>
+					<a href="{{ url('admin') }}" 
+					   class="flex items-center px-4 py-3 text-gray-700 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-colors {{Route::currentRouteName() == 'admin' ? 'bg-blue-100 text-blue-600' : ''}}">
+						<i data-feather="sliders" class="w-5 h-5 ml-3"></i>
+						<span>داشبورد</span>
+					</a>
+				</li> 
 
-		<li class="sidebar-heade">فروش</li>
+				<!-- Section Header -->
+				<li class="px-4 py-2">
+					<h6 class="text-xs font-semibold text-gray-500 uppercase tracking-wider">فروش</h6>
+				</li>
 
-		@can('maneger')
+				@can('maneger')
+				<!-- Blog Management -->
+				<li>
+					<a href="{{ url('admin/blogs') }}" 
+					   class="flex items-center px-4 py-3 text-gray-700 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-colors {{in_array(Route::currentRouteName() , ['blogs.index' , 'blogs.create' , 'blogs.edit']) ? 'bg-blue-100 text-blue-600' : ''}}">
+						<i data-feather="book" class="w-5 h-5 ml-3"></i>
+						<span>مقالات</span>
+					</a>
+				</li>
 
-		<li class="sidebar-item  {{in_array(Route::currentRouteName() , ['blogs.index' , 'blogs.create' , 'blogs.edit']) ? 'active' : ''}}">
-			<a class="sidebar-link" href="{{ url('admin/blogs') }}">
-            	<i class="align-middle" data-feather="book"></i> <span class="align-middle"> مقالات </span>
-            </a>
-		</li>
+				<!-- Projects Management -->
+				<li>
+					<a href="{{ url('admin/projects') }}" 
+					   class="flex items-center px-4 py-3 text-gray-700 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-colors {{in_array(Route::currentRouteName() , ['projects.index' , 'projects.create' , 'projects.edit']) ? 'bg-blue-100 text-blue-600' : ''}}">
+						<i data-feather="aperture" class="w-5 h-5 ml-3"></i>
+						<span>پروژه ها</span>
+					</a>
+				</li>
+				
+				<!-- Categories Management -->
+				<li>
+					<a href="{{ url('admin/categories') }}" 
+					   class="flex items-center px-4 py-3 text-gray-700 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-colors {{in_array(Route::currentRouteName() , ['categories.index' , 'categories.create' , 'categories.edit']) ? 'bg-blue-100 text-blue-600' : ''}}">
+						<i data-feather="grid" class="w-5 h-5 ml-3"></i>
+						<span>دسته ها</span>
+					</a>
+				</li>
 
-		<li class="sidebar-item {{in_array(Route::currentRouteName() , ['projects.index' , 'projects.create' , 'projects.edit']) ? 'active' : ''}}">
-			<a class="sidebar-link" href="{{ url('admin/projects') }}">
-                <i class="align-middle" data-feather="aperture"></i> <span class="align-middle"> پروژه ها </span>
-            </a>
-		</li>
-		
-		<li class="sidebar-item {{in_array(Route::currentRouteName() , ['categories.index' , 'categories.create' , 'categories.edit']) ? 'active' : ''}}">
-			<a class="sidebar-link" href="{{ url('admin/categories') }}">
-            	<i class="align-middle" data-feather="grid"></i> <span class="align-middle"> دسته ها </span>
-            </a>
-		</li>
-
-		<li class="sidebar-item {{in_array(Route::currentRouteName() , ['products.index' , 'products.create' , 'products.edit']) ? 'active' : ''}}">
-			<a class="sidebar-link" href="{{ url('admin/products') }}">
-            	<i class="align-middle" data-feather="shopping-cart"></i> <span class="align-middle"> محصولات </span>
-            </a>
-		</li>
+				<!-- Products Management -->
+				<li>
+					<a href="{{ url('admin/products') }}" 
+					   class="flex items-center px-4 py-3 text-gray-700 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-colors {{in_array(Route::currentRouteName() , ['products.index' , 'products.create' , 'products.edit']) ? 'bg-blue-100 text-blue-600' : ''}}">
+						<i data-feather="shopping-cart" class="w-5 h-5 ml-3"></i>
+						<span>محصولات</span>
+					</a>
+				</li>
 					
-		<li class="sidebar-item {{in_array(Route::currentRouteName() , ['recruitment.index' , 'recruitment.details']) ? 'active' : ''}}">
-			<a class="sidebar-link" href="{{ url('admin/recruitment') }}">
-            	<i class="align-middle" data-feather="clipboard"></i> <span class="align-middle"> فرم استخدام </span>
-            </a>
-		</li>
+				<!-- Recruitment Management -->
+				<li>
+					<a href="{{ url('admin/recruitment') }}" 
+					   class="flex items-center px-4 py-3 text-gray-700 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-colors {{in_array(Route::currentRouteName() , ['recruitment.index' , 'recruitment.details']) ? 'bg-blue-100 text-blue-600' : ''}}">
+						<i data-feather="clipboard" class="w-5 h-5 ml-3"></i>
+						<span>فرم استخدام</span>
+					</a>
+				</li>
 
-		<li class="sidebar-item {{in_array(Route::currentRouteName() , ['preview.index']) ? 'active' : ''}}">
-			<a class="sidebar-link" href="{{ url('admin/preview') }}">
-            	<i class="align-middle" data-feather="layers"></i> <span class="align-middle"> پیش فرض ها </span>
-            </a>
-		</li>
+				<!-- Preview Management -->
+				<li>
+					<a href="{{ url('admin/preview') }}" 
+					   class="flex items-center px-4 py-3 text-gray-700 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-colors {{in_array(Route::currentRouteName() , ['preview.index']) ? 'bg-blue-100 text-blue-600' : ''}}">
+						<i data-feather="layers" class="w-5 h-5 ml-3"></i>
+						<span>پیش فرض ها</span>
+					</a>
+				</li>
 
-		<li class="sidebar-item {{in_array(Route::currentRouteName() , ['recyclebin.index']) ? 'active' : ''}}">
-			<a class="sidebar-link" href="{{ url('admin/recyclebin') }}">
-            	<i class="align-middle" data-feather="trash-2"></i> <span class="align-middle"> بازیابی </span>
-            </a>
-		</li>
+				<!-- Recycle Bin -->
+				<li>
+					<a href="{{ url('admin/recyclebin') }}" 
+					   class="flex items-center px-4 py-3 text-gray-700 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-colors {{in_array(Route::currentRouteName() , ['recyclebin.index']) ? 'bg-blue-100 text-blue-600' : ''}}">
+						<i data-feather="trash-2" class="w-5 h-5 ml-3"></i>
+						<span>بازیابی</span>
+					</a>
+				</li>
 
-		@endcan
-
-					<!-- <li class="sidebar-header">
-						ابزار
-					</li>
-
-					<li class="sidebar-item">
-						<a class="sidebar-link" href="{{ url('admin/buttons') }}">
-              <i class="align-middle" data-feather="square"></i> <span class="align-middle"> دکمه ها </span>
-            </a>
-					</li>
-
-					<li class="sidebar-item">
-						<a class="sidebar-link" href="{{ url('admin/forms') }}">
-              <i class="align-middle" data-feather="check-square"></i> <span class="align-middle"> فرم ها </span>
-            </a>
-					</li>
-
-					<li class="sidebar-item">
-						<a class="sidebar-link" href="{{ url('admin/cards') }}">
-              <i class="align-middle" data-feather="grid"></i> <span class="align-middle"> کارت ها </span>
-            </a>
-					</li>
-
-					<li class="sidebar-item">
-						<a class="sidebar-link" href="{{ url('admin/typography') }}">
-              <i class="align-middle" data-feather="align-left"></i> <span class="align-middle"> نگارش </span>
-            </a>
-					</li>
-
-					<li class="sidebar-item">
-						<a class="sidebar-link" href="{{ url('admin/icons') }}">
-              <i class="align-middle" data-feather="coffee"></i> <span class="align-middle"> آیکون ها </span>
-            </a>
-					</li>			 -->
-	</ul>
+				@endcan
+			</ul>
+		</div>
 	</div>
-	</nav>
+</nav>
