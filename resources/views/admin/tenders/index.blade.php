@@ -92,7 +92,7 @@
                                 <th>
                                     <a href="{{ route('tenders.index', array_merge(request()->only('status'), ['sort' => 'title', 'direction' => request('direction') === 'asc' ? 'desc' : 'asc'])) }}"
                                     class="text-decoration-none text-dark d-inline-flex align-items-center gap-1">
-                                        عنوان
+                                        شرح
                                         @if(request('sort') === 'title')
                                             <i data-feather="{{ request('direction') === 'asc' ? 'chevron-up' : 'chevron-down' }}" class="icon-sort"></i>
                                         @else
@@ -100,47 +100,7 @@
                                         @endif
                                     </a>
                                 </th>
-                                <th>
-                                    <a href="{{ route('tenders.index', array_merge(request()->only('status'), ['sort' => 'employer', 'direction' => request('direction') === 'asc' ? 'desc' : 'asc'])) }}"
-                                    class="text-decoration-none text-dark d-inline-flex align-items-center gap-1">
-                                        کارفرما
-                                        @if(request('sort') === 'employer')
-                                            <i data-feather="{{ request('direction') === 'asc' ? 'chevron-up' : 'chevron-down' }}" class="icon-sort"></i>
-                                        @else
-                                            <i data-feather="chevron-up" class="icon-sort text-muted opacity-25"></i>
-                                        @endif
-                                    </a>
-                                </th>
-                                @if(!in_array(request('status'), ['supervision']))
-                                    <th>
-                                        مبلغ (ریال)<br>
-                                        مهلت دریافت اسناد
-                                    </th>
-                                    <th>مهلت ارسال پاکت‌های پیشنهاد</th>
-                                @else
-                                    <th>
-                                        <a href="{{ route('tenders.index', array_merge(request()->only('status'), ['sort' => 'amount', 'direction' => request('direction') === 'asc' ? 'desc' : 'asc'])) }}"
-                                        class="text-decoration-none text-dark d-inline-flex align-items-center gap-1">
-                                            مبلغ (ریال)
-                                            @if(request('sort') === 'amount')
-                                                <i data-feather="{{ request('direction') === 'asc' ? 'chevron-up' : 'chevron-down' }}" class="icon-sort"></i>
-                                            @else
-                                                <i data-feather="chevron-up" class="icon-sort text-muted opacity-25"></i>
-                                            @endif
-                                        </a>
-                                    </th>
-                                    <th>
-                                        <a href="{{ route('tenders.index', array_merge(request()->only('status'), ['sort' => 'document_receive_date', 'direction' => request('direction') === 'asc' ? 'desc' : 'asc'])) }}"
-                                        class="text-decoration-none text-dark d-inline-flex align-items-center gap-1">
-                                            مهلت دریافت اسناد
-                                            @if(request('sort') === 'document_receive_date')
-                                                <i data-feather="{{ request('direction') === 'asc' ? 'chevron-up' : 'chevron-down' }}" class="icon-sort"></i>
-                                            @else
-                                                <i data-feather="chevron-up" class="icon-sort text-muted opacity-25"></i>
-                                            @endif
-                                        </a>
-                                    </th>
-                                @endif
+                                <th class="text-center align-middle">توضیحات</th>
                                 <th>عملیات</th>
                             </tr>
                         </thead>
@@ -229,63 +189,71 @@
 
                                     {{-- Row number --}}
                                     <td class="fw-semibold">{{ $loop->iteration }}</td>
-                                    <td>{{ $tender->title }}</td>
-                                    <td>{{ $tender->employer }}</td>
-                                    <td class="text-center">
-                                        @if(!in_array(request('status'), ['supervision']))
-                                            {{ number_format($tender->amount) }}<hr class="m-1">
-                                            {{ $tender->document_receive_date ? \Morilog\Jalali\Jalalian::fromDateTime($tender->document_receive_date)->format('Y/m/d') : '-' }}
-                                        @else
-                                            {{ number_format($tender->amount) }}
-                                        @endif
+                                    <td>
+                                        {{ $tender->title }} - {{ $tender->employer }}
                                     </td>
-
-                                    @if(!in_array(request('status'), ['supervision']))
-                                        <td class="text-center">
-                                            {{ $tender->proposal_deadline ? \Morilog\Jalali\Jalalian::fromDateTime($tender->proposal_deadline)->format('Y/m/d') : '-' }}
-                                        </td>
-                                    @else
-                                        <td class="text-center">
-                                            {{ $tender->document_receive_date ? \Morilog\Jalali\Jalalian::fromDateTime($tender->document_receive_date)->format('Y/m/d') : '-' }}
-                                        </td> 
-                                    @endif 
-
-                                    <td class="tenders-btn">
-                                        <div class="d-flex justify-content-center gap-1">
-                                            @can('tenders.view')
-                                                <a href="{{ route('tenders.show', $tender->id) }}" class="btn btn-sm btn-outline-info rounded-pill">
-                                                    <i data-feather="eye"></i>
-                                                </a>
-                                            @endcan
-
-                                            @can('tenders.controle')
-                                                @if(in_array($tender->status, ['approved', 'participated', 'won']))
-                                                    <a href="{{ route('tender_controles.show', $tender->id) }}" 
-                                                    class="btn btn-sm btn-outline-success rounded-pill" 
-                                                    title="کنترل مناقصه">
-                                                        <i data-feather="clipboard"></i>
-                                                    </a>
-                                                @endif
-                                            @endcan
-
-                                            @can('tenders.edit')
-                                                <a href="{{ route('tenders.edit', $tender->id) }}" class="btn btn-sm btn-outline-primary rounded-pill">
-                                                    <i data-feather="edit"></i>
-                                                </a>
-                                            @endcan
-
-                                            @can('tenders.delete')
-                                                <form action="{{ route('tenders.destroy', $tender->id) }}" method="POST"
-                                                    onsubmit="return confirm('آیا از حذف این مناقصه مطمئن هستید؟')">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill">
-                                                        <i data-feather="trash-2"></i>
-                                                    </button>
-                                                </form>
-                                            @endcan
+                                    <td class="details-cell">
+                                        <div class="details-wrapper">
+                                            <div class="details-row">
+                                                <span class="label">مبلغ:</span>
+                                                <span class="value">{{ number_format($tender->amount) }}</span>
+                                            </div>
+                                            <div class="details-row">
+                                                <span class="label">مهلت دریافت اسناد:</span>
+                                                <span class="value">
+                                                    {{ $tender->document_receive_date
+                                                        ? \Morilog\Jalali\Jalalian::fromDateTime($tender->document_receive_date)->format('Y/m/d')
+                                                        : '-' }}
+                                                </span>
+                                            </div>
+                                            <div class="details-row">
+                                                <span class="label">مهلت ارسال اسناد:</span>
+                                                <span class="value">
+                                                    {{ $tender->proposal_deadline
+                                                        ? \Morilog\Jalali\Jalalian::fromDateTime($tender->proposal_deadline)->format('Y/m/d')
+                                                        : '-' }}
+                                                </span>
+                                            </div>
                                         </div>
                                     </td>
+
+                            <td class="tenders-btn">
+                                <div class="d-flex justify-content-center gap-1 flex-wrap">
+                                    @can('tenders.view')
+                                        <a href="{{ route('tenders.show', $tender->id) }}" class="btn btn-sm btn-outline-info rounded-pill">
+                                            <i data-feather="eye"></i>
+                                        </a>
+                                    @endcan
+
+                                    @can('tenders.controle')
+                                        @if(in_array($tender->status, ['approved', 'participated', 'won']))
+                                            <a href="{{ route('tender_controles.show', $tender->id) }}" 
+                                            class="btn btn-sm btn-outline-success rounded-pill" 
+                                            title="کنترل مناقصه">
+                                                <i data-feather="clipboard"></i>
+                                            </a>
+                                        @endif
+                                    @endcan
+
+                                    @can('tenders.edit')
+                                        <a href="{{ route('tenders.edit', $tender->id) }}" class="btn btn-sm btn-outline-primary rounded-pill">
+                                            <i data-feather="edit"></i>
+                                        </a>
+                                    @endcan
+
+                                    @can('tenders.delete')
+                                        <form action="{{ route('tenders.destroy', $tender->id) }}" method="POST"
+                                            onsubmit="return confirm('آیا از حذف این مناقصه مطمئن هستید؟')">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill">
+                                                <i data-feather="trash-2"></i>
+                                            </button>
+                                        </form>
+                                    @endcan
+                                </div>
+                            </td>
+
                                 </tr> 
 
                                 {{-- Collapsible Comments --}}
