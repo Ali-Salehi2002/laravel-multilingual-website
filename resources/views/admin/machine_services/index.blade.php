@@ -5,7 +5,7 @@
         <h5 class="fw-bold text-primary m-0">لیست سرویس‌ها</h5>
 
         <div class="d-flex gap-2 flex-wrap">
-            @can('machine-services.create')
+            @can('Add-periodic-service-and-maintenance')
                 <a href="{{ route('machine-services.create') }}" class="btn btn-success btn-sm rounded-pill px-3">
                     <i data-feather="plus-circle"></i> افزودن سرویس
                 </a>
@@ -39,17 +39,17 @@
                         <td>{{ $service->next_km }}</td>
                         <td>
                             <div class="d-flex justify-content-center gap-1 flex-wrap">
-                                @can('machine-services.view')
+                                @can('View-periodic-service-and-maintenance')
                                     <a href="{{ route('machine-services.show', $service->id) }}" class="btn btn-sm btn-outline-info rounded-pill">
                                         <i data-feather="eye"></i>
                                     </a>
                                 @endcan
-                                @can('machine-services.edit')
+                                @can('Periodic-maintenance-and-service-editing')
                                     <a href="{{ route('machine-services.edit', $service->id) }}" class="btn btn-sm btn-outline-primary rounded-pill">
                                         <i data-feather="edit"></i>
                                     </a>
                                 @endcan
-                                @can('machine-services.delete')
+                                @can('Eliminate-periodic-service-and-maintenance')
                                     <form action="{{ route('machine-services.destroy', $service->id) }}" method="POST"
                                           onsubmit="return confirm('آیا از حذف این سرویس مطمئن هستید؟')" class="d-inline">
                                         @csrf
