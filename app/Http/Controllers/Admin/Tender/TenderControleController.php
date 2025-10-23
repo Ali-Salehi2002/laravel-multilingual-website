@@ -28,6 +28,7 @@ class TenderControleController extends Controller
             'documents_explanation' => 'nullable|string|max:1000',
             'won' => 'nullable|boolean', // This allows null, true (1), or false (0)
             'won_explanation' => 'nullable|string|max:1000',
+             'status' => 'required|in:دریافت اسناد,در دست برسی',
         ]);
 
         $data['documents_sent'] = isset($data['documents_sent']) ? (int) $data['documents_sent'] : null;
@@ -68,6 +69,7 @@ class TenderControleController extends Controller
             'documents_explanation' => 'nullable|string|max:1000',
             'won' => 'nullable|boolean',
             'won_explanation' => 'nullable|string|max:1000',
+            'status' => 'required|in:دریافت اسناد,در دست برسی',
         ]);
 
         $data['documents_sent'] = isset($data['documents_sent']) ? (int) $data['documents_sent'] : null;

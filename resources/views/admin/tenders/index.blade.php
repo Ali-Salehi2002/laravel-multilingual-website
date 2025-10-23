@@ -100,7 +100,10 @@
                                         @endif
                                     </a>
                                 </th>
-                                <th class="text-center align-middle">توضیحات</th>
+                                <th>توضیحات</th>
+                                @if($status === 'approved')
+                                    <th>وضعیت</th>
+                                @endif
                                 <th>عملیات</th>
                             </tr>
                         </thead>
@@ -217,48 +220,54 @@
                                         </div>
                                     </td>
 
-                            <td class="tenders-btn">
-                                <div class="d-flex justify-content-center gap-1 flex-wrap">
-                                    @can('tenders.view')
-                                        <a href="{{ route('tenders.show', $tender->id) }}" class="btn btn-sm btn-outline-info rounded-pill">
-                                            <i data-feather="eye"></i>
-                                        </a>
-                                    @endcan
+                                    @if($tender->status === 'approved')
+                                        <td class="small">
+                                            {{ $tender->tenderControle->status }}
+                                        </td>
+                                    @endif
 
-                                    @can('tenders.controle')
-                                        @if(in_array($tender->status, ['approved', 'participated', 'won']))
-                                            <a href="{{ route('tender_controles.show', $tender->id) }}" 
-                                            class="btn btn-sm btn-outline-success rounded-pill" 
-                                            title="کنترل مناقصه">
-                                                <i data-feather="clipboard"></i>
-                                            </a>
-                                        @endif
-                                    @endcan
+                                    <td class="tenders-btn">
+                                        <div class="d-flex justify-content-center gap-1 flex-wrap">
+                                            @can('tenders.view')
+                                                <a href="{{ route('tenders.show', $tender->id) }}" class="btn btn-sm btn-outline-info rounded-pill">
+                                                    <i data-feather="eye"></i>
+                                                </a>
+                                            @endcan
 
-                                    @can('tenders.edit')
-                                        <a href="{{ route('tenders.edit', $tender->id) }}" class="btn btn-sm btn-outline-primary rounded-pill">
-                                            <i data-feather="edit"></i>
-                                        </a>
-                                    @endcan
+                                            @can('tenders.controle')
+                                                @if(in_array($tender->status, ['approved', 'participated', 'won']))
+                                                    <a href="{{ route('tender_controles.show', $tender->id) }}" 
+                                                    class="btn btn-sm btn-outline-success rounded-pill" 
+                                                    title="کنترل مناقصه">
+                                                        <i data-feather="clipboard"></i>
+                                                    </a>
+                                                @endif
+                                            @endcan
 
-                                    @can('tenders.delete')
-                                        <form action="{{ route('tenders.destroy', $tender->id) }}" method="POST"
-                                            onsubmit="return confirm('آیا از حذف این مناقصه مطمئن هستید؟')">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill">
-                                                <i data-feather="trash-2"></i>
-                                            </button>
-                                        </form>
-                                    @endcan
-                                </div>
-                            </td>
+                                            @can('tenders.edit')
+                                                <a href="{{ route('tenders.edit', $tender->id) }}" class="btn btn-sm btn-outline-primary rounded-pill">
+                                                    <i data-feather="edit"></i>
+                                                </a>
+                                            @endcan
+
+                                            @can('tenders.delete')
+                                                <form action="{{ route('tenders.destroy', $tender->id) }}" method="POST"
+                                                    onsubmit="return confirm('آیا از حذف این مناقصه مطمئن هستید؟')">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill">
+                                                        <i data-feather="trash-2"></i>
+                                                    </button>
+                                                </form>
+                                            @endcan
+                                        </div>
+                                    </td>
 
                                 </tr> 
 
                                 {{-- Collapsible Comments --}}
                                 <tr class="tender-row" data-bs-target="#comments-{{ $tender->id }}">
-                                    <td colspan="4" class="p-0 border-0">
+                                    <td colspan="{{ $tender->status === 'approved' ? 5 : 4 }}" class="p-0 border-0">
                                         <div class="comment-wrapper">
                                             <div class="collapse comment-collapse" id="comments-{{ $tender->id }}">
                                                 @php
@@ -326,7 +335,9 @@
 
                             @empty
                                 <tr>
-                                    <td colspan="4" class="text-muted py-3">هیچ مناقصه‌ای ثبت نشده است.</td>
+                                    <td colspan="{{ $tender->status === 'approved' ? 5 : 4 }}" class="text-muted py-3">
+                                        هیچ مناقصه‌ای ثبت نشده است.
+                                    </td>
                                 </tr>
                             @endforelse
                         </tbody>

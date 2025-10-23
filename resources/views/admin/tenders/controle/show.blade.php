@@ -18,7 +18,7 @@
                             'participated' => 'اسناد ارسال شده',
                             'won' => 'برنده شده',
                             'lost' => 'برنده نشده',
-                        ];
+                        ]; 
 
                         $statusColors = [
                             'approved' => 'secondary',
@@ -57,6 +57,7 @@
                     <table class="table table-bordered align-middle text-center">
                         <thead class="table-light">
                             <tr>
+                                <th>وضعیت</th>
                                 <th> آیا اسناد ارسال شد؟ </th>
                                 <th>توضیح</th>
                                 <th> آیا برنده شدیم ؟ </th>
@@ -65,6 +66,22 @@
                         </thead>
                         <tbody>
                             <tr>
+                                <td>
+                                    <select name="status" class="form-select form-select-sm">
+                                        @php
+                                            $statuses = ['دریافت اسناد', 'در دست برسی'];
+                                        @endphp
+                                        @foreach($statuses as $status)
+                                            <option value="{{ $status }}" 
+                                                @selected(old('status', $controle?->status) == $status)>
+                                                {{ $status }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                    @error('status')
+                                        <div class="text-danger small mt-1">{{ $message }}</div>
+                                    @enderror
+                                </td>
                                 {{-- Documents sent --}}
                                 <td>
                                     <div class="d-flex justify-content-center gap-3">
@@ -75,7 +92,7 @@
                                         </label>
                                         <label class="d-flex align-items-center gap-1 cursor-pointer">
                                             <input type="radio" name="documents_sent" value="0"
-                                                @checked(old('documents_sent', $controle?->documents_sent) === 0)>
+                                                @checked(old('documents_sent', $controle?->documents_sent ?? 0) === 0)>
                                             <span class="text-danger fs-4">✖</span>
                                         </label>
                                     </div>

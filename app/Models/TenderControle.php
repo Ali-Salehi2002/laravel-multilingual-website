@@ -15,6 +15,7 @@ class TenderControle extends Model
         'documents_explanation',
         'won',
         'won_explanation',
+        'status',
     ];
 
     public function tender()
