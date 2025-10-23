@@ -139,7 +139,7 @@ class TenderController extends Controller
     }
 
     public function store(Request $request)
-    {
+    { 
         // Remove commas so numeric validation passes
         $request->merge([
             'amount' => $request->amount ? str_replace(',', '', $request->amount) : null,
@@ -157,6 +157,11 @@ class TenderController extends Controller
             'payment_method' => 'nullable|string|max:255',
             'taadil' => 'nullable|boolean',               // تعدیل
             'pish_pardakht' => 'nullable|boolean',       // پیش‌پرداخت
+            'visit_date' => 'nullable|date',
+            'mandatory_visit' => 'nullable|boolean',
+            'pish_pardakht_percent' => 'nullable|string|max:400',
+            'description' => 'nullable|string',
+            'contract_duration' => 'nullable|string',
         ]); 
 
         // Convert Jalali dates to Gregorian
@@ -166,6 +171,10 @@ class TenderController extends Controller
         if (!empty($data['proposal_deadline'])) {
             $data['proposal_deadline'] = Jalalian::fromFormat('Y/m/d', $data['proposal_deadline'])->toCarbon();
         }
+        if (!empty($data['visit_date'])) {
+            $data['visit_date'] = Jalalian::fromFormat('Y/m/d', $data['visit_date'])->toCarbon();
+        }
+
 
         // Handle PDF upload
         if ($request->hasFile('pdf_path')) {
@@ -249,6 +258,11 @@ class TenderController extends Controller
             'payment_method' => 'nullable|string|max:255',
             'taadil' => 'nullable|boolean',               // تعدیل
             'pish_pardakht' => 'nullable|boolean',       // پیش‌پرداخت
+            'visit_date' => 'nullable|date',
+            'mandatory_visit' => 'nullable|boolean',
+            'pish_pardakht_percent' => 'nullable|string|max:400',
+            'description' => 'nullable|string',
+            'contract_duration' => 'nullable|string',
         ]);
 
         if ($request->hasFile('pdf_path')) {
@@ -270,6 +284,10 @@ class TenderController extends Controller
         if (!empty($data['proposal_deadline'])) {
             $data['proposal_deadline'] = Jalalian::fromFormat('Y/m/d', $data['proposal_deadline'])->toCarbon();
         }
+        if (!empty($data['visit_date'])) {
+            $data['visit_date'] = Jalalian::fromFormat('Y/m/d', $data['visit_date'])->toCarbon();
+        }
+
 
         // Handle PDF upload if exists
         if ($request->hasFile('pdf_path')) {
@@ -293,7 +311,7 @@ class TenderController extends Controller
 
         alert()->success('موفق', 'مناقصه با موفقیت ویرایش شد');
         
-        return redirect()->route('tenders.index');
+        return redirect()->route('tenders.index' , ['status' => $tender->status]);
     }
 
     public function destroy(Tender $tender)

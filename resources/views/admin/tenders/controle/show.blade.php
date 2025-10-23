@@ -1,7 +1,4 @@
 @component('admin.layouts.content')
-@php
-use Morilog\Jalali\Jalalian;
-@endphp
 
 <div class="container py-4" dir="rtl">
 
@@ -13,7 +10,30 @@ use Morilog\Jalali\Jalalian;
             {{-- Header --}}
             <div class="d-flex justify-content-between align-items-center mb-3">
                 <div class="d-flex align-items-center gap-2">
-                    <h5 class="mb-0 fw-semibold"> کنترل مناقصه</h5>
+                    <h5 class="mb-0 fw-semibold">کنترل مناقصه</h5>
+
+                    @php
+                        $statusLabels = [
+                            'approved' => 'تایید جهت براورد',
+                            'participated' => 'اسناد ارسال شده',
+                            'won' => 'برنده شده',
+                            'lost' => 'برنده نشده',
+                        ];
+
+                        $statusColors = [
+                            'approved' => 'secondary',
+                            'participated' => 'info',
+                            'won' => 'success',
+                            'lost' => 'danger',
+                        ];
+
+                        $statusText = $statusLabels[$tender->status] ?? 'نامشخص';
+                        $statusColor = $statusColors[$tender->status] ?? 'dark';
+                    @endphp
+
+                    <span class="badge bg-{{ $statusColor }} px-3 py-2 rounded-pill small">
+                        {{ $statusText }}
+                    </span>
                 </div>
 
                 <a href="{{ route('tenders.index', ['status' => $tender->status]) }}" 

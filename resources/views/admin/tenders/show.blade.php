@@ -26,38 +26,109 @@ use Morilog\Jalali\Jalalian;
     </div>
 
     <!-- Tender Info -->
-    <div class="card border-0 shadow-sm rounded-4 p-4">
-        <h5 class="fw-semibold mb-3">اطلاعات اصلی مناقصه</h5>
-        <div class="row g-3">
-            <div class="col-md-6"><strong>عنوان:</strong> {{ $tender->title }}</div>
-            <div class="col-md-6"><strong>کارفرما:</strong> {{ $tender->employer }}</div>
-            <div class="col-md-6"><strong>مبلغ:</strong> {{ number_format($tender->amount) }} ریال</div>
-            <div class="col-md-6">
-                <strong>نوع مناقصه:</strong>
-                {{ $tender->is_two_stage ? 'دو مرحله‌ای' : 'تک مرحله‌ای' }}
-            </div>
-            <div class="col-md-6">
-                <strong>مهلت دریافت اسناد:</strong>
-                {{ $tender->document_receive_date ? Jalalian::fromDateTime($tender->document_receive_date)->format('Y/m/d') : '-' }}
-            </div>
-            <div class="col-md-6">
-                <strong>مهلت ارسال پاکت‌های پیشنهاد:</strong>
-                {{ $tender->proposal_deadline ? Jalalian::fromDateTime($tender->proposal_deadline)->format('Y/m/d') : '-' }}
-            </div>
-            <div class="col-md-6">
-                <strong>نحوه پرداخت کارفرما:</strong>
-                {{ $tender->payment_method ?? '—' }}
-            </div>
-            
-            <div class="col-md-6">
-                <strong>تعدیل:</strong> {{ is_null($tender->taadil) ? '— نامشخص —' : ($tender->taadil ? 'دارد' : 'ندارد') }}
-            </div>
+   <div class="container-fluid py-4" dir="rtl">
 
-            <div class="col-md-6">
-                <strong>پیش‌پرداخت:</strong> {{ is_null($tender->pish_pardakht) ? '— نامشخص —' : ($tender->pish_pardakht ? 'دارد' : 'ندارد') }}
-            </div>
-        </div>
+    <div class="card border-0 shadow-sm rounded-4 p-3">
+        <h5 class="fw-bold mb-3 text-primary">جزئیات مناقصه</h5>
+
+        <table class="table table-bordered table-sm text-center align-middle mb-0" style="font-size: 0.9rem;">
+            
+            <!-- General Info -->
+            <thead class="table-light">
+                <tr>
+                    <th colspan="2">اطلاعات کلی</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>عنوان</strong></td>
+                    <td>{{ $tender->title }}</td>
+                </tr>
+                <tr>
+                    <td><strong>کارفرما</strong></td>
+                    <td>{{ $tender->employer }}</td>
+                </tr>
+                <tr>
+                    <td><strong>نوع مناقصه</strong></td>
+                    <td>{{ $tender->is_two_stage ? 'دو مرحله‌ای' : 'تک مرحله‌ای' }}</td>
+                </tr>
+                <tr>
+                    <td><strong>مدت پیمان</strong></td>
+                    <td>{{ $tender->contract_duration ?? '-' }}</td>
+                </tr>
+            </tbody>
+
+            <!-- Payments / Financial -->
+            <thead class="table-light">
+                <tr>
+                    <th colspan="2">پرداخت و مالی</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>مبلغ</strong></td>
+                    <td>{{ number_format($tender->amount) }} ریال</td>
+                </tr>
+                <tr>
+                    <td><strong>نحوه پرداخت</strong></td>
+                    <td>{{ $tender->payment_method ?? '—' }}</td>
+                </tr>
+                <tr>
+                    <td><strong>تعدیل</strong></td>
+                    <td>{{ is_null($tender->taadil) ? '— نامشخص —' : ($tender->taadil ? 'دارد' : 'ندارد') }}</td>
+                </tr>
+                <tr>
+                    <td><strong>پیش‌پرداخت</strong></td>
+                    <td>{{ is_null($tender->pish_pardakht) ? '— نامشخص —' : ($tender->pish_pardakht ? 'دارد' : 'ندارد') }}</td>
+                </tr>
+                <tr>
+                    <td><strong>درصد پیش پرداخت</strong></td>
+                    <td style="white-space: pre-wrap;">{!! $tender->pish_pardakht_percent ?? '-' !!}</td>
+                </tr>
+            </tbody>
+
+            <!-- Dates / Visits -->
+            <thead class="table-light">
+                <tr>
+                    <th colspan="2">تاریخ‌ها و بازدیدها</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>مهلت دریافت اسناد</strong></td>
+                    <td>{{ $tender->document_receive_date ? Jalalian::fromDateTime($tender->document_receive_date)->format('Y/m/d') : '-' }}</td>
+                </tr>
+                <tr>
+                    <td><strong>مهلت ارسال پاکت‌ها</strong></td>
+                    <td>{{ $tender->proposal_deadline ? Jalalian::fromDateTime($tender->proposal_deadline)->format('Y/m/d') : '-' }}</td>
+                </tr>
+                <tr>
+                    <td><strong>تاریخ بازدید</strong></td>
+                    <td>{{ $tender->visit_date ? Jalalian::fromDateTime($tender->visit_date)->format('Y/m/d') : '-' }}</td>
+                </tr>
+                <tr>
+                    <td><strong>بازدید</strong></td>
+                    <td>{{ isset($tender->mandatory_visit) ? ($tender->mandatory_visit ? 'اجباری' : 'اختیاری') : '-' }}</td>
+                </tr>
+            </tbody>
+
+            <!-- Notes -->
+            <thead class="table-light">
+                <tr>
+                    <th colspan="2">توضیحات</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td colspan="2" style="white-space: pre-wrap;">{!! $tender->description ?? '-' !!}</td>
+                </tr>
+            </tbody>
+
+        </table>
     </div>
+
+</div>
+
 
     <!-- Comments + Status Update Combined -->
     @php

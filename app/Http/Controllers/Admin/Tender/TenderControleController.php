@@ -11,7 +11,7 @@ class TenderControleController extends Controller
 {
     public function show(Tender $tender)
     {
-        if (!in_array($tender->status, ['approved', 'participated', 'won'])) {
+        if (!in_array($tender->status, ['approved', 'participated', 'won' ,'lost' ])) {
             abort(403, 'این مناقصه در مرحله قابل کنترل نیست.');
         }
 
@@ -30,8 +30,10 @@ class TenderControleController extends Controller
             'won_explanation' => 'nullable|string|max:1000',
         ]);
 
-        // Convert empty string to null for 'won' field
-        $data['won'] = $data['won'] === '' ? null : $data['won'];
+        $data['documents_sent'] = isset($data['documents_sent']) ? (int) $data['documents_sent'] : null;
+        $data['won'] = isset($data['won']) ? (int) $data['won'] : null;
+
+        $data['won'] = $data['won'] ?? null;
 
         $tender = Tender::findOrFail($data['tender_id']);
 
@@ -68,18 +70,19 @@ class TenderControleController extends Controller
             'won_explanation' => 'nullable|string|max:1000',
         ]);
 
+        $data['documents_sent'] = isset($data['documents_sent']) ? (int) $data['documents_sent'] : null;
+        $data['won'] = isset($data['won']) ? (int) $data['won'] : null;
 
-        // Convert empty string to null for 'won' field
-        $data['won'] = $data['won'] === '' ? null : $data['won'];
+        $data['won'] = $data['won'] ?? null;
 
         $tender_controle->update($data);
         $tender = $tender_controle->tender;
 
         // New status logic
         // Priority: won/lost, then participated/approved
-        if ($data['won'] == 1) {
+        if ($data['won'] === 1) {
             $tender->status = 'won';
-        } elseif ($data['won'] == 0) {
+        } elseif ($data['won'] === 0) {
             $tender->status = 'lost';
         } elseif ($data['won'] === null && $data['documents_sent'] == 0) {
             $tender->status = 'approved';

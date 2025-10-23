@@ -1,5 +1,5 @@
 @component('admin.layouts.content', ['title' => 'لیست معاینه فنی خودرو'])
-<div class="container my-4">
+<div class="container my-4" dir="rtl">
 
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h4>لیست معاینه فنی خودرو</h4>
@@ -7,10 +7,10 @@
             <i data-feather="plus"></i> ثبت معاینه فنی جدید
         </a>
     </div>
-
+ 
     @if($inspections->count())
     <table class="table table-bordered table-striped text-center">
-        <thead>
+        <thead> 
             <tr>
                 <th>ID</th>
                 <th>ماشین‌آلات</th>

@@ -34,34 +34,21 @@
             @csrf
             @method('PUT')
 
+            {{-- General Info Section --}}
+            <h5 class="fw-bold mt-4 mb-3 text-primary">اطلاعات کلی</h5>
             <div class="row g-4">
-
-                <!-- Title -->
                 <div class="col-md-6">
                     <label for="title" class="form-label fw-semibold">عنوان مناقصه</label>
                     <input type="text" name="title" id="title"
                            value="{{ old('title', $tender->title) }}"
                            class="form-control rounded-pill text-center shadow-sm" required>
                 </div>
-
-                <!-- Employer -->
                 <div class="col-md-6">
                     <label for="employer" class="form-label fw-semibold">کارفرما</label>
                     <input type="text" name="employer" id="employer"
                            value="{{ old('employer', $tender->employer) }}"
                            class="form-control rounded-pill text-center shadow-sm" required>
                 </div>
-
-                <!-- Amount -->
-                <div class="col-md-6">
-                    <label for="amount" class="form-label fw-semibold">مبلغ (ریال)</label>
-                    <input type="text" name="amount" id="amount"
-                        value="{{ old('amount', number_format($tender->amount)) }}"
-                        class="form-control rounded-pill text-center shadow-sm"
-                        placeholder="مثلاً 25,000,000">
-                </div>
-
-                <!-- Stage Type -->
                 <div class="col-md-6">
                     <label for="is_two_stage" class="form-label fw-semibold">نوع مناقصه</label>
                     <select name="is_two_stage" id="is_two_stage"
@@ -70,47 +57,40 @@
                         <option value="1" {{ old('is_two_stage', $tender->is_two_stage) == 1 ? 'selected' : '' }}>دو مرحله‌ای</option>
                     </select>
                 </div>
-
-                @php
-                    use Morilog\Jalali\Jalalian;
-                @endphp 
-
-                <!-- Document Receive Date -->
                 <div class="col-md-6">
-                    <label for="document_receive_date" class="form-label fw-semibold">مهلت دریافت اسناد</label>
-                    <input type="text" name="document_receive_date"
-                        id="document_receive_date" data-jdp
-                        value="{{ old('document_receive_date', $tender->document_receive_date ? Jalalian::fromDateTime($tender->document_receive_date)->format('Y/m/d') : '') }}"
-                        class="form-control rounded-pill text-center shadow-sm">
+                    <label for="contract_duration" class="form-label fw-semibold">مدت پیمان</label>
+                    <input type="text" name="contract_duration" id="contract_duration"
+                           class="form-control rounded-pill shadow-sm"
+                           value="{{ old('contract_duration', $tender->contract_duration ?? '') }}">
                 </div>
+            </div>
 
-                <!-- Proposal Deadline -->
+            {{-- Payments / Financial Section --}}
+            <h5 class="fw-bold mt-5 mb-3 text-primary">پرداخت و مالی</h5>
+            <div class="row g-4">
                 <div class="col-md-6">
-                    <label for="proposal_deadline" class="form-label fw-semibold">مهلت ارسال پاکت های پیشنهاد</label>
-                    <input type="text" name="proposal_deadline"
-                        id="proposal_deadline" data-jdp
-                        value="{{ old('proposal_deadline', $tender->proposal_deadline ? Jalalian::fromDateTime($tender->proposal_deadline)->format('Y/m/d') : '') }}"
-                        class="form-control rounded-pill text-center shadow-sm">
+                    <label for="amount" class="form-label fw-semibold">مبلغ (ریال)</label>
+                    <input type="text" name="amount" id="amount"
+                        value="{{ old('amount', number_format($tender->amount)) }}"
+                        class="form-control rounded-pill text-center shadow-sm"
+                        placeholder="مثلاً 25,000,000">
                 </div>
-
                 <div class="col-md-6">
                     <label for="taadil" class="form-label fw-semibold">تعدیل</label>
-                    <select name="taadil" id="taadil" class="form-select rounded-pill shadow-sm text-center">
+                    <select name="taadil" id="taadil" class="form-select rounded-pill text-center shadow-sm">
                         <option value="" {{ old('taadil', $tender->taadil ?? '') === null ? 'selected' : '' }}>— نامشخص —</option>
                         <option value="1" {{ old('taadil', $tender->taadil ?? '') === 1 ? 'selected' : '' }}>دارد</option>
                         <option value="0" {{ old('taadil', $tender->taadil ?? '') === 0 ? 'selected' : '' }}>ندارد</option>
                     </select>
                 </div>
-
                 <div class="col-md-6">
                     <label for="pish_pardakht" class="form-label fw-semibold">پیش‌پرداخت</label>
-                    <select name="pish_pardakht" id="pish_pardakht" class="form-select rounded-pill shadow-sm text-center">
+                    <select name="pish_pardakht" id="pish_pardakht" class="form-select rounded-pill text-center shadow-sm">
                         <option value="" {{ old('pish_pardakht', $tender->pish_pardakht ?? '') === null ? 'selected' : '' }}>— نامشخص —</option>
                         <option value="1" {{ old('pish_pardakht', $tender->pish_pardakht ?? '') === 1 ? 'selected' : '' }}>دارد</option>
                         <option value="0" {{ old('pish_pardakht', $tender->pish_pardakht ?? '') === 0 ? 'selected' : '' }}>ندارد</option>
                     </select>
                 </div>
-
                 <div class="col-md-6">
                     <label for="payment_method" class="form-label fw-semibold">نحوه پرداخت کارفرما</label>
                     <select name="payment_method"
@@ -118,18 +98,54 @@
                             class="form-select rounded-pill text-center shadow-sm">
                         <option value="">انتخاب یا وارد کنید...</option>
                         @foreach($paymentMethods as $method)
-                            <option value="{{ $method }}"
-                                {{ old('payment_method', $tender->payment_method ?? '') == $method ? 'selected' : '' }}>
-                                {{ $method }}
-                            </option>
+                            <option value="{{ $method }}" {{ old('payment_method', $tender->payment_method ?? '') == $method ? 'selected' : '' }}>{{ $method }}</option>
                         @endforeach
                     </select>
                 </div>
+                <div class="col-md-12">
+                    <label for="pish_pardakht_percent" class="form-label fw-semibold">درصد پیش پرداخت</label>
+                    <textarea name="pish_pardakht_percent" id="pish_pardakht_percent"
+                              class="form-control rounded-pill text-center shadow-sm"
+                              style="white-space: pre-wrap;" rows="3">{{ old('pish_pardakht_percent', $tender->pish_pardakht_percent ?? '') }}</textarea>
+                </div>
+            </div>
 
-                <!-- PDF Upload -->
+            {{-- Dates / Visits Section --}}
+            <h5 class="fw-bold mt-5 mb-3 text-primary">تاریخ‌ها و بازدیدها</h5>
+            <div class="row g-4">
                 <div class="col-md-6">
+                    <label for="document_receive_date" class="form-label fw-semibold">مهلت دریافت اسناد</label>
+                    <input type="text" name="document_receive_date" id="document_receive_date" data-jdp
+                        value="{{ old('document_receive_date', $tender->document_receive_date ? \Morilog\Jalali\Jalalian::fromDateTime($tender->document_receive_date)->format('Y/m/d') : '') }}"
+                        class="form-control rounded-pill text-center shadow-sm">
+                </div>
+                <div class="col-md-6">
+                    <label for="proposal_deadline" class="form-label fw-semibold">مهلت ارسال پاکت های پیشنهاد</label>
+                    <input type="text" name="proposal_deadline" id="proposal_deadline" data-jdp
+                        value="{{ old('proposal_deadline', $tender->proposal_deadline ? \Morilog\Jalali\Jalalian::fromDateTime($tender->proposal_deadline)->format('Y/m/d') : '') }}"
+                        class="form-control rounded-pill text-center shadow-sm">
+                </div>
+                <div class="col-md-6">
+                    <label for="visit_date" class="form-label fw-semibold">تاریخ بازدید</label>
+                    <input type="text" name="visit_date" id="visit_date" data-jdp
+                        value="{{ old('visit_date', $tender->visit_date ? \Morilog\Jalali\Jalalian::fromDateTime($tender->visit_date)->format('Y/m/d') : '') }}"
+                        class="form-control rounded-pill text-center shadow-sm">
+                </div>
+                <div class="col-md-6">
+                    <label for="mandatory_visit" class="form-label fw-semibold">بازدید</label>
+                    <select name="mandatory_visit" id="mandatory_visit" class="form-select rounded-pill text-center shadow-sm">
+                        <option value="" {{ old('mandatory_visit', $tender->mandatory_visit ?? '') === '' ? 'selected' : '' }}>— نامشخص —</option>
+                        <option value="1" {{ old('mandatory_visit', $tender->mandatory_visit ?? '') == 1 ? 'selected' : '' }}>اجباری</option>
+                        <option value="0" {{ old('mandatory_visit', $tender->mandatory_visit ?? '') == 0 ? 'selected' : '' }}>اختیاری</option>
+                    </select>
+                </div>
+            </div>
+
+            {{-- Files / Notes Section --}}
+            <h5 class="fw-bold mt-5 mb-3 text-primary">فایل‌ها و توضیحات</h5>
+            <div class="row g-4">
+                <div class="col-md-12">
                     <label for="pdf_path" class="form-label fw-semibold">فایل PDF مناقصه</label>
-                    
                     @if($tender->pdf_path)
                         <div class="mb-2">
                             <a href="{{ asset('storage/' . $tender->pdf_path) }}" target="_blank" class="btn btn-outline-danger rounded-pill px-4">
@@ -137,13 +153,16 @@
                             </a>
                         </div>
                     @endif
-
                     <input type="file" name="pdf_path" id="pdf_path" 
                         class="form-control rounded-pill shadow-sm"
                         accept="application/pdf">
                 </div>
-
-
+                <div class="col-md-12">
+                    <label for="description" class="form-label fw-semibold">توضیحات</label>
+                    <textarea name="description" id="description"
+                              class="form-control shadow-sm"
+                              style="white-space: pre-wrap;" rows="4">{{ old('description', $tender->description ?? '') }}</textarea>
+                </div>
             </div>
 
             <!-- Form Actions -->
@@ -163,27 +182,25 @@
 if (typeof jalaliDatepicker !== 'undefined') {
     jalaliDatepicker.startWatch({ minDate: "attr", maxDate: "attr" });
 }
-</script>
-<script>
-const amountInput = document.getElementById('amount');
 
-// Format with commas as thousands separator while typing
+// Amount formatting
+const amountInput = document.getElementById('amount');
 amountInput.addEventListener('input', (e) => {
-    let value = e.target.value.replace(/,/g, ''); // remove existing commas
+    let value = e.target.value.replace(/,/g, '');
     if (!isNaN(value) && value !== '') {
-        e.target.value = Number(value).toLocaleString('en-US'); // use 'fa-IR' for Persian
+        e.target.value = Number(value).toLocaleString('en-US');
     }
 });
-</script>
-<script>
-    $(document).ready(function() {
-        $('#payment_method').select2({
-            tags: true, // allow entering new values
-            placeholder: "انتخاب یا وارد کنید...",
-            allowClear: true,
-            width: '100%'
-        });
+
+// Payment method select2
+$(document).ready(function() {
+    $('#payment_method').select2({
+        tags: true,
+        placeholder: "انتخاب یا وارد کنید...",
+        allowClear: true,
+        width: '100%'
     });
+});
 </script>
 
 @endcomponent
