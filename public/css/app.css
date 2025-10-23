@@ -1804,60 +1804,34 @@ input:-webkit-autofill:active {
 .comment-collapse {
     height: 0;
     overflow: hidden;
-    transition: height 0.4s ease;
+    transition: height 0.3s ease;
 }
 
 .tender-row {
     cursor: pointer;
-    transition: background-color 0.3s;
 }
 
-.tender-row:hover {
-    background-color: #fff9c4;
-}
 .comment-collapse > div {
-    border-left: 3px solid #ffc107; /* golden warning color fence */
     border-radius: 0 4px 4px 0;
-    background-color: #fffde1; /* soft warning background */
-}
-.section-divider td {
-    border-top: 2px solid #dee2e6;
-    border-bottom: 2px solid #dee2e6;
 }
 
-.section-divider:first-child td {
-    border-top: none;
+.compact-user-status-table th,
+.compact-user-status-table td {
+    padding: 0.25rem 0.3rem; /* very tight */
+    line-height: 1.1;
 }
-/*--------------------------------------------------------------
-#  Tender show
---------------------------------------------------------------*/
-.option-green {
-    background-color: #e6f7ed;
-    border-color: #28a745;
+
+.table-responsive {
+    margin: 0;
+    padding: 0;
 }
-.option-red {
-    background-color: #fdecea;
-    border-color: #dc3545;
+
+.section-divider td {
+    border-top: 1px solid black;
+    border-bottom: 1px solid black;
 }
-.option-green input:checked + span {
-    color: #fff;
-}
-.option-red input:checked + span {
-    color: #fff;
-}
-.option-green input:checked {
-    accent-color: #28a745;
-}
-.option-red input:checked {
-    accent-color: #dc3545;
-}
-.table-bold-border,
-.table-bold-border th,
-.table-bold-border td {
-    border: 1px solid black !important;
-}
-.table-bold-border th {
-    font-weight: 600;
+.tender-table th , .tender-table td{
+  border: 1px solid black!important;
 }
 /*--------------------------------------------------------------
 #  machin maintenence 
@@ -1877,7 +1851,10 @@ input:-webkit-autofill:active {
         padding-bottom: 6px !important;
     }
 
-  .details-cell {
+/*--------------------------------------------------------------
+#  tender index  
+--------------------------------------------------------------*/
+.details-cell {
     padding: 0 !important;
     vertical-align: middle !important;
     direction: rtl;

@@ -4,7 +4,7 @@
 use Morilog\Jalali\Jalalian;
 @endphp
 
-<div class="container-fluid py-4" dir="rtl">
+<div class="container-fluid tender-show py-4" dir="rtl">
 
     <!-- Header -->
     <div class="card border-0 shadow-sm rounded-4">

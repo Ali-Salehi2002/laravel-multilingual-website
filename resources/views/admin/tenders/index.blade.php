@@ -85,7 +85,7 @@
             <!-- Table -->
             <div class="card border-0 shadow-sm rounded-4">
                 <div class="card-body table-responsive p-2">
-                    <table class="table table-bold-border table-sm align-middle text-center m-0">
+                    <table class="table tender-table table-sm align-middle text-center m-0">
                         <thead class="table-light small">
                             <tr> 
                                 <th>#</th>
@@ -130,7 +130,7 @@
                             @if($status === 'supervision' && $hasUncommented)
                                 <!-- Un-commented Section Header -->
                                 <tr class="section-divider">
-                                    <td colspan="7" class="bg-warning bg-opacity-10 fw-bold text-dark py-2">
+                                    <td colspan="4" class="bg-warning bg-opacity-10 fw-bold text-dark py-2">
                                         <i class="bi bi-exclamation-circle me-2"></i>
                                         مناقصات نیازمند بررسی شما
                                     </td>
@@ -155,7 +155,7 @@
                                 <!-- Commented Section Header -->
                                 @if($showCommentedHeader)
                                     <tr class="section-divider">
-                                        <td colspan="7" class="bg-success bg-opacity-10 fw-bold text-dark py-2">
+                                        <td colspan="4" class="bg-success bg-opacity-10 fw-bold text-dark py-2">
                                             <i class="bi bi-check-circle me-2"></i>
                                             مناقصات بررسی شده توسط شما
                                         </td>
@@ -257,81 +257,76 @@
                                 </tr> 
 
                                 {{-- Collapsible Comments --}}
-                                <tr class="tender-row" data-bs-target="#comments-{{ $tender->id }}" style="cursor: pointer;">
-                                    <td colspan="7" class="p-0 border-0">
+                                <tr class="tender-row" data-bs-target="#comments-{{ $tender->id }}">
+                                    <td colspan="4" class="p-0 border-0">
                                         <div class="comment-wrapper">
                                             <div class="collapse comment-collapse" id="comments-{{ $tender->id }}">
-                                                <div class=" bg-light border-top">
-                                                    {{-- Compact User Status Table --}}
+                                                @php
+                                                    $latestComments = $tender->tenderComments
+                                                        ->groupBy('user_id')
+                                                        ->map(fn($comments) => $comments->sortByDesc('updated_at')->first());
+                                                @endphp
+
+                                                @if($latestComments->count() > 0)
+                                                    <div class="table-responsive p-0 m-0">
+                                                        <table class="table table-sm text-center align-middle compact-user-status-table mb-0">
+                                                            <thead class="table-light py-0">
+                                                                <tr>
+                                                                    @foreach($latestComments as $comment)
+                                                                        <th class="py-1 px-1">
+                                                                            {{ preg_replace('/^(آقای|رسول|مهندس|دکتر)\s*/u', '', $comment->user?->name ?? '---') }}
+                                                                        </th>
+                                                                    @endforeach
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <tr>
+                                                                    @foreach($latestComments as $comment)
+                                                                        <td class="py-1 px-1">
+                                                                            @if($comment->approved)
+                                                                                <span class="text-success fs-5">✔</span>
+                                                                            @else
+                                                                                <span class="text-danger fs-5">✖</span>
+                                                                            @endif
+                                                                        </td>
+                                                                    @endforeach
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                @else
+                                                    <p class="text-center text-muted m-0 py-1">هیچ نظری ثبت نشده است</p>
+                                                @endif
+
+                                                @can('tenders.update')
                                                     @php
-                                                        $latestComments = $tender->tenderComments
-                                                            ->groupBy('user_id')
-                                                            ->map(fn($comments) => $comments->sortByDesc('updated_at')->first());
+                                                        $uniqueCommentersCount = $tender->tenderComments->pluck('user_id')->unique()->count();
                                                     @endphp
-                                                    
-                                                    @if($latestComments->count() > 0)
-                                                        <div class="table-responsive ">
-                                                            <table class="table text-center align-middle compact-user-status-table">
-                                                                <thead class="table-light">
-                                                                    <tr>
-                                                                        @foreach($latestComments as $comment)
-                                                                            <th>
-                                                                                {{ preg_replace('/^(آقای|رسول|مهندس|دکتر)\s*/u', '', $comment->user?->name ?? '---') }}
-                                                                            </th>
-                                                                        @endforeach
-                                                                    </tr>
-                                                                </thead>
-                                                                <tbody>
-                                                                    <tr>
-                                                                        @foreach($latestComments as $comment)
-                                                                            <td>
-                                                                                @if($comment->approved)
-                                                                                    <span class="text-success fs-4">✔</span>
-                                                                                @else
-                                                                                    <span class="text-danger fs-4">✖</span>
-                                                                                @endif
-                                                                            </td>
-                                                                        @endforeach
-                                                                    </tr>
-                                                                </tbody>
-                                                            </table>
-                                                        </div>
-                                                    @else
-                                                        <p class="text-center text-muted">هیچ نظری ثبت نشده است</p>
+                                                    @if($uniqueCommentersCount >= 4)
+                                                        <form action="{{ route('tenders.update-status', $tender->id) }}" method="POST" class="d-flex gap-1 justify-content-start py-1 m-0">
+                                                            @csrf
+                                                            @method('PUT')
+                                                            <label class="me-1 my-0">شرکت در مناقصه :</label>
+
+                                                            <button type="submit" name="status" value="approved" class="btn btn-outline-success rounded-pill btn-sm px-2 py-0">
+                                                                ✔
+                                                            </button>
+
+                                                            <button type="submit" name="status" value="rejected" class="btn btn-outline-danger rounded-pill btn-sm px-2 py-0">
+                                                                ✖
+                                                            </button>
+                                                        </form>
                                                     @endif
-
-                                                    
-                                                    {{-- Approve/Reject buttons --}}
-                                                    @can('tenders.update')
-                                                        @php
-                                                            $uniqueCommentersCount = $tender->tenderComments->pluck('user_id')->unique()->count();
-                                                        @endphp
-                                                        @if($uniqueCommentersCount >= 4)
-                                                            <form action="{{ route('tenders.update-status', $tender->id) }}" method="POST" class="d-flex gap-2 justify-content-start pb-1">
-                                                                @csrf
-                                                                @method('PUT')
-
-                                                                <label class="me-2">شرکت در مناقصه :</label>
-
-                                                                <button type="submit" name="status" value="approved" class="btn btn-outline-success rounded-pill px-3">
-                                                                    ✔
-                                                                </button>
-
-                                                                <button type="submit" name="status" value="rejected" class="btn btn-outline-danger rounded-pill px-3">
-                                                                    ✖
-                                                                </button>
-                                                            </form>
-                                                        @endif
-                                                    @endcan
-                                                </div>
+                                                @endcan
                                             </div>
                                         </div>
                                     </td>
                                 </tr>
 
+
                             @empty
                                 <tr>
-                                    <td colspan="7" class="text-muted py-3">هیچ مناقصه‌ای ثبت نشده است.</td>
+                                    <td colspan="4" class="text-muted py-3">هیچ مناقصه‌ای ثبت نشده است.</td>
                                 </tr>
                             @endforelse
                         </tbody>
