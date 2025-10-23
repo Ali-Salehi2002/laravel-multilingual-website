@@ -168,7 +168,6 @@ use Morilog\Jalali\Jalalian;
                                 <td class="fw-semibold">
                                     <div class="d-flex flex-column align-items-center">
                                         <div>{{ preg_replace('/^(آقای|رسول|مهندس|دکتر)\s*/u', '', $latest->user?->name ?? '---') }}</div>
-                                        
                                     </div>
                                 </td>
 

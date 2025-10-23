@@ -86,15 +86,13 @@ use Morilog\Jalali\Jalalian;
                             : '-' }}
                     </td>
                     <td class="comments">
-                        @if($tender->tendercomments->count())
-                            @foreach($tender->tendercomments as $comment)
+                        @if($tender->tenderComments->isNotEmpty())
+                            @foreach($tender->tenderComments as $comment)
                                 <span>
-                                    {{ $comment->user->name ?? '-' }}:
-                                    @if($comment->approved)
-                                        <span class="approved">✔</span>
-                                    @else
-                                        <span class="rejected">✖</span>
-                                    @endif
+                                    {{ preg_replace('/^(آقای|رسول|مهندس|دکتر)\s*/u', '', $comment->user->name ?? '-') }}:
+                                    <span class="{{ $comment->approved ? 'approved' : 'rejected' }}">
+                                        {{ $comment->approved ? '✔' : '✖' }}
+                                    </span>
                                 </span>
                                 @if(!$loop->last) | @endif
                             @endforeach

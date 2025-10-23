@@ -337,11 +337,21 @@ class TenderController extends Controller
     {
         $status = 'in_progress';
 
-        $tenders = Tender::with(['tenderComments.user'])
-            ->where('status', $status)
-            ->orderBy('title')
-            ->get();
+        // Get latest comment ID per (tender_id, user_id)
+        $latestCommentIds = \DB::table('tender_comments')
+            ->selectRaw('MAX(id) as id')
+            ->groupBy('tender_id', 'user_id')
+            ->pluck('id');
 
+        $tenders = Tender::with(['tenderComments' => function ($query) use ($latestCommentIds) {
+            $query->whereIn('id', $latestCommentIds)
+                ->with('user')
+                ->orderBy('created_at', 'desc');
+        }])
+        ->where('status', $status)
+        ->orderBy('title')
+        ->get();
+        
         return view('admin.tenders.export-html', compact('tenders', 'status'));
     }
 
