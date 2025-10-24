@@ -69,10 +69,10 @@
 			<!-- Navbar -->
 			@include('admin.layouts.navbar')
 
-			<!-- Content -->
-			<main class="flex-1 overflow-x-hidden overflow-y-auto bg-white">
-				@yield('content')
-			</main>
+		<!-- Content -->
+		<main class="flex-1 overflow-x-hidden overflow-y-auto bg-white pt-4 sm:pt-6">
+			@yield('content')
+		</main>
 		</div>
 	</div>
 

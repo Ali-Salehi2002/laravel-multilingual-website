@@ -1,5 +1,6 @@
 @component('admin.layouts.content')
 
+<div class="container mx-auto px-4 sm:px-6 lg:px-8">
 <!-- Page Header -->
 <div class="mb-8" dir="rtl">
     <div class="flex items-center justify-between">
@@ -180,6 +181,7 @@
             </div>
         </div>
     @endif
+</div>
 </div>
 
 @endcomponent
