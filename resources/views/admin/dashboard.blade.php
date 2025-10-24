@@ -30,24 +30,6 @@
                 </div>
             </div>
 
-            <!-- Additional Info Card -->
-            <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
-                <div class="bg-green-600 px-6 py-4">
-                    <h3 class="text-lg font-semibold text-white">وضعیت سیستم</h3>
-                </div>
-                <div class="p-6">
-                    <div class="space-y-4">
-                        <div class="flex items-center">
-                            <div class="w-3 h-3 bg-green-500 rounded-full ml-3"></div>
-                            <span class="text-sm text-gray-700">سیستم فعال است</span>
-                        </div>
-                        <div class="flex items-center">
-                            <div class="w-3 h-3 bg-blue-500 rounded-full ml-3"></div>
-                            <span class="text-sm text-gray-700">اتصال به پایگاه داده برقرار است</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
         </div>
     </div>
 </div>

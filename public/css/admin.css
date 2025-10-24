@@ -1,0 +1,518 @@
+/* ========================================
+   ADMIN CUSTOM STYLES
+   ======================================== */
+
+/* ========================================
+   DAILY CONCRETE SALES - INDEX PAGE
+   ======================================== */
+
+/* SweetAlert2 button styling for daily concrete sales index */
+.daily-concrete-sales-index .swal2-confirm {
+    background-color: #3b82f6 !important;
+    color: white !important;
+}
+
+.daily-concrete-sales-index .swal2-confirm:hover {
+    background-color: #2563eb !important;
+}
+
+.daily-concrete-sales-index .swal2-cancel {
+    background-color: #ef4444 !important;
+    color: white !important;
+}
+
+.daily-concrete-sales-index .swal2-cancel:hover {
+    background-color: #dc2626 !important;
+}
+
+/* ========================================
+   DAILY CONCRETE SALES - CREATE PAGE
+   ======================================== */
+
+/* Modern professional form page */
+.modern-form-page {
+    background: #f8f9fa;
+    min-height: 100vh;
+}
+
+/* Main card styling */
+.modern-form-page .card {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: box-shadow 0.3s ease;
+}
+
+.modern-form-page .card:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* Header styling */
+.modern-form-page .card-header {
+    background: linear-gradient(135deg, #0d6efd 0%, #0056b3 100%);
+}
+
+/* Body and footer */
+.modern-form-page .card-body {
+    background: #ffffff;
+}
+
+.modern-form-page .card-footer {
+    background: #f8f9fa;
+}
+
+/* Gradient primary background */
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #0d6efd 0%, #0b5ed7 100%) !important;
+}
+
+/* Rounded corners */
+.rounded-3 {
+    border-radius: 0.75rem !important;
+}
+
+.rounded-4 {
+    border-radius: 1rem !important;
+}
+
+.rounded-top-3 {
+    border-top-left-radius: 0.75rem !important;
+    border-top-right-radius: 0.75rem !important;
+}
+
+.rounded-top-4 {
+    border-top-left-radius: 1rem !important;
+    border-top-right-radius: 1rem !important;
+}
+
+.rounded-bottom-4 {
+    border-bottom-left-radius: 1rem !important;
+    border-bottom-right-radius: 1rem !important;
+}
+
+/* Divider styling */
+.concrete-create-page hr {
+    border-top: 2px solid #e9ecef;
+    opacity: 0.5;
+}
+
+/* Compact table */
+.concrete-create-page .table {
+    font-size: 0.875rem;
+}
+
+.concrete-create-page .table th {
+    background-color: #f8f9fa;
+    border-bottom: 2px solid #dee2e6;
+    padding: 0.5rem 0.5rem;
+    font-weight: 600;
+    color: #495057;
+}
+
+.concrete-create-page .table td {
+    padding: 0.5rem;
+    vertical-align: middle;
+}
+
+.concrete-create-page .table tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+.concrete-create-page .table tbody tr:hover {
+    background-color: #f1f3f5;
+}
+
+/* Form controls with rounded styling */
+.concrete-create-page .form-control-sm,
+.concrete-create-page .form-select-sm,
+.concrete-create-page .btn-sm {
+    font-size: 0.875rem;
+}
+
+.concrete-create-page .form-control,
+.concrete-create-page .form-select {
+    border-radius: 0.5rem;
+    border: 1px solid #dee2e6;
+    transition: all 0.3s ease;
+}
+
+.concrete-create-page .form-control:focus,
+.concrete-create-page .form-select:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+    transform: translateY(-1px);
+}
+
+.concrete-create-page .form-control.rounded-pill {
+    border-radius: 50rem !important;
+}
+
+/* Input group with rounded pills */
+.concrete-create-page .input-group .rounded-start-pill {
+    border-top-right-radius: 50rem !important;
+    border-bottom-right-radius: 50rem !important;
+}
+
+.concrete-create-page .input-group .rounded-end-pill {
+    border-top-left-radius: 50rem !important;
+    border-bottom-left-radius: 50rem !important;
+}
+
+/* Buttons with rounded pills */
+.concrete-create-page .btn {
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+.concrete-create-page .btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.concrete-create-page .btn-primary {
+    background: linear-gradient(135deg, #0d6efd 0%, #0b5ed7 100%);
+    border-color: #0d6efd;
+}
+
+.concrete-create-page .btn-primary:hover {
+    background: linear-gradient(135deg, #0b5ed7 0%, #0a58ca 100%);
+    border-color: #0a58ca;
+}
+
+.concrete-create-page .btn-success {
+    background: linear-gradient(135deg, #198754 0%, #157347 100%);
+    border-color: #198754;
+}
+
+.concrete-create-page .btn-success:hover {
+    background: linear-gradient(135deg, #157347 0%, #146c43 100%);
+    border-color: #146c43;
+}
+
+.concrete-create-page .btn-outline-primary {
+    border-width: 2px;
+}
+
+.concrete-create-page .btn-outline-primary:hover {
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+    color: white;
+}
+
+.concrete-create-page .btn-outline-danger:hover {
+    background-color: #dc3545;
+    border-color: #dc3545;
+}
+
+.concrete-create-page .btn-outline-secondary:hover {
+    background-color: #6c757d;
+    border-color: #6c757d;
+    color: white;
+}
+
+/* Rounded pill buttons */
+.rounded-pill {
+    border-radius: 50rem !important;
+}
+
+/* Circular buttons */
+.rounded-circle {
+    width: 32px;
+    height: 32px;
+    padding: 0 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Form controls */
+.modern-form-page .form-control,
+.modern-form-page .form-select {
+    border: 1px solid #dee2e6;
+    transition: all 0.2s ease;
+}
+
+.modern-form-page .form-control:focus,
+.modern-form-page .form-select:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}
+
+.modern-form-page .form-control-lg {
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+}
+
+/* Buttons */
+.modern-form-page .btn {
+    font-weight: 500;
+    padding: 0.5rem 1.25rem;
+    transition: all 0.2s ease;
+}
+
+.modern-form-page .btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.modern-form-page .btn-success {
+    background: #198754;
+    border-color: #198754;
+}
+
+.modern-form-page .btn-success:hover {
+    background: #157347;
+    border-color: #146c43;
+}
+
+.modern-form-page .btn-outline-primary {
+    color: #0d6efd;
+    border-color: #0d6efd;
+}
+
+.modern-form-page .btn-outline-primary:hover {
+    background: #0d6efd;
+    color: white;
+}
+
+.modern-form-page .btn-outline-danger {
+    color: #dc3545;
+    border-color: #dc3545;
+}
+
+.modern-form-page .btn-outline-danger:hover {
+    background: #dc3545;
+    color: white;
+}
+
+/* Table styling */
+.modern-form-page .table {
+    font-size: 0.9375rem;
+}
+
+.modern-form-page .table thead th {
+    background: #f8f9fa;
+    border-bottom: 2px solid #dee2e6;
+    color: #495057;
+    font-weight: 600;
+    padding: 0.75rem;
+}
+
+.modern-form-page .table tbody td {
+    padding: 0.75rem;
+    vertical-align: middle;
+}
+
+.modern-form-page .table-hover tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+/* Divider */
+.modern-form-page hr {
+    border-top: 1px solid #dee2e6;
+    opacity: 0.5;
+}
+
+/* Mobile Responsive Design */
+@media (max-width: 576px) {
+    .modern-form-page .card {
+        border-radius: 0 !important;
+        margin: 0 !important;
+    }
+    
+    .modern-form-page .card-header h5 {
+        font-size: 1rem;
+    }
+    
+    .modern-form-page .card-body,
+    .modern-form-page .card-footer {
+        padding: 1rem !important;
+    }
+    
+    .modern-form-page .table {
+        font-size: 0.8125rem;
+    }
+    
+    .modern-form-page .table thead th,
+    .modern-form-page .table tbody td {
+        padding: 0.5rem 0.25rem;
+    }
+    
+    .modern-form-page .btn {
+        font-size: 0.875rem;
+        padding: 0.5rem 0.75rem;
+    }
+    
+    .modern-form-page .input-group .btn {
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+    }
+}
+
+/* Tablet optimization */
+@media (min-width: 577px) and (max-width: 768px) {
+    .modern-form-page .table {
+        font-size: 0.875rem;
+    }
+    
+    .modern-form-page .card-header,
+    .modern-form-page .card-body,
+    .modern-form-page .card-footer {
+        padding: 1.5rem !important;
+    }
+}
+
+/* Desktop optimization */
+@media (min-width: 769px) {
+    .modern-form-page .container {
+        max-width: 1000px;
+    }
+}
+
+/* SweetAlert2 button styling */
+.concrete-create-page .swal2-confirm {
+    background-color: #0d6efd !important;
+    color: white !important;
+}
+
+.concrete-create-page .swal2-confirm:hover {
+    background-color: #0b5ed7 !important;
+}
+
+.concrete-create-page .swal2-cancel {
+    background-color: #dc3545 !important;
+    color: white !important;
+}
+
+.concrete-create-page .swal2-cancel:hover {
+    background-color: #bb2d3b !important;
+}
+
+/* ========================================
+   DAILY CONCRETE SALES - EDIT PAGE
+   ======================================== */
+
+/* SweetAlert2 button styling for daily concrete sales edit */
+.daily-concrete-sales-edit .swal2-confirm {
+    background-color: #3b82f6 !important;
+    color: white !important;
+}
+
+.daily-concrete-sales-edit .swal2-confirm:hover {
+    background-color: #2563eb !important;
+}
+
+.daily-concrete-sales-edit .swal2-cancel {
+    background-color: #ef4444 !important;
+    color: white !important;
+}
+
+.daily-concrete-sales-edit .swal2-cancel:hover {
+    background-color: #dc2626 !important;
+}
+
+/* ========================================
+   DAILY CONCRETE SALES - SHOW PAGE
+   ======================================== */
+
+/* SweetAlert2 button styling for daily concrete sales show */
+.daily-concrete-sales-show .swal2-confirm {
+    background-color: #3b82f6 !important;
+    color: white !important;
+}
+
+.daily-concrete-sales-show .swal2-confirm:hover {
+    background-color: #2563eb !important;
+}
+
+.daily-concrete-sales-show .swal2-cancel {
+    background-color: #ef4444 !important;
+    color: white !important;
+}
+
+.daily-concrete-sales-show .swal2-cancel:hover {
+    background-color: #dc2626 !important;
+}
+
+/* ========================================
+   DAILY CONCRETE SALES - YEARLY REPORT
+   ======================================== */
+
+/* SweetAlert2 button styling for yearly report */
+.daily-concrete-sales-yearly .swal2-confirm {
+    background-color: #3b82f6 !important;
+    color: white !important;
+}
+
+.daily-concrete-sales-yearly .swal2-confirm:hover {
+    background-color: #2563eb !important;
+}
+
+.daily-concrete-sales-yearly .swal2-cancel {
+    background-color: #ef4444 !important;
+    color: white !important;
+}
+
+.daily-concrete-sales-yearly .swal2-cancel:hover {
+    background-color: #dc2626 !important;
+}
+
+/* ========================================
+   DAILY CONCRETE SALES - REPORT PAGE
+   ======================================== */
+
+/* SweetAlert2 button styling for report page */
+.daily-concrete-sales-report .swal2-confirm {
+    background-color: #3b82f6 !important;
+    color: white !important;
+}
+
+.daily-concrete-sales-report .swal2-confirm:hover {
+    background-color: #2563eb !important;
+}
+
+.daily-concrete-sales-report .swal2-cancel {
+    background-color: #ef4444 !important;
+    color: white !important;
+}
+
+.daily-concrete-sales-report .swal2-cancel:hover {
+    background-color: #dc2626 !important;
+}
+
+/* ========================================
+   TENDERS - INDEX PAGE
+   ======================================== */
+
+/* Collapsible tender rows - for comment display */
+.tenders-index-collapse {
+    display: none !important;
+    visibility: visible !important;
+}
+
+.tenders-index-collapse.show {
+    display: table-row !important;
+    visibility: visible !important;
+}
+
+/* Ensure cells are visible when shown */
+.tenders-index-collapse.show td {
+    display: table-cell !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* Row expanded state - blue background */
+.tenders-index-row-expanded {
+    background-color: #dbeafe !important;
+}
+
+/* Row hover effect */
+.tenders-index-clickable-row {
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.tenders-index-clickable-row:hover {
+    background-color: #eff6ff !important;
+}
+

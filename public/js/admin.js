@@ -1,165 +1,91 @@
-// Custom Admin JavaScript - Replacing AdminKit functionality
+// Admin JavaScript - Modern and Clean
 document.addEventListener('DOMContentLoaded', function() {
-    // Sidebar toggle functionality
-    const sidebarToggle = document.querySelector('.sidebar-toggle');
-    const sidebar = document.querySelector('#sidebar');
-    const main = document.querySelector('.main');
     
-    if (sidebarToggle && sidebar) {
-        sidebarToggle.addEventListener('click', function(e) {
-            e.preventDefault();
-            sidebar.classList.toggle('collapsed');
-            main.classList.toggle('sidebar-collapsed');
-            
-            // Store sidebar state in localStorage
-            const isCollapsed = sidebar.classList.contains('collapsed');
-            localStorage.setItem('sidebar-collapsed', isCollapsed);
+    // Mobile Sidebar Toggle (RTL - slides right)
+    const sidebarToggles = document.querySelectorAll('.sidebar-toggle');
+    const sidebar = document.getElementById('sidebar');
+    
+    if (sidebar && sidebarToggles.length > 0) {
+        // Create backdrop
+        const backdrop = document.createElement('div');
+        backdrop.id = 'sidebar-backdrop';
+        backdrop.className = 'fixed inset-0 bg-black/50 z-40 hidden';
+        document.body.appendChild(backdrop);
+        
+        // Toggle sidebar (translate-x-full for RTL - moves to right when hidden)
+        sidebarToggles.forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                sidebar.classList.toggle('translate-x-full');
+                backdrop.classList.toggle('hidden');
+            });
         });
         
-        // Restore sidebar state from localStorage
-        const isCollapsed = localStorage.getItem('sidebar-collapsed') === 'true';
-        if (isCollapsed) {
-            sidebar.classList.add('collapsed');
-            main.classList.add('sidebar-collapsed');
+        // Close on backdrop click
+        backdrop.addEventListener('click', () => {
+            sidebar.classList.add('translate-x-full');
+            backdrop.classList.add('hidden');
+        });
+    }
+    
+    // Real-time Clock
+    function updateClock() {
+        const clockElement = document.getElementById('current-time');
+        if (clockElement) {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            clockElement.textContent = `${hours}:${minutes}`;
         }
     }
     
-    // Initialize Feather icons
+    // Update clock immediately and then every minute
+    updateClock();
+    setInterval(updateClock, 60000);
+    
+    // Add smooth scroll behavior
+    document.documentElement.style.scrollBehavior = 'smooth';
+    
+    // Initialize Feather Icons
     if (typeof feather !== 'undefined') {
         feather.replace();
+        
+        // Re-initialize icons after a short delay for dynamic content
+        setTimeout(() => {
+            feather.replace();
+        }, 100);
     }
     
-    // Dropdown functionality
-    const dropdownToggles = document.querySelectorAll('[data-bs-toggle="dropdown"]');
-    dropdownToggles.forEach(toggle => {
-        toggle.addEventListener('click', function(e) {
-            e.preventDefault();
-            const dropdown = this.nextElementSibling;
-            if (dropdown && dropdown.classList.contains('dropdown-menu')) {
-                dropdown.classList.toggle('show');
-            }
-        });
-    });
+    // Add subtle animations to navbar on scroll
+    let lastScroll = 0;
+    const navbar = document.querySelector('nav');
     
-    // Close dropdowns when clicking outside
-    document.addEventListener('click', function(e) {
-        if (!e.target.closest('.dropdown')) {
-            document.querySelectorAll('.dropdown-menu.show').forEach(menu => {
-                menu.classList.remove('show');
-            });
-        }
-    });
-    
-    // Table row click handlers for collapsible content
-    const collapsibleRows = document.querySelectorAll('[data-bs-target]');
-    collapsibleRows.forEach(row => {
-        row.addEventListener('click', function() {
-            const targetId = this.getAttribute('data-bs-target');
-            const target = document.querySelector(targetId);
-            if (target) {
-                target.classList.toggle('show');
-            }
-        });
-    });
-    
-    // Form validation and submission
-    const forms = document.querySelectorAll('form[data-validate]');
-    forms.forEach(form => {
-        form.addEventListener('submit', function(e) {
-            if (!this.checkValidity()) {
-                e.preventDefault();
-                e.stopPropagation();
-            }
-            this.classList.add('was-validated');
-        });
-    });
-    
-    // Auto-hide alerts
-    const alerts = document.querySelectorAll('.alert[data-auto-hide]');
-    alerts.forEach(alert => {
-        const delay = alert.getAttribute('data-auto-hide') || 5000;
-        setTimeout(() => {
-            alert.style.opacity = '0';
-            setTimeout(() => alert.remove(), 300);
-        }, delay);
-    });
-    
-    // Search functionality
-    const searchInputs = document.querySelectorAll('[data-search]');
-    searchInputs.forEach(input => {
-        input.addEventListener('input', function() {
-            const searchTerm = this.value.toLowerCase();
-            const targetSelector = this.getAttribute('data-search');
-            const targets = document.querySelectorAll(targetSelector);
+    if (navbar) {
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
             
-            targets.forEach(target => {
-                const text = target.textContent.toLowerCase();
-                if (text.includes(searchTerm)) {
-                    target.style.display = '';
-                } else {
-                    target.style.display = 'none';
+            if (currentScroll > 20) {
+                navbar.classList.add('shadow-lg');
+            } else {
+                navbar.classList.remove('shadow-lg');
+                navbar.classList.add('shadow-md');
+            }
+            
+            lastScroll = currentScroll;
+        });
+    }
+    
+    // Ensure Bootstrap dropdowns work properly
+    // This ensures dropdown closes when clicking outside
+    document.addEventListener('click', function(event) {
+        const dropdowns = document.querySelectorAll('.dropdown-menu.show');
+        dropdowns.forEach(dropdown => {
+            const button = dropdown.previousElementSibling;
+            if (!dropdown.contains(event.target) && !button.contains(event.target)) {
+                const bsDropdown = bootstrap.Dropdown.getInstance(button);
+                if (bsDropdown) {
+                    bsDropdown.hide();
                 }
-            });
-        });
-    });
-    
-    // Initialize tooltips
-    const tooltipElements = document.querySelectorAll('[data-tooltip]');
-    tooltipElements.forEach(element => {
-        element.addEventListener('mouseenter', function() {
-            const tooltip = document.createElement('div');
-            tooltip.className = 'tooltip-custom';
-            tooltip.textContent = this.getAttribute('data-tooltip');
-            document.body.appendChild(tooltip);
-            
-            const rect = this.getBoundingClientRect();
-            tooltip.style.position = 'absolute';
-            tooltip.style.top = rect.top - tooltip.offsetHeight - 5 + 'px';
-            tooltip.style.left = rect.left + (rect.width / 2) - (tooltip.offsetWidth / 2) + 'px';
-            tooltip.style.zIndex = '9999';
-        });
-        
-        element.addEventListener('mouseleave', function() {
-            const tooltip = document.querySelector('.tooltip-custom');
-            if (tooltip) tooltip.remove();
+            }
         });
     });
 });
-
-// Utility functions
-window.AdminUtils = {
-    // Show loading state
-    showLoading: function(element) {
-        if (element) {
-            element.disabled = true;
-            element.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>در حال پردازش...';
-        }
-    },
-    
-    // Hide loading state
-    hideLoading: function(element, originalText) {
-        if (element) {
-            element.disabled = false;
-            element.innerHTML = originalText;
-        }
-    },
-    
-    // Show confirmation dialog
-    confirm: function(message, callback) {
-        if (confirm(message)) {
-            callback();
-        }
-    },
-    
-    // Format numbers with Persian locale
-    formatNumber: function(number) {
-        return new Intl.NumberFormat('fa-IR').format(number);
-    },
-    
-    // Format date to Persian
-    formatDate: function(date) {
-        // This would need a Persian date library like moment-jalaali
-        return new Date(date).toLocaleDateString('fa-IR');
-    }
-};
-

@@ -1,121 +1,238 @@
 @component('admin.layouts.content')
 
-<div class="row justify-content-center" dir="rtl">
-    <div class="col-lg-12">
-          <div class="card shadow-sm border-0 rounded-3">
-                <div class="card-header bg-white border-0 text-center">
-                    <div class="d-flex flex-column align-items-center gap-3">
-                        
-                        <!-- Title -->
-                        <h3 class="card-title fw-bold text-dark mb-0">فرصت‌های فروش</h3>
+<div class="min-h-screen bg-gray-50 py-2 sm:py-4 px-2 sm:px-3" dir="rtl">
+    <div class="max-w-6xl mx-auto">
 
-                        <!-- Buttons -->
-                        <div class="d-flex flex-wrap justify-content-center gap-2">
-                            <a href="{{ route('sales.create') }}" 
-                            class="btn btn-primary btn-lg px-4 rounded-pill">
-                            ایجاد فرصت فروش 
-                            </a>
-                            <a href="{{ route('sales.index') }}" 
-                            class="btn btn-outline-primary btn-lg px-4 rounded-pill">
-                            لیست فرصت فروش
-                            </a>
-                        </div>
-                    </div>
+        <!-- Compact Header -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-2 mb-3 bg-white rounded-lg shadow-sm px-3 py-2.5 sm:px-4 sm:py-3 border border-gray-200">
+            <div class="flex items-center gap-2">
+                <div class="bg-blue-600 text-white rounded-lg p-1.5 sm:p-2">
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                    </svg>
                 </div>
+                <h1 class="text-base sm:text-lg font-bold text-gray-800">ویرایش فرصت فروش</h1>
             </div>
+            <a href="{{ route('sales.index') }}" 
+               class="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-4 sm:py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg transition-colors duration-200 text-xs sm:text-sm font-medium">
+                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+                <span>لیست فرصت‌های فروش</span>
+            </a>
+        </div>
+
+        <!-- Error Alerts -->
             @if ($errors->any())
-                <div class="bg-danger text-light p-2 rounded mb-3">
-                    <ul class="mb-0">
+            <div class="bg-red-50 border-r-4 border-red-500 text-red-700 px-4 py-3 rounded-xl shadow-sm mb-4">
+                <div class="flex items-start gap-2">
+                    <svg class="w-5 h-5 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path>
+                    </svg>
+                    <ul class="text-sm list-disc list-inside space-y-1">
                         @foreach ($errors->all() as $error)
                             <li>{{ $error }}</li>
                         @endforeach
                     </ul>
                 </div>
+                </div>
             @endif
-    </div>
 
-    <div class="d-flex justify-content-center align-items-center">
-        <div class="card sale-card" dir="rtl">
-            <div class="card-header">
-                <h3 class="card-title">ویرایش فرصت فروش #{{ $sale->id }}</h3>
+        <!-- Step Indicator -->
+        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-4 sm:p-6 mb-3">
+            <div class="flex items-center justify-between">
+                <!-- Step 1 -->
+                <div class="flex items-center gap-2 step-indicator" data-step="1">
+                    <div class="flex flex-col items-center">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm sm:text-base step-circle transition-all duration-300">
+                            1
+                        </div>
+                        <span class="text-xs sm:text-sm font-medium text-blue-600 mt-2 step-label">شرکت</span>
+                    </div>
+                </div>
+                <div class="flex-1 h-1 bg-gray-300 mx-2 rounded step-line"></div>
+                
+                <!-- Step 2 -->
+                <div class="flex items-center gap-2 step-indicator" data-step="2">
+                    <div class="flex flex-col items-center">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gray-300 text-gray-600 flex items-center justify-center font-bold text-sm sm:text-base step-circle transition-all duration-300">
+                            2
+                        </div>
+                        <span class="text-xs sm:text-sm font-medium text-gray-500 mt-2 step-label">محصولات</span>
+                    </div>
+                </div>
+                <div class="flex-1 h-1 bg-gray-300 mx-2 rounded step-line"></div>
+                
+                <!-- Step 3 -->
+                <div class="flex items-center gap-2 step-indicator" data-step="3">
+                    <div class="flex flex-col items-center">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gray-300 text-gray-600 flex items-center justify-center font-bold text-sm sm:text-base step-circle transition-all duration-300">
+                            3
+                        </div>
+                        <span class="text-xs sm:text-sm font-medium text-gray-500 mt-2 step-label">مذاکره</span>
+                    </div>
+    </div>
+                <div class="flex-1 h-1 bg-gray-300 mx-2 rounded step-line"></div>
+                
+                <!-- Step 4 -->
+                <div class="flex items-center gap-2 step-indicator" data-step="4">
+                    <div class="flex flex-col items-center">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gray-300 text-gray-600 flex items-center justify-center font-bold text-sm sm:text-base step-circle transition-all duration-300">
+                            4
+                        </div>
+                        <span class="text-xs sm:text-sm font-medium text-gray-500 mt-2 step-label">پیگیری</span>
+                    </div>
+                </div>
+            </div>
             </div>
 
-            <form id="editSaleForm" action="{{ route('sales.update', $sale->id) }}" method="POST" enctype="multipart/form-data" class="sales-form">
+        <form action="{{ route('sales.update', $sale->id) }}" method="POST" enctype="multipart/form-data">
                 @csrf
                 @method('PUT')
 
-                <!-- STEP 1 -->
-                <div class="step" id="step-1">
-                    <div class="card-body text-center">
-                        <h4 class="mb-5">مرحله ۱: اطلاعات اولیه</h4>
+            <!-- Step 1: Company & Responsibles -->
+            <div class="step-content" id="step-1">
+                <!-- Company Info -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden mb-3">
+                    <div class="bg-blue-600 px-3 py-2 sm:px-4 sm:py-2.5">
+                        <h2 class="text-sm sm:text-base font-semibold text-white flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                            </svg>
+                            <span>اطلاعات شرکت</span>
+                        </h2>
+                    </div>
 
-                        <!-- نام شرکت (readonly) -->
-                        <div class="group-sale mx-auto">
-                            <input type="text" readonly name="company_name" id="company_name" value="{{ old('company_name', $sale->company_name) }}">
-                            <label for="company_name">نام شرکت</label>
+                    <div class="p-3 sm:p-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                            <!-- نام شرکت -->
+                            <div>
+                                <label for="company_name" class="block text-xs sm:text-sm font-semibold text-gray-700 mb-1.5 flex items-center gap-1">
+                                    <svg class="w-3.5 h-3.5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                                    </svg>
+                                    نام شرکت
+                                </label>
+                                <input type="text" readonly name="company_name" id="company_name"
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg bg-gray-50 text-sm"
+                                       value="{{ old('company_name', $sale->company_name) }}">
                         </div>
 
                         <!-- آدرس -->
-                        <div class="group-sale mx-auto">
-                            <input type="text" name="address" id="address" value="{{ old('address', $sale->address) }}">
-                            <label for="address">آدرس</label>
+                            <div>
+                                <label for="address" class="block text-xs sm:text-sm font-semibold text-gray-700 mb-1.5 flex items-center gap-1">
+                                    <svg class="w-3.5 h-3.5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    </svg>
+                                    آدرس
+                                </label>
+                                <input type="text" name="address" id="address"
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors text-sm"
+                                       placeholder="آدرس شرکت"
+                                       value="{{ old('address', $sale->address) }}">
+                            </div>
                         </div>
-
-                        <!-- مسئولین -->
-                        <div id="responsibles-wrapper" class="mx-auto">
-                            @php $responsibleIndex = 0; @endphp
-                            @foreach(old('responsibles', $sale->responsibles) as $responsible)
-                                <div class="responsible-item mb-3 p-3 border rounded d-flex flex-wrap gap-2 align-items-center">
-                                    <div class="group-sale flex-grow-1 min-w-150">
-                                        <input type="text" name="responsibles[{{ $responsibleIndex }}][responsible_name]" value="{{ $responsible['responsible_name'] }}" required>
-                                        <label>نام مسئول</label>
-                                    </div>
-                                    <div class="group-sale flex-grow-1 min-w-150">
-                                        <input type="tel" name="responsibles[{{ $responsibleIndex }}][phone]" value="{{ $responsible['phone'] }}" dir="rtl" required>
-                                        <label>شماره تماس</label>
-                                    </div>
-                                    <button type="button" class="btn btn-danger btn-sm remove-responsible mt-2 mt-md-0">حذف</button>
-                                </div>
-                                @php $responsibleIndex++; @endphp
-                            @endforeach
-                        </div>
-
-                        <button type="button" id="add-responsible" class="btn btn-outline-primary mt-3">
-                            افزودن مسئول دیگر
-                        </button>
                     </div>
                 </div>
 
+                <!-- Responsibles -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden mb-3">
+                    <div class="bg-blue-600 px-3 py-2 sm:px-4 sm:py-2.5 flex justify-between items-center">
+                        <h2 class="text-sm sm:text-base font-semibold text-white flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                            </svg>
+                            <span>مسئولین ارتباطی</span>
+                        </h2>
+                        <button type="button" id="add-responsible" 
+                                class="inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white text-blue-600 hover:bg-blue-50 rounded-lg transition-colors text-xs font-medium">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                            </svg>
+                            <span class="hidden sm:inline">افزودن</span>
+                        </button>
+                        </div>
 
-                <!-- STEP 2 - products (editable, can add/remove rows) -->
-                <div class="step d-none" id="step-2">
-                    <div class="card-body">
-                        <h4 class="mb-3">جزئیات محصول</h4>
+                    <div class="p-3 sm:p-4" id="responsibles-wrapper">
+                            @php $responsibleIndex = 0; @endphp
+                            @foreach(old('responsibles', $sale->responsibles) as $responsible)
+                        <div class="responsible-item mb-2.5 p-2.5 sm:p-3 bg-blue-50 border border-blue-200 rounded-lg">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 items-end">
+                                <div class="lg:col-span-5">
+                                    <label class="block text-xs font-semibold text-gray-700 mb-1 flex items-center gap-1">
+                                        <svg class="w-3 h-3 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                                        </svg>
+                                        نام مسئول <span class="text-red-500">*</span>
+                                    </label>
+                                    <input type="text" name="responsibles[{{ $responsibleIndex }}][responsible_name]" 
+                                           value="{{ $responsible['responsible_name'] }}" required
+                                           class="w-full px-2.5 py-1.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-xs sm:text-sm"
+                                           placeholder="نام و نام خانوادگی">
+                                    </div>
+                                <div class="lg:col-span-5">
+                                    <label class="block text-xs font-semibold text-gray-700 mb-1 flex items-center gap-1">
+                                        <svg class="w-3 h-3 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                                        </svg>
+                                        شماره تماس <span class="text-red-500">*</span>
+                                    </label>
+                                    <input type="tel" name="responsibles[{{ $responsibleIndex }}][phone]" 
+                                           value="{{ $responsible['phone'] }}" dir="rtl" required
+                                           class="w-full px-2.5 py-1.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-xs sm:text-sm"
+                                           placeholder="09123456789">
+                                    </div>
+                                <div class="lg:col-span-2">
+                                    <button type="button" class="w-full px-2.5 py-1.5 bg-red-50 hover:bg-red-100 text-red-600 rounded-lg transition-colors text-xs font-medium border border-red-200 hover:border-red-300 remove-responsible">
+                                        <svg class="w-3.5 h-3.5 inline-block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                        </svg>
+                                        <span class="hidden sm:inline mr-1">حذف</span>
+                                    </button>
+                                </div>
+                            </div>
+                                </div>
+                                @php $responsibleIndex++; @endphp
+                            @endforeach
+                    </div>
+                </div>
+                        </div>
 
-                        <div class="table-responsive product-table-wrapper">
-                            <table class="product-table table table-bordered align-middle text-center" id="productTable">
-                                <thead class="table-light">
-                                    <tr>
-                                        <th>حذف</th>
-                                        <th>ردیف</th>
-                                        <th>نام محصول</th>
-                                        <th>مقدار</th>
-                                        <th>قیمت واحد</th>
-                                        <th>مبلغ کل</th>
-                                    </tr>
-                                </thead>
+            <!-- Step 2: Products -->
+            <div class="step-content hidden" id="step-2">
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden mb-3">
+                    <div class="bg-blue-600 px-3 py-2 sm:px-4 sm:py-2.5 flex justify-between items-center">
+                        <h2 class="text-sm sm:text-base font-semibold text-white flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                            </svg>
+                            <span>محصولات درخواستی</span>
+                        </h2>
+                        <button type="button" id="addProductBtn" 
+                                class="inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white text-blue-600 hover:bg-blue-50 rounded-lg transition-colors text-xs font-medium">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                            </svg>
+                            <span class="hidden sm:inline">محصول جدید</span>
+                            <span class="sm:hidden">جدید</span>
+                        </button>
+                </div>
 
-                                <tbody id="productFormsContainer">
+                    <div class="p-3 sm:p-4">
+                        <div class="space-y-2.5" id="productFormsContainer">
                                     @if($sale->products && $sale->products->count())
                                         @foreach($sale->products as $i => $p)
-                                            <tr class="product-form">
-                                                <td data-label="حذف" class="text-end">
-                                                    <button type="button" class="btn btn-sm btn-danger removeProductBtn">✖</button>
-                                                </td>
-                                                <td data-label="ردیف" class="product-number">{{ $i + 1 }}</td>
-
-                                                <td data-label="نام محصول">
-                                                    <select name="requested_products[]" class="form-select product-select no-arrow">
+                                <div class="product-form bg-blue-50 border border-blue-200 rounded-lg p-2.5 sm:p-3">
+                                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 items-end">
+                                        <div class="lg:col-span-4">
+                                            <label class="block text-xs font-semibold text-gray-700 mb-1 flex items-center gap-1">
+                                                <svg class="w-3 h-3 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                                                </svg>
+                                                محصول
+                                            </label>
+                                            <select name="requested_products[]" class="form-select product-select w-full px-2.5 py-1.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-xs sm:text-sm">
                                                         <option value="">انتخاب محصول...</option>
                                                         @foreach($products as $product)
                                                             <option value="{{ $product->id }}" data-price="{{ $product->price }}"
@@ -124,30 +241,49 @@
                                                             </option>
                                                         @endforeach
                                                     </select>
-                                                </td>
-
-                                                <td data-label="مقدار">
-                                                    <input type="number" name="volume[]" class="form-control volume-input"
-                                                        value="{{ $p->volume }}" placeholder="مثال: 500">
-                                                </td>
-
-                                                <td data-label="قیمت واحد">
-                                                    <input type="number" name="unit_price[]" class="form-control unit-price"
+                                        </div>
+                                        <div class="lg:col-span-3">
+                                            <label class="block text-xs font-semibold text-gray-700 mb-1 flex items-center gap-1">
+                                                <svg class="w-3 h-3 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"></path>
+                                                </svg>
+                                                مقدار
+                                            </label>
+                                            <input type="number" name="volume[]" class="volume-input w-full px-2.5 py-1.5 border border-gray-300 rounded-lg text-center focus:ring-2 focus:ring-blue-500 focus:border-transparent text-xs sm:text-sm" 
+                                                   value="{{ $p->volume }}" placeholder="500">
+                                        </div>
+                                        <div class="lg:col-span-3">
+                                            <label class="block text-xs font-semibold text-gray-700 mb-1 flex items-center gap-1">
+                                                <svg class="w-3 h-3 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                                </svg>
+                                                قیمت واحد
+                                            </label>
+                                            <input type="number" name="unit_price[]" class="unit-price w-full px-2.5 py-1.5 border border-gray-300 rounded-lg text-center focus:ring-2 focus:ring-blue-500 focus:border-transparent text-xs sm:text-sm bg-gray-100" 
                                                         value="{{ $p->unit_price }}" placeholder="0">
-                                                </td>
-
-                                                <td data-label="مبلغ کل" class="row-total">
-                                                    {{ number_format(($p->volume ?? 0) * ($p->unit_price ?? 0)) }}
-                                                </td>
-
-                                            </tr>
+                                        </div>
+                                        <div class="lg:col-span-2">
+                                            <button type="button" class="w-full px-2.5 py-1.5 bg-red-50 hover:bg-red-100 text-red-600 rounded-lg transition-colors text-xs font-medium border border-red-200 hover:border-red-300 removeProductBtn">
+                                                <svg class="w-3.5 h-3.5 inline-block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                                </svg>
+                                                <span class="hidden sm:inline mr-1">حذف</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
                                         @endforeach
                                     @else
-                                        {{-- fallback empty row --}}
-                                        <tr class="product-form">
-                                            <td data-label="ردیف" class="product-number">1</td>
-                                            <td data-label="نام محصول">
-                                                <select name="requested_products[]" class="form-select product-select no-arrow">
+                                <div class="product-form bg-blue-50 border border-blue-200 rounded-lg p-2.5 sm:p-3">
+                                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 items-end">
+                                        <div class="lg:col-span-4">
+                                            <label class="block text-xs font-semibold text-gray-700 mb-1 flex items-center gap-1">
+                                                <svg class="w-3 h-3 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                                                </svg>
+                                                محصول
+                                            </label>
+                                            <select name="requested_products[]" class="form-select product-select w-full px-2.5 py-1.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-xs sm:text-sm">
                                                     <option value="">انتخاب محصول...</option>
                                                     @foreach($products as $product)
                                                         <option value="{{ $product->id }}" data-price="{{ $product->price }}">
@@ -155,79 +291,74 @@
                                                         </option>
                                                     @endforeach
                                                 </select>
-                                            </td>
-                                            <td data-label="مقدار">
-                                                <input type="number" name="volume[]" class="form-control volume-input" placeholder="مثال: 500">
-                                            </td>
-                                            <td data-label="قیمت واحد">
-                                                <input type="number" name="unit_price[]" class="form-control unit-price" placeholder="0">
-                                            </td>
-                                            <td data-label="مبلغ کل" class="row-total">0</td>
-                                            <td data-label="حذف" class="text-end">
-                                                <button type="button" class="btn btn-sm btn-danger removeProductBtn">✖</button>
-                                            </td>
-                                        </tr>
+                                        </div>
+                                        <div class="lg:col-span-3">
+                                            <label class="block text-xs font-semibold text-gray-700 mb-1 flex items-center gap-1">
+                                                <svg class="w-3 h-3 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"></path>
+                                                </svg>
+                                                مقدار
+                                            </label>
+                                            <input type="number" name="volume[]" class="volume-input w-full px-2.5 py-1.5 border border-gray-300 rounded-lg text-center focus:ring-2 focus:ring-blue-500 focus:border-transparent text-xs sm:text-sm" 
+                                                   placeholder="500">
+                                        </div>
+                                        <div class="lg:col-span-3">
+                                            <label class="block text-xs font-semibold text-gray-700 mb-1 flex items-center gap-1">
+                                                <svg class="w-3 h-3 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                                </svg>
+                                                قیمت واحد
+                                            </label>
+                                            <input type="number" name="unit_price[]" class="unit-price w-full px-2.5 py-1.5 border border-gray-300 rounded-lg text-center focus:ring-2 focus:ring-blue-500 focus:border-transparent text-xs sm:text-sm bg-gray-100" 
+                                                   placeholder="0">
+                                        </div>
+                                        <div class="lg:col-span-2">
+                                            <button type="button" class="w-full px-2.5 py-1.5 bg-red-50 hover:bg-red-100 text-red-600 rounded-lg transition-colors text-xs font-medium border border-red-200 hover:border-red-300 removeProductBtn">
+                                                <svg class="w-3.5 h-3.5 inline-block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                                </svg>
+                                                <span class="hidden sm:inline mr-1">حذف</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
                                     @endif
-                                </tbody>
-
-                                <tfoot>
-                                    <tr>
-                                        <td colspan="4" class="text-end fw-bold">جمع کل</td>
-                                        <td id="grandTotal" class="fw-bold">
-                                            {{ number_format($sale->total_price ?? 0) }}
-                                        </td>
-                                        <td></td>
-                                    </tr>
-                                </tfoot>
-                            </table>
-
-                            <!-- hidden total input (important for saving total price) -->
-                            <input type="hidden" name="total_price" id="totalPriceInput"
-                                value="{{ old('total_price', $sale->total_price ?? 0) }}">
                         </div>
 
-                        <button type="button" class="btn btn-success mt-3" id="addProductBtn">➕ افزودن محصول جدید</button>
-
-                        <!-- template for JS adding new rows -->
-                        <template id="productFormTemplate">
-                            <tr class="product-form">
-                                <td data-label="حذف" class="text-end">
-                                    <button type="button" class="btn btn-sm btn-danger removeProductBtn">✖</button>
-                                </td>
-                                <td data-label="ردیف" class="product-number">__INDEX__</td>
-                                <td data-label="نام محصول">
-                                    <select name="requested_products[]" class="form-select product-select no-arrow">
-                                        <option value="">انتخاب محصول...</option>
-                                        @foreach($products as $product)
-                                            <option value="{{ $product->id }}" data-price="{{ $product->price }}">
-                                                {{ $product->name }}
-                                            </option>
-                                        @endforeach
-                                    </select>
-                                </td>
-                                <td data-label="مقدار">
-                                    <input type="number" name="volume[]" class="form-control volume-input">
-                                </td>
-                                <td data-label="قیمت واحد">
-                                    <input type="number" name="unit_price[]" class="form-control unit-price">
-                                </td>
-                                <td data-label="مبلغ کل" class="row-total">0</td>
-                            </tr>
-                        </template>
+                        <!-- Total Price -->
+                        <div class="mt-3 pt-3 border-t border-blue-200 flex justify-between items-center">
+                            <span class="text-sm font-bold text-gray-700">جمع کل:</span>
+                            <span id="grandTotal" class="text-lg font-bold text-blue-600">{{ number_format($sale->total_price ?? 0) }} تومان</span>
+                        </div>
+                        <input type="hidden" name="total_price" id="totalPriceInput" value="{{ old('total_price', $sale->total_price ?? 0) }}">
+                    </div>
                     </div>
                 </div>
 
+            <!-- Step 3: Negotiation -->
+            <div class="step-content hidden" id="step-3">
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden mb-3">
+                    <div class="bg-blue-600 px-3 py-2 sm:px-4 sm:py-2.5">
+                        <h2 class="text-sm sm:text-base font-semibold text-white flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"></path>
+                            </svg>
+                            <span>اطلاعات مذاکره</span>
+                        </h2>
+                    </div>
 
-                <!-- STEP 3 - negotiations -->
-                <div class="step d-none" id="step-3">
-                    <div class="card-body text-center">
-                        <h4 class="mb-5">مذاکرات</h4>
-
-                        <div class="row g-4 justify-content-center">
+                    <div class="p-3 sm:p-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                             <!-- نحوه شروع مذاکره -->
-                            <div class="col-12 col-md-6">
-                                <div class="group-sale w-100">
-                                    <select name="negotiation_start" id="negotiation_start" class="form-select">
+                            <div>
+                                <label for="negotiation_start" class="block text-xs sm:text-sm font-semibold text-gray-700 mb-1.5 flex items-center gap-1">
+                                    <svg class="w-3.5 h-3.5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
+                                    </svg>
+                                    نحوه شروع مذاکره
+                                </label>
+                                <select name="negotiation_start" id="negotiation_start"
+                                        class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors text-sm">
                                         <option value="">انتخاب کنید...</option>
                                         <option value="تماس ورودی" {{ old('negotiation_start', $sale->negotiation_start) == 'تماس ورودی' ? 'selected' : '' }}>تماس ورودی</option>
                                         <option value="تماس خروجی" {{ old('negotiation_start', $sale->negotiation_start) == 'تماس خروجی' ? 'selected' : '' }}>تماس خروجی</option>
@@ -235,17 +366,20 @@
                                         <option value="سایت" {{ old('negotiation_start', $sale->negotiation_start) == 'سایت' ? 'selected' : '' }}>سایت</option>
                                         <option value="سایر" {{ old('negotiation_start', $sale->negotiation_start) == 'سایر' ? 'selected' : '' }}>سایر</option>
                                     </select>
-                                    <label for="negotiation_start">نحوه شروع مذاکره</label>
-                                </div>
                             </div>
 
-                            <!-- مذاکره اصلی -->
-                            <div class="col-12 col-md-6">
-                                <div class="group-sale w-100">
-                                    <input type="text" name="main_negotiation" id="main_negotiation" placeholder=" "
+                            <!-- خلاصه مذاکره -->
+                            <div>
+                                <label for="main_negotiation" class="block text-xs sm:text-sm font-semibold text-gray-700 mb-1.5 flex items-center gap-1">
+                                    <svg class="w-3.5 h-3.5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                    </svg>
+                                    خلاصه مذاکره
+                                </label>
+                                <input type="text" name="main_negotiation" id="main_negotiation"
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors text-sm"
+                                       placeholder="خلاصه‌ای از مذاکره..."
                                         value="{{ old('main_negotiation', $sale->main_negotiation) }}">
-                                    <label for="main_negotiation">خلاصه مذاکره</label>
-                                </div>
                             </div>
 
                             @php
@@ -255,49 +389,58 @@
                                         : ''
                                 );
 
-                                // If old() is Gregorian (Y-m-d), convert back to Jalali
                                 if ($editNextNegotiationDate && preg_match('/^\d{4}-\d{2}-\d{2}$/', $editNextNegotiationDate)) {
                                     try {
                                         $editNextNegotiationDate = \Morilog\Jalali\Jalalian::fromCarbon(
                                             \Carbon\Carbon::parse($editNextNegotiationDate)
                                         )->format('Y/m/d');
-                                    } catch (\Exception $e) {
-                                        // leave it unchanged if parsing fails
-                                    }
+                                    } catch (\Exception $e) {}
                                 }
                             @endphp
 
                             <!-- تاریخ پیگیری بعدی -->
-                            <div class="col-12 col-md-6">
-                                <div class="group-sale w-100">
+                            <div class="sm:col-span-2">
+                                <label for="next_negotiation_date" class="block text-xs sm:text-sm font-semibold text-gray-700 mb-1.5 flex items-center gap-1">
+                                    <svg class="w-3.5 h-3.5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    تاریخ پیگیری بعدی
+                                </label>
                                     <input data-jdp
                                         data-jdp-min-date="{{ \Morilog\Jalali\Jalalian::now()->subDays(2)->format('Y/m/d') }}"
                                         name="next_negotiation_date" id="next_negotiation_date"
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg text-center focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors bg-gray-50 hover:bg-white text-sm"
                                         value="{{ $editNextNegotiationDate }}">
-                                    <label for="next_negotiation_date">تاریخ پیگیری بعدی</label>
-                                </div>
                             </div>
-
+                        </div>
                         </div>
                     </div>
                 </div>
 
+            <!-- Step 4: Follow-ups -->
+            <div class="step-content hidden" id="step-4">
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden mb-3">
+                    <div class="bg-blue-600 px-3 py-2 sm:px-4 sm:py-2.5">
+                        <h2 class="text-sm sm:text-base font-semibold text-white flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                            </svg>
+                            <span>پیگیری‌های ثبت شده</span>
+                        </h2>
+                    </div>
 
-                <!-- FOLLOWUPS -->
-                <div class="step d-none" id="step-4">
-                    <div class="card-body">
-                        <h4 class="mb-3">پیگیری‌ها</h4>
-
+                    <div class="p-3 sm:p-4">
                         @forelse($sale->followups as $i => $f)
-                            <div class="card mb-3 p-3">
-                            
-                            <!-- Hidden ID -->
+                            <div class="bg-blue-50 border border-blue-200 rounded-lg p-3 mb-3">
                             <input type="hidden" name="existing_followups[{{ $i }}][id]" value="{{ $f->id }}">
                             
-                            <div class="mb-2">
-                                    <h5 class="mb-0">پیگیری {{ $i + 1 }}</h5>
-                                </div>
-                                <!-- Next followup date (editable) -->
+                                <h5 class="text-sm font-bold text-blue-600 mb-3 flex items-center gap-2">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                    </svg>
+                                    پیگیری {{ $i + 1 }}
+                                </h5>
+
                                 @php
                                 $oldNextFollowupDate = old("existing_followups.$i.next_followup_date",
                                     $f->next_followup_date
@@ -305,327 +448,255 @@
                                         : ''
                                 );
 
-                                // Convert Gregorian (Y-m-d) back to Jalali (Y/m/d)
                                 if ($oldNextFollowupDate && preg_match('/^\d{4}-\d{2}-\d{2}$/', $oldNextFollowupDate)) {
                                     try {
                                         $oldNextFollowupDate = \Morilog\Jalali\Jalalian::fromCarbon(
                                             \Carbon\Carbon::parse($oldNextFollowupDate)
                                         )->format('Y/m/d');
-                                    } catch (\Exception $e) {
-                                        // leave unchanged if parsing fails
-                                    }
+                                    } catch (\Exception $e) {}
                                 }
                             @endphp
 
-                            <div class="group-sale mx-auto">
-                                <input data-jdp class="form-control"
+                                <div class="grid grid-cols-1 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-gray-700 mb-1.5 flex items-center gap-1">
+                                            <svg class="w-3.5 h-3.5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                            </svg>
+                                            تاریخ پیگیری بعدی
+                                        </label>
+                                        <input data-jdp
                                     name="existing_followups[{{ $i }}][next_followup_date]"
+                                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-center focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-50 hover:bg-white text-sm"
                                     value="{{ $oldNextFollowupDate }}">
-                                <label>تاریخ پیگیری بعدی</label>
                             </div>
 
-
-                                <!-- Followup text (editable) -->
-                                <div class="group-sale mx-auto">
-                                    <textarea name="existing_followups[{{ $i }}][followup_text]" class="form-control" rows="3">{{ old("existing_followups.$i.followup_text", $f->followup_text) }}</textarea>
-                                    <label>یادداشت پیگیری</label>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-gray-700 mb-1.5 flex items-center gap-1">
+                                            <svg class="w-3.5 h-3.5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                            </svg>
+                                            یادداشت پیگیری
+                                        </label>
+                                        <textarea name="existing_followups[{{ $i }}][followup_text]" 
+                                                  class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm" 
+                                                  rows="3">{{ old("existing_followups.$i.followup_text", $f->followup_text) }}</textarea>
+                                    </div>
                                 </div>
-
                             </div>
                         @empty
-                            <div class="alert alert-secondary">هیچ پیگیری‌ای ثبت نشده است.</div>
+                            <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 text-center text-gray-600 text-sm">
+                                <svg class="w-12 h-12 mx-auto text-blue-300 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                </svg>
+                                هیچ پیگیری‌ای ثبت نشده است
+                            </div>
                         @endforelse
                     </div>
                 </div>
-
-                <!-- Navigation footer -->
-                <div class="card-footer d-flex flex-column flex-sm-row justify-content-between gap-2">
-                    <!-- Left buttons -->
-                    <div class="d-flex flex-column flex-sm-row gap-2">
-                        <button type="button" class="btn btn-outline-secondary w-100" id="prevBtn">قبلی</button>
-                        <button type="button" class="btn btn-primary w-100" id="nextBtn">بعدی</button>
                     </div>
 
-                    <!-- Right buttons -->
-                    <div class="d-flex flex-column flex-sm-row gap-2 mt-2 mt-sm-0">
-                        <a href="{{ route('sales.index', $sale->id) }}" class="btn btn-secondary w-100">انصراف</a>
-                        <button type="submit" class="btn btn-success w-100" id="submitBtn">ذخیره تغییرات</button>
+            <!-- Navigation Buttons -->
+            <div class="flex flex-col sm:flex-row justify-between gap-2 pt-2">
+                <div class="flex gap-2">
+                    <button type="button" id="prevBtn"
+                            class="inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-lg transition-colors duration-200 font-medium text-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                        </svg>
+                        <span>قبلی</span>
+                    </button>
+                    <button type="button" id="nextBtn"
+                            class="inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors duration-200 font-semibold text-sm">
+                        <span>بعدی</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </button>
                     </div>
+                <div class="flex gap-2">
+                    <a href="{{ route('sales.index') }}" 
+                       class="inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-lg transition-colors duration-200 font-medium text-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                        <span>انصراف</span>
+                    </a>
+                    <button type="submit" id="submitBtn" class="hidden items-center justify-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 bg-green-600 hover:bg-green-700 text-white rounded-lg transition-colors duration-200 font-semibold text-sm shadow-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <span>ذخیره تغییرات</span>
+                    </button>
                 </div>
-
+            </div>
             </form>
-        </div>
+
     </div>
 </div>
 
+<!-- Template for new product row -->
+<template id="productFormTemplate">
+    <div class="product-form bg-blue-50 border border-blue-200 rounded-lg p-2.5 sm:p-3">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 items-end">
+            <div class="lg:col-span-4">
+                <label class="block text-xs font-semibold text-gray-700 mb-1 flex items-center gap-1">
+                    <svg class="w-3 h-3 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                    </svg>
+                    محصول
+                </label>
+                <select name="requested_products[]" class="form-select product-select w-full px-2.5 py-1.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-xs sm:text-sm">
+                    <option value="">انتخاب محصول...</option>
+                    @foreach($products as $product)
+                    <option value="{{ $product->id }}" data-price="{{ $product->price }}">
+                        {{ $product->name }}
+                    </option>
+                    @endforeach
+                </select>
+            </div>
+            <div class="lg:col-span-3">
+                <label class="block text-xs font-semibold text-gray-700 mb-1 flex items-center gap-1">
+                    <svg class="w-3 h-3 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"></path>
+                    </svg>
+                    مقدار
+                </label>
+                <input type="number" name="volume[]" class="volume-input w-full px-2.5 py-1.5 border border-gray-300 rounded-lg text-center focus:ring-2 focus:ring-blue-500 focus:border-transparent text-xs sm:text-sm" 
+                       placeholder="500">
+            </div>
+            <div class="lg:col-span-3">
+                <label class="block text-xs font-semibold text-gray-700 mb-1 flex items-center gap-1">
+                    <svg class="w-3 h-3 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    قیمت واحد
+                </label>
+                <input type="number" name="unit_price[]" class="unit-price w-full px-2.5 py-1.5 border border-gray-300 rounded-lg text-center focus:ring-2 focus:ring-500 focus:border-transparent text-xs sm:text-sm bg-gray-100" 
+                       placeholder="0">
+            </div>
+            <div class="lg:col-span-2">
+                <button type="button" class="w-full px-2.5 py-1.5 bg-red-50 hover:bg-red-100 text-red-600 rounded-lg transition-colors text-xs font-medium border border-red-200 hover:border-red-300 removeProductBtn">
+                    <svg class="w-3.5 h-3.5 inline-block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                    </svg>
+                    <span class="hidden sm:inline mr-1">حذف</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</template>
+
 <script>
-    // Multi-step
+// Multi-step Navigation
     let currentStep = 1;
     const totalSteps = 4;
+
     function showStep(step) {
-        document.querySelectorAll('.step').forEach(el => el.classList.add('d-none'));
-        document.getElementById('step-' + step).classList.remove('d-none');
-        document.getElementById('prevBtn').style.display = step === 1 ? 'none' : 'inline-block';
-        document.getElementById('nextBtn').style.display = step === totalSteps ? 'none' : 'inline-block';
-    }
-    document.getElementById('nextBtn').addEventListener('click', () => { if (currentStep < totalSteps) { currentStep++; showStep(currentStep); } });
-    document.getElementById('prevBtn').addEventListener('click', () => { if (currentStep > 1) { currentStep--; showStep(currentStep); } });
-    showStep(currentStep);
-
-    // jalali datepickers (reuse)
-    jalaliDatepicker.startWatch({ minDate: "attr", maxDate: "attr" });
-
-    // Select2 for reasons (if present on this page)
-    $(document).ready(function() {
-        if ($('#reason').length) {
-            $('#reason').select2({
-                tags: true,
-                placeholder: "انتخاب یا وارد کردن دلیل...",
-                allowClear: true,
-                width: '100%'
-            });
-
-            const selectedReason = $('#reason').val();
-            if (selectedReason) {
-                $('#reason').val(selectedReason).trigger('change');
-            }
-        }
-
-        // show/hide reason area based on final_result (if present)
-        $('#final_result').on('change', function() {
-            if ($(this).val() === 'lost') {
-                $('#reason_field').show();
+    // Hide all steps
+    document.querySelectorAll('.step-content').forEach(el => el.classList.add('hidden'));
+    // Show current step
+    document.getElementById('step-' + step).classList.remove('hidden');
+    
+    // Update step indicators
+    document.querySelectorAll('.step-indicator').forEach((stepEl) => {
+        const stepNumber = parseInt(stepEl.dataset.step);
+        const circle = stepEl.querySelector('.step-circle');
+        const label = stepEl.querySelector('.step-label');
+        
+        if (stepNumber < step) {
+            // Completed
+            circle.classList.remove('bg-gray-300', 'text-gray-600', 'bg-blue-600');
+            circle.classList.add('bg-blue-700', 'text-white');
+            label.classList.remove('text-gray-500', 'text-blue-600');
+            label.classList.add('text-blue-700');
+        } else if (stepNumber === step) {
+            // Active
+            circle.classList.remove('bg-gray-300', 'text-gray-600', 'bg-blue-700');
+            circle.classList.add('bg-blue-600', 'text-white');
+            label.classList.remove('text-gray-500', 'text-blue-700');
+            label.classList.add('text-blue-600');
             } else {
-                $('#reason_field').hide();
-            }
-        });
-    });
-
-</script>
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-
-    function floatLabels() {
-        document.querySelectorAll('.group-sale').forEach(function(wrap) {
-            const ctrl = wrap.querySelector('input, select, textarea');
-            if (!ctrl) return;
-            // add filled class if value exists
-            if ((ctrl.value || '').trim() !== '') wrap.classList.add('filled');
-
-            // events to toggle filled state
-            ctrl.addEventListener('input', function() {
-                wrap.classList.toggle('filled', this.value.trim() !== '');
-            });
-            ctrl.addEventListener('change', function() {
-                wrap.classList.toggle('filled', this.value.trim() !== '');
-            });
-            ctrl.addEventListener('focus', function() {
-                wrap.classList.add('focus-within');
-            });
-            ctrl.addEventListener('blur', function() {
-                wrap.classList.remove('focus-within');
-            });
-        });
-    }
-
-    floatLabels();
-
-});
-</script>
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    const container = document.getElementById('productFormsContainer');
-    const addBtn = document.getElementById('addProductBtn');
-    const tpl = document.getElementById('productFormTemplate');
-
-    // helper: parse numbers (strip commas + Persian digits -> return Number)
-    function parseNumber(v) {
-        if (v === null || v === undefined) return 0;
-        let s = String(v).trim();
-        if (s === '') return 0;
-        // convert Persian/Arabic digits to latin
-        const persianMap = { '۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9' };
-        s = s.replace(/[۰-۹]/g, ch => persianMap[ch]);
-        // remove anything except digits, dot and minus
-        s = s.replace(/[^0-9\.\-]/g, '');
-        const n = parseFloat(s);
-        return isNaN(n) ? 0 : n;
-    }
-
-    function updateIndexes() {
-        container.querySelectorAll('.product-form').forEach((row, i) => {
-            const idxEl = row.querySelector('.product-number');
-            if (idxEl) idxEl.textContent = i + 1;
-        });
-    }
-
-    function calculateTotalPrice() {
-        let total = 0;
-        container.querySelectorAll('.product-form').forEach(form => {
-            const volInput = form.querySelector('[name="volume[]"]');
-            const priceInput = form.querySelector('[name="unit_price[]"]');
-
-            const volume = parseNumber(volInput?.value);
-            const unitPrice = parseNumber(priceInput?.value);
-
-            const rowTotal = volume * unitPrice;
-            const rowTotalEl = form.querySelector('.row-total');
-            if (rowTotalEl) rowTotalEl.textContent = rowTotal ? rowTotal.toLocaleString() : '0';
-            total += rowTotal;
-        });
-
-        const grandEl = document.getElementById('grandTotal');
-        if (grandEl) grandEl.textContent = total ? total.toLocaleString() : '0';
-
-        const totalInput = document.getElementById('totalPriceInput');
-        if (totalInput) totalInput.value = total;
-    }
-
-    // initial fix for any prefilled unit-price values that may contain commas:
-    container.querySelectorAll('input.unit-price').forEach(inp => {
-        // normalize to raw number (remove commas) keeping value numeric string
-        const n = parseNumber(inp.value);
-        inp.value = n || '';
-    });
-
-    // delegate all clicks (add, remove, edit price)
-    document.addEventListener('click', function (e) {
-        const addBtnClicked = e.target.closest && e.target.closest('#addProductBtn');
-        if (addBtnClicked) {
-            if (!tpl) {
-                console.error('productFormTemplate not found');
-                return;
-            }
-            const clone = tpl.content.cloneNode(true);
-            container.appendChild(clone);
-
-            // Make sure newly appended row has correct initial button text/state
-            const newRow = container.querySelector('.product-form:last-child');
-            if (newRow) {
-                const editBtn = newRow.querySelector('.editUnitPriceBtn');
-                const priceInput = newRow.querySelector('input.unit-price');
-                if (editBtn && priceInput) {
-                    editBtn.textContent = 'تغییر قیمت';
-                    editBtn.classList.remove('btn-success');
-                    editBtn.classList.add('btn-outline-warning');
-                    priceInput.readOnly = true;
-                    priceInput.value = priceInput.value ? parseNumber(priceInput.value) : '';
-                }
-            }
-
-            updateIndexes();
-            calculateTotalPrice();
-            return;
-        }
-
-        const removeBtn = e.target.closest && e.target.closest('.removeProductBtn');
-        if (removeBtn) {
-            const row = removeBtn.closest('.product-form');
-            if (row) row.remove();
-            updateIndexes();
-            calculateTotalPrice();
-            return;
-        }
-
-        const editBtn = e.target.closest && e.target.closest('.editUnitPriceBtn');
-        if (editBtn) {
-            const btn = editBtn;
-            const input = btn.closest('.input-group').querySelector('input.unit-price');
-            if (!input) return;
-            input.readOnly = !input.readOnly;
-            if (!input.readOnly) {
-                // enabling edit
-                input.focus();
-                btn.textContent = 'تایید';
-                btn.classList.remove('btn-outline-warning');
-                btn.classList.add('btn-success');
-            } else {
-                // disabling edit -> normalize and recalc totals
-                btn.textContent = 'تغییر قیمت';
-                btn.classList.remove('btn-success');
-                btn.classList.add('btn-outline-warning');
-                // normalize input value to numeric string (strip commas/persian digits)
-                const n = parseNumber(input.value);
-                input.value = n || '';
-                calculateTotalPrice();
-            }
-            return;
+            // Future
+            circle.classList.remove('bg-blue-600', 'text-white', 'bg-blue-700');
+            circle.classList.add('bg-gray-300', 'text-gray-600');
+            label.classList.remove('text-blue-600', 'text-blue-700');
+            label.classList.add('text-gray-500');
         }
     });
+    
+    // Control buttons
+    document.getElementById('prevBtn').style.display = step === 1 ? 'none' : 'inline-flex';
+    document.getElementById('nextBtn').style.display = step === totalSteps ? 'none' : 'inline-flex';
+    document.getElementById('submitBtn').style.display = step === totalSteps ? 'inline-flex' : 'none';
+}
 
-    // handle input and change events (delegated)
-    document.addEventListener('input', function (e) {
-        if (e.target.matches('[name="volume[]"], [name="unit_price[]"]')) {
-            // when user types unit price or volume, keep raw value and recalc
-            const n = parseNumber(e.target.value);
-            // do not format the input (so submission is clean); keep numeric string
-            e.target.value = e.target.value === '' ? '' : (isNaN(n) ? '' : String(n));
-            calculateTotalPrice();
-        }
-    });
-
-    document.addEventListener('change', function (e) {
-        // product selected -> set unit price from data-price (raw number)
-        if (e.target.matches('.product-select')) {
-            const sel = e.target;
-            const opt = sel.options[sel.selectedIndex];
-            const price = opt ? parseNumber(opt.getAttribute('data-price') || 0) : 0;
-            const row = sel.closest('.product-form');
-            const priceInput = row ? row.querySelector('input.unit-price') : null;
-            if (priceInput) {
-                priceInput.value = price || '';
-            }
-            calculateTotalPrice();
-        }
-    });
-
-    // ensure prefilled rows indexes & totals are correct
-    updateIndexes();
-    calculateTotalPrice();
-});
-</script>
-<script>
-document.addEventListener("keydown", function (event) {
-    if (event.key === "Enter") {
-        let target = event.target;
-
-        // Allow enter only in textarea
-        if (target.tagName.toLowerCase() !== "textarea") {
-            event.preventDefault();
-        }
+document.getElementById('nextBtn').addEventListener('click', () => {
+    if (currentStep < totalSteps) {
+        currentStep++;
+        showStep(currentStep);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 });
-</script>
-<script>
+
+document.getElementById('prevBtn').addEventListener('click', () => {
+    if (currentStep > 1) {
+        currentStep--;
+        showStep(currentStep);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+});
+
+showStep(currentStep);
+
+// Responsible Management
     let responsibleIndex = {{ $responsibleIndex ?? 0 }};
 
-    // Add new responsible
     document.getElementById('add-responsible').addEventListener('click', function () {
         const wrapper = document.getElementById('responsibles-wrapper');
-
         const newItem = document.createElement('div');
-        newItem.classList.add('responsible-item', 'mb-3', 'p-3', 'border', 'rounded', 'd-flex', 'flex-wrap', 'gap-2', 'align-items-center');
-
+    newItem.className = 'responsible-item mb-2.5 p-2.5 sm:p-3 bg-blue-50 border border-blue-200 rounded-lg';
         newItem.innerHTML = `
-            <div class="group-sale flex-grow-1 min-w-150">
-                <input type="text" name="responsibles[${responsibleIndex}][responsible_name]" placeholder="" required>
-                <label>نام مسئول</label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 items-end">
+            <div class="lg:col-span-5">
+                <label class="block text-xs font-semibold text-gray-700 mb-1 flex items-center gap-1">
+                    <svg class="w-3 h-3 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                    </svg>
+                    نام مسئول <span class="text-red-500">*</span>
+                </label>
+                <input type="text" name="responsibles[${responsibleIndex}][responsible_name]" required
+                       class="w-full px-2.5 py-1.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-xs sm:text-sm"
+                       placeholder="نام و نام خانوادگی">
             </div>
-            <div class="group-sale flex-grow-1 min-w-150">
-                <input type="tel" name="responsibles[${responsibleIndex}][phone]" placeholder="" dir="rtl" required>
-                <label>شماره تماس</label>
+            <div class="lg:col-span-5">
+                <label class="block text-xs font-semibold text-gray-700 mb-1 flex items-center gap-1">
+                    <svg class="w-3 h-3 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                    </svg>
+                    شماره تماس <span class="text-red-500">*</span>
+                </label>
+                <input type="tel" name="responsibles[${responsibleIndex}][phone]" dir="rtl" required
+                       class="w-full px-2.5 py-1.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-xs sm:text-sm"
+                       placeholder="09123456789">
             </div>
-            <button type="button" class="btn btn-danger btn-sm remove-responsible mt-2 mt-md-0">حذف</button>
+            <div class="lg:col-span-2">
+                <button type="button" class="w-full px-2.5 py-1.5 bg-red-50 hover:bg-red-100 text-red-600 rounded-lg transition-colors text-xs font-medium border border-red-200 hover:border-red-300 remove-responsible">
+                    <svg class="w-3.5 h-3.5 inline-block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                    </svg>
+                    <span class="hidden sm:inline mr-1">حذف</span>
+                </button>
+            </div>
+        </div>
         `;
-
         wrapper.appendChild(newItem);
         responsibleIndex++;
     });
 
-    // Remove responsible (but keep at least 1)
     document.getElementById('responsibles-wrapper').addEventListener('click', function (e) {
-        if (e.target.classList.contains('remove-responsible')) {
-            const items = document.querySelectorAll('#responsibles-wrapper .responsible-item');
+    if (e.target.closest('.remove-responsible')) {
+        const items = document.querySelectorAll('.responsible-item');
             if (items.length > 1) {
                 e.target.closest('.responsible-item').remove();
             } else {
@@ -633,6 +704,66 @@ document.addEventListener("keydown", function (event) {
             }
         }
     });
+
+// Product Management
+function calculateTotalPrice() {
+    let total = 0;
+    document.querySelectorAll('.product-form').forEach(form => {
+        const volume = parseFloat(form.querySelector('[name="volume[]"]').value) || 0;
+        const price = parseFloat(form.querySelector('[name="unit_price[]"]').value) || 0;
+        total += volume * price;
+    });
+    document.getElementById('grandTotal').textContent = total.toLocaleString() + ' تومان';
+    document.getElementById('totalPriceInput').value = total;
+}
+
+document.addEventListener('input', function (e) {
+    if (e.target.matches('[name="volume[]"], [name="unit_price[]"]')) {
+        calculateTotalPrice();
+    }
+});
+
+document.addEventListener('change', function(e) {
+    if (e.target.matches('.product-select')) {
+        const select = e.target;
+        const selectedOption = select.options[select.selectedIndex];
+        const price = selectedOption.getAttribute('data-price') || 0;
+        select.closest('.product-form').querySelector('.unit-price').value = price;
+        calculateTotalPrice();
+    }
+});
+
+document.getElementById('addProductBtn').addEventListener('click', function() {
+    const template = document.getElementById('productFormTemplate').content.cloneNode(true);
+    document.getElementById('productFormsContainer').appendChild(template);
+    calculateTotalPrice();
+});
+
+document.addEventListener('click', function(e) {
+    if (e.target.closest('.removeProductBtn')) {
+        const productForms = document.querySelectorAll('.product-form');
+        if (productForms.length > 1) {
+            e.target.closest('.product-form').remove();
+            calculateTotalPrice();
+        } else {
+            alert('حداقل یک محصول باید وجود داشته باشد');
+        }
+    }
+});
+
+calculateTotalPrice();
+
+// Jalali Datepicker
+if (typeof jalaliDatepicker !== 'undefined') {
+    jalaliDatepicker.startWatch({ minDate: "attr", maxDate: "attr" });
+}
+
+// Prevent Enter key submission except in textarea
+document.addEventListener("keydown", function (event) {
+    if (event.key === "Enter" && event.target.tagName.toLowerCase() !== "textarea") {
+        event.preventDefault();
+    }
+});
 </script>
 
 @endcomponent

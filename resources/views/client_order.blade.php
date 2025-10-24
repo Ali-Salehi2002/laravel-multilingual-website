@@ -62,18 +62,20 @@
 
                                 <div class="col-md-6 mb-3">
                                     <label for="product_name" class="form-label">نام محصول</label>
-                                    <select id="product_name" name="product_name" class="form-control @error('product_name') is-invalid @enderror" required>
-                                        <option value="">انتخاب کنید...</option>
-                                        @foreach($products as $product)
-                                            <option value="{{ $product->id }}" {{ old('product_name') == $product->id ? 'selected' : '' }}>
-                                                {{ $product->name }}
-                                            </option>
-                                        @endforeach
-                                    </select>
+                                    <input
+                                        type="text"
+                                        id="product_name"
+                                        name="product_name"
+                                        class="form-control @error('product_name') is-invalid @enderror"
+                                        value="{{ old('product_name') }}"
+                                        placeholder="نام محصول را وارد کنید"
+                                        required
+                                    >
                                     @error('product_name')
                                         <div class="invalid-feedback">{{ $message }}</div>
                                     @enderror
                                 </div>
+
                             </div>
 
                             <div class="row">

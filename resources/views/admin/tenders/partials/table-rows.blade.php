@@ -1,0 +1,198 @@
+<div class="overflow-x-auto">
+    <table class="w-full text-sm text-right">
+        <thead class="bg-gray-50 border-b border-gray-200">
+            <tr>
+                <th class="px-1 py-1.5 sm:px-3 sm:py-2.5 md:px-4 md:py-3 text-xs font-semibold text-gray-700 text-right">#</th>
+                <th class="px-1 py-1.5 sm:px-3 sm:py-2.5 md:px-4 md:py-3 text-xs font-semibold text-gray-700 text-right">شرح</th>
+                <th class="px-1 py-1.5 sm:px-3 sm:py-2.5 md:px-4 md:py-3 text-xs font-semibold text-gray-700 text-right">توضیحات</th>
+                @if(isset($showStatus) && $showStatus)
+                <th class="px-1 py-1.5 sm:px-3 sm:py-2.5 md:px-4 md:py-3 text-xs font-semibold text-gray-700 text-right">وضعیت</th>
+                @endif
+                <th class="px-1 py-1.5 sm:px-3 sm:py-2.5 md:px-4 md:py-3 text-xs font-semibold text-gray-700 text-center">عملیات</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200">
+            @foreach($tendersList as $tender)
+                @php
+                    $uniqueCommentersCount = $tender->tenderComments->pluck('user_id')->unique()->count();
+                    $groupedComments = $tender->tenderComments
+                        ->sortByDesc('created_at')
+                        ->groupBy('user_id')
+                        ->map(function ($comments) {
+                            return $comments->first();
+                        });
+                    $rowId = ($idPrefix ?? '') . ($idPrefix ? '-' : '') . $tender->id;
+                @endphp
+                
+                <tr class="tenders-index-clickable-row hover:bg-gray-50 transition-colors" data-bs-target="#comments-{{ $rowId }}">
+                    <td class="px-1 py-1.5 sm:px-3 sm:py-2.5 md:px-4 md:py-3 text-gray-700 font-semibold">{{ $loop->iteration }}</td>
+                    <td class="px-1 py-1.5 sm:px-3 sm:py-2.5 md:px-4 md:py-3">
+                        <div class="font-medium text-gray-800 text-xs sm:text-sm">{{ $tender->title }}</div>
+                        <div class="text-xs text-gray-500">{{ $tender->employer }}</div>
+                    </td>
+                    <td class="px-1 py-1.5 sm:px-3 sm:py-2.5 md:px-4 md:py-3">
+                        <div class="space-y-1 text-xs text-gray-600">
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">مبلغ:</span>
+                                <span class="font-medium">{{ number_format($tender->amount) }} ریال</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">دریافت اسناد:</span>
+                                <span>{{ $tender->document_receive_date ? \Morilog\Jalali\Jalalian::fromDateTime($tender->document_receive_date)->format('Y/m/d') : '-' }}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">ارسال اسناد:</span>
+                                <span>{{ $tender->proposal_deadline ? \Morilog\Jalali\Jalalian::fromDateTime($tender->proposal_deadline)->format('Y/m/d') : '-' }}</span>
+                            </div>
+                            @if(isset($showTenderType) && $showTenderType)
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">نوع مناقصه:</span>
+                                <span>{{ $tender->is_two_stage ? 'دو مرحله‌ای' : 'تک مرحله‌ای' }}</span>
+                            </div>
+                            @endif
+                        </div>
+                    </td>
+                    @if(isset($showStatus) && $showStatus)
+                    <td class="px-1 py-1.5 sm:px-3 sm:py-2.5 md:px-4 md:py-3">
+                        @php $controle = $tender->tenderControle; @endphp
+                        @if($controle)
+                            <div class="space-y-1 text-xs">
+                                <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-medium {{ $controle->documents_sent ? 'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700' }}">
+                                    {{ $controle->documents_sent ? 'ارسال شده' : 'در انتظار' }}
+                                </span>
+                                <div class="text-gray-600">{{ $tender->visit_date ? \Morilog\Jalali\Jalalian::fromDateTime($tender->visit_date)->format('Y/m/d') : '-' }}</div>
+                            </div>
+                        @else
+                            <span class="text-gray-400">-</span>
+                        @endif
+                    </td>
+                    @endif
+                    <td class="px-1 py-1.5 sm:px-3 sm:py-2.5 md:px-4 md:py-3" onclick="event.stopPropagation();">
+                        <div class="flex flex-col sm:flex-row items-center justify-center gap-1">
+                            @can('tenders.view')
+                                <a href="{{ route('tenders.show', $tender->id) }}" 
+                                   class="inline-flex items-center justify-center w-full sm:w-auto px-2 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs rounded transition-colors"
+                                   title="نمایش">
+                                    <svg class="w-4 h-4 sm:ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                    </svg>
+                                    <span class="hidden sm:inline">نمایش</span>
+                                </a>
+                            @endcan
+                            @can('tenders.edit')
+                                <a href="{{ route('tenders.edit', $tender->id) }}" 
+                                   class="inline-flex items-center justify-center w-full sm:w-auto px-2 py-1.5 bg-yellow-600 hover:bg-yellow-700 text-white text-xs rounded transition-colors"
+                                   title="ویرایش">
+                                    <svg class="w-4 h-4 sm:ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                    </svg>
+                                    <span class="hidden sm:inline">ویرایش</span>
+                                </a>
+                            @endcan
+                            @can('tenders.delete')
+                                <form action="{{ route('tenders.destroy', $tender->id) }}" 
+                                      method="POST" 
+                                      class="inline-flex w-full sm:w-auto m-0"
+                                      onsubmit="return confirm('آیا از حذف این مناقصه مطمئن هستید؟')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" 
+                                            class="inline-flex items-center justify-center w-full px-2 py-1.5 bg-red-600 hover:bg-red-700 text-white text-xs rounded transition-colors"
+                                            title="حذف">
+                                        <svg class="w-4 h-4 sm:ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                        </svg>
+                                        <span class="hidden sm:inline">حذف</span>
+                                    </button>
+                                </form>
+                            @endcan
+                            @can('tender_controles.show')
+                                <a href="{{ route('tender_controles.show', $tender) }}" 
+                                   class="inline-flex items-center justify-center w-full sm:w-auto px-2 py-1.5 bg-gray-600 hover:bg-gray-700 text-white text-xs rounded transition-colors"
+                                   title="کنترل">
+                                    <svg class="w-4 h-4 sm:ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                                    </svg>
+                                    <span class="hidden sm:inline">کنترل</span>
+                                </a>
+                            @endcan
+                        </div>
+                    </td>
+                </tr>
+                
+                {{-- Collapsible Comments Row --}}
+                <tr class="tenders-index-collapse" id="comments-{{ $rowId }}" style="display: none;">
+                    <td colspan="{{ isset($showStatus) && $showStatus ? '5' : '4' }}" class="bg-gray-50 px-2 py-2">
+                        @if($groupedComments->count() > 0)
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-center">
+                                    <thead>
+                                        <tr>
+                                            @foreach($groupedComments as $comment)
+                                                <th class="px-2 py-1 text-xs font-medium text-gray-700">
+                                                    {{ preg_replace('/^(آقای|رسول|مهندس|دکتر)\s*/u', '', $comment->user?->name ?? 'کاربر') }}
+                                                </th>
+                                            @endforeach
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            @foreach($groupedComments as $comment)
+                                                <td class="px-2 py-2">
+                                                    @if($comment->approved)
+                                                        <svg class="w-6 h-6 mx-auto text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                                        </svg>
+                                                    @else
+                                                        <svg class="w-6 h-6 mx-auto text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                                        </svg>
+                                                    @endif
+                                                </td>
+                                            @endforeach
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            {{-- Status Update Buttons --}}
+                            @if($uniqueCommentersCount >= 4)
+                                @can('tenders.update')
+                                    <div class="border-t border-gray-200 pt-2 mt-2">
+                                        <form action="{{ route('tenders.update-status', $tender->id) }}" 
+                                              method="POST" 
+                                              class="flex items-center justify-center gap-2">
+                                            @csrf
+                                            @method('PUT')
+                                            <span class="text-xs sm:text-sm font-medium text-gray-700">شرکت در مناقصه:</span>
+                                            
+                                            <button type="submit" 
+                                                    name="status" 
+                                                    value="approved" 
+                                                    class="inline-flex items-center px-2 py-1 sm:px-3 sm:py-1.5 bg-green-600 hover:bg-green-700 text-white text-xs sm:text-sm rounded-lg transition-colors"
+                                                    onclick="return confirm('آیا از تایید این مناقصه مطمئن هستید؟')">
+                                                تایید
+                                            </button>
+
+                                            <button type="submit" 
+                                                    name="status" 
+                                                    value="rejected" 
+                                                    class="inline-flex items-center px-2 py-1 sm:px-3 sm:py-1.5 bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm rounded-lg transition-colors"
+                                                    onclick="return confirm('آیا از رد این مناقصه مطمئن هستید؟')">
+                                                رد
+                                            </button>
+                                        </form>
+                                    </div>
+                                @endcan
+                            @endif
+                        @else
+                            <p class="text-xs text-gray-500 text-center py-2">هیچ نظری ثبت نشده است.</p>
+                        @endif
+                    </td>
+                </tr>
+            @endforeach
+        </tbody>
+    </table>
+</div>
+

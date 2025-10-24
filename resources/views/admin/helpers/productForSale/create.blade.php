@@ -1,44 +1,110 @@
-@component('admin.layouts.content')
+@component('admin.layouts.content', ['title' => 'ایجاد محصول جدید'])
 
-<div class="row">
-    <div class="col-lg-12" dir="rtl">
+<div class="min-h-screen bg-gray-50 py-2 sm:py-4 px-2 sm:px-3" dir="rtl">
+    <div class="max-w-3xl mx-auto">
+
+        <!-- Compact Header -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-2 mb-3 bg-white rounded-lg shadow-sm px-3 py-2.5 sm:px-4 sm:py-3 border border-gray-200">
+            <div class="flex items-center gap-2">
+                <div class="bg-blue-600 text-white rounded-lg p-1.5 sm:p-2">
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                    </svg>
+                </div>
+                <h1 class="text-base sm:text-lg font-bold text-gray-800">محصول جدید برای فرصت فروش</h1>
+            </div>
+            <a href="{{ route('sale.products.index') }}" 
+               class="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-4 sm:py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg transition-colors duration-200 text-xs sm:text-sm font-medium">
+                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+                <span>لیست محصولات</span>
+            </a>
+        </div>
+
+        <!-- Error Alerts -->
         @if ($errors->any())
-            <div class="bg-danger text-light p-2 rounded mb-3">
-                <ul class="mb-0">
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
+            <div class="bg-red-50 border-r-4 border-red-500 text-red-700 px-4 py-3 rounded-xl shadow-sm mb-4">
+                <div class="flex items-start gap-2">
+                    <svg class="w-5 h-5 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path>
+                    </svg>
+                    <ul class="text-sm list-disc list-inside space-y-1">
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
             </div>
         @endif
-    </div>
 
-    <div class="col-lg-12">
-        <div class="card" dir="rtl">
-            <div class="card-header">
-                <h3 class="card-title">محصول جدید برای فرصت فروش</h3>
+        <!-- Main Form Card -->
+        <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+            
+            <!-- Card Header -->
+            <div class="bg-blue-600 px-3 py-2 sm:px-4 sm:py-2.5">
+                <h2 class="text-sm sm:text-base font-semibold text-white flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                    <span>فرم ثبت محصول</span>
+                </h2>
             </div>
 
-            <form action="{{ route('sale.products.store') }}" method="POST">
+            <form action="{{ route('sale.products.store') }}" method="POST" class="p-3 sm:p-4">
                 @csrf
-                <div class="card-body">
-                    <div class="form-group">
-                        <label for="name" class="col-form-label m-2">نام محصول</label>
-                        <input type="text" name="name" id="name" class="form-control" placeholder="نام محصول را وارد کنید" value="{{ old('name') }}">
+
+                <div class="space-y-4">
+                    
+                    <!-- Name -->
+                    <div>
+                        <label for="name" class="block text-xs sm:text-sm font-semibold text-gray-700 mb-1.5 flex items-center gap-1">
+                            <svg class="w-3.5 h-3.5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                            </svg>
+                            نام محصول <span class="text-red-500">*</span>
+                        </label>
+                        <input type="text" name="name" id="name" 
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors text-sm"
+                               placeholder="نام محصول را وارد کنید" 
+                               value="{{ old('name') }}" required>
                     </div>
 
-                    <div class="form-group">
-                        <label for="price" class="col-form-label m-2">قیمت (تومان)</label>
-                        <input type="number" name="price" id="price" class="form-control" placeholder="قیمت محصول را وارد کنید" value="{{ old('price') }}">
+                    <!-- Price -->
+                    <div>
+                        <label for="price" class="block text-xs sm:text-sm font-semibold text-gray-700 mb-1.5 flex items-center gap-1">
+                            <svg class="w-3.5 h-3.5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            قیمت (تومان)
+                        </label>
+                        <input type="number" name="price" id="price" 
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors text-sm text-center"
+                               placeholder="قیمت محصول را وارد کنید" 
+                               value="{{ old('price') }}">
                     </div>
                 </div>
 
-                <div class="card-footer d-flex justify-content-end">
-                    <button type="submit" class="btn btn-success">ثبت محصول</button>
-                    <a href="{{ route('sale.products.index') }}" class="btn btn-secondary mx-2">بازگشت</a>
+                <!-- Form Actions -->
+                <div class="flex flex-col sm:flex-row justify-end gap-2 mt-4 pt-4 border-t border-gray-200">
+                    <button type="submit" 
+                            class="order-1 sm:order-1 inline-flex items-center justify-center gap-1.5 px-5 sm:px-6 py-2 sm:py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors duration-200 font-semibold text-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <span>ثبت محصول</span>
+                    </button>
+                    <a href="{{ route('sale.products.index') }}" 
+                       class="order-2 sm:order-2 inline-flex items-center justify-center gap-1.5 px-5 sm:px-6 py-2 sm:py-2.5 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-lg transition-colors duration-200 font-medium text-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                        <span>بازگشت</span>
+                    </a>
                 </div>
             </form>
         </div>
+
     </div>
 </div>
 
