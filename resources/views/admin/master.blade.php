@@ -65,7 +65,7 @@
 		@include('admin.layouts.sidebar')
 
 		<!-- Main Content -->
-		<div class="flex-1 flex flex-col overflow-hidden">
+		<div id="main-content" class="flex-1 flex flex-col overflow-hidden transition-all duration-300">
 			<!-- Navbar -->
 			@include('admin.layouts.navbar')
 

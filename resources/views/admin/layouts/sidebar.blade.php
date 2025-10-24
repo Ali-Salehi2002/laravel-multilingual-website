@@ -1,9 +1,9 @@
-<aside id="sidebar" class="fixed lg:static top-0 right-0 z-50 h-screen w-64 bg-white shadow-lg transition-transform duration-300 translate-x-full lg:translate-x-0" dir="rtl">
+<aside id="sidebar" class="sidebar fixed top-0 right-0 z-50 h-screen w-64 bg-white shadow-lg transition-transform duration-300" dir="rtl">
     <div class="flex flex-col h-full">
         <!-- Header -->
         <div class="flex items-center justify-between h-16 px-6 bg-blue-600">
             <a href="{{ url('/') }}" class="text-white text-xl font-bold">Prss</a>
-            <button class="sidebar-toggle lg:hidden text-white hover:text-gray-200">
+            <button class="sidebar-toggle text-white hover:text-gray-200 transition-colors">
                 <i data-feather="x" class="w-6 h-6"></i>
             </button>
         </div>

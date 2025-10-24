@@ -2,8 +2,8 @@
     <div class="flex items-center justify-between h-16 px-4 md:px-6">
         <!-- Right - Menu Toggle & Dashboard Button -->
         <div class="flex items-center gap-3">
-            <!-- Mobile Menu Toggle -->
-            <button class="sidebar-toggle lg:hidden p-2.5 rounded-lg text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition-all duration-200">
+            <!-- Menu Toggle (All Screen Sizes) -->
+            <button class="sidebar-toggle p-2.5 rounded-lg text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition-all duration-200">
                 <i data-feather="menu" class="w-5 h-5"></i>
             </button>
             
@@ -23,12 +23,10 @@
         <!-- Left - User Dropdown -->
         <div class="flex items-center">
             <!-- User Dropdown -->
-            <div class="dropdown">
+            <div class="dropdown relative">
                 <button class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gray-50 transition-all duration-200" 
                         type="button" 
                         id="userDropdown"
-                        data-bs-toggle="dropdown" 
-                        data-bs-auto-close="true"
                         aria-expanded="false">
                     <!-- User Avatar -->
                     <div class="relative">
@@ -49,7 +47,7 @@
                 </button>
                 
                 <!-- Dropdown Menu -->
-                <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 rounded-xl mt-2" 
+                <ul class="dropdown-menu absolute left-0 top-full mt-2 bg-white shadow-lg border border-gray-200 rounded-xl opacity-0 invisible transition-all duration-200 z-50" 
                     aria-labelledby="userDropdown" 
                     style="min-width: 200px;">
                     <!-- User Info Header -->

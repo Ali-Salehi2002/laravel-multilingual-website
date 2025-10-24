@@ -1,30 +1,94 @@
 // Admin JavaScript - Modern and Clean
 document.addEventListener('DOMContentLoaded', function() {
     
-    // Mobile Sidebar Toggle (RTL - slides right)
+    // Sidebar Toggle - Simple and Reliable (Works on all screen sizes)
     const sidebarToggles = document.querySelectorAll('.sidebar-toggle');
     const sidebar = document.getElementById('sidebar');
+    const mainContent = document.getElementById('main-content');
     
     if (sidebar && sidebarToggles.length > 0) {
-        // Create backdrop
+        let isOpen = false;
+        
+        // Create backdrop (only for mobile)
         const backdrop = document.createElement('div');
         backdrop.id = 'sidebar-backdrop';
-        backdrop.className = 'fixed inset-0 bg-black/50 z-40 hidden';
+        backdrop.className = 'fixed inset-0 bg-black/50 transition-opacity duration-300';
+        backdrop.style.zIndex = '40';
+        backdrop.style.opacity = '0';
+        backdrop.style.pointerEvents = 'none';
         document.body.appendChild(backdrop);
         
-        // Toggle sidebar (translate-x-full for RTL - moves to right when hidden)
+        // Initialize based on screen size
+        function initSidebar() {
+            const isLargeScreen = window.innerWidth >= 1024;
+            if (isLargeScreen) {
+                // Desktop: sidebar open by default
+                isOpen = true;
+                sidebar.style.transform = 'translateX(0)';
+                mainContent.style.marginRight = '16rem'; // 256px = w-64
+                backdrop.style.opacity = '0';
+                backdrop.style.pointerEvents = 'none';
+            } else {
+                // Mobile: sidebar closed by default
+                isOpen = false;
+                sidebar.style.transform = 'translateX(100%)';
+                mainContent.style.marginRight = '0';
+                backdrop.style.opacity = '0';
+                backdrop.style.pointerEvents = 'none';
+            }
+        }
+        
+        // Toggle sidebar function
+        function toggleSidebar() {
+            const isLargeScreen = window.innerWidth >= 1024;
+            isOpen = !isOpen;
+            
+            if (isOpen) {
+                // Open sidebar
+                sidebar.style.transform = 'translateX(0)';
+                if (isLargeScreen) {
+                    // Desktop: no backdrop needed
+                    mainContent.style.marginRight = '16rem';
+                    backdrop.style.opacity = '0';
+                    backdrop.style.pointerEvents = 'none';
+                } else {
+                    // Mobile: show backdrop
+                    mainContent.style.marginRight = '0';
+                    backdrop.style.opacity = '1';
+                    backdrop.style.pointerEvents = 'auto';
+                }
+            } else {
+                // Close sidebar
+                sidebar.style.transform = 'translateX(100%)';
+                mainContent.style.marginRight = '0';
+                backdrop.style.opacity = '0';
+                backdrop.style.pointerEvents = 'none';
+            }
+        }
+        
+        // Add click listeners to all toggle buttons
         sidebarToggles.forEach(toggle => {
-            toggle.addEventListener('click', () => {
-                sidebar.classList.toggle('translate-x-full');
-                backdrop.classList.toggle('hidden');
-            });
+            toggle.addEventListener('click', toggleSidebar);
         });
         
         // Close on backdrop click
         backdrop.addEventListener('click', () => {
-            sidebar.classList.add('translate-x-full');
-            backdrop.classList.add('hidden');
+            if (isOpen && window.innerWidth < 1024) {
+                toggleSidebar();
+            }
         });
+        
+        // Handle window resize
+        let resizeTimer;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+                initSidebar();
+            }, 250);
+        });
+        
+        // Initialize on load
+        initSidebar();
     }
     
     // Real-time Clock
@@ -74,18 +138,49 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
     
-    // Ensure Bootstrap dropdowns work properly
-    // This ensures dropdown closes when clicking outside
-    document.addEventListener('click', function(event) {
-        const dropdowns = document.querySelectorAll('.dropdown-menu.show');
-        dropdowns.forEach(dropdown => {
-            const button = dropdown.previousElementSibling;
-            if (!dropdown.contains(event.target) && !button.contains(event.target)) {
-                const bsDropdown = bootstrap.Dropdown.getInstance(button);
-                if (bsDropdown) {
-                    bsDropdown.hide();
-                }
+    // User Dropdown - Manual Implementation (Simple and Reliable)
+    const dropdownButton = document.getElementById('userDropdown');
+    const dropdownMenu = document.querySelector('.dropdown-menu');
+    
+    if (dropdownButton && dropdownMenu) {
+        // Toggle dropdown on button click
+        dropdownButton.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            const isShown = dropdownMenu.classList.contains('show');
+            
+            if (isShown) {
+                // Hide dropdown
+                dropdownMenu.classList.remove('show');
+                dropdownMenu.classList.add('opacity-0', 'invisible');
+                dropdownMenu.classList.remove('opacity-100', 'visible');
+                dropdownButton.setAttribute('aria-expanded', 'false');
+            } else {
+                // Show dropdown
+                dropdownMenu.classList.add('show');
+                dropdownMenu.classList.remove('opacity-0', 'invisible');
+                dropdownMenu.classList.add('opacity-100', 'visible');
+                dropdownButton.setAttribute('aria-expanded', 'true');
             }
         });
-    });
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            if (!dropdownButton.contains(event.target) && !dropdownMenu.contains(event.target)) {
+                dropdownMenu.classList.remove('show', 'opacity-100', 'visible');
+                dropdownMenu.classList.add('opacity-0', 'invisible');
+                dropdownButton.setAttribute('aria-expanded', 'false');
+            }
+        });
+        
+        // Close dropdown when clicking inside menu (on links)
+        dropdownMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', function() {
+                dropdownMenu.classList.remove('show', 'opacity-100', 'visible');
+                dropdownMenu.classList.add('opacity-0', 'invisible');
+                dropdownButton.setAttribute('aria-expanded', 'false');
+            });
+        });
+    }
 });
