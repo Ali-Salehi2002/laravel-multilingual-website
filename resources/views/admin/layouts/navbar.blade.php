@@ -18,10 +18,21 @@
                 <i data-feather="clock" class="w-4 h-4 text-gray-500"></i>
                 <span class="text-sm text-gray-600" id="current-time"></span>
             </div>
+
+            <!-- Persian Date Display -->
+            <div class="hidden lg:flex items-center gap-2 mr-3 px-3 py-2 bg-gray-50 rounded-lg">
+                <i data-feather="calendar" class="w-4 h-4 text-gray-500"></i>
+                <span class="text-sm text-gray-600" id="persian-date"></span>
+            </div>
         </div>
 
         <!-- Left - User Dropdown -->
-        <div class="flex items-center">
+        <div class="flex items-center gap-2">
+            <!-- Dark Mode Toggle -->
+            <button id="theme-toggle" class="p-2.5 rounded-lg text-gray-600 hover:bg-gray-100 transition-all duration-200" title="تغییر تم">
+                <i data-feather="moon" class="w-5 h-5"></i>
+            </button>
+
             <!-- User Dropdown -->
             <div class="dropdown relative">
                 <button class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gray-50 transition-all duration-200" 

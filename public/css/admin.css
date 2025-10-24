@@ -604,3 +604,440 @@ html[dir="rtl"] .form-select {
     background-color: #eff6ff !important;
 }
 
+/* ========================================
+   DARK MODE STYLES
+   ======================================== */
+
+/* Root dark mode colors */
+.dark {
+    color-scheme: dark;
+}
+
+/* Body and background */
+.dark body {
+    background-color: #1a202c;
+    color: #e2e8f0;
+}
+
+/* Main content area */
+.dark main {
+    background-color: #1a202c !important;
+}
+
+.dark #main-content {
+    background-color: #1a202c !important;
+}
+
+.dark .bg-white {
+    background-color: #2d3748 !important;
+}
+
+.dark .bg-gray-50 {
+    background-color: #1a202c !important;
+}
+
+.dark .bg-gray-100 {
+    background-color: #2d3748 !important;
+}
+
+/* Navbar */
+.dark nav {
+    background-color: #2d3748 !important;
+    border-color: #4a5568 !important;
+}
+
+/* Text colors */
+.dark .text-gray-600 {
+    color: #cbd5e0 !important;
+}
+
+.dark .text-gray-700 {
+    color: #e2e8f0 !important;
+}
+
+.dark .text-gray-800 {
+    color: #f7fafc !important;
+}
+
+.dark .text-gray-900 {
+    color: #ffffff !important;
+}
+
+.dark .text-gray-500 {
+    color: #a0aec0 !important;
+}
+
+/* Hover states */
+.dark .hover\:bg-gray-50:hover {
+    background-color: #4a5568 !important;
+}
+
+.dark .hover\:bg-gray-100:hover {
+    background-color: #4a5568 !important;
+}
+
+.dark .hover\:text-gray-900:hover {
+    color: #ffffff !important;
+}
+
+/* Borders */
+.dark .border-gray-100 {
+    border-color: #4a5568 !important;
+}
+
+.dark .border-gray-200 {
+    border-color: #4a5568 !important;
+}
+
+/* Sidebar */
+.dark #sidebar {
+    background-color: #2d3748 !important;
+    border-color: #4a5568 !important;
+}
+
+/* Sidebar links and text */
+.dark #sidebar .text-gray-700 {
+    color: #e2e8f0 !important;
+}
+
+.dark #sidebar .text-gray-500 {
+    color: #a0aec0 !important;
+}
+
+.dark #sidebar a:hover {
+    background-color: #4a5568 !important;
+}
+
+/* Sidebar active states */
+.dark #sidebar .bg-blue-100 {
+    background-color: #2c5282 !important;
+}
+
+.dark #sidebar .text-blue-600 {
+    color: #63b3ed !important;
+}
+
+.dark #sidebar .hover\:bg-blue-50:hover {
+    background-color: #2d3748 !important;
+}
+
+/* Dropdown menu */
+.dark .dropdown-menu {
+    background-color: #2d3748 !important;
+    border-color: #4a5568 !important;
+}
+
+.dark .dropdown-item:hover {
+    background-color: #4a5568 !important;
+}
+
+/* Shadows */
+.dark .shadow-md {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.3) !important;
+}
+
+.dark .shadow-lg {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -2px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Cards and tables */
+.dark .card {
+    background-color: #2d3748 !important;
+    border-color: #4a5568 !important;
+    color: #e2e8f0 !important;
+}
+
+.dark .table {
+    color: #e2e8f0 !important;
+}
+
+.dark .table-striped tbody tr:nth-of-type(odd) {
+    background-color: #2d3748 !important;
+}
+
+.dark .table-striped tbody tr:nth-of-type(even) {
+    background-color: #1a202c !important;
+}
+
+.dark .table-hover tbody tr:hover {
+    background-color: #4a5568 !important;
+}
+
+/* Forms */
+.dark input,
+.dark select,
+.dark textarea {
+    background-color: #2d3748 !important;
+    border-color: #4a5568 !important;
+    color: #e2e8f0 !important;
+}
+
+.dark input:focus,
+.dark select:focus,
+.dark textarea:focus {
+    background-color: #2d3748 !important;
+    border-color: #4299e1 !important;
+    color: #e2e8f0 !important;
+}
+
+.dark .form-control {
+    background-color: #2d3748 !important;
+    border-color: #4a5568 !important;
+    color: #e2e8f0 !important;
+}
+
+.dark .form-control:focus {
+    background-color: #2d3748 !important;
+    border-color: #4299e1 !important;
+    color: #e2e8f0 !important;
+}
+
+/* Persian date badge styling */
+.dark .from-purple-50 {
+    background: linear-gradient(to right, #44337a, #553c9a) !important;
+}
+
+.dark .border-purple-100 {
+    border-color: #6b46c1 !important;
+}
+
+/* Buttons - keep them vibrant */
+.dark button:not(.btn):hover {
+    background-color: #4a5568 !important;
+}
+
+/* Theme toggle button specific */
+.dark #theme-toggle {
+    color: #fbbf24 !important;
+}
+
+.dark #theme-toggle:hover {
+    background-color: #4a5568 !important;
+}
+
+/* Ring colors for avatar */
+.dark .ring-blue-100 {
+    --tw-ring-color: #4a5568 !important;
+}
+
+/* Keep primary buttons vibrant */
+.dark .bg-gradient-to-r {
+    /* Keep gradients as they are - they look good in dark mode */
+}
+
+/* Green status indicator */
+.dark .bg-green-50 {
+    background-color: #22543d !important;
+}
+
+.dark .border-green-200 {
+    border-color: #38a169 !important;
+}
+
+.dark .text-green-700 {
+    color: #68d391 !important;
+}
+
+/* Headers and titles */
+.dark h1,
+.dark h2,
+.dark h3,
+.dark h4,
+.dark h5,
+.dark h6 {
+    color: #f7fafc !important;
+}
+
+/* Paragraphs and labels */
+.dark p,
+.dark label,
+.dark span {
+    color: #e2e8f0;
+}
+
+/* Small text and placeholders */
+.dark small,
+.dark .text-xs,
+.dark .text-sm {
+    color: #cbd5e0;
+}
+
+/* Specific text color overrides */
+.dark .text-gray-400 {
+    color: #a0aec0 !important;
+}
+
+/* Badges */
+.dark .badge {
+    background-color: #4a5568 !important;
+    color: #e2e8f0 !important;
+}
+
+/* Alerts */
+.dark .alert {
+    background-color: #2d3748 !important;
+    border-color: #4a5568 !important;
+    color: #e2e8f0 !important;
+}
+
+/* List items */
+.dark li {
+    color: #e2e8f0;
+}
+
+/* Links - keep them vibrant */
+.dark a:not(.btn) {
+    color: #63b3ed;
+}
+
+.dark a:not(.btn):hover {
+    color: #4299e1;
+}
+
+/* Modals */
+.dark .modal-content {
+    background-color: #2d3748 !important;
+    color: #e2e8f0 !important;
+}
+
+.dark .modal-header {
+    border-color: #4a5568 !important;
+}
+
+.dark .modal-footer {
+    border-color: #4a5568 !important;
+}
+
+/* Breadcrumbs */
+.dark .breadcrumb {
+    background-color: #2d3748 !important;
+}
+
+.dark .breadcrumb-item {
+    color: #cbd5e0 !important;
+}
+
+.dark .breadcrumb-item.active {
+    color: #e2e8f0 !important;
+}
+
+/* Nav tabs */
+.dark .nav-tabs {
+    border-color: #4a5568 !important;
+}
+
+.dark .nav-tabs .nav-link {
+    color: #cbd5e0 !important;
+    border-color: transparent !important;
+}
+
+.dark .nav-tabs .nav-link:hover {
+    border-color: #4a5568 !important;
+    color: #e2e8f0 !important;
+}
+
+.dark .nav-tabs .nav-link.active {
+    background-color: #2d3748 !important;
+    border-color: #4a5568 #4a5568 #2d3748 !important;
+    color: #f7fafc !important;
+}
+
+/* Pagination */
+.dark .pagination {
+    --bs-pagination-bg: #2d3748;
+    --bs-pagination-border-color: #4a5568;
+    --bs-pagination-color: #cbd5e0;
+    --bs-pagination-hover-bg: #4a5568;
+    --bs-pagination-hover-border-color: #4a5568;
+    --bs-pagination-hover-color: #f7fafc;
+    --bs-pagination-active-bg: #3182ce;
+    --bs-pagination-active-border-color: #3182ce;
+    --bs-pagination-disabled-bg: #2d3748;
+    --bs-pagination-disabled-color: #718096;
+}
+
+/* Code blocks */
+.dark code,
+.dark pre {
+    background-color: #1a202c !important;
+    color: #e2e8f0 !important;
+    border-color: #4a5568 !important;
+}
+
+/* Horizontal rules */
+.dark hr {
+    border-color: #4a5568 !important;
+}
+
+/* Select2 dropdown in dark mode */
+.dark .select2-container--default .select2-selection--single {
+    background-color: #2d3748 !important;
+    border-color: #4a5568 !important;
+    color: #e2e8f0 !important;
+}
+
+.dark .select2-container--default .select2-selection--single .select2-selection__rendered {
+    color: #e2e8f0 !important;
+}
+
+.dark .select2-dropdown {
+    background-color: #2d3748 !important;
+    border-color: #4a5568 !important;
+}
+
+.dark .select2-results__option {
+    color: #e2e8f0 !important;
+}
+
+.dark .select2-results__option--highlighted {
+    background-color: #4a5568 !important;
+}
+
+/* Buttons with gray backgrounds */
+.dark .bg-gray-200 {
+    background-color: #4a5568 !important;
+    color: #e2e8f0 !important;
+}
+
+.dark .bg-gray-300 {
+    background-color: #718096 !important;
+    color: #f7fafc !important;
+}
+
+.dark .hover\:bg-gray-200:hover {
+    background-color: #4a5568 !important;
+}
+
+.dark .hover\:bg-gray-300:hover {
+    background-color: #718096 !important;
+}
+
+/* Fix for white text on light backgrounds */
+.dark .bg-blue-600,
+.dark .bg-red-600,
+.dark .bg-green-600,
+.dark .bg-yellow-600,
+.dark .bg-purple-600 {
+    color: #ffffff !important;
+}
+
+/* SweetAlert2 in dark mode */
+.dark .swal2-popup {
+    background-color: #2d3748 !important;
+    color: #e2e8f0 !important;
+}
+
+.dark .swal2-title {
+    color: #f7fafc !important;
+}
+
+.dark .swal2-html-container {
+    color: #cbd5e0 !important;
+}
+
+/* Ensure icons remain visible */
+.dark svg,
+.dark i {
+    color: inherit;
+}
+

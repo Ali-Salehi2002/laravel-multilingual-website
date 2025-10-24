@@ -58,9 +58,70 @@
 
 	<!-- Custom Styles Stack -->
 	@stack('styles')
+	
+	<!-- Preloader Styles -->
+	<style>
+		#preloader {
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background-color: #f9fafb;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			z-index: 9999;
+			transition: opacity 0.3s ease, visibility 0.3s ease;
+		}
+		
+		.dark #preloader {
+			background-color: #1a202c;
+		}
+		
+		#preloader.fade-out {
+			opacity: 0;
+			visibility: hidden;
+		}
+		
+		.preloader-spinner {
+			width: 50px;
+			height: 50px;
+			border: 4px solid #e5e7eb;
+			border-top-color: #3b82f6;
+			border-radius: 50%;
+			animation: spin 0.8s linear infinite;
+		}
+		
+		.dark .preloader-spinner {
+			border-color: #4a5568;
+			border-top-color: #60a5fa;
+		}
+		
+		@keyframes spin {
+			to { transform: rotate(360deg); }
+		}
+	</style>
+	
+	<!-- Apply Dark Mode Immediately (Before Page Renders) -->
+	<script>
+		// This runs before the page renders to prevent flash
+		(function() {
+			const theme = localStorage.getItem('theme');
+			if (theme === 'dark') {
+				document.documentElement.classList.add('dark');
+			}
+		})();
+	</script>
 </head>
 
 <body class="bg-gray-50 font-vazir" dir="rtl">
+	<!-- Preloader -->
+	<div id="preloader">
+		<div class="preloader-spinner"></div>
+	</div>
+	
+
 	@include('sweetalert::alert')
 	
 	<div class="flex h-screen bg-gray-50">

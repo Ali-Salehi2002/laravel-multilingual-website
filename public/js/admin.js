@@ -1,6 +1,19 @@
 // Admin JavaScript - Modern and Clean
 document.addEventListener('DOMContentLoaded', function() {
     
+    // Hide Preloader
+    const preloader = document.getElementById('preloader');
+    if (preloader) {
+        // Add a small delay to ensure smooth transition
+        setTimeout(() => {
+            preloader.classList.add('fade-out');
+            // Remove from DOM after animation
+            setTimeout(() => {
+                preloader.remove();
+            }, 300);
+        }, 200);
+    }
+    
     // Sidebar Toggle - Simple and Reliable (Works on all screen sizes)
     const sidebarToggles = document.querySelectorAll('.sidebar-toggle');
     const sidebar = document.getElementById('sidebar');
@@ -105,6 +118,109 @@ document.addEventListener('DOMContentLoaded', function() {
     // Update clock immediately and then every minute
     updateClock();
     setInterval(updateClock, 60000);
+    
+    // Persian Date Display
+    function updatePersianDate() {
+        const persianDateElement = document.getElementById('persian-date');
+        if (persianDateElement) {
+            const now = new Date();
+            const persianDate = gregorianToPersian(now);
+            const dayNames = ['یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنج‌شنبه', 'جمعه', 'شنبه'];
+            const monthNames = ['فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور', 'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'];
+            
+            const dayName = dayNames[now.getDay()];
+            const day = persianDate.day;
+            const monthName = monthNames[persianDate.month - 1];
+            const year = persianDate.year;
+            
+            persianDateElement.textContent = `${dayName} ${day} ${monthName} ${year}`;
+        }
+    }
+    
+    // Convert Gregorian to Persian (Jalali) date
+    function gregorianToPersian(date) {
+        let gy = date.getFullYear();
+        let gm = date.getMonth() + 1;
+        let gd = date.getDate();
+        
+        let jy, jm, jd;
+        const g_d_m = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+        
+        if (gy > 1600) {
+            jy = 979;
+            gy -= 1600;
+        } else {
+            jy = 0;
+            gy -= 621;
+        }
+        
+        let gy2 = (gm > 2) ? (gy + 1) : gy;
+        let days = (365 * gy) + (Math.floor((gy2 + 3) / 4)) - (Math.floor((gy2 + 99) / 100)) + 
+                   (Math.floor((gy2 + 399) / 400)) - 80 + gd + g_d_m[gm - 1];
+        
+        jy += 33 * Math.floor(days / 12053);
+        days %= 12053;
+        jy += 4 * Math.floor(days / 1461);
+        days %= 1461;
+        
+        if (days > 365) {
+            jy += Math.floor((days - 1) / 365);
+            days = (days - 1) % 365;
+        }
+        
+        if (days < 186) {
+            jm = 1 + Math.floor(days / 31);
+            jd = 1 + (days % 31);
+        } else {
+            jm = 7 + Math.floor((days - 186) / 30);
+            jd = 1 + ((days - 186) % 30);
+        }
+        
+        return { year: jy, month: jm, day: jd };
+    }
+    
+    // Update Persian date immediately
+    updatePersianDate();
+    
+    // Dark Mode Toggle
+    const themeToggle = document.getElementById('theme-toggle');
+    
+    if (themeToggle) {
+        // Check current theme (already applied by inline script in head)
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        
+        // Just update the icon based on current theme
+        updateThemeIcon(currentTheme);
+        
+        // Toggle theme on button click
+        themeToggle.addEventListener('click', function() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            
+            if (isDark) {
+                localStorage.setItem('theme', 'dark');
+                updateThemeIcon('dark');
+            } else {
+                localStorage.setItem('theme', 'light');
+                updateThemeIcon('light');
+            }
+        });
+        
+        // Update theme icon
+        function updateThemeIcon(theme) {
+            const icon = themeToggle.querySelector('i');
+            if (icon) {
+                if (theme === 'dark') {
+                    icon.setAttribute('data-feather', 'sun');
+                } else {
+                    icon.setAttribute('data-feather', 'moon');
+                }
+                // Re-initialize feather icons
+                if (typeof feather !== 'undefined') {
+                    feather.replace();
+                }
+            }
+        }
+    }
     
     // Add smooth scroll behavior
     document.documentElement.style.scrollBehavior = 'smooth';
