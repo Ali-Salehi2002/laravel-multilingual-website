@@ -6,6 +6,52 @@ a{
 }
 
 /* ========================================
+   GLOBAL SWEETALERT2 STYLES
+   ======================================== */
+
+/* Global SweetAlert2 button styling */
+.swal2-confirm {
+    background-color: #0d6efd !important;
+    color: white !important;
+    font-weight: 500 !important;
+    border-radius: 0.375rem !important;
+    padding: 0.5rem 1.25rem !important;
+    transition: all 0.2s ease !important;
+}
+
+.swal2-confirm:hover {
+    background-color: #0b5ed7 !important;
+}
+
+.swal2-cancel {
+    background-color: #dc3545 !important;
+    color: white !important;
+    font-weight: 500 !important;
+    border-radius: 0.375rem !important;
+    padding: 0.5rem 1.25rem !important;
+    transition: all 0.2s ease !important;
+}
+
+.swal2-cancel:hover {
+    background-color: #bb2d3b !important;
+}
+
+/* SweetAlert2 popup styling */
+.swal2-popup {
+    border-radius: 0.75rem !important;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2) !important;
+}
+
+.swal2-title {
+    color: #212529 !important;
+    font-weight: 600 !important;
+}
+
+.swal2-html-container {
+    color: #495057 !important;
+}
+
+/* ========================================
    FIX FOR DROPDOWN ARROW OVERLAPPING TEXT (RTL)
    ======================================== */
 /* Add proper padding for select elements in RTL layout to prevent arrow from covering text */

@@ -516,6 +516,7 @@
                 </div>
                 <div class="flex flex-col xs:flex-row gap-2 w-full sm:w-auto">
                     <a href="{{ route('sales.index') }}" 
+                       id="cancelBtn"
                        class="flex-1 xs:flex-none inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-2.5 sm:py-3 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-lg transition-colors duration-200 font-medium text-sm">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
@@ -763,6 +764,27 @@ document.addEventListener("keydown", function (event) {
     if (event.key === "Enter" && event.target.tagName.toLowerCase() !== "textarea") {
         event.preventDefault();
     }
+});
+
+// Cancel button confirmation
+document.getElementById('cancelBtn').addEventListener('click', function(e) {
+    e.preventDefault();
+    
+    Swal.fire({
+        title: 'انصراف از ویرایش',
+        text: 'آیا مطمئن هستید که می‌خواهید انصراف دهید؟ تغییرات ذخیره نشده از دست خواهد رفت.',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#d33',
+        cancelButtonColor: '#3085d6',
+        confirmButtonText: 'بله، انصراف',
+        cancelButtonText: 'خیر، ادامه می‌دهم',
+        reverseButtons: true
+    }).then((result) => {
+        if (result.isConfirmed) {
+            window.location.href = '{{ route("sales.index") }}';
+        }
+    });
 });
 </script>
 

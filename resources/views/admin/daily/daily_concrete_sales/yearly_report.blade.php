@@ -76,8 +76,8 @@
         </div>
 
         <!-- Bar Chart -->
-        <div class="bg-white rounded-lg shadow-sm border border-gray-200">
-            <div class="bg-blue-600 px-3 py-2 sm:px-4 sm:py-2.5">
+        <div class="bg-gray-900 rounded-lg shadow-sm border border-gray-800">
+            <div class="bg-gradient-to-r from-blue-600 to-blue-700 px-3 py-2 sm:px-4 sm:py-2.5">
                 <h2 class="text-sm sm:text-base font-semibold text-white flex items-center gap-1.5">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
@@ -85,7 +85,7 @@
                     <span>نمودار فروش ماهانه</span>
                 </h2>
             </div>
-            <div class="p-3 sm:p-6">
+            <div class="p-3 sm:p-6 bg-gray-900">
                 <div class="relative" style="height: 350px;">
                     <canvas id="yearlySalesChart"></canvas>
                 </div>
@@ -97,6 +97,38 @@
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     const ctxBar = document.getElementById('yearlySalesChart').getContext('2d');
+    
+    // Highly distinct colors for each month - maximum visual separation
+    const backgroundColors = [
+        'rgba(59, 130, 246, 0.8)',    // فروردین - Bright Blue
+        'rgba(16, 185, 129, 0.8)',    // اردیبهشت - Emerald Green
+        'rgba(251, 146, 60, 0.8)',    // خرداد - Orange
+        'rgba(168, 85, 247, 0.8)',    // تیر - Purple
+        'rgba(236, 72, 153, 0.8)',    // مرداد - Pink
+        'rgba(250, 204, 21, 0.8)',    // شهریور - Yellow
+        'rgba(239, 68, 68, 0.8)',     // مهر - Red
+        'rgba(6, 182, 212, 0.8)',     // آبان - Cyan
+        'rgba(217, 70, 239, 0.8)',    // آذر - Magenta
+        'rgba(132, 204, 22, 0.8)',    // دی - Lime
+        'rgba(249, 115, 22, 0.8)',    // بهمن - Deep Orange
+        'rgba(99, 102, 241, 0.8)'     // اسفند - Indigo
+    ];
+
+    const borderColors = [
+        '#3b82f6',  // Blue
+        '#10b981',  // Green
+        '#fb923c',  // Orange
+        '#a855f7',  // Purple
+        '#ec4899',  // Pink
+        '#facc15',  // Yellow
+        '#ef4444',  // Red
+        '#06b6d4',  // Cyan
+        '#d946ef',  // Magenta
+        '#84cc16',  // Lime
+        '#f97316',  // Deep Orange
+        '#6366f1'   // Indigo
+    ];
+    
     new Chart(ctxBar, {
         type: 'bar',
         data: {
@@ -104,10 +136,12 @@ document.addEventListener('DOMContentLoaded', function() {
             datasets: [{
                 label: 'حجم فروش (متر مکعب)',
                 data: @json($chartSales),
-                backgroundColor: '#3b82f6',
-                borderColor: '#2563eb',
-                borderWidth: 1,
+                backgroundColor: backgroundColors,
+                borderColor: borderColors,
+                borderWidth: 2,
                 borderRadius: 6,
+                hoverBackgroundColor: backgroundColors.map(c => c.replace('0.8', '1')),
+                hoverBorderColor: borderColors,
             }]
         },
         options: {
@@ -123,13 +157,17 @@ document.addEventListener('DOMContentLoaded', function() {
                             size: 14
                         },
                         padding: 15,
-                        color: '#374151'
+                        color: '#e5e7eb'
                     }
                 }, 
                 tooltip: { 
                     mode: 'index', 
                     intersect: false,
-                    backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                    backgroundColor: 'rgba(17, 24, 39, 0.95)',
+                    titleColor: '#f3f4f6',
+                    bodyColor: '#d1d5db',
+                    borderColor: '#374151',
+                    borderWidth: 1,
                     titleFont: {
                         family: 'Vazirmatn',
                         size: 14
@@ -153,14 +191,14 @@ document.addEventListener('DOMContentLoaded', function() {
                             size: 14,
                             weight: 'bold'
                         },
-                        color: '#374151'
+                        color: '#d1d5db'
                     },
                     grid: { 
-                        color: '#e5e7eb',
+                        color: 'rgba(55, 65, 81, 0.5)',
                         drawBorder: false
                     }, 
                     ticks: { 
-                        color: '#6b7280',
+                        color: '#9ca3af',
                         font: {
                             family: 'Vazirmatn',
                             size: 12
@@ -176,14 +214,15 @@ document.addEventListener('DOMContentLoaded', function() {
                             size: 14,
                             weight: 'bold'
                         },
-                        color: '#374151'
+                        color: '#d1d5db'
                     },
                     grid: { 
                         display: false,
-                        drawBorder: false
+                        drawBorder: false,
+                        color: 'rgba(55, 65, 81, 0.3)'
                     }, 
                     ticks: { 
-                        color: '#6b7280',
+                        color: '#9ca3af',
                         font: {
                             family: 'Vazirmatn',
                             size: 12
