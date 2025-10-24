@@ -1,4 +1,4 @@
-<aside id="sidebar" class="sidebar fixed top-0 right-0 z-50 h-screen w-64 bg-white shadow-lg transition-transform duration-300" dir="rtl">
+<aside id="sidebar" class="sidebar fixed top-0 right-0 z-50 h-screen w-64 bg-white shadow-lg transition-transform duration-300 translate-x-full lg:translate-x-0" dir="rtl">
     <div class="flex flex-col h-full">
         <!-- Header -->
         <div class="flex items-center justify-between h-16 px-6 bg-blue-600">
