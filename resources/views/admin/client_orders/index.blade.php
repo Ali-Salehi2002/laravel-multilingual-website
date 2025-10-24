@@ -115,68 +115,45 @@
     <!-- Pagination -->
     @if($orders->hasPages())
         <div class="bg-gray-50 px-6 py-4 border-t border-gray-200">
-            <div class="flex items-center justify-between">
-                <div class="flex-1 flex justify-between sm:hidden">
+            <div class="flex flex-col items-center justify-center gap-3">
+                <!-- Navigation Buttons -->
+                <div class="flex items-center gap-2">
                     @if ($orders->onFirstPage())
                         <span class="relative inline-flex items-center px-4 py-2 text-sm font-medium text-gray-400 bg-white border border-gray-300 cursor-not-allowed rounded-lg">
+                            <svg class="w-3.5 h-3.5 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
                             قبلی
                         </span>
                     @else
                         <a href="{{ $orders->previousPageUrl() }}" class="relative inline-flex items-center px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 hover:bg-gray-50 rounded-lg transition-colors duration-150">
+                            <svg class="w-3.5 h-3.5 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
                             قبلی
                         </a>
                     @endif
 
                     @if ($orders->hasMorePages())
-                        <a href="{{ $orders->nextPageUrl() }}" class="mr-3 relative inline-flex items-center px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 hover:bg-gray-50 rounded-lg transition-colors duration-150">
+                        <a href="{{ $orders->nextPageUrl() }}" class="relative inline-flex items-center px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 hover:bg-gray-50 rounded-lg transition-colors duration-150">
                             بعدی
+                            <svg class="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                            </svg>
                         </a>
                     @else
-                        <span class="mr-3 relative inline-flex items-center px-4 py-2 text-sm font-medium text-gray-400 bg-white border border-gray-300 cursor-not-allowed rounded-lg">
+                        <span class="relative inline-flex items-center px-4 py-2 text-sm font-medium text-gray-400 bg-white border border-gray-300 cursor-not-allowed rounded-lg">
                             بعدی
+                            <svg class="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                            </svg>
                         </span>
                     @endif
                 </div>
                 
-                <div class="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
-                    <div>
-                        <p class="text-sm text-gray-700">
-                            نمایش 
-                            <span class="font-medium">{{ $orders->firstItem() ?? 0 }}</span>
-                            تا
-                            <span class="font-medium">{{ $orders->lastItem() ?? 0 }}</span>
-                            از
-                            <span class="font-medium">{{ $orders->total() }}</span>
-                            سفارش
-                        </p>
-                    </div>
-                    <div>
-                        <nav class="relative z-0 inline-flex gap-2" aria-label="Pagination">
-                            @if ($orders->onFirstPage())
-                                <span class="relative inline-flex items-center px-4 py-2 text-sm font-medium text-gray-400 bg-white border border-gray-300 cursor-not-allowed rounded-lg">
-                                    قبلی
-                                </span>
-                            @else
-                                <a href="{{ $orders->previousPageUrl() }}" class="relative inline-flex items-center px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 hover:bg-gray-50 rounded-lg transition-colors duration-150">
-                                    قبلی
-                                </a>
-                            @endif
-
-                            <span class="relative inline-flex items-center px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg">
-                                صفحه {{ $orders->currentPage() }} از {{ $orders->lastPage() }}
-                            </span>
-
-                            @if ($orders->hasMorePages())
-                                <a href="{{ $orders->nextPageUrl() }}" class="relative inline-flex items-center px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 hover:bg-gray-50 rounded-lg transition-colors duration-150">
-                                    بعدی
-                                </a>
-                            @else
-                                <span class="relative inline-flex items-center px-4 py-2 text-sm font-medium text-gray-400 bg-white border border-gray-300 cursor-not-allowed rounded-lg">
-                                    بعدی
-                                </span>
-                            @endif
-                        </nav>
-                    </div>
+                <!-- Page Info -->
+                <div class="text-sm text-gray-700">
+                    صفحه {{ $orders->currentPage() }} از {{ $orders->lastPage() }}
                 </div>
             </div>
         </div>

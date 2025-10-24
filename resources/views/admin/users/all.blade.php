@@ -184,31 +184,36 @@
             </div>
 
             <!-- Pagination -->
-            <div class="px-3 py-3 sm:px-4 sm:py-4 border-t border-gray-200 flex items-center justify-between">
-                <div class="flex items-center gap-2">
-                    <a 
-                        href="{{ $users->previousPageUrl() ?? '#' }}" 
-                        class="inline-flex items-center px-3 py-1.5 sm:px-4 sm:py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 text-gray-700 text-xs sm:text-sm transition-colors {{ $users->onFirstPage() ? 'opacity-50 cursor-not-allowed' : '' }}"
-                        {{ $users->onFirstPage() ? 'onclick="return false;"' : '' }}
-                    >
-                        <svg class="w-3.5 h-3.5 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-                        </svg>
-                        قبلی
-                    </a>
-                    <a 
-                        href="{{ $users->nextPageUrl() ?? '#' }}" 
-                        class="inline-flex items-center px-3 py-1.5 sm:px-4 sm:py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 text-gray-700 text-xs sm:text-sm transition-colors {{ !$users->hasMorePages() ? 'opacity-50 cursor-not-allowed' : '' }}"
-                        {{ !$users->hasMorePages() ? 'onclick="return false;"' : '' }}
-                    >
-                        بعدی
-                        <svg class="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                        </svg>
-                    </a>
-                </div>
-                <div class="text-xs sm:text-sm text-gray-600">
-                    صفحه {{ $users->currentPage() }} از {{ $users->lastPage() }}
+            <div class="px-3 py-3 sm:px-4 sm:py-4 border-t border-gray-200 flex items-center justify-center">
+                <div class="flex flex-col items-center justify-center gap-3">
+                    <!-- Navigation Buttons -->
+                    <div class="flex items-center gap-2">
+                        <a 
+                            href="{{ $users->previousPageUrl() ?? '#' }}" 
+                            class="inline-flex items-center px-3 py-1.5 sm:px-4 sm:py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 text-gray-700 text-xs sm:text-sm transition-colors {{ $users->onFirstPage() ? 'opacity-50 cursor-not-allowed' : '' }}"
+                            {{ $users->onFirstPage() ? 'onclick="return false;"' : '' }}
+                        >
+                            <svg class="w-3.5 h-3.5 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                            قبلی
+                        </a>
+                        <a 
+                            href="{{ $users->nextPageUrl() ?? '#' }}" 
+                            class="inline-flex items-center px-3 py-1.5 sm:px-4 sm:py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 text-gray-700 text-xs sm:text-sm transition-colors {{ !$users->hasMorePages() ? 'opacity-50 cursor-not-allowed' : '' }}"
+                            {{ !$users->hasMorePages() ? 'onclick="return false;"' : '' }}
+                        >
+                            بعدی
+                            <svg class="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                            </svg>
+                        </a>
+                    </div>
+                    
+                    <!-- Page Info -->
+                    <div class="text-xs sm:text-sm text-gray-600">
+                        صفحه {{ $users->currentPage() }} از {{ $users->lastPage() }}
+                    </div>
                 </div>
             </div>
         </div>

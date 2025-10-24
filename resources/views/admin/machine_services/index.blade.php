@@ -242,49 +242,28 @@
             <!-- Pagination -->
             @if($services->hasPages())
                 <div class="bg-gray-50 px-3 py-2.5 sm:px-4 sm:py-3 border-t border-gray-200">
-                    <div class="flex flex-col sm:flex-row items-center justify-between gap-2.5">
-                        <!-- Mobile Pagination -->
-                        <div class="flex w-full sm:hidden gap-2">
-                <a href="{{ $services->previousPageUrl() ?? '#' }}" 
-                               class="flex-1 inline-flex items-center justify-center px-3 py-2 border border-gray-300 text-xs font-medium rounded-lg text-gray-700 bg-white hover:bg-gray-50 transition-colors {{ $services->onFirstPage() ? 'opacity-50 cursor-not-allowed' : '' }}">
-                    قبلی
-                                <svg class="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-                                </svg>
-                </a>
-                <a href="{{ $services->nextPageUrl() ?? '#' }}" 
-                               class="flex-1 inline-flex items-center justify-center px-3 py-2 border border-gray-300 text-xs font-medium rounded-lg text-gray-700 bg-white hover:bg-gray-50 transition-colors {{ !$services->hasMorePages() ? 'opacity-50 cursor-not-allowed' : '' }}">
+                    <div class="flex flex-col items-center justify-center gap-3">
+                        <!-- Navigation Buttons -->
+                        <div class="flex items-center gap-2">
+                            <a href="{{ $services->previousPageUrl() ?? '#' }}" 
+                               class="inline-flex items-center px-3 py-2 border border-gray-300 text-xs sm:text-sm font-medium rounded-lg text-gray-700 bg-white hover:bg-gray-50 transition-colors {{ $services->onFirstPage() ? 'opacity-50 cursor-not-allowed' : '' }}">
                                 <svg class="w-3.5 h-3.5 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
                                 </svg>
-                    بعدی
-                </a>
-            </div>
+                                قبلی
+                            </a>
+                            <a href="{{ $services->nextPageUrl() ?? '#' }}" 
+                               class="inline-flex items-center px-3 py-2 border border-gray-300 text-xs sm:text-sm font-medium rounded-lg text-gray-700 bg-white hover:bg-gray-50 transition-colors {{ !$services->hasMorePages() ? 'opacity-50 cursor-not-allowed' : '' }}">
+                                بعدی
+                                <svg class="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                                </svg>
+                            </a>
+                        </div>
                         
-                        <!-- Desktop Pagination -->
-                        <div class="hidden sm:flex items-center justify-between w-full">
-                            <div class="flex items-center gap-2">
-                                <span class="text-xs sm:text-sm text-gray-600">
-                                    صفحه <span class="font-bold text-teal-600">{{ $services->currentPage() }}</span> از <span class="font-bold">{{ $services->lastPage() }}</span>
-                                </span>
-                                <span class="text-xs text-gray-500 bg-white px-2 py-0.5 rounded border border-gray-200">
-                                    {{ $services->total() }} مورد
-                                </span>
-                            </div>
-                            <div class="flex gap-1.5">
-                                <a href="{{ $services->previousPageUrl() ?? '#' }}" 
-                                   class="inline-flex items-center px-3 py-1.5 rounded border border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-teal-50 hover:border-teal-400 transition-colors {{ $services->onFirstPage() ? 'opacity-50 cursor-not-allowed' : '' }}">
-                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-                                    </svg>
-                                </a>
-                                <a href="{{ $services->nextPageUrl() ?? '#' }}" 
-                                   class="inline-flex items-center px-3 py-1.5 rounded border border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-teal-50 hover:border-teal-400 transition-colors {{ !$services->hasMorePages() ? 'opacity-50 cursor-not-allowed' : '' }}">
-                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                                    </svg>
-                                </a>
-                            </div>
+                        <!-- Page Info -->
+                        <div class="text-xs sm:text-sm text-gray-600">
+                            صفحه {{ $services->currentPage() }} از {{ $services->lastPage() }}
                         </div>
                     </div>
             </div>

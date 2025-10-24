@@ -396,40 +396,42 @@ use Morilog\Jalali\Jalalian;
                 ->first();
         @endphp
 
-        <div class="flex items-center justify-between gap-2">
-            @if($previousTender)
-                <a href="{{ route('tenders.show', $previousTender->id) }}" 
-                   class="inline-flex items-center gap-1.5 px-4 py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 text-gray-700 text-sm transition-colors">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-                    </svg>
-                    قبلی
-                </a>
-            @else
-                <button class="inline-flex items-center gap-1.5 px-4 py-2 bg-gray-100 border border-gray-300 rounded-lg text-gray-400 text-sm cursor-not-allowed" disabled>
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-                    </svg>
-                    قبلی
-                </button>
-            @endif
+        <div class="flex items-center justify-center">
+            <div class="flex items-center gap-2">
+                @if($previousTender)
+                    <a href="{{ route('tenders.show', $previousTender->id) }}" 
+                       class="inline-flex items-center gap-1.5 px-4 py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 text-gray-700 text-sm transition-colors">
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                        قبلی
+                    </a>
+                @else
+                    <button class="inline-flex items-center gap-1.5 px-4 py-2 bg-gray-100 border border-gray-300 rounded-lg text-gray-400 text-sm cursor-not-allowed" disabled>
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                        قبلی
+                    </button>
+                @endif
 
-            @if($nextTender)
-                <a href="{{ route('tenders.show', $nextTender->id) }}" 
-                   class="inline-flex items-center gap-1.5 px-4 py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 text-gray-700 text-sm transition-colors">
-                    بعدی
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                    </svg>
-                </a>
-            @else
-                <button class="inline-flex items-center gap-1.5 px-4 py-2 bg-gray-100 border border-gray-300 rounded-lg text-gray-400 text-sm cursor-not-allowed" disabled>
-                    بعدی
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                    </svg>
-                </button>
-            @endif
+                @if($nextTender)
+                    <a href="{{ route('tenders.show', $nextTender->id) }}" 
+                       class="inline-flex items-center gap-1.5 px-4 py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 text-gray-700 text-sm transition-colors">
+                        بعدی
+                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                        </svg>
+                    </a>
+                @else
+                    <button class="inline-flex items-center gap-1.5 px-4 py-2 bg-gray-100 border border-gray-300 rounded-lg text-gray-400 text-sm cursor-not-allowed" disabled>
+                        بعدی
+                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                        </svg>
+                    </button>
+                @endif
+            </div>
         </div>
 
     </div>
