@@ -50,7 +50,6 @@
                     <!-- User Name -->
                     <div class="hidden lg:block text-right">
                         <div class="text-sm font-semibold text-gray-800">{{ Auth::user()->name ?? 'مدیریت' }}</div>
-                        <div class="text-xs text-gray-500">مدیر سیستم</div>
                     </div>
                     
                     <!-- Chevron Icon -->
@@ -64,7 +63,6 @@
                     <!-- User Info Header -->
                     <li class="px-4 py-3 border-b border-gray-100">
                         <div class="text-sm font-semibold text-gray-800">{{ Auth::user()->name ?? 'مدیریت' }}</div>
-                        <div class="text-xs text-gray-500 mt-0.5">{{ Auth::user()->email ?? 'admin@example.com' }}</div>
                     </li>
                     
                     <!-- Menu Items -->
