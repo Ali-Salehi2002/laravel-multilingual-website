@@ -24,16 +24,13 @@ class TenderControleController extends Controller
     {
         $data = $request->validate([
             'tender_id' => 'required|exists:tenders,id',
-            'documents_sent' => 'required|boolean',
+            'status' => 'required|in:documents_received,under_review,estimated',
             'documents_explanation' => 'nullable|string|max:1000',
             'won' => 'nullable|boolean', // This allows null, true (1), or false (0)
             'won_explanation' => 'nullable|string|max:1000',
         ]);
 
-        $data['documents_sent'] = isset($data['documents_sent']) ? (int) $data['documents_sent'] : null;
         $data['won'] = isset($data['won']) ? (int) $data['won'] : null;
-
-        $data['won'] = $data['won'] ?? null;
 
         $tender = Tender::findOrFail($data['tender_id']);
 
@@ -43,15 +40,19 @@ class TenderControleController extends Controller
         );
 
         // New status logic
-        // Priority: won/lost, then participated/approved
+        // Priority: won/lost, then status-based logic
         if ($data['won'] === 1) {
             $tender->status = 'won';
         } elseif ($data['won'] === 0) {
             $tender->status = 'lost';
-        } elseif ($data['won'] === null && $data['documents_sent'] == 0) {
-            $tender->status = 'approved';
-        } elseif ($data['won'] === null && $data['documents_sent'] == 1) {
-            $tender->status = 'participated';
+        } elseif ($data['won'] === null) {
+            // When status is 'estimated' (برآورد شده), update tender to 'participated'
+            if ($data['status'] === 'estimated') {
+                $tender->status = 'participated';
+            } else {
+                // For other statuses, keep as approved
+                $tender->status = 'approved';
+            }
         }
         
         $tender->save();
@@ -64,30 +65,31 @@ class TenderControleController extends Controller
     public function update(Request $request, TenderControle $tender_controle)
     {
         $data = $request->validate([
-            'documents_sent' => 'required|boolean',
+            'status' => 'required|in:documents_received,under_review,estimated',
             'documents_explanation' => 'nullable|string|max:1000',
             'won' => 'nullable|boolean',
             'won_explanation' => 'nullable|string|max:1000',
         ]);
 
-        $data['documents_sent'] = isset($data['documents_sent']) ? (int) $data['documents_sent'] : null;
         $data['won'] = isset($data['won']) ? (int) $data['won'] : null;
-
-        $data['won'] = $data['won'] ?? null;
 
         $tender_controle->update($data);
         $tender = $tender_controle->tender;
 
         // New status logic
-        // Priority: won/lost, then participated/approved
+        // Priority: won/lost, then status-based logic
         if ($data['won'] === 1) {
             $tender->status = 'won';
         } elseif ($data['won'] === 0) {
             $tender->status = 'lost';
-        } elseif ($data['won'] === null && $data['documents_sent'] == 0) {
-            $tender->status = 'approved';
-        } elseif ($data['won'] === null && $data['documents_sent'] == 1) {
-            $tender->status = 'participated';
+        } elseif ($data['won'] === null) {
+            // When status is 'estimated' (برآورد شده), update tender to 'participated'
+            if ($data['status'] === 'estimated') {
+                $tender->status = 'participated';
+            } else {
+                // For other statuses, keep as approved
+                $tender->status = 'approved';
+            }
         }
 
         $tender->save();

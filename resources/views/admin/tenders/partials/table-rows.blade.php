@@ -73,16 +73,38 @@
                     </td>
                     @if(isset($showStatus) && $showStatus)
                     <td class="border border-gray-300 px-1 py-2 sm:px-3 sm:py-2.5">
-                        @php $controle = $tender->tenderControle; @endphp
+                        @php 
+                            $controle = $tender->tenderControle;
+                            $statusLabels = [
+                                'documents_received' => 'دریافت اسناد',
+                                'under_review' => 'دردست بررسی',
+                                'estimated' => 'برآورد شده',
+                            ];
+                            $statusColors = [
+                                'documents_received' => 'bg-yellow-100 text-yellow-700',
+                                'under_review' => 'bg-blue-100 text-blue-700',
+                                'estimated' => 'bg-green-100 text-green-700',
+                            ];
+                        @endphp
                         @if($controle)
                             <div class="space-y-1 text-xs sm:text-sm leading-tight">
-                                <span class="inline-flex px-1.5 py-0.5 rounded-full text-xs font-medium {{ $controle->documents_sent ? 'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700' }}">
-                                    {{ $controle->documents_sent ? 'ارسال' : 'انتظار' }}
+                                <span class="inline-flex px-1.5 py-0.5 rounded-full text-xs font-medium {{ $statusColors[$controle->status] ?? 'bg-gray-100 text-gray-700' }}">
+                                    {{ $statusLabels[$controle->status] ?? 'نامشخص' }}
                                 </span>
-                                <div class="text-gray-600">{{ $tender->visit_date ? \Morilog\Jalali\Jalalian::fromDateTime($tender->visit_date)->format('y/m/d') : '-' }}</div>
+                                @if($tender->visit_date)
+                                    <div class="text-gray-600 text-xs">
+                                        <span class="text-gray-500">بازدید:</span> {{ \Morilog\Jalali\Jalalian::fromDateTime($tender->visit_date)->format('y/m/d') }}
+                                    </div>
+                                @endif
                             </div>
                         @else
-                            <span class="text-gray-400">-</span>
+                            @if($tender->visit_date)
+                                <div class="text-xs text-gray-600">
+                                    <span class="text-gray-500">بازدید:</span> {{ \Morilog\Jalali\Jalalian::fromDateTime($tender->visit_date)->format('y/m/d') }}
+                                </div>
+                            @else
+                                <span class="text-gray-400">-</span>
+                            @endif
                         @endif
                     </td>
                     @endif

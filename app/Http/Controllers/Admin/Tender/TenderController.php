@@ -81,8 +81,8 @@ class TenderController extends Controller
             }
         }
         
-        // Eager load comments
-        $tenders = $query->with('tenderComments')->get();
+        // Eager load comments and tender control
+        $tenders = $query->with(['tenderComments', 'tenderControle'])->get();
 
         // For supervision status: Split into un-commented and commented
         $uncommentedTenders = collect();

@@ -11,10 +11,14 @@ class TenderControle extends Model
     
     protected $fillable = [
         'tender_id',
-        'documents_sent',
+        'status',
         'documents_explanation',
         'won',
         'won_explanation',
+    ];
+
+    protected $casts = [
+        'status' => 'string',
     ];
 
     public function tender()

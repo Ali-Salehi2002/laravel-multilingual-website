@@ -81,7 +81,7 @@
                         <table class="w-full text-sm border-collapse">
                             <thead class="bg-gray-50">
                                 <tr>
-                                    <th class="px-3 py-3 text-xs font-semibold text-gray-700 text-center border border-gray-300">آیا اسناد ارسال شد؟</th>
+                                    <th class="px-3 py-3 text-xs font-semibold text-gray-700 text-center border border-gray-300">وضعیت</th>
                                     <th class="px-3 py-3 text-xs font-semibold text-gray-700 text-center border border-gray-300">توضیح</th>
                                     <th class="px-3 py-3 text-xs font-semibold text-gray-700 text-center border border-gray-300">آیا برنده شدیم؟</th>
                                     <th class="px-3 py-3 text-xs font-semibold text-gray-700 text-center border border-gray-300">توضیح</th>
@@ -89,32 +89,33 @@
                             </thead>
                             <tbody>
                                 <tr>
-                                    <!-- Documents sent -->
+                                    <!-- Status Dropdown -->
                                     <td class="px-3 py-4 text-center border border-gray-300">
-                                        <div class="flex justify-center items-center gap-4">
-                                            <label class="flex items-center gap-2 cursor-pointer group">
-                                                <input type="radio" name="documents_sent" value="1"
-                                                    class="w-4 h-4 text-green-600 focus:ring-2 focus:ring-green-500"
-                                                    @checked(old('documents_sent', $controle?->documents_sent) === 1)>
-                                                <span class="text-2xl text-green-600 group-hover:scale-110 transition-transform">✔</span>
-                                            </label>
-                                            <label class="flex items-center gap-2 cursor-pointer group">
-                                                <input type="radio" name="documents_sent" value="0"
-                                                    class="w-4 h-4 text-red-600 focus:ring-2 focus:ring-red-500"
-                                                    @checked(old('documents_sent', $controle?->documents_sent) === 0)>
-                                                <span class="text-2xl text-red-600 group-hover:scale-110 transition-transform">✖</span>
-                                            </label>
-                                        </div>
-                                        @error('documents_sent')
+                                        <select name="status" 
+                                            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors text-sm">
+                                            <option value="documents_received" 
+                                                @selected(old('status', $controle?->status) === 'documents_received')>
+                                                دریافت اسناد
+                                            </option>
+                                            <option value="under_review" 
+                                                @selected(old('status', $controle?->status) === 'under_review')>
+                                                دردست بررسی
+                                            </option>
+                                            <option value="estimated" 
+                                                @selected(old('status', $controle?->status) === 'estimated')>
+                                                برآورد شده
+                                            </option>
+                                        </select>
+                                        @error('status')
                                             <div class="text-red-600 text-xs mt-1">{{ $message }}</div>
                                         @enderror
                                     </td>
 
-                                    <!-- Documents explanation -->
+                                    <!-- Status explanation -->
                                     <td class="px-3 py-4 border border-gray-300">
                                         <textarea name="documents_explanation" rows="3"
                                             class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors text-sm resize-none"
-                                            placeholder="توضیح ارسال اسناد">{{ old('documents_explanation', $controle?->documents_explanation) }}</textarea>
+                                            placeholder="توضیحات">{{ old('documents_explanation', $controle?->documents_explanation) }}</textarea>
                                     </td>
 
                                     <!-- Won -->
