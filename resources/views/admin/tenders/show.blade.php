@@ -385,15 +385,37 @@ use Morilog\Jalali\Jalalian;
 
         <!-- Navigation Between Tenders -->
         @php
-            $previousTender = \App\Models\Tender::where('status', $tender->status)
-                ->where('id', '<', $tender->id)
-                ->orderBy('id', 'desc')
-                ->first();
-
-            $nextTender = \App\Models\Tender::where('status', $tender->status)
-                ->where('id', '>', $tender->id)
-                ->orderBy('id', 'asc')
-                ->first();
+            $userId = auth()->user()->id;
+            $currentStatus = $tender->status;
+            
+            // Get all tenders with the same status
+            $query = \App\Models\Tender::where('status', $currentStatus);
+            
+            // Apply same ordering as index
+            if ($currentStatus === 'approved') {
+                $allTenders = $query->orderBy('proposal_deadline', 'asc')->get();
+            } elseif ($currentStatus === 'in_progress') {
+                // For supervision: uncommented first, then commented
+                $allTendersBase = $query->with('tenderComments')->get();
+                $uncommented = $allTendersBase->filter(function($t) use ($userId) {
+                    return $t->tenderComments->where('user_id', $userId)->isEmpty();
+                });
+                $commented = $allTendersBase->filter(function($t) use ($userId) {
+                    return $t->tenderComments->where('user_id', $userId)->isNotEmpty();
+                });
+                $allTenders = $uncommented->merge($commented)->values();
+            } else {
+                $allTenders = $query->orderBy('created_at', 'desc')->get();
+            }
+            
+            // Find current tender index
+            $currentIndex = $allTenders->search(function($t) use ($tender) {
+                return $t->id === $tender->id;
+            });
+            
+            // Get previous and next
+            $previousTender = $currentIndex > 0 ? $allTenders[$currentIndex - 1] : null;
+            $nextTender = $currentIndex !== false && $currentIndex < $allTenders->count() - 1 ? $allTenders[$currentIndex + 1] : null;
         @endphp
 
         <div class="flex items-center justify-center">

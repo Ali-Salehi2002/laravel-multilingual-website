@@ -174,10 +174,8 @@
 
                         <!-- Pagination -->
                         @if($tenders->hasPages())
-                            <div class="px-3 py-3 sm:px-4 sm:py-4 border-t border-gray-200 flex items-center justify-between">
-                                <div class="flex items-center gap-2">
-                                    {{ $tenders->appends(['status' => $status, 'search' => $search])->links() }}
-                                </div>
+                            <div class="px-3 py-3 sm:px-4 sm:py-4 border-t border-gray-200">
+                                {{ $tenders->appends(['status' => $status, 'search' => $search])->links() }}
                             </div>
                         @endif
                     @endif

@@ -100,48 +100,8 @@
 
             <!-- Pagination -->
             @if($tenders->hasPages())
-                <div class="border-t border-gray-200 px-3 py-3 sm:px-4 flex flex-col items-center justify-center gap-3">
-                    <!-- Navigation Buttons -->
-                    <div class="flex items-center gap-2">
-                        @if($tenders->onFirstPage())
-                            <button disabled class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gray-100 text-gray-400 rounded-lg text-xs cursor-not-allowed">
-                                <svg class="w-3.5 h-3.5 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                                </svg>
-                                قبلی
-                            </button>
-                        @else
-                            <a href="{{ $tenders->previousPageUrl() }}" 
-                               class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-gray-50 text-gray-700 border border-gray-300 rounded-lg text-xs transition-colors">
-                                <svg class="w-3.5 h-3.5 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                                </svg>
-                                قبلی
-                            </a>
-                        @endif
-
-                        @if($tenders->hasMorePages())
-                            <a href="{{ $tenders->nextPageUrl() }}" 
-                               class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-gray-50 text-gray-700 border border-gray-300 rounded-lg text-xs transition-colors">
-                                بعدی
-                                <svg class="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-                                </svg>
-                            </a>
-                        @else
-                            <button disabled class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gray-100 text-gray-400 rounded-lg text-xs cursor-not-allowed">
-                                بعدی
-                                <svg class="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-                                </svg>
-                            </button>
-                        @endif
-                    </div>
-                    
-                    <!-- Page Info -->
-                    <div class="text-xs text-gray-500">
-                        صفحه {{ $tenders->currentPage() }} از {{ $tenders->lastPage() }}
-                    </div>
+                <div class="px-3 py-3 sm:px-4 sm:py-4 border-t border-gray-200">
+                    {{ $tenders->links() }}
                 </div>
             @endif
         </div>
