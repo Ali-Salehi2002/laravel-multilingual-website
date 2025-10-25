@@ -174,8 +174,31 @@
 
                         <!-- Pagination -->
                         @if($tenders->hasPages())
-                            <div class="px-3 py-3 sm:px-4 sm:py-4 border-t border-gray-200">
-                                {{ $tenders->appends(['status' => $status, 'search' => $search])->links() }}
+                            <div class="bg-gray-50 px-3 py-2.5 sm:px-4 sm:py-3 border-t border-gray-200">
+                                <div class="flex flex-col items-center justify-center gap-3">
+                                    <!-- Navigation Buttons -->
+                                    <div class="flex items-center gap-2">
+                                        <a href="{{ $tenders->previousPageUrl() ?? '#' }}" 
+                                           class="inline-flex items-center px-3 py-2 border border-gray-300 text-xs sm:text-sm font-medium rounded-lg text-gray-700 bg-white hover:bg-gray-50 transition-colors {{ $tenders->onFirstPage() ? 'opacity-50 cursor-not-allowed' : '' }}">
+                                            <svg class="w-3.5 h-3.5 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                            </svg>
+                                            قبلی
+                                        </a>
+                                        <a href="{{ $tenders->nextPageUrl() ?? '#' }}" 
+                                           class="inline-flex items-center px-3 py-2 border border-gray-300 text-xs sm:text-sm font-medium rounded-lg text-gray-700 bg-white hover:bg-gray-50 transition-colors {{ !$tenders->hasMorePages() ? 'opacity-50 cursor-not-allowed' : '' }}">
+                                            بعدی
+                                            <svg class="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                                            </svg>
+                                        </a>
+                                    </div>
+                                    
+                                    <!-- Page Info -->
+                                    <div class="text-xs sm:text-sm text-gray-600">
+                                        صفحه {{ $tenders->currentPage() }} از {{ $tenders->lastPage() }}
+                                    </div>
+                                </div>
                             </div>
                         @endif
                     @endif
