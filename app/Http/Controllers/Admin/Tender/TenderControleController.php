@@ -33,6 +33,14 @@ class TenderControleController extends Controller
         ]);
 
         $data['won'] = isset($data['won']) ? (int) $data['won'] : null;
+        
+        // Filter out empty values from assigned_inspectors and set to null if empty
+        if (isset($data['assigned_inspectors'])) {
+            $data['assigned_inspectors'] = array_values(array_filter($data['assigned_inspectors'], fn($val) => !empty($val)));
+            if (empty($data['assigned_inspectors'])) {
+                $data['assigned_inspectors'] = null;
+            }
+        }
 
         $tender = Tender::findOrFail($data['tender_id']);
 
@@ -76,6 +84,14 @@ class TenderControleController extends Controller
         ]);
 
         $data['won'] = isset($data['won']) ? (int) $data['won'] : null;
+        
+        // Filter out empty values from assigned_inspectors and set to null if empty
+        if (isset($data['assigned_inspectors'])) {
+            $data['assigned_inspectors'] = array_values(array_filter($data['assigned_inspectors'], fn($val) => !empty($val)));
+            if (empty($data['assigned_inspectors'])) {
+                $data['assigned_inspectors'] = null;
+            }
+        }
 
         $tender_controle->update($data);
         $tender = $tender_controle->tender;

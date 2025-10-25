@@ -173,6 +173,8 @@
                                         افراد اعزامی برای بازدید
                                     </label>
                                     <p class="text-xs text-slate-600 mb-3">انتخاب اعضای تیم جهت بازدید از محل پروژه</p>
+                                    <!-- Hidden input to ensure empty array is sent when all items are removed -->
+                                    <input type="hidden" name="assigned_inspectors[]" value="">
                                     <select name="assigned_inspectors[]" id="assigned_inspectors" multiple
                                         class="w-full px-3 py-2.5 text-sm border-2 border-blue-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-400 transition-all">
                                         @if($controle && $controle->assigned_inspectors)
@@ -227,13 +229,14 @@
 @endcomponent
 
 <style>
-/* Custom Select2 Professional Styling */
+/* Enhanced Select2 Styling */
 .select2-container--default .select2-selection--multiple {
+    background: linear-gradient(to bottom, #ffffff, #fafbfc) !important;
     border: 2px solid #bfdbfe !important;
     border-radius: 0.5rem !important;
-    padding: 0.375rem !important;
-    min-height: 2.75rem !important;
-    background: white !important;
+    padding: 0.5rem !important;
+    min-height: 3rem !important;
+    transition: all 0.2s ease !important;
 }
 
 .select2-container--default.select2-container--focus .select2-selection--multiple {
@@ -241,48 +244,199 @@
     box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
 }
 
+.select2-container--default .select2-selection--multiple:hover {
+    border-color: #93c5fd !important;
+}
+
+/* Selected Items (Tags) */
 .select2-container--default .select2-selection--multiple .select2-selection__choice {
-    background: linear-gradient(135deg, #475569 0%, #334155 100%) !important;
+    background: linear-gradient(135deg, #3b82f6, #2563eb) !important;
     border: none !important;
     border-radius: 0.375rem !important;
     color: white !important;
-    padding: 0.25rem 0.625rem !important;
-    font-weight: 600 !important;
-    font-size: 0.75rem !important;
+    padding: 0.375rem 0.75rem !important;
     margin: 0.125rem !important;
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+    box-shadow: 0 2px 4px rgba(59, 130, 246, 0.2) !important;
+    transition: all 0.2s ease !important;
 }
 
+.select2-container--default .select2-selection--multiple .select2-selection__choice:hover {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8) !important;
+    box-shadow: 0 4px 6px rgba(59, 130, 246, 0.3) !important;
+    transform: translateY(-1px) !important;
+}
+
+/* Remove button for tags */
 .select2-container--default .select2-selection--multiple .select2-selection__choice__remove {
     color: rgba(255, 255, 255, 0.8) !important;
-    margin-left: 0.375rem !important;
+    font-size: 1.125rem !important;
     font-weight: bold !important;
-    transition: color 0.2s !important;
+    margin-left: 0.375rem !important;
+    margin-right: 0 !important;
+    border: none !important;
+    transition: all 0.15s ease !important;
 }
 
 .select2-container--default .select2-selection--multiple .select2-selection__choice__remove:hover {
-    color: #fca5a5 !important;
+    color: white !important;
+    background: rgba(255, 255, 255, 0.2) !important;
+    border-radius: 50% !important;
+}
+
+/* Search Input */
+.select2-container--default .select2-search--inline .select2-search__field {
+    padding: 0.375rem !important;
+    font-size: 0.875rem !important;
+    color: #1e293b !important;
+    min-width: 150px !important;
+}
+
+.select2-container--default .select2-search--inline .select2-search__field::placeholder {
+    color: #94a3b8 !important;
+    font-weight: 400 !important;
+}
+
+/* Dropdown */
+.select2-dropdown {
+    border: 2px solid #bfdbfe !important;
+    border-radius: 0.5rem !important;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15) !important;
+    overflow: hidden !important;
+    margin-top: 0.25rem !important;
+}
+
+/* Search Box in Dropdown */
+.select2-container--default .select2-search--dropdown .select2-search__field {
+    border: 2px solid #e5e7eb !important;
+    border-radius: 0.5rem !important;
+    padding: 0.75rem !important;
+    font-size: 0.875rem !important;
+    margin: 0.75rem !important;
+    width: calc(100% - 1.5rem) !important;
+    transition: all 0.2s ease !important;
+}
+
+.select2-container--default .select2-search--dropdown .select2-search__field:focus {
+    border-color: #3b82f6 !important;
+    outline: none !important;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+}
+
+/* Dropdown Results */
+.select2-container--default .select2-results__option {
+    padding: 0.75rem 1rem !important;
+    font-size: 0.875rem !important;
+    transition: all 0.15s ease !important;
+    color: #334155 !important;
+}
+
+.select2-container--default .select2-results__option--highlighted {
+    background: linear-gradient(to right, #dbeafe, #bfdbfe) !important;
+    color: #1e40af !important;
+    font-weight: 500 !important;
+}
+
+.select2-container--default .select2-results__option[aria-selected=true] {
+    background: #f0f9ff !important;
+    color: #1e40af !important;
+    font-weight: 500 !important;
+    position: relative !important;
+    padding-right: 2.5rem !important;
+}
+
+.select2-container--default .select2-results__option[aria-selected=true]::before {
+    content: "✓" !important;
+    position: absolute !important;
+    right: 1rem !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    color: #3b82f6 !important;
+    font-weight: bold !important;
+    font-size: 1.125rem !important;
+}
+
+/* No Results Message */
+.select2-container--default .select2-results__option--nodata {
+    padding: 1rem !important;
+    text-align: center !important;
+    color: #64748b !important;
+    font-size: 0.875rem !important;
+}
+
+/* Loading State */
+.select2-container--default .select2-results__option--loading {
+    padding: 1rem !important;
+    text-align: center !important;
+    color: #3b82f6 !important;
+    font-size: 0.875rem !important;
+}
+
+/* Clear Button */
+.select2-container--default .select2-selection--multiple .select2-selection__clear {
+    color: #64748b !important;
+    font-size: 1.25rem !important;
+    margin-top: 0.25rem !important;
+    transition: all 0.15s ease !important;
+}
+
+.select2-container--default .select2-selection--multiple .select2-selection__clear:hover {
+    color: #ef4444 !important;
+}
+
+/* Arrow Indicator */
+.select2-container--default .select2-selection--multiple .select2-selection__arrow {
+    display: none !important;
+}
+
+/* RTL Support */
+.select2-container[dir="rtl"] .select2-selection--multiple .select2-selection__choice {
+    margin-right: 0.125rem !important;
+    margin-left: 0.125rem !important;
+}
+
+.select2-container[dir="rtl"] .select2-selection--multiple .select2-selection__choice__remove {
+    margin-right: 0.375rem !important;
+    margin-left: 0 !important;
+}
+
+/* Animation for dropdown */
+@keyframes select2FadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .select2-dropdown {
-    border: 1px solid #e5e7eb !important;
-    border-radius: 0.5rem !important;
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+    animation: select2FadeIn 0.2s ease-out !important;
 }
 
-.select2-results__option {
-    padding: 0.5rem 0.75rem !important;
-    font-size: 0.875rem !important;
+/* Scrollbar Styling */
+.select2-results__options::-webkit-scrollbar {
+    width: 8px !important;
 }
 
-.select2-results__option--highlighted {
-    background: linear-gradient(135deg, #475569 0%, #334155 100%) !important;
+.select2-results__options::-webkit-scrollbar-track {
+    background: #f1f5f9 !important;
+    border-radius: 4px !important;
 }
 
-.select2-search__field {
-    border: 1px solid #e5e7eb !important;
-    border-radius: 0.375rem !important;
-    padding: 0.375rem 0.5rem !important;
-    font-size: 0.875rem !important;
+.select2-results__options::-webkit-scrollbar-thumb {
+    background: #cbd5e1 !important;
+    border-radius: 4px !important;
+}
+
+.select2-results__options::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8 !important;
 }
 </style>
 
@@ -292,15 +446,26 @@ if (typeof $ !== 'undefined' && $.fn.select2) {
     $(document).ready(function() {
         $('#assigned_inspectors').select2({
             tags: true,
-            placeholder: "انتخاب یا وارد کردن نام افراد...",
+            placeholder: "🔍 انتخاب یا وارد کردن نام افراد...",
             allowClear: true,
             width: '100%',
+            dir: 'rtl',
+            theme: 'default',
             language: {
                 noResults: function() {
-                    return "نتیجه‌ای یافت نشد";
+                    return "❌ نتیجه‌ای یافت نشد";
                 },
                 searching: function() {
-                    return "در حال جستجو...";
+                    return "⏳ در حال جستجو...";
+                },
+                inputTooShort: function() {
+                    return "لطفا حداقل یک کاراکتر وارد کنید";
+                },
+                maximumSelected: function(args) {
+                    return "شما فقط می‌توانید " + args.maximum + " مورد انتخاب کنید";
+                },
+                removeAllItems: function() {
+                    return "حذف همه موارد";
                 }
             },
             ajax: {
@@ -318,7 +483,24 @@ if (typeof $ !== 'undefined' && $.fn.select2) {
                     };
                 },
                 cache: true
+            },
+            templateSelection: function(data) {
+                if (data.id === '') {
+                    return data.text;
+                }
+                return $('<span>👤 ' + data.text + '</span>');
+            },
+            escapeMarkup: function(markup) {
+                return markup;
             }
+        });
+
+        // Add subtle animation on selection change
+        $('#assigned_inspectors').on('select2:select select2:unselect', function(e) {
+            $(this).next('.select2-container').find('.select2-selection').addClass('pulse');
+            setTimeout(function() {
+                $('#assigned_inspectors').next('.select2-container').find('.select2-selection').removeClass('pulse');
+            }, 300);
         });
     });
 }
