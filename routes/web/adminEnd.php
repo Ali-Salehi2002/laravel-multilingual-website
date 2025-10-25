@@ -184,6 +184,7 @@ Route::get('/machineries/hub', [MachineryController::class, 'hub'])
 Route::get('/machineries/data-entry', [MachineryController::class, 'dataEntry'])->name('machineries.data-entry');
 
 Route::get('tender_controles/reviewed', [TenderControleController::class, 'reviewed'])->name('tenders.reviewed');
+Route::get('tender_controles/inspectors', [TenderControleController::class, 'getInspectors'])->name('tender_controles.inspectors');
 Route::resource('tender_controles', TenderControleController::class)->only(['store', 'update']);
 Route::get('tender_controles/{tender}', [TenderControleController::class, 'show'])->name('tender_controles.show');
 Route::resource('machineries', MachineryController::class);

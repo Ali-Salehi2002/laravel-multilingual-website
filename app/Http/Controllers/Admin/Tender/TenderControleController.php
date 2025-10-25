@@ -28,6 +28,8 @@ class TenderControleController extends Controller
             'documents_explanation' => 'nullable|string|max:1000',
             'won' => 'nullable|boolean', // This allows null, true (1), or false (0)
             'won_explanation' => 'nullable|string|max:1000',
+            'assigned_inspectors' => 'nullable|array',
+            'assigned_inspectors.*' => 'nullable|string|max:255',
         ]);
 
         $data['won'] = isset($data['won']) ? (int) $data['won'] : null;
@@ -69,6 +71,8 @@ class TenderControleController extends Controller
             'documents_explanation' => 'nullable|string|max:1000',
             'won' => 'nullable|boolean',
             'won_explanation' => 'nullable|string|max:1000',
+            'assigned_inspectors' => 'nullable|array',
+            'assigned_inspectors.*' => 'nullable|string|max:255',
         ]);
 
         $data['won'] = isset($data['won']) ? (int) $data['won'] : null;
@@ -116,5 +120,19 @@ class TenderControleController extends Controller
 
         return view('admin.tenders.reviewed', compact('tenders'));
     }  
+
+    public function getInspectors()
+    {
+        // Get all assigned inspectors from previous tender controls
+        $inspectors = TenderControle::whereNotNull('assigned_inspectors')
+            ->get()
+            ->pluck('assigned_inspectors')
+            ->flatten()
+            ->filter()
+            ->unique()
+            ->values();
+
+        return response()->json($inspectors);
+    }
 
 }

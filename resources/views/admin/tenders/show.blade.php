@@ -133,6 +133,23 @@ use Morilog\Jalali\Jalalian;
                                 <td class="px-3 py-2 font-semibold text-gray-700">بازدید</td>
                                 <td class="px-3 py-2 text-gray-600">{{ isset($tender->mandatory_visit) ? ($tender->mandatory_visit ? 'اجباری' : 'اختیاری') : '-' }}</td>
                             </tr>
+                            @if($tender->tenderControle && $tender->tenderControle->assigned_inspectors && count($tender->tenderControle->assigned_inspectors) > 0)
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-3 py-2 font-semibold text-gray-700">افراد اعزامی برای بازدید</td>
+                                <td class="px-3 py-2 text-gray-600">
+                                    <div class="flex flex-wrap gap-1.5">
+                                        @foreach($tender->tenderControle->assigned_inspectors as $inspector)
+                                            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-700">
+                                                <svg class="w-3 h-3 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                                                </svg>
+                                                {{ $inspector }}
+                                            </span>
+                                        @endforeach
+                                    </div>
+                                </td>
+                            </tr>
+                            @endif
                         </tbody>
 
                         <!-- Description -->
