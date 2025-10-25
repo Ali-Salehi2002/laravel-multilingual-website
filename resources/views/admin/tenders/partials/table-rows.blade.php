@@ -22,9 +22,25 @@
                             return $comments->first();
                         });
                     $rowId = ($idPrefix ?? '') . ($idPrefix ? '-' : '') . $tender->id;
+                    
+                    // Check if current user has commented
+                    $currentUserHasCommented = $tender->tenderComments->where('user_id', auth()->id())->isNotEmpty();
+                    
+                    // Determine row background color
+                    $rowBgClass = '';
+                    if (!$currentUserHasCommented) {
+                        // User hasn't commented - warning background
+                        $rowBgClass = 'bg-yellow-50 hover:bg-yellow-100';
+                    } elseif (auth()->user()->can('tenders.update') && $uniqueCommentersCount >= 4) {
+                        // User can update and 4 distinct users have commented - green background
+                        $rowBgClass = 'bg-green-50 hover:bg-green-100';
+                    } else {
+                        // Default background
+                        $rowBgClass = 'hover:bg-gray-50';
+                    }
                 @endphp
                 
-                <tr class="tenders-index-clickable-row hover:bg-gray-50 transition-colors" data-bs-target="#comments-{{ $rowId }}">
+                <tr class="tenders-index-clickable-row transition-colors {{ $rowBgClass }}" data-bs-target="#comments-{{ $rowId }}">
                     <td class="border border-gray-300 px-0.5 py-2 sm:px-2 sm:py-2.5 text-gray-700 font-semibold text-xs sm:text-sm">{{ $loop->iteration }}</td>
                     <td class="border border-gray-300 px-1 py-2 sm:px-3 sm:py-2.5">
                         <div class="font-medium text-gray-800 text-xs sm:text-sm md:text-base leading-tight mb-0.5">{{ $tender->title }}</div>
@@ -104,7 +120,7 @@
                                     </button>
                                 </form>
                             @endcan
-                            @can('tender_controles.show')
+                            @can('tenders.controle')
                                 <a href="{{ route('tender_controles.show', $tender) }}" 
                                    class="inline-flex items-center justify-center p-1.5 sm:p-2 bg-gray-600 hover:bg-gray-700 text-white rounded transition-colors"
                                    title="کنترل">
