@@ -1,0 +1,92 @@
+@component('admin.layouts.content', ['title' => 'افزودن مورد چک لیست'])
+
+<div class="min-h-screen bg-gray-50 py-2 sm:py-4 px-2 sm:px-3" dir="rtl">
+    <div class="max-w-3xl mx-auto">
+        
+        <!-- Header -->
+        <div class="bg-white rounded-lg shadow-sm px-3 py-2.5 sm:px-4 sm:py-3 border border-gray-200 mb-3">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <div class="bg-cyan-600 text-white rounded-lg p-1.5 sm:p-2">
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-base sm:text-lg font-bold text-gray-800">افزودن مورد جدید</h1>
+                        <p class="text-xs text-gray-500 hidden sm:block">افزودن مورد به چک لیست بازرسی</p>
+                    </div>
+                </div>
+                
+                <a href="{{ route('inspection-checklist-items.index') }}" 
+                   class="inline-flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-2 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-lg transition-colors text-xs sm:text-sm font-medium">
+                    <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                    </svg>
+                    <span>بازگشت</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Form -->
+        <form action="{{ route('inspection-checklist-items.store') }}" method="POST">
+            @csrf
+            
+            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-4 mb-3">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">شماره ردیف *</label>
+                        <input type="number" 
+                               name="item_number" 
+                               value="{{ old('item_number') }}"
+                               required
+                               min="1"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 text-sm">
+                        @error('item_number')
+                            <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+                        @enderror
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">عنوان مورد *</label>
+                        <input type="text" 
+                               name="item_title" 
+                               value="{{ old('item_title') }}"
+                               required
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 text-sm"
+                               placeholder="مثال: وضعیت عمومی تراک میکسر">
+                        @error('item_title')
+                            <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+                        @enderror
+                    </div>
+                    
+                    <div>
+                        <label class="flex items-center cursor-pointer">
+                            <input type="checkbox" 
+                                   name="is_active" 
+                                   value="1"
+                                   {{ old('is_active', true) ? 'checked' : '' }}
+                                   class="w-4 h-4 text-cyan-600 border-gray-300 rounded focus:ring-cyan-500">
+                            <span class="mr-2 text-sm text-gray-700">فعال</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="flex items-center justify-end gap-2">
+                <a href="{{ route('inspection-checklist-items.index') }}" 
+                   class="px-4 py-2 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-lg transition-colors text-sm font-medium">
+                    انصراف
+                </a>
+                <button type="submit" 
+                        class="px-4 py-2 bg-cyan-600 hover:bg-cyan-700 text-white rounded-lg transition-colors text-sm font-medium">
+                    ذخیره مورد
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@endcomponent
+

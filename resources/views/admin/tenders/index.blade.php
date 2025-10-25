@@ -19,7 +19,7 @@
                 </div>
                 
                 <div class="flex items-center gap-1.5">
-                    <a href="{{ route('tenders.export.html') }}" 
+                    <a href="{{ route('tenders.export.html', ['status' => $status]) }}" 
                        target="_blank"
                        class="inline-flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg transition-colors duration-200 text-xs sm:text-sm font-medium">
                         <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

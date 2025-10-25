@@ -148,7 +148,7 @@
                             </label>
                             <select name="taadil" id="taadil"
                                     class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors text-sm">
-                                <option value="">— نامشخص —</option>
+                                <option value="" {{ old('taadil', $tender->taadil ?? '') === '' || old('taadil', $tender->taadil ?? '') === null ? 'selected' : '' }}>— نامشخص —</option>
                                 <option value="1" {{ old('taadil', $tender->taadil ?? '') === 1 ? 'selected' : '' }}>دارد</option>
                                 <option value="0" {{ old('taadil', $tender->taadil ?? '') === 0 ? 'selected' : '' }}>ندارد</option>
                             </select>
@@ -164,7 +164,7 @@
                             </label>
                             <select name="pish_pardakht" id="pish_pardakht"
                                     class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors text-sm">
-                                <option value="">— نامشخص —</option>
+                                <option value="" {{ old('pish_pardakht', $tender->pish_pardakht ?? '') === '' || old('pish_pardakht', $tender->pish_pardakht ?? '') === null ? 'selected' : '' }}>— نامشخص —</option>
                                 <option value="1" {{ old('pish_pardakht', $tender->pish_pardakht ?? '') === 1 ? 'selected' : '' }}>دارد</option>
                                 <option value="0" {{ old('pish_pardakht', $tender->pish_pardakht ?? '') === 0 ? 'selected' : '' }}>ندارد</option>
                             </select>
@@ -265,9 +265,9 @@
                             </label>
                             <select name="mandatory_visit" id="mandatory_visit"
                                     class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors text-sm">
-                                <option value="">— نامشخص —</option>
-                                <option value="1" {{ old('mandatory_visit', $tender->mandatory_visit ?? '') == 1 ? 'selected' : '' }}>اجباری</option>
-                                <option value="0" {{ old('mandatory_visit', $tender->mandatory_visit ?? '') == 0 ? 'selected' : '' }}>اختیاری</option>
+                                <option value="" {{ old('mandatory_visit', $tender->mandatory_visit ?? '') === '' || old('mandatory_visit', $tender->mandatory_visit ?? '') === null ? 'selected' : '' }}>— نامشخص —</option>
+                                <option value="1" {{ old('mandatory_visit', $tender->mandatory_visit ?? '') === 1 ? 'selected' : '' }}>اجباری</option>
+                                <option value="0" {{ old('mandatory_visit', $tender->mandatory_visit ?? '') === 0 ? 'selected' : '' }}>اختیاری</option>
                             </select>
                         </div>
                     </div>

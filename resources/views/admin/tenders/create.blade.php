@@ -152,8 +152,8 @@
                             <select name="taadil" id="taadil"
                                     class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors text-sm">
                                 <option value="">— نامشخص —</option>
-                                <option value="1" {{ old('taadil') == 1 ? 'selected' : '' }}>دارد</option>
-                                <option value="0" {{ old('taadil') == 0 ? 'selected' : '' }}>ندارد</option>
+                                <option value="1" {{ old('taadil') === '1' ? 'selected' : '' }}>دارد</option>
+                                <option value="0" {{ old('taadil') === '0' ? 'selected' : '' }}>ندارد</option>
                             </select>
                         </div>
 
@@ -168,8 +168,8 @@
                             <select name="pish_pardakht" id="pish_pardakht"
                                     class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors text-sm">
                                 <option value="">— نامشخص —</option>
-                                <option value="1" {{ old('pish_pardakht') == 1 ? 'selected' : '' }}>دارد</option>
-                                <option value="0" {{ old('pish_pardakht') == 0 ? 'selected' : '' }}>ندارد</option>
+                                <option value="1" {{ old('pish_pardakht') === '1' ? 'selected' : '' }}>دارد</option>
+                                <option value="0" {{ old('pish_pardakht') === '0' ? 'selected' : '' }}>ندارد</option>
                             </select>
                         </div>
 
@@ -270,8 +270,8 @@
                             <select name="mandatory_visit" id="mandatory_visit"
                                     class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors text-sm">
                                 <option value="">— نامشخص —</option>
-                                <option value="1" {{ old('mandatory_visit') == 1 ? 'selected' : '' }}>اجباری</option>
-                                <option value="0" {{ old('mandatory_visit') == 0 ? 'selected' : '' }}>اختیاری</option>
+                                <option value="1" {{ old('mandatory_visit') === '1' ? 'selected' : '' }}>اجباری</option>
+                                <option value="0" {{ old('mandatory_visit') === '0' ? 'selected' : '' }}>اختیاری</option>
                             </select>
                         </div>
                     </div>

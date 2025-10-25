@@ -333,16 +333,30 @@ class TenderController extends Controller
         return back();
     }
 
-    public function exportHtml()
+    public function exportHtml(Request $request)
     {
-        $status = 'in_progress';
+        // Get status from request, default to 'supervision' if not provided
+        $status = $request->get('status', 'supervision');
+
+        // If status is 'supervision', use 'in_progress' for the query
+        $queryStatus = ($status === 'supervision') ? 'in_progress' : $status;
 
         $tenders = Tender::with(['tenderComments.user'])
-            ->where('status', $status)
+            ->where('status', $queryStatus)
             ->orderBy('title')
             ->get();
 
-        return view('admin.tenders.export-html', compact('tenders', 'status'));
+        // Get status label for display
+        $dbStatuses = [
+            'approved' => 'تایید جهت برآورد',
+            'rejected' => 'تایید نشده',
+            'participated' => 'برآورد شده',
+            'won' => 'مناقصات برنده شده',
+        ];
+        
+        $statusLabel = $dbStatuses[$status] ?? ($status === 'supervision' ? 'در حال بررسی' : 'در حال انجام');
+
+        return view('admin.tenders.export-html', compact('tenders', 'status', 'statusLabel'));
     }
 
 }

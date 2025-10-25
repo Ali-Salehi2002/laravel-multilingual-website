@@ -35,6 +35,8 @@ use App\Http\Controllers\Admin\Helpers\{
     ProductForSaleController,
     SupplierController,
     MachineryController,
+    TruckMixerInspectionController,
+    InspectionChecklistItemController,
 };
 use App\Http\Controllers\Admin\Tender\{
     TenderController,
@@ -204,3 +206,7 @@ Route::post('{machinery}/additional-info', [MachineryAdditionalInfoController::c
 Route::resource('vehicle-insurances', VehicleInsuranceController::class);
 
 Route::resource('vehicle-inspections', VehicleInspectionController::class);
+
+Route::resource('truck-mixer-inspections', TruckMixerInspectionController::class);
+
+Route::resource('inspection-checklist-items', InspectionChecklistItemController::class)->except(['show']);

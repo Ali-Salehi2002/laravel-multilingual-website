@@ -36,7 +36,7 @@
             @endcan
 
             @can('machine-services.edit')
-                <a href="" 
+                <a href="{{ route('truck-mixer-inspections.index') }}" 
                    class="bg-white rounded-lg shadow-sm border border-gray-200 p-4 hover:shadow-md hover:border-indigo-300 transition-all duration-200 group">
                     <div class="flex items-start gap-3">
                         <div class="bg-indigo-100 text-indigo-600 rounded-lg p-2.5 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
