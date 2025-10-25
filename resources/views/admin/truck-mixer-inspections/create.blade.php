@@ -41,7 +41,24 @@
                     اطلاعات پایه
                 </h2>
                 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">ماشین آلات *</label>
+                        <select name="machinery_id" 
+                                required
+                                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm">
+                            <option value="">انتخاب کنید...</option>
+                            @foreach($machineries as $machinery)
+                                <option value="{{ $machinery->id }}" {{ old('machinery_id') == $machinery->id ? 'selected' : '' }}>
+                                    {{ $machinery->name }} - {{ $machinery->plate }}
+                                </option>
+                            @endforeach
+                        </select>
+                        @error('machinery_id')
+                            <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+                        @enderror
+                    </div>
+                    
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-2">نام شرکت *</label>
                         <input type="text" 

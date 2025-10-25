@@ -51,4 +51,20 @@ class Machinery extends Model
         // Your VehicleInspection model uses 'valid_until'
         return $this->hasOne(VehicleInspection::class)->latestOfMany('valid_until');
     }
+
+    /**
+     * Truck mixer inspections for this machinery.
+     */
+    public function truckMixerInspections()
+    {
+        return $this->hasMany(TruckMixerInspection::class);
+    }
+
+    /**
+     * Latest truck mixer inspection for this machinery.
+     */
+    public function latestTruckMixerInspection()
+    {
+        return $this->hasOne(TruckMixerInspection::class)->latestOfMany('inspection_date');
+    }
 }

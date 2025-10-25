@@ -10,6 +10,7 @@ class TruckMixerInspection extends Model
     use HasFactory;
 
     protected $fillable = [
+        'machinery_id',
         'company_name',
         'inspection_location',
         'inspection_date',
@@ -34,5 +35,10 @@ class TruckMixerInspection extends Model
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function machinery()
+    {
+        return $this->belongsTo(Machinery::class);
     }
 }

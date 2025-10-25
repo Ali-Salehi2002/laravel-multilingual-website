@@ -83,6 +83,7 @@
                         <thead class="bg-gray-50 border-b border-gray-200">
                             <tr>
                                 <th class="px-3 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">ردیف</th>
+                                <th class="px-3 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">ماشین آلات</th>
                                 <th class="px-3 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">نام شرکت</th>
                                 <th class="px-3 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">محل بازدید</th>
                                 <th class="px-3 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">تاریخ بازدید</th>
@@ -95,6 +96,14 @@
                             @foreach($inspections as $index => $inspection)
                                 <tr class="hover:bg-gray-50 transition-colors">
                                     <td class="px-3 py-4 text-sm text-gray-900">{{ $inspections->firstItem() + $index }}</td>
+                                    <td class="px-3 py-4 text-sm text-gray-900">
+                                        @if($inspection->machinery)
+                                            <div class="font-medium">{{ $inspection->machinery->name }}</div>
+                                            <div class="text-xs text-gray-500">{{ $inspection->machinery->plate }}</div>
+                                        @else
+                                            <span class="text-gray-400">-</span>
+                                        @endif
+                                    </td>
                                     <td class="px-3 py-4 text-sm font-medium text-gray-900">{{ $inspection->company_name }}</td>
                                     <td class="px-3 py-4 text-sm text-gray-700">{{ $inspection->inspection_location }}</td>
                                     <td class="px-3 py-4 text-sm text-gray-700" dir="ltr">

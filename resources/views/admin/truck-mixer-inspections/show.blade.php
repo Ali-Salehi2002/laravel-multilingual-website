@@ -47,7 +47,17 @@
                 اطلاعات پایه
             </h2>
             
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+                <div class="bg-gray-50 rounded-lg p-3">
+                    <p class="text-xs text-gray-500 mb-1">ماشین آلات</p>
+                    @if($truckMixerInspection->machinery)
+                        <p class="text-sm font-medium text-gray-900">{{ $truckMixerInspection->machinery->name }}</p>
+                        <p class="text-xs text-gray-500">{{ $truckMixerInspection->machinery->plate }}</p>
+                    @else
+                        <p class="text-sm text-gray-400">نامشخص</p>
+                    @endif
+                </div>
+                
                 <div class="bg-gray-50 rounded-lg p-3">
                     <p class="text-xs text-gray-500 mb-1">نام شرکت</p>
                     <p class="text-sm font-medium text-gray-900">{{ $truckMixerInspection->company_name }}</p>

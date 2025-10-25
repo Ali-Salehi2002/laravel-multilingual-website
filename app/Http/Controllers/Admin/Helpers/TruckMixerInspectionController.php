@@ -7,6 +7,7 @@ use App\Models\TruckMixerInspection;
 use App\Models\InspectionItem;
 use App\Models\InspectionItemResponse;
 use App\Models\InspectionChecklistItem;
+use App\Models\Machinery;
 use Illuminate\Http\Request;
 use Morilog\Jalali\Jalalian;
 
@@ -22,14 +23,18 @@ class TruckMixerInspectionController extends Controller
 
     public function index(Request $request)
     {
-        $query = TruckMixerInspection::with('user', 'inspectionItems');
+        $query = TruckMixerInspection::with('user', 'inspectionItems', 'machinery');
 
         // Search functionality
         $search = $request->get('search');
         if ($search) {
             $query->where(function ($q) use ($search) {
                 $q->where('company_name', 'like', "%{$search}%")
-                    ->orWhere('inspection_location', 'like', "%{$search}%");
+                    ->orWhere('inspection_location', 'like', "%{$search}%")
+                    ->orWhereHas('machinery', function($q) use ($search) {
+                        $q->where('name', 'like', "%{$search}%")
+                          ->orWhere('plate', 'like', "%{$search}%");
+                    });
             });
         }
 
@@ -42,12 +47,14 @@ class TruckMixerInspectionController extends Controller
     public function create()
     {
         $checklistItems = $this->getChecklistItems();
-        return view('admin.truck-mixer-inspections.create', compact('checklistItems'));
+        $machineries = Machinery::orderBy('name')->get();
+        return view('admin.truck-mixer-inspections.create', compact('checklistItems', 'machineries'));
     }
 
     public function store(Request $request)
     {
         $data = $request->validate([
+            'machinery_id' => 'required|exists:machineries,id',
             'company_name' => 'required|string|max:255',
             'inspection_location' => 'required|string|max:255',
             'inspection_date' => 'required|string',
@@ -81,7 +88,7 @@ class TruckMixerInspectionController extends Controller
 
     public function show(TruckMixerInspection $truckMixerInspection)
     {
-        $truckMixerInspection->load(['inspectionItems', 'user']);
+        $truckMixerInspection->load(['inspectionItems', 'user', 'machinery']);
         
         return view('admin.truck-mixer-inspections.show', compact('truckMixerInspection'));
     }
@@ -90,13 +97,15 @@ class TruckMixerInspectionController extends Controller
     {
         $truckMixerInspection->load('inspectionItemResponses');
         $checklistItems = $this->getChecklistItems();
+        $machineries = Machinery::orderBy('name')->get();
         
-        return view('admin.truck-mixer-inspections.edit', compact('truckMixerInspection', 'checklistItems'));
+        return view('admin.truck-mixer-inspections.edit', compact('truckMixerInspection', 'checklistItems', 'machineries'));
     }
 
     public function update(Request $request, TruckMixerInspection $truckMixerInspection)
     {
         $data = $request->validate([
+            'machinery_id' => 'required|exists:machineries,id',
             'company_name' => 'required|string|max:255',
             'inspection_location' => 'required|string|max:255',
             'inspection_date' => 'required|string',
