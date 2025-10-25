@@ -24,18 +24,21 @@
                     $rowId = ($idPrefix ?? '') . ($idPrefix ? '-' : '') . $tender->id;
                     
                     // Check if current user has commented
-                    $currentUserHasCommented = $tender->tenderComments->where('user_id', auth()->id())->isNotEmpty();
+                    $currentUserId = auth()->user()->id; // Get the actual numeric ID from user object
+                    
+                    $currentUserComments = $tender->tenderComments->where('user_id', $currentUserId);
+                    $currentUserHasCommented = $currentUserComments->isNotEmpty();
                     
                     // Determine row background color
                     $rowBgClass = '';
                     if (!$currentUserHasCommented) {
                         // User hasn't commented - warning background
-                        $rowBgClass = 'bg-yellow-50 hover:bg-yellow-100';
-                    } elseif (auth()->user()->can('tenders.update') && $uniqueCommentersCount >= 4) {
-                        // User can update and 4 distinct users have commented - green background
-                        $rowBgClass = 'bg-green-50 hover:bg-green-100';
+                        $rowBgClass = 'bg-yellow-100 hover:bg-yellow-200';
+                    } elseif ($currentUserHasCommented && auth()->user()->can('tenders.update') && $uniqueCommentersCount >= 4) {
+                        // User has commented AND can update AND 4+ distinct users have commented - green background
+                        $rowBgClass = 'bg-green-100 hover:bg-green-200';
                     } else {
-                        // Default background
+                        // User has commented but conditions for green not met - normal background
                         $rowBgClass = 'hover:bg-gray-50';
                     }
                 @endphp
