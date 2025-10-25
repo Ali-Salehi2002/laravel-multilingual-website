@@ -418,41 +418,32 @@ use Morilog\Jalali\Jalalian;
             $nextTender = $currentIndex !== false && $currentIndex < $allTenders->count() - 1 ? $allTenders[$currentIndex + 1] : null;
         @endphp
 
-        <div class="flex items-center justify-center">
-            <div class="flex items-center gap-2">
-                @if($previousTender)
-                    <a href="{{ route('tenders.show', $previousTender->id) }}" 
-                       class="inline-flex items-center gap-1.5 px-4 py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 text-gray-700 text-sm transition-colors">
-                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                        </svg>
-                        قبلی
-                    </a>
-                @else
-                    <button class="inline-flex items-center gap-1.5 px-4 py-2 bg-gray-100 border border-gray-300 rounded-lg text-gray-400 text-sm cursor-not-allowed" disabled>
-                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                        </svg>
-                        قبلی
-                    </button>
-                @endif
-
-                @if($nextTender)
-                    <a href="{{ route('tenders.show', $nextTender->id) }}" 
-                       class="inline-flex items-center gap-1.5 px-4 py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 text-gray-700 text-sm transition-colors">
-                        بعدی
-                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-                        </svg>
-                    </a>
-                @else
-                    <button class="inline-flex items-center gap-1.5 px-4 py-2 bg-gray-100 border border-gray-300 rounded-lg text-gray-400 text-sm cursor-not-allowed" disabled>
-                        بعدی
-                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-                        </svg>
-                    </button>
-                @endif
+        <div class="bg-white rounded-lg shadow-sm border border-gray-200">
+            <div class="bg-gray-50 px-3 py-2.5 sm:px-4 sm:py-3 border-t border-gray-200">
+                <div class="flex flex-col items-center justify-center gap-3">
+                    <!-- Navigation Buttons -->
+                    <div class="flex items-center gap-2">
+                        <a href="{{ $previousTender ? route('tenders.show', $previousTender->id) : '#' }}" 
+                           class="inline-flex items-center px-3 py-2 border border-gray-300 text-xs sm:text-sm font-medium rounded-lg text-gray-700 bg-white hover:bg-gray-50 transition-colors {{ !$previousTender ? 'opacity-50 cursor-not-allowed' : '' }}">
+                            <svg class="w-3.5 h-3.5 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                            قبلی
+                        </a>
+                        <a href="{{ $nextTender ? route('tenders.show', $nextTender->id) : '#' }}" 
+                           class="inline-flex items-center px-3 py-2 border border-gray-300 text-xs sm:text-sm font-medium rounded-lg text-gray-700 bg-white hover:bg-gray-50 transition-colors {{ !$nextTender ? 'opacity-50 cursor-not-allowed' : '' }}">
+                            بعدی
+                            <svg class="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                            </svg>
+                        </a>
+                    </div>
+                    
+                    <!-- Page Info -->
+                    <div class="text-xs sm:text-sm text-gray-600">
+                        مناقصه {{ $currentIndex + 1 }} از {{ $allTenders->count() }}
+                    </div>
+                </div>
             </div>
         </div>
 
