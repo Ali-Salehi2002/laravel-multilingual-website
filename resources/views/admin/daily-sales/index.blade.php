@@ -37,7 +37,7 @@
                         </svg>
                     </div>
                     <div class="flex-1">
-                        <h3 class="text-sm sm:text-base font-bold text-gray-800 mb-1 group-hover:text-blue-600">ثبت فروش روزانه</h3>
+                        <h3 class="text-sm sm:text-base font-bold text-gray-800 mb-1 group-hover:text-blue-600"> فروش روزانه</h3>
                         <p class="text-xs sm:text-sm text-gray-500">ثبت و مدیریت فروش روزانه بتن</p>
                     </div>
                 </div>
@@ -53,7 +53,7 @@
                         </svg>
                     </div>
                     <div class="flex-1">
-                        <h3 class="text-sm sm:text-base font-bold text-gray-800 mb-1 group-hover:text-orange-600">ثبت مواد و مصالح ورودی</h3>
+                        <h3 class="text-sm sm:text-base font-bold text-gray-800 mb-1 group-hover:text-orange-600"> مواد و مصالح ورودی</h3>
                         <p class="text-xs sm:text-sm text-gray-500">ثبت مواد اولیه ورودی</p>
                     </div>
                 </div>
