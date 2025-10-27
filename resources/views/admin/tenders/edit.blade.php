@@ -383,4 +383,10 @@ if (typeof $ !== 'undefined' && $.fn.select2) {
 
 // Prevent Enter key submission except in textarea
 document.addEventListener("keydown", function (event) {
-    if (event.key === "Enter" && event.target.tagName.toLowerCase() !=
+    if (event.key === "Enter" && event.target.tagName.toLowerCase() !== "textarea") {
+        event.preventDefault();
+    }
+});
+</script>
+
+@endcomponent
