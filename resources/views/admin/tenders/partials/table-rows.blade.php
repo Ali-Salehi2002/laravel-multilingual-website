@@ -29,10 +29,22 @@
                     $currentUserComments = $tender->tenderComments->where('user_id', $currentUserId);
                     $currentUserHasCommented = $currentUserComments->isNotEmpty();
                     
+                    // Check if user can comment on tenders
+                    $canComment = auth()->user()->can('tender-comments.create');
+                    
                     // Determine row background color
                     $rowBgClass = '';
-                    if (!$currentUserHasCommented) {
-                        // User hasn't commented - warning background
+                    
+                    if (!$canComment) {
+                        // User can't comment (only has view permission)
+                        // Show green if 4+ users have commented, otherwise normal background
+                        if ($uniqueCommentersCount >= 4) {
+                            $rowBgClass = 'bg-green-100 hover:bg-green-200';
+                        } else {
+                            $rowBgClass = 'hover:bg-gray-50';
+                        }
+                    } elseif (!$currentUserHasCommented) {
+                        // User can comment but hasn't commented - warning background
                         $rowBgClass = 'bg-yellow-100 hover:bg-yellow-200';
                     } elseif ($currentUserHasCommented && auth()->user()->can('tenders.update') && $uniqueCommentersCount >= 4) {
                         // User has commented AND can update AND 4+ distinct users have commented - green background
