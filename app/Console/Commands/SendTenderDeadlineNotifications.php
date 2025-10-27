@@ -53,31 +53,30 @@ class SendTenderDeadlineNotifications extends Command
 
             foreach ($adminNumbers as $number) {
                 try {
-                    // Prepare tokens for SMS template
+                    // Prepare message content with proper spacing
                     $tenderTitle = !empty(trim($tender->title))
-                        ? preg_replace('/\s+/', '-', trim($tender->title))
+                        ? trim($tender->title)
                         : 'نامشخص';
 
                     $employer = !empty(trim($tender->employer))
-                        ? preg_replace('/\s+/', '-', trim($tender->employer))
+                        ? trim($tender->employer)
                         : 'نامشخص';
 
                     $deadline = \Morilog\Jalali\Jalalian::fromCarbon(Carbon::parse($tender->proposal_deadline))
                         ->format('Y/m/d');
 
-                    // Send SMS using Kavenegar VerifyLookup
-                    // Template: tender-deadline-reminder
-                    // سلام
-                    // یادآوری مناقصه %token%
-                    // کارفرما: %token2%
-                    // مهلت: %token3%
-                    // پیشرو راه صنعت ساحل
-                    Kavenegar::VerifyLookup(
+                    // Build custom message with proper spacing
+                    $message = "سلام\n";
+                    $message .= "یادآوری مناقصه: {$tenderTitle}\n";
+                    $message .= "کارفرما: {$employer}\n";
+                    $message .= "مهلت: {$deadline}\n";
+                    $message .= "پیشرو راه صنعت ساحل";
+
+                    // Send SMS using Kavenegar Send method
+                    Kavenegar::Send(
+                        config('kavenegar.sender'),
                         $number,
-                        $tenderTitle,
-                        $employer,
-                        $deadline,
-                        "tender-deadline-reminder"
+                        $message
                     );
 
                     $this->info("✓ SMS sent to {$number}");

@@ -58,8 +58,14 @@
                 <tr class="tenders-index-clickable-row transition-all border-b border-gray-200 {{ $rowBgClass }}" data-bs-target="#comments-{{ $rowId }}">
                     <td class="px-1 py-2 sm:px-3 sm:py-3 text-slate-700 font-bold text-xs sm:text-sm">{{ $loop->iteration }}</td>
                     <td class="px-1 py-2 sm:px-3 sm:py-3">
-                        <div class="font-semibold text-slate-800 text-xs sm:text-sm leading-tight mb-0.5 sm:mb-1">{{ Str::limit($tender->title, 35, '...') }}</div>
-                        <div class="text-xs text-gray-600 leading-tight">{{ Str::limit($tender->employer, 30, '...') }}</div>
+                        <div class="font-semibold text-slate-800 text-xs md:text-base leading-tight mb-0.5 sm:mb-1">
+                            <span class="md:hidden">{{ Str::limit($tender->title, 35, '...') }}</span>
+                            <span class="hidden md:inline">{{ $tender->title }}</span>
+                        </div>
+                        <div class="text-xs md:text-sm text-gray-600 leading-tight">
+                            <span class="md:hidden">{{ Str::limit($tender->employer, 30, '...') }}</span>
+                            <span class="hidden md:inline">{{ $tender->employer }}</span>
+                        </div>
                     </td>
                     <td class="px-1 py-2 sm:px-3 sm:py-3">
                         <div class="space-y-0.5 sm:space-y-1 text-xs text-gray-700 leading-tight">

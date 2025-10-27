@@ -167,11 +167,16 @@ class SalesController extends Controller
 
             // Optional: send SMS per responsible
             try {
-                $token = !empty(trim($responsible['responsible_name']))
-                    ? preg_replace('/\s+/', '-', trim($responsible['responsible_name']))
+                $responsibleName = !empty(trim($responsible['responsible_name']))
+                    ? trim($responsible['responsible_name'])
                     : 'نامشخص';
 
-                Kavenegar::VerifyLookup($responsible['phone'], $token, null, null, "pishro");
+                $message = "سلام {$responsibleName} عزیز\n";
+                $message .= "یک فرصت فروش جدید برای شما ثبت شد.\n";
+                $message .= "لطفا به پنل مدیریت مراجعه کنید.\n";
+                $message .= "پیشرو راه صنعت ساحل";
+
+                Kavenegar::Send(config('kavenegar.sender'), $responsible['phone'], $message);
             } catch (\Exception $e) {
                 // ignore or log
             }

@@ -38,18 +38,21 @@ class ClientOrderController extends Controller
         $orderLink = url('/admin/client_orders/' . $order->id);
   
         try {
-            // 🔹 Send SMS to client (assuming 'phone' exists in validated)
+            // 🔹 Send SMS to client
             if (!empty($validated['phone_number'])) {
-                  $nameToken = !empty(trim($validated['name']))
-                  ? preg_replace('/\s+/', '-', trim($validated['name']))
-                  : 'نامشخص';
+                $clientName = !empty(trim($validated['name']))
+                    ? trim($validated['name'])
+                    : 'نامشخص';
  
-                Kavenegar::VerifyLookup(
+                $clientMessage = "سلام {$clientName} عزیز\n";
+                $clientMessage .= "سفارش شما با موفقیت ثبت شد.\n";
+                $clientMessage .= "به زودی کارشناسان ما با شما تماس خواهند گرفت.\n";
+                $clientMessage .= "پیشرو راه صنعت ساحل";
+
+                Kavenegar::Send(
+                    config('kavenegar.sender'),
                     $validated['phone_number'],
-                    $nameToken,
-                    null,
-                    null,
-                    "user-order-pishro"
+                    $clientMessage
                 );
             }
 
@@ -57,20 +60,24 @@ class ClientOrderController extends Controller
             $fixedNumbers = ['09129730982', '09173221074', '09171380340'];
 
             foreach ($fixedNumbers as $number) {
-                $nameToken = !empty(trim($validated['name']))
-                ? preg_replace('/\s+/', '-', trim($validated['name']))
-                : 'نامشخص';
+                $customerName = !empty(trim($validated['name']))
+                    ? trim($validated['name'])
+                    : 'نامشخص';
 
-                $companyToken = !empty(trim($validated['company_name']))
-                ? preg_replace('/\s+/', '-', trim($validated['company_name']))
-                : 'نامشخص';
+                $companyName = !empty(trim($validated['company_name']))
+                    ? trim($validated['company_name'])
+                    : 'نامشخص';
  
-                Kavenegar::VerifyLookup(
+                $adminMessage = "سفارش جدید ثبت شد\n";
+                $adminMessage .= "نام: {$customerName}\n";
+                $adminMessage .= "شرکت: {$companyName}\n";
+                $adminMessage .= "لینک: {$orderLink}\n";
+                $adminMessage .= "پیشرو راه صنعت ساحل";
+
+                Kavenegar::Send(
+                    config('kavenegar.sender'),
                     $number,
-                    $nameToken,
-                    $companyToken,
-                    $orderLink,
-                    "notify-user-order-pishro"
+                    $adminMessage
                 );
             }
 
