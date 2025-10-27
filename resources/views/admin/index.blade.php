@@ -113,7 +113,7 @@
         @endcan
 
         {{-- گزارش روزانه کارگاه بتن --}}
-        @can('daily-reports.view')
+        @can('Daily-reports')
         <div class="group h-full">
             <a href="{{ route('daily-reports.index') }}" class="block h-full">
                 <div class="bg-white rounded-lg md:rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 p-3 md:p-6 text-center group-hover:scale-105 transform h-full flex flex-col justify-center border border-gray-100">
