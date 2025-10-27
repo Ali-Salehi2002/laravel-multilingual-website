@@ -86,7 +86,7 @@
                             @if($topPermission->children->count())
                                 <div class="permissions-root space-y-2">
                                     @foreach($topPermission->children as $child)
-                                        @include('admin.permissions.partials.permission-checkbox', [
+                                        @include('admin.helpers-data.permissions.partials.permission-checkbox', [
                                             'permission' => $child,
                                             'level' => 0,
                                             'userPermissions' => $userPermissions
