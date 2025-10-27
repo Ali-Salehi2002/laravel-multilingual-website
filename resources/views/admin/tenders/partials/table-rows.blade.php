@@ -96,6 +96,12 @@
                                         <span class="text-gray-500">بازدید:</span> {{ \Morilog\Jalali\Jalalian::fromDateTime($tender->visit_date)->format('y/m/d') }}
                                     </div>
                                 @endif
+                                @if($controle->documents_explanation)
+                                    <div class="hidden md:block text-gray-700 text-xs mt-1 p-1.5 bg-gray-50 rounded border border-gray-200">
+                                        <span class="text-gray-500 font-medium">توضیحات:</span>
+                                        <span class="block mt-0.5">{{ $controle->documents_explanation }}</span>
+                                    </div>
+                                @endif
                             </div>
                         @else
                             @if($tender->visit_date)
