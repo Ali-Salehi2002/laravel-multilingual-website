@@ -41,14 +41,14 @@ class TruckMixerInspectionController extends Controller
         $inspections = $query->orderBy('inspection_date', 'desc')
             ->paginate(15);
 
-        return view('admin.truck-mixer-inspections.index', compact('inspections', 'search'));
+        return view('admin.machineries.truck_mixer_inspections.index', compact('inspections', 'search'));
     }
 
     public function create()
     {
         $checklistItems = $this->getChecklistItems();
         $machineries = Machinery::orderBy('name')->get();
-        return view('admin.truck-mixer-inspections.create', compact('checklistItems', 'machineries'));
+        return view('admin.machineries.truck_mixer_inspections.create', compact('checklistItems', 'machineries'));
     }
 
     public function store(Request $request)
@@ -90,7 +90,7 @@ class TruckMixerInspectionController extends Controller
     {
         $truckMixerInspection->load(['inspectionItems', 'user', 'machinery']);
         
-        return view('admin.truck-mixer-inspections.show', compact('truckMixerInspection'));
+        return view('admin.machineries.truck_mixer_inspections.show', compact('truckMixerInspection'));
     }
 
     public function edit(TruckMixerInspection $truckMixerInspection)
@@ -99,7 +99,7 @@ class TruckMixerInspectionController extends Controller
         $checklistItems = $this->getChecklistItems();
         $machineries = Machinery::orderBy('name')->get();
         
-        return view('admin.truck-mixer-inspections.edit', compact('truckMixerInspection', 'checklistItems', 'machineries'));
+        return view('admin.machineries.truck_mixer_inspections.edit', compact('truckMixerInspection', 'checklistItems', 'machineries'));
     }
 
     public function update(Request $request, TruckMixerInspection $truckMixerInspection)

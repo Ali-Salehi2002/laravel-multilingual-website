@@ -21,7 +21,7 @@ class VehicleInsuranceController extends Controller
             $q->where('machinery_id', $machineryId);
         })->latest()->paginate(15);
 
-        return view('admin.helpers.machineries.vehicle_insurance.index', compact('insurances', 'machineryId'));
+        return view('admin.machineries.vehicle_insurance.index', compact('insurances', 'machineryId'));
     }
 
     /**
@@ -30,7 +30,7 @@ class VehicleInsuranceController extends Controller
     public function create()
     {
         $machineries = Machinery::all();
-        return view('admin.helpers.machineries.vehicle_insurance.form', [
+        return view('admin.machineries.vehicle_insurance.form', [
             'insurance' => new VehicleInsurance(),
             'machineries' => $machineries,
         ]);
@@ -70,7 +70,7 @@ class VehicleInsuranceController extends Controller
     public function edit(VehicleInsurance $vehicleInsurance)
     {
         $machineries = Machinery::all();
-        return view('admin.helpers.machineries.vehicle_insurance.form', [
+        return view('admin.machineries.vehicle_insurance.form', [
             'insurance' => $vehicleInsurance,
             'machineries' => $machineries,
         ]);

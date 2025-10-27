@@ -64,7 +64,7 @@ class SalesController extends Controller
         // Paginate
         $sales = $query->paginate(10);
 
-        return view('admin.sales.all', compact('sales','reasons'));
+        return view('admin.sales-opportunities.sales.all', compact('sales','reasons'));
     }
 
 
@@ -78,7 +78,7 @@ class SalesController extends Controller
             ->distinct()
             ->pluck('reason');
 
-        return view('admin.sales.create', compact('products', 'reasons'));
+        return view('admin.sales-opportunities.sales.create', compact('products', 'reasons'));
     }
 
     /**
@@ -201,7 +201,7 @@ class SalesController extends Controller
 
         $sale->load(['products', 'followUps']);
 
-        return view('admin.sales.show', compact('sale', 'prevId', 'nextId', 'finalResult'));
+        return view('admin.sales-opportunities.sales.show', compact('sale', 'prevId', 'nextId', 'finalResult'));
     }
 
 
@@ -216,7 +216,7 @@ class SalesController extends Controller
          $reasons = Sale::whereNotNull('reason')
         ->distinct()
         ->pluck('reason');
-        return view('admin.sales.edit', compact('sale','products', 'reasons'));
+        return view('admin.sales-opportunities.sales.edit', compact('sale','products', 'reasons'));
     }
 
     /**
@@ -364,7 +364,7 @@ class SalesController extends Controller
     }
     public function followupsCreate(Sale $sale)
         {
-            return view('admin.sales.followups', compact('sale'));
+            return view('admin.sales-opportunities.sales.followups', compact('sale'));
         }
 
     // Store the follow-up
@@ -410,7 +410,7 @@ class SalesController extends Controller
             ->distinct()
             ->pluck('reason');
 
-            return view('admin.sales.final', compact('sale', 'reasons'));
+            return view('admin.sales-opportunities.sales.final', compact('sale', 'reasons'));
     }
 
     public function updateFinalResult(Request $request, Sale $sale)
@@ -436,7 +436,7 @@ class SalesController extends Controller
     {
         $responsible = $sale->responsibles()->firstOrFail();
 
-        return view('admin.sales.letter', compact('sale', 'responsible'));
+        return view('admin.sales-opportunities.sales.letter', compact('sale', 'responsible'));
     }
 
 }

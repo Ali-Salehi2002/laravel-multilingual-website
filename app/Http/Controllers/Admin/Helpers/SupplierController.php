@@ -27,7 +27,7 @@ class SupplierController extends Controller
    public function index()
     {
         $suppliers = Supplier::latest()->get();
-        return view('admin.helpers.suppliers.index', compact('suppliers'));
+        return view('admin.helpers-data.suppliers.index', compact('suppliers'));
     }
 
     public function store(Request $request)
@@ -44,7 +44,7 @@ class SupplierController extends Controller
 
     public function edit(Supplier $supplier)
     {
-        return view('admin.helpers.suppliers.edit', compact('supplier'));
+        return view('admin.helpers-data.suppliers.edit', compact('supplier'));
     }
 
     public function update(Request $request, Supplier $supplier)

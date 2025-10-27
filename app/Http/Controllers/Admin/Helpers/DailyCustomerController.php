@@ -36,14 +36,14 @@ class DailyCustomerController extends Controller
 
         $customers = $query->orderBy('id', 'desc')->get();
 
-        return view('admin.helpers.daily_customers.index', compact('customers'));
+        return view('admin.helpers-data.daily_customers.index', compact('customers'));
     }
 
     public function create()
     {
         // reuse the same form for create/edit
         $customer = new DailyCustomer();
-        return view('admin.helpers.daily_customers.form', compact('customer'));
+        return view('admin.helpers-data.daily_customers.form', compact('customer'));
     }
 
     public function store(Request $request)
@@ -73,7 +73,7 @@ class DailyCustomerController extends Controller
     {
         // route-model-binding variable name matches the route placeholder
         $customer = $daily_customer;
-        return view('admin.helpers.daily_customers.form', compact('customer'));
+        return view('admin.helpers-data.daily_customers.form', compact('customer'));
     }
 
     public function update(Request $request, \App\Models\DailyCustomer $daily_customer)
@@ -114,7 +114,7 @@ class DailyCustomerController extends Controller
 
         $customers = $query->paginate(20)->withQueryString();
 
-        return view('admin.helpers.daily_customers.picker', compact('customers'));
+        return view('admin.helpers-data.daily_customers.picker', compact('customers'));
     }
 
     public function search(Request $request)

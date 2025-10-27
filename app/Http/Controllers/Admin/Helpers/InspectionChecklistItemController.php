@@ -11,12 +11,12 @@ class InspectionChecklistItemController extends Controller
     public function index()
     {
         $items = InspectionChecklistItem::orderBy('item_number')->get();
-        return view('admin.inspection-checklist-items.index', compact('items'));
+        return view('admin.helpers-data.inspection_checklist_items.index', compact('items'));
     }
 
     public function create()
     {
-        return view('admin.inspection-checklist-items.create');
+        return view('admin.helpers-data.inspection_checklist_items.create');
     }
 
     public function store(Request $request)
@@ -38,7 +38,7 @@ class InspectionChecklistItemController extends Controller
 
     public function edit(InspectionChecklistItem $inspectionChecklistItem)
     {
-        return view('admin.inspection-checklist-items.edit', compact('inspectionChecklistItem'));
+        return view('admin.helpers-data.inspection_checklist_items.edit', compact('inspectionChecklistItem'));
     }
 
     public function update(Request $request, InspectionChecklistItem $inspectionChecklistItem)

@@ -61,7 +61,7 @@ class DailyConcreteSaleController extends Controller
             return $report;
         });
 
-        return view('admin.daily.daily_concrete_sales.index', compact('dailyReports'));
+        return view('admin.daily-sales.daily_concrete_sales.index', compact('dailyReports'));
     } 
 
     public function create(Request $request)
@@ -81,7 +81,7 @@ class DailyConcreteSaleController extends Controller
         // prefer request value, otherwise default to latest report id (if exists)
         $selectedReport = $request->input('daily_report_id') ?? ($dailyReports->first()->id ?? null);
 
-        return view('admin.daily.daily_concrete_sales.create', compact('dailyReports', 'selectedReport'));
+        return view('admin.daily-sales.daily_concrete_sales.create', compact('dailyReports', 'selectedReport'));
     }
 
     public function store(Request $request)
@@ -132,7 +132,7 @@ class DailyConcreteSaleController extends Controller
     {
         $sale = \App\Models\DailyConcreteSale::with(['dailyReport', 'customer'])->findOrFail($id);
 
-        return view('admin.daily.daily_concrete_sales.edit', compact('sale'));
+        return view('admin.daily-sales.daily_concrete_sales.edit', compact('sale'));
     }
 
     public function update(Request $request, $id)
@@ -240,7 +240,7 @@ class DailyConcreteSaleController extends Controller
         $dailyConcretes = $query->paginate(20);
         $totalSale = $dailyConcretes->sum('total_sale');
 
-        return view('admin.daily.daily_concrete_sales.report', compact('dailyConcretes', 'totalSale'));
+        return view('admin.daily-sales.daily_concrete_sales.report', compact('dailyConcretes', 'totalSale'));
     }
 
    public function monthlyUserReport(Request $request)
@@ -314,7 +314,7 @@ class DailyConcreteSaleController extends Controller
         }
 
         // 9) pass variables to the view (view can be the same chart view)
-        return view('admin.reports.user_purchases_chart', compact(
+        return view('admin.daily-sales.reports.user_purchases_chart', compact(
             'jYear', 'jMonth', 'daysInMonth', 'customers', 'sales', 'points', 'yLabels'
         ));
     }
@@ -336,7 +336,7 @@ class DailyConcreteSaleController extends Controller
         $dailyReport = $daily_concrete_sale;
         $concreteSales = $dailyReport->concreteSales()->with(['customer', 'user'])->get();
 
-        return view('admin.daily.daily_concrete_sales.show', compact('dailyReport', 'concreteSales'));
+        return view('admin.daily-sales.daily_concrete_sales.show', compact('dailyReport', 'concreteSales'));
     }
 
     public function yearlyReport(Request $request)
@@ -383,7 +383,7 @@ class DailyConcreteSaleController extends Controller
         $chartSales = $monthlyData->pluck('total_sale');
 
         // 6) Return the view
-        return view('admin.daily.daily_concrete_sales.yearly_report', [
+        return view('admin.daily-sales.daily_concrete_sales.yearly_report', [
             'year' => $year,
             'monthlyData' => $monthlyData,
             'chartMonths' => $chartMonths,
@@ -469,7 +469,7 @@ class DailyConcreteSaleController extends Controller
         $chartSales = collect($weeks)->pluck('total_sales');
 
         // 7) Return to Blade
-        return view('admin.reports.weekly-report', [
+        return view('admin.daily-sales.reports.weekly-report', [
             'weeklyData' => $weeks,
             'chartWeeks' => $chartWeeks,
             'chartSales' => $chartSales,

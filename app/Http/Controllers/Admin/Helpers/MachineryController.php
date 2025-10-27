@@ -11,14 +11,14 @@ class MachineryController extends Controller
      public function index()
     {
         $machineries = Machinery::latest()->paginate(10);
-        return view('admin.helpers.machineries.index', compact('machineries'));
+        return view('admin.helpers-data.machineries.index', compact('machineries'));
     }
 
     public function create()
     {
         $types = Machinery::pluck('type')->unique();
         
-        return view('admin.helpers.machineries.create', compact('types'));
+        return view('admin.helpers-data.machineries.create', compact('types'));
     }
         public function store(Request $request)
     {
@@ -38,7 +38,7 @@ class MachineryController extends Controller
     {
         $types = Machinery::pluck('type')->unique();
         
-        return view('admin.helpers.machineries.edit', compact('machinery','types'));
+        return view('admin.helpers-data.machineries.edit', compact('machinery','types'));
     }
 
     public function update(Request $request, Machinery $machinery)
@@ -63,14 +63,9 @@ class MachineryController extends Controller
                          ->with('success', 'ماشین آلات و تجهیزات با موفقیت حذف شد.');
     }
 
-
-    public function hub()
-    {
-        return view('admin.helpers.machineries.hub');
-    }
     public function dataEntry()
     {
-        return view('admin.helpers.machineries.data_entry');
+        return view('admin.machineries.data_entry');
     }
 
     public function report()
@@ -87,7 +82,7 @@ class MachineryController extends Controller
         // Group by type for the Blade view
         $machineriesByType = $machineries->groupBy('type');
 
-        return view('admin.helpers.machineries.report', compact('machineries', 'machineriesByType'));
+        return view('admin.helpers-data.machineries.report', compact('machineries', 'machineriesByType'));
     }
 
 

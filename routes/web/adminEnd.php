@@ -62,6 +62,16 @@ Route::get('/', [AdminController::class, 'index'])->name('admin');
 // 🏠 Dashboard
 Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('admin.dashboard');
 
+// 📋 Main Section Index Pages
+Route::get('/machineries-section', [AdminController::class, 'machineries'])->name('machineries.section');
+Route::get('/sales-opportunities', [AdminController::class, 'salesOpportunities'])->name('sales-opportunities.index');
+Route::get('/sales-opportunities-redirect', [AdminController::class, 'salesOpportunitiesRedirect'])->name('sales-opportunities.redirect');
+Route::get('/helpers-data', [AdminController::class, 'helpersData'])->name('helpers-data.index');
+Route::get('/tenders-redirect', [AdminController::class, 'tendersRedirect'])->name('tenders.redirect');
+Route::get('/daily-sales-section', [AdminController::class, 'dailySales'])->name('daily-sales.section');
+Route::get('/daily-sales-reports', [AdminController::class, 'dailySalesReports'])->name('daily-sales.reports.index');
+Route::get('/daily-concrete-sales-redirect', [AdminController::class, 'dailyConcreteSalesRedirect'])->name('daily-concrete-sales.redirect');
+
 // 📰 Content Management
 Route::resources([
     'blogs'      => BlogController::class,
@@ -179,8 +189,6 @@ Route::put('/tenders/{tender}/update-status', [TenderController::class, 'updateS
 Route::get('machineries/report', [MachineryController::class, 'report'])
     ->name('machineries.report');
 
-Route::get('/machineries/hub', [MachineryController::class, 'hub'])
-    ->name('machinery.hub');
 Route::get('/machineries/data-entry', [MachineryController::class, 'dataEntry'])->name('machineries.data-entry');
 
 Route::get('tender_controles/reviewed', [TenderControleController::class, 'reviewed'])->name('tenders.reviewed');
