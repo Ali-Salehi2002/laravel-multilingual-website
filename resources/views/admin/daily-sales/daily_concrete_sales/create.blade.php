@@ -1,4 +1,8 @@
-@component('admin.layouts.content')
+@component('admin.layouts.content', ['breadcrumbs' => [
+    ['label' => 'فروش روزانه', 'url' => route('daily-sales.section')],
+    ['label' => 'فروش بتن', 'url' => route('daily-concrete-sales.index')],
+    ['label' => 'ثبت فروش']
+]])
 
 <div class="min-h-screen bg-gray-50 py-2 sm:py-4 px-2 sm:px-3" dir="rtl">
     <div class="max-w-5xl mx-auto">

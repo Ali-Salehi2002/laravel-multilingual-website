@@ -1,4 +1,8 @@
-@component('admin.layouts.content', ['title' => 'افزودن ماشین آلات'])
+@component('admin.layouts.content', ['title' => 'افزودن ماشین آلات', 'breadcrumbs' => [
+    ['label' => 'اطلاعات اولیه', 'url' => route('helpers-data.index')],
+    ['label' => 'ماشین آلات', 'url' => route('machineries.index')],
+    ['label' => 'ایجاد ماشین آلات']
+]])
 
 <div class="min-h-screen bg-gray-50 py-2 sm:py-4 px-2 sm:px-3" dir="rtl">
     <div class="max-w-3xl mx-auto">

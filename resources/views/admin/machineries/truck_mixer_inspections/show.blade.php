@@ -1,4 +1,8 @@
-@component('admin.layouts.content', ['title' => 'جزئیات بازرسی تراک میکسر'])
+@component('admin.layouts.content', ['title' => 'جزئیات بازرسی تراک میکسر', 'breadcrumbs' => [
+    ['label' => 'ماشین آلات و تجهیزات', 'url' => route('machineries.section')],
+    ['label' => 'بازرسی تراک میکسر', 'url' => route('truck-mixer-inspections.index')],
+    ['label' => 'جزئیات']
+]])
 
 <div class="min-h-screen bg-gray-50 py-2 sm:py-4 px-2 sm:px-3" dir="rtl">
     <div class="max-w-5xl mx-auto">

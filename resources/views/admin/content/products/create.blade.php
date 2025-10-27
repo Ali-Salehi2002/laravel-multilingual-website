@@ -1,4 +1,7 @@
-@component('admin.layouts.content')
+@component('admin.layouts.content', ['breadcrumbs' => [
+    ['label' => 'محصولات', 'url' => route('products.index')],
+    ['label' => 'ایجاد محصول']
+]])
 
 @slot('script')
         <script>

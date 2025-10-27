@@ -1,4 +1,7 @@
-@component('admin.layouts.content')
+@component('admin.layouts.content', ['breadcrumbs' => [
+    ['label' => 'فرصت های فروش', 'url' => route('sales-opportunities.index')],
+    ['label' => 'سفارشات مشتری']
+]])
 
 <div class="container mx-auto px-4 sm:px-6 lg:px-8">
 <!-- Page Header -->

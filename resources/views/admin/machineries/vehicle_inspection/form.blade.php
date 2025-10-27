@@ -1,4 +1,8 @@
-@component('admin.layouts.content', ['title' => $inspection->exists ? 'ویرایش معاینه فنی' : 'ثبت معاینه فنی جدید'])
+@component('admin.layouts.content', ['title' => $inspection->exists ? 'ویرایش معاینه فنی' : 'ثبت معاینه فنی جدید', 'breadcrumbs' => [
+    ['label' => 'ماشین آلات و تجهیزات', 'url' => route('machineries.section')],
+    ['label' => 'معاینه فنی', 'url' => route('vehicle-inspection.index')],
+    ['label' => $inspection->exists ? 'ویرایش' : 'ثبت']
+]])
 
 <div class="min-h-screen bg-gray-50 py-2 sm:py-4 px-2 sm:px-3" dir="rtl">
     <div class="max-w-3xl mx-auto">

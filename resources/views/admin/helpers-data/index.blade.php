@@ -1,4 +1,6 @@
-@component('admin.layouts.content', ['title' => 'مدیریت داده‌های کمکی'])
+@component('admin.layouts.content', ['title' => 'مدیریت داده‌های کمکی', 'breadcrumbs' => [
+    ['label' => 'اطلاعات اولیه']
+]])
 
 <div class="min-h-screen bg-gray-50 py-2 sm:py-4 px-2 sm:px-3" dir="rtl">
     <div class="max-w-7xl mx-auto">

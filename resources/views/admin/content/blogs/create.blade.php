@@ -1,4 +1,7 @@
-@component('admin.layouts.content')
+@component('admin.layouts.content', ['breadcrumbs' => [
+    ['label' => 'مقالات', 'url' => route('blogs.index')],
+    ['label' => 'ایجاد مقاله']
+]])
 
 @slot('script')
         <script>

@@ -1,4 +1,8 @@
-@component('admin.layouts.content', ['title' => 'گزارش هفتگی فروش'])
+@component('admin.layouts.content', ['title' => 'گزارش هفتگی فروش', 'breadcrumbs' => [
+    ['label' => 'فروش روزانه', 'url' => route('daily-sales.section')],
+    ['label' => 'گزارشات', 'url' => route('daily-sales.reports.index')],
+    ['label' => 'گزارش هفتگی']
+]])
 
 <div class="min-h-screen bg-gray-50 py-2 sm:py-4 px-2 sm:px-3" dir="rtl">
     <div class="max-w-7xl mx-auto">

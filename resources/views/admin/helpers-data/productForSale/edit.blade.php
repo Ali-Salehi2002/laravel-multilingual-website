@@ -1,4 +1,8 @@
-@component('admin.layouts.content', ['title' => 'ویرایش محصول'])
+@component('admin.layouts.content', ['title' => 'ویرایش محصول', 'breadcrumbs' => [
+    ['label' => 'اطلاعات اولیه', 'url' => route('helpers-data.index')],
+    ['label' => 'محصولات فرصت فروش', 'url' => route('product-for-sale.index')],
+    ['label' => 'ویرایش']
+]])
 
 <div class="min-h-screen bg-gray-50 py-2 sm:py-4 px-2 sm:px-3" dir="rtl">
     <div class="max-w-3xl mx-auto">

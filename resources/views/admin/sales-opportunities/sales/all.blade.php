@@ -1,4 +1,7 @@
-@component('admin.layouts.content')
+@component('admin.layouts.content', ['breadcrumbs' => [
+    ['label' => 'فرصت های فروش', 'url' => route('sales-opportunities.index')],
+    ['label' => 'فروش']
+]])
 
 <style>
     /* Hide default Bootstrap dropdown arrow */

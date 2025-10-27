@@ -1,4 +1,6 @@
-@component('admin.layouts.content', ['title' => 'فروش روزانه'])
+@component('admin.layouts.content', ['title' => 'فروش روزانه', 'breadcrumbs' => [
+    ['label' => 'فروش روزانه']
+]])
 
 <div class="min-h-screen bg-gray-50 py-2 sm:py-4 px-2 sm:px-3" dir="rtl">
     <div class="max-w-5xl mx-auto">

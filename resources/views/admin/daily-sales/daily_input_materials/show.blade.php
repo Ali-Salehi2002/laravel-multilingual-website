@@ -1,4 +1,8 @@
-@component('admin.layouts.content', ['title' => 'جزئیات مواد و مصالح ورودی'])
+@component('admin.layouts.content', ['title' => 'جزئیات مواد و مصالح ورودی', 'breadcrumbs' => [
+    ['label' => 'فروش روزانه', 'url' => route('daily-sales.section')],
+    ['label' => 'مواد و مصالح ورودی', 'url' => route('daily-input-materials.index')],
+    ['label' => 'جزئیات']
+]])
 
 <div class="min-h-screen bg-gray-50 py-2 sm:py-4 px-2 sm:px-3" dir="rtl">
     <div class="max-w-7xl mx-auto">

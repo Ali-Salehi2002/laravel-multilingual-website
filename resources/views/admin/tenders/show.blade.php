@@ -1,4 +1,8 @@
-@component('admin.layouts.content')
+@component('admin.layouts.content', ['breadcrumbs' => [
+    ['label' => 'مناقصات', 'url' => route('tenders.index', ['status' => $tender->status === 'in_progress' ? 'supervision' : $tender->status])],
+    ['label' => $statusLabel],
+    ['label' => $tender->title]
+]])
 
 @php
 use Morilog\Jalali\Jalalian;

@@ -1,4 +1,7 @@
-@component('admin.layouts.content', ['title' => 'مدیریت سرویس‌ها'])
+@component('admin.layouts.content', ['title' => 'مدیریت سرویس‌ها', 'breadcrumbs' => [
+    ['label' => 'ماشین آلات و تجهیزات', 'url' => route('machineries.section')],
+    ['label' => 'سرویس‌ها']
+]])
 
 <div class="min-h-screen bg-gray-50 py-2 sm:py-4 px-2 sm:px-3" dir="rtl">
     <div class="max-w-7xl mx-auto">

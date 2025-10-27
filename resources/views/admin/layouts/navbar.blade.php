@@ -7,10 +7,9 @@
                 <i data-feather="menu" class="w-5 h-5"></i>
             </button>
             
-            <!-- Dashboard Button -->
-            <a href="{{ url('admin') }}" class="group inline-flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-blue-600 to-blue-500 text-white text-sm font-medium rounded-lg hover:from-blue-700 hover:to-blue-600 transition-all duration-200 shadow-sm hover:shadow-md">
+            <!-- Dashboard Button - Icon only on mobile, hidden on desktop -->
+            <a href="{{ url('admin') }}" class="md:hidden group inline-flex items-center justify-center p-2.5 bg-gradient-to-r from-blue-600 to-blue-500 text-white rounded-lg hover:from-blue-700 hover:to-blue-600 transition-all duration-200 shadow-sm hover:shadow-md">
                 <i data-feather="home" class="w-4 h-4 group-hover:scale-110 transition-transform duration-200"></i>
-                <span class="hidden sm:inline">داشبورد</span>
             </a>
 
             <!-- Quick Stats (Optional) -->
@@ -28,11 +27,6 @@
 
         <!-- Left - User Dropdown -->
         <div class="flex items-center gap-2">
-            <!-- Dark Mode Toggle -->
-            <button id="theme-toggle" class="p-2.5 rounded-lg text-gray-600 hover:bg-gray-100 transition-all duration-200" title="تغییر تم">
-                <i data-feather="moon" class="w-5 h-5"></i>
-            </button>
-
             <!-- User Dropdown -->
             <div class="dropdown relative">
                 <button class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gray-50 transition-all duration-200" 

@@ -1,4 +1,7 @@
-@component('admin.layouts.content', ['title' => 'مدیریت تأمین‌کنندگان'])
+@component('admin.layouts.content', ['title' => 'مدیریت تأمین‌کنندگان', 'breadcrumbs' => [
+    ['label' => 'اطلاعات اولیه', 'url' => route('helpers-data.index')],
+    ['label' => 'تأمین کنندگان']
+]])
 
 <div class="min-h-screen bg-gray-50 py-2 sm:py-4 px-2 sm:px-3" dir="rtl">
     <div class="max-w-5xl mx-auto">

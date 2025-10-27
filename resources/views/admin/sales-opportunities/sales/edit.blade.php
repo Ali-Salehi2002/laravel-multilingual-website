@@ -1,4 +1,8 @@
-@component('admin.layouts.content')
+@component('admin.layouts.content', ['breadcrumbs' => [
+    ['label' => 'فرصت های فروش', 'url' => route('sales-opportunities.index')],
+    ['label' => 'فروش', 'url' => route('sales.index')],
+    ['label' => 'ویرایش']
+]])
 
 <div class="min-h-screen bg-gray-50 py-2 sm:py-4 px-2 sm:px-3" dir="rtl">
     <div class="max-w-6xl mx-auto">

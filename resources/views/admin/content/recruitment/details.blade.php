@@ -1,4 +1,7 @@
-@component('admin.layouts.content')
+@component('admin.layouts.content', ['breadcrumbs' => [
+    ['label' => 'فرم های استخدام', 'url' => route('recruitment.index')],
+    ['label' => 'جزئیات']
+]])
 
     <div class="row" dir="rtl"> 
         <div class="col-12">

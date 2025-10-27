@@ -1,4 +1,8 @@
-@component('admin.layouts.content', ['title' => $insurance->exists ? 'ویرایش بیمه نامه' : 'ثبت بیمه نامه جدید'])
+@component('admin.layouts.content', ['title' => $insurance->exists ? 'ویرایش بیمه نامه' : 'ثبت بیمه نامه جدید', 'breadcrumbs' => [
+    ['label' => 'ماشین آلات و تجهیزات', 'url' => route('machineries.section')],
+    ['label' => 'بیمه نامه‌ها', 'url' => route('vehicle-insurance.index')],
+    ['label' => $insurance->exists ? 'ویرایش' : 'ثبت']
+]])
 
 <div class="min-h-screen bg-gray-50 py-2 sm:py-4 px-2 sm:px-3" dir="rtl">
     <div class="max-w-4xl mx-auto">

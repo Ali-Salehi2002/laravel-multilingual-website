@@ -1,4 +1,7 @@
-@component('admin.layouts.content')
+@component('admin.layouts.content', ['breadcrumbs' => [
+    ['label' => 'اطلاعات اولیه', 'url' => route('helpers-data.index')],
+    ['label' => 'کاربران']
+]])
 
 <style>
     /* Hide default Bootstrap dropdown arrow */

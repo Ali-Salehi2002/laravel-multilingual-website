@@ -60,6 +60,17 @@ class TenderController extends Controller
             'didnt_participate' => 'شرکت نکرده',
         ];
 
+        // Status labels for breadcrumbs
+        $statusLabels = [
+            'supervision' => 'صندوق ورودی',
+            'approved' => 'تایید جهت برآورد',
+            'rejected' => 'تایید نشده',
+            'participated' => 'برآورد شده',
+            'won' => 'برنده شده',
+            'lost' => 'برنده نشده',
+            'didnt_participate' => 'شرکت نکرده / برآورد نشده',
+        ];
+
         // Default status
         $status = $request->status ?? 'supervision';
 
@@ -126,7 +137,7 @@ class TenderController extends Controller
 
         return view('admin.tenders.index', compact(
             'tenders', 'dbStatuses', 'statusCounts', 'hasInProgress', 'status', 'search',
-            'uncommentedTenders', 'commentedTenders'
+            'uncommentedTenders', 'commentedTenders', 'statusLabels'
         ));
     }
 
@@ -224,11 +235,24 @@ class TenderController extends Controller
             ->sortByDesc('created_at')
             ->first();
 
+        // Status label for breadcrumb
+        $statusLabels = [
+            'in_progress' => 'صندوق ورودی',
+            'approved' => 'تایید جهت برآورد',
+            'rejected' => 'تایید نشده',
+            'participated' => 'برآورد شده',
+            'won' => 'برنده شده',
+            'lost' => 'برنده نشده',
+            'didnt_participate' => 'شرکت نکرده / برآورد نشده',
+        ];
+        $statusLabel = $statusLabels[$tender->status] ?? 'نامشخص';
+
         return view('admin.tenders.show', compact(
             'tender',
             'userComment',
             'previousStatuses',
-            'groupedComments'
+            'groupedComments',
+            'statusLabel'
         ));
     }
 

@@ -1,4 +1,7 @@
-@component('admin.layouts.content')
+@component('admin.layouts.content', ['breadcrumbs' => [
+    ['label' => 'مناقصات', 'url' => route('tenders.index')],
+    ['label' => 'ضمانت نامه']
+]])
 
 <div class="min-h-screen bg-gradient-to-br from-gray-50 to-slate-100 py-4 px-3" dir="rtl">
     <div class="max-w-6xl mx-auto">

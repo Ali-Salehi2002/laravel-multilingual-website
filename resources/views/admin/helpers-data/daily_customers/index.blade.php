@@ -1,4 +1,7 @@
-@component('admin.layouts.content', ['title' => 'مشتریان روزانه'])
+@component('admin.layouts.content', ['title' => 'مشتریان روزانه', 'breadcrumbs' => [
+    ['label' => 'اطلاعات اولیه', 'url' => route('helpers-data.index')],
+    ['label' => 'مشتریان روزانه']
+]])
 
 <div class="min-h-screen bg-gray-50 py-2 sm:py-4 px-2 sm:px-3" dir="rtl">
     <div class="max-w-7xl mx-auto">

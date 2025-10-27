@@ -1,4 +1,7 @@
-@component('admin.layouts.content', ['title' => 'جزئیات گزارش روزانه'])
+@component('admin.layouts.content', ['title' => 'جزئیات گزارش روزانه', 'breadcrumbs' => [
+    ['label' => 'گزارش روزانه کارگاه بتن', 'url' => route('daily-reports.index')],
+    ['label' => 'جزئیات']
+]])
 
 <div class="min-h-screen bg-gray-50 py-2 sm:py-4 px-2 sm:px-3" dir="rtl">
     <div class="max-w-7xl mx-auto">
