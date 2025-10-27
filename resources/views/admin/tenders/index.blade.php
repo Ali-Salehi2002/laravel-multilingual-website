@@ -7,24 +7,24 @@
     <div class="max-w-7xl mx-auto">
         
         <!-- Header -->
-        <div class="bg-white rounded-lg shadow-sm px-3 py-2.5 sm:px-4 sm:py-3 border border-gray-200 mb-3">
-            <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2">
-                    <div class="bg-blue-600 text-white rounded-lg p-1.5 sm:p-2">
-                        <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div class="bg-white rounded-lg sm:rounded-xl shadow-sm border border-gray-200 mb-3 sm:mb-4 overflow-hidden">
+            <div class="flex items-center justify-between px-2 py-2 sm:px-4 sm:py-3 bg-gradient-to-r from-slate-700 to-slate-800">
+                <div class="flex items-center gap-1.5 sm:gap-3">
+                    <div class="bg-white/10 backdrop-blur-sm rounded-md sm:rounded-lg p-1 sm:p-2">
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
                         </svg>
                     </div>
                     <div>
-                        <h1 class="text-base sm:text-lg font-bold text-gray-800">مدیریت مناقصات</h1>
-                        <p class="text-xs text-gray-500 hidden sm:block">پیگیری و کنترل مناقصات</p>
+                        <h1 class="text-sm sm:text-base font-bold text-white">مدیریت مناقصات</h1>
+                        <p class="text-xs text-slate-300 mt-0.5 hidden sm:block">پیگیری و کنترل مناقصات</p>
                     </div>
                 </div>
                 
-                <div class="flex items-center gap-1.5">
+                <div class="flex items-center gap-1 sm:gap-2">
                     <a href="{{ route('tenders.export.html', ['status' => $status]) }}" 
                        target="_blank"
-                       class="inline-flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg transition-colors duration-200 text-xs sm:text-sm font-medium">
+                       class="inline-flex items-center gap-1 sm:gap-1.5 px-2 py-1.5 sm:px-3 sm:py-2 border border-white/30 hover:border-white/60 hover:bg-white/10 text-white rounded-md sm:rounded-lg transition-all text-xs font-medium backdrop-blur-sm">
                         <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
                         </svg>
@@ -33,12 +33,12 @@
                     
                     @can('tenders.create')
                         <a href="{{ route('tenders.create') }}" 
-                           class="inline-flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors duration-200 text-xs sm:text-sm font-medium">
+                           class="inline-flex items-center gap-1 sm:gap-1.5 px-2 py-1.5 sm:px-3 sm:py-2 bg-white/10 hover:bg-white/20 text-white rounded-md sm:rounded-lg transition-all text-xs font-medium backdrop-blur-sm border border-white/20">
                             <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
                             </svg>
-                            <span class="hidden sm:inline">افزودن مناقصه</span>
-                            <span class="sm:hidden">افزودن</span>
+                            <span class="hidden md:inline">افزودن مناقصه</span>
+                            <span class="md:hidden text-[10px]">افزودن</span>
                         </a>
                     @endcan
                 </div>
@@ -46,26 +46,26 @@
         </div>
 
         <!-- Search Bar -->
-        <div class="bg-white rounded-lg shadow-sm border border-gray-200 mb-3">
-            <form method="GET" action="{{ route('tenders.index') }}" class="px-2 py-2 sm:px-4 sm:py-3">
+        <div class="bg-white rounded-lg shadow-sm border border-gray-200 mb-3 sm:mb-4">
+            <form method="GET" action="{{ route('tenders.index') }}" class="p-2 sm:p-3">
                 <input type="hidden" name="status" value="{{ $status }}">
-                <div class="flex gap-1.5 sm:gap-2">
+                <div class="flex gap-1 sm:gap-2">
                     <input type="text" 
                            name="search" 
-                           class="flex-1 px-2 py-1.5 sm:px-4 sm:py-2 border border-gray-300 rounded-lg text-xs sm:text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500" 
+                           class="flex-1 px-2 py-1.5 sm:px-3 sm:py-2 border border-gray-300 rounded-md sm:rounded-lg text-xs sm:text-sm focus:ring-2 focus:ring-slate-500 focus:border-slate-500 transition-all" 
                            placeholder="جستجو..."
                            value="{{ $search ?? '' }}">
-                    <button type="submit" class="inline-flex items-center justify-center px-2 py-1.5 sm:px-4 sm:py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors font-medium">
-                        <svg class="w-4 h-4 sm:w-4 sm:h-4 sm:ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <button type="submit" class="inline-flex items-center justify-center gap-1 px-2 py-1.5 sm:px-4 sm:py-2 border border-slate-700 sm:border-2 hover:bg-slate-700 text-slate-700 hover:text-white rounded-md sm:rounded-lg transition-all font-medium text-xs sm:text-sm whitespace-nowrap">
+                        <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                         </svg>
-                        <span class="hidden sm:inline text-xs sm:text-sm">جستجو</span>
+                        <span class="hidden sm:inline">جستجو</span>
                     </button>
                     @if($search)
                         <a href="{{ route('tenders.index', ['status' => $status]) }}" 
-                           class="inline-flex items-center justify-center px-2 py-1.5 sm:px-4 sm:py-2 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-lg transition-colors"
+                           class="inline-flex items-center justify-center px-2 py-1.5 sm:px-3 sm:py-2 border border-gray-300 sm:border-2 hover:border-gray-400 hover:bg-gray-50 text-gray-700 rounded-md sm:rounded-lg transition-all"
                            title="پاک کردن جستجو">
-                            <svg class="w-4 h-4 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                             </svg>
                         </a>
@@ -74,87 +74,88 @@
             </form>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-4 gap-3">
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-3 sm:gap-4">
             <!-- Sidebar Filters -->
             <div class="lg:col-span-1">
-                <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-3">
-                    <h2 class="text-sm font-bold text-gray-800 mb-3 flex items-center gap-1.5">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path>
-                        </svg>
-                        فیلتر وضعیت
-                    </h2>
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+                    <div class="border-b border-gray-100 bg-gradient-to-r from-slate-50 to-gray-50 px-2 py-2 sm:px-4 sm:py-3">
+                        <div class="flex items-center gap-1.5 sm:gap-2">
+                            <div class="w-0.5 sm:w-1 h-4 sm:h-6 bg-slate-700 rounded-full"></div>
+                            <h2 class="text-xs sm:text-sm font-bold text-slate-800">فیلتر وضعیت</h2>
+                        </div>
+                    </div>
                     
-                    <div class="space-y-1.5">
+                    <div class="p-1.5 sm:p-2 space-y-1">
                         <!-- صندوق ورودی -->
                         <a href="{{ route('tenders.index', ['status' => 'supervision', 'search' => $search]) }}" 
-                           class="flex items-center justify-between px-3 py-2 rounded-lg text-sm transition-colors {{ $status === 'supervision' ? 'bg-blue-600 text-white' : 'bg-gray-50 hover:bg-gray-100 text-gray-700' }}">
-                            <span>صندوق ورودی</span>
-                            <span class="px-2 py-0.5 rounded-full text-xs font-medium {{ $status === 'supervision' ? 'bg-white text-blue-600' : 'bg-blue-100 text-blue-700' }}">
+                           class="flex items-center justify-between px-2 py-2 sm:px-3 sm:py-2.5 rounded-md sm:rounded-lg text-xs sm:text-sm transition-all {{ $status === 'supervision' ? 'bg-gradient-to-r from-slate-700 to-slate-800 text-white shadow-md' : 'hover:bg-gray-50 text-gray-700' }}">
+                            <span class="font-medium">صندوق ورودی</span>
+                            <span class="px-1.5 py-0.5 sm:px-2 rounded-full text-[10px] sm:text-xs font-semibold {{ $status === 'supervision' ? 'bg-white text-slate-700' : 'bg-slate-100 text-slate-700' }}">
                                 {{ $statusCounts['supervision'] ?? 0 }}
                             </span>
                         </a>
 
                         <!-- مشاهده نظرات -->
                         <a href="{{ route('tenders.reviewed') }}" 
-                           class="flex items-center justify-between px-3 py-2 rounded-lg text-sm bg-gray-50 hover:bg-gray-100 text-gray-700 transition-colors">
-                            <span>مشاهده نظرات</span>
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                           class="flex items-center justify-between px-2 py-2 sm:px-3 sm:py-2.5 rounded-md sm:rounded-lg text-xs sm:text-sm hover:bg-gray-50 text-gray-700 transition-all">
+                            <span class="font-medium">مشاهده نظرات</span>
+                            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
                             </svg>
                         </a>
 
                         <!-- تایید جهت برآورد -->
                         <a href="{{ route('tenders.index', ['status' => 'approved', 'search' => $search]) }}" 
-                           class="flex items-center justify-between px-3 py-2 rounded-lg text-sm transition-colors {{ $status === 'approved' ? 'bg-blue-600 text-white' : 'bg-gray-50 hover:bg-gray-100 text-gray-700' }}">
-                            <span>تایید جهت برآورد</span>
-                            <span class="px-2 py-0.5 rounded-full text-xs font-medium {{ $status === 'approved' ? 'bg-white text-blue-600' : 'bg-blue-100 text-blue-700' }}">
+                           class="flex items-center justify-between px-2 py-2 sm:px-3 sm:py-2.5 rounded-md sm:rounded-lg text-xs sm:text-sm transition-all {{ $status === 'approved' ? 'bg-gradient-to-r from-slate-700 to-slate-800 text-white shadow-md' : 'hover:bg-gray-50 text-gray-700' }}">
+                            <span class="font-medium">تایید جهت برآورد</span>
+                            <span class="px-1.5 py-0.5 sm:px-2 rounded-full text-[10px] sm:text-xs font-semibold {{ $status === 'approved' ? 'bg-white text-slate-700' : 'bg-slate-100 text-slate-700' }}">
                                 {{ $statusCounts['approved'] ?? 0 }}
                             </span>
                         </a>
 
                         <!-- تایید نشده -->
                         <a href="{{ route('tenders.index', ['status' => 'rejected', 'search' => $search]) }}" 
-                           class="flex items-center justify-between px-3 py-2 rounded-lg text-sm transition-colors {{ $status === 'rejected' ? 'bg-blue-600 text-white' : 'bg-gray-50 hover:bg-gray-100 text-gray-700' }}">
-                            <span>تایید نشده</span>
-                            <span class="px-2 py-0.5 rounded-full text-xs font-medium {{ $status === 'rejected' ? 'bg-white text-blue-600' : 'bg-blue-100 text-blue-700' }}">
+                           class="flex items-center justify-between px-2 py-2 sm:px-3 sm:py-2.5 rounded-md sm:rounded-lg text-xs sm:text-sm transition-all {{ $status === 'rejected' ? 'bg-gradient-to-r from-slate-700 to-slate-800 text-white shadow-md' : 'hover:bg-gray-50 text-gray-700' }}">
+                            <span class="font-medium">تایید نشده</span>
+                            <span class="px-1.5 py-0.5 sm:px-2 rounded-full text-[10px] sm:text-xs font-semibold {{ $status === 'rejected' ? 'bg-white text-slate-700' : 'bg-slate-100 text-slate-700' }}">
                                 {{ $statusCounts['rejected'] ?? 0 }}
                             </span>
                         </a>
 
                         <!-- برآورد شده -->
                         <a href="{{ route('tenders.index', ['status' => 'participated', 'search' => $search]) }}" 
-                           class="flex items-center justify-between px-3 py-2 rounded-lg text-sm transition-colors {{ $status === 'participated' ? 'bg-blue-600 text-white' : 'bg-gray-50 hover:bg-gray-100 text-gray-700' }}">
-                            <span>برآورد شده</span>
-                            <span class="px-2 py-0.5 rounded-full text-xs font-medium {{ $status === 'participated' ? 'bg-white text-blue-600' : 'bg-blue-100 text-blue-700' }}">
+                           class="flex items-center justify-between px-2 py-2 sm:px-3 sm:py-2.5 rounded-md sm:rounded-lg text-xs sm:text-sm transition-all {{ $status === 'participated' ? 'bg-gradient-to-r from-slate-700 to-slate-800 text-white shadow-md' : 'hover:bg-gray-50 text-gray-700' }}">
+                            <span class="font-medium">برآورد شده</span>
+                            <span class="px-1.5 py-0.5 sm:px-2 rounded-full text-[10px] sm:text-xs font-semibold {{ $status === 'participated' ? 'bg-white text-slate-700' : 'bg-slate-100 text-slate-700' }}">
                                 {{ $statusCounts['participated'] ?? 0 }}
                             </span>
                         </a>
 
                         <!-- برنده شده -->
                         <a href="{{ route('tenders.index', ['status' => 'won', 'search' => $search]) }}" 
-                           class="flex items-center justify-between px-3 py-2 rounded-lg text-sm transition-colors {{ $status === 'won' ? 'bg-blue-600 text-white' : 'bg-gray-50 hover:bg-gray-100 text-gray-700' }}">
-                            <span>برنده شده</span>
-                            <span class="px-2 py-0.5 rounded-full text-xs font-medium {{ $status === 'won' ? 'bg-white text-blue-600' : 'bg-blue-100 text-blue-700' }}">
+                           class="flex items-center justify-between px-2 py-2 sm:px-3 sm:py-2.5 rounded-md sm:rounded-lg text-xs sm:text-sm transition-all {{ $status === 'won' ? 'bg-gradient-to-r from-slate-700 to-slate-800 text-white shadow-md' : 'hover:bg-gray-50 text-gray-700' }}">
+                            <span class="font-medium">برنده شده</span>
+                            <span class="px-1.5 py-0.5 sm:px-2 rounded-full text-[10px] sm:text-xs font-semibold {{ $status === 'won' ? 'bg-white text-slate-700' : 'bg-slate-100 text-slate-700' }}">
                                 {{ $statusCounts['won'] ?? 0 }}
                             </span>
                         </a>
                         
-                        <hr>
+                        <div class="border-t border-gray-200 my-1"></div>
+                        
                         <!-- باخته - Hidden on Mobile, Visible on Desktop -->
                         <a href="{{ route('tenders.index', ['status' => 'lost', 'search' => $search]) }}" 
-                           class="hidden lg:flex items-center justify-between px-3 py-2 rounded-lg text-sm transition-colors {{ $status === 'lost' ? 'bg-blue-600 text-white' : 'bg-gray-50 hover:bg-gray-100 text-gray-700' }}">
-                            <span>برنده نشده</span>
-                            <span class="px-2 py-0.5 rounded-full text-xs font-medium {{ $status === 'lost' ? 'bg-white text-blue-600' : 'bg-blue-100 text-blue-700' }}">
+                           class="hidden lg:flex items-center justify-between px-2 py-2 sm:px-3 sm:py-2.5 rounded-md sm:rounded-lg text-xs sm:text-sm transition-all {{ $status === 'lost' ? 'bg-gradient-to-r from-slate-700 to-slate-800 text-white shadow-md' : 'hover:bg-gray-50 text-gray-700' }}">
+                            <span class="font-medium">برنده نشده</span>
+                            <span class="px-1.5 py-0.5 sm:px-2 rounded-full text-[10px] sm:text-xs font-semibold {{ $status === 'lost' ? 'bg-white text-slate-700' : 'bg-slate-100 text-slate-700' }}">
                                 {{ $statusCounts['lost'] ?? 0 }}
                             </span>
                         </a>
 
                         <!-- شرکت نکرده - Hidden on Mobile, Visible on Desktop -->
                         <a href="{{ route('tenders.index', ['status' => 'didnt_participate', 'search' => $search]) }}" 
-                           class="hidden lg:flex items-center justify-between px-3 py-2 rounded-lg text-sm transition-colors {{ $status === 'didnt_participate' ? 'bg-blue-600 text-white' : 'bg-gray-50 hover:bg-gray-100 text-gray-700' }}">
-                            <span>شرکت نکرده / برآورد نشده</span>
-                            <span class="px-2 py-0.5 rounded-full text-xs font-medium {{ $status === 'didnt_participate' ? 'bg-white text-blue-600' : 'bg-blue-100 text-blue-700' }}">
+                           class="hidden lg:flex items-center justify-between px-2 py-2 sm:px-3 sm:py-2.5 rounded-md sm:rounded-lg text-xs sm:text-sm transition-all {{ $status === 'didnt_participate' ? 'bg-gradient-to-r from-slate-700 to-slate-800 text-white shadow-md' : 'hover:bg-gray-50 text-gray-700' }}">
+                            <span class="font-medium">شرکت نکرده / برآورد نشده</span>
+                            <span class="px-1.5 py-0.5 sm:px-2 rounded-full text-[10px] sm:text-xs font-semibold {{ $status === 'didnt_participate' ? 'bg-white text-slate-700' : 'bg-slate-100 text-slate-700' }}">
                                 {{ $statusCounts['didnt_participate'] ?? 0 }}
                             </span>
                         </a>
@@ -164,10 +165,10 @@
 
             <!-- Main Content -->
             <div class="lg:col-span-3">
-                <div class="bg-white rounded-lg shadow-sm border border-gray-200">
-                    <div class="bg-blue-600 px-3 py-2 sm:px-4 sm:py-2.5 rounded-t-lg">
-                        <h2 class="text-sm sm:text-base font-semibold text-white flex items-center gap-1.5">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+                    <div class="bg-gradient-to-r from-slate-700 to-slate-800 px-4 py-3">
+                        <h2 class="text-sm sm:text-base font-semibold text-white flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
                             </svg>
                             <span>لیست مناقصات</span>
@@ -200,29 +201,29 @@
 
                         <!-- Pagination -->
                         @if($tenders->hasPages())
-                            <div class="bg-gray-50 px-3 py-2.5 sm:px-4 sm:py-3 border-t border-gray-200">
-                                <div class="flex flex-col items-center justify-center gap-3">
+                            <div class="bg-gradient-to-r from-slate-50 to-gray-50 px-4 py-3 border-t border-slate-200">
+                                <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+                                    <!-- Page Info -->
+                                    <div class="text-xs sm:text-sm text-slate-700 font-medium">
+                                        صفحه <span class="font-bold text-slate-800">{{ $tenders->currentPage() }}</span> از <span class="font-bold text-slate-800">{{ $tenders->lastPage() }}</span>
+                                    </div>
+                                    
                                     <!-- Navigation Buttons -->
                                     <div class="flex items-center gap-2">
                                         <a href="{{ $tenders->previousPageUrl() ?? '#' }}" 
-                                           class="inline-flex items-center px-3 py-2 border border-gray-300 text-xs sm:text-sm font-medium rounded-lg text-gray-700 bg-white hover:bg-gray-50 transition-colors {{ $tenders->onFirstPage() ? 'opacity-50 cursor-not-allowed' : '' }}">
-                                            <svg class="w-3.5 h-3.5 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                           class="inline-flex items-center px-4 py-2 border-2 border-slate-300 text-xs sm:text-sm font-medium rounded-lg text-slate-700 bg-white hover:border-slate-700 hover:bg-slate-700 hover:text-white transition-all {{ $tenders->onFirstPage() ? 'opacity-50 cursor-not-allowed pointer-events-none' : '' }}">
+                                            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
                                             </svg>
                                             قبلی
                                         </a>
                                         <a href="{{ $tenders->nextPageUrl() ?? '#' }}" 
-                                           class="inline-flex items-center px-3 py-2 border border-gray-300 text-xs sm:text-sm font-medium rounded-lg text-gray-700 bg-white hover:bg-gray-50 transition-colors {{ !$tenders->hasMorePages() ? 'opacity-50 cursor-not-allowed' : '' }}">
+                                           class="inline-flex items-center px-4 py-2 border-2 border-slate-300 text-xs sm:text-sm font-medium rounded-lg text-slate-700 bg-white hover:border-slate-700 hover:bg-slate-700 hover:text-white transition-all {{ !$tenders->hasMorePages() ? 'opacity-50 cursor-not-allowed pointer-events-none' : '' }}">
                                             بعدی
-                                            <svg class="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
                                             </svg>
                                         </a>
-                                    </div>
-                                    
-                                    <!-- Page Info -->
-                                    <div class="text-xs sm:text-sm text-gray-600">
-                                        صفحه {{ $tenders->currentPage() }} از {{ $tenders->lastPage() }}
                                     </div>
                                 </div>
                             </div>

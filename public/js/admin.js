@@ -34,16 +34,16 @@ document.addEventListener('DOMContentLoaded', function() {
         // Initialize based on screen size
         function initSidebar() {
             const isLargeScreen = window.innerWidth >= 1024;
+            // Sidebar closed by default on all screen sizes
+            isOpen = false;
             if (isLargeScreen) {
-                // Desktop: sidebar open by default
-                isOpen = true;
-                sidebar.style.transform = ''; // Use CSS default (translateX(0) on lg)
-                mainContent.style.marginRight = ''; // Use CSS default (mr-64 on lg)
+                // Desktop: sidebar closed by default
+                sidebar.style.transform = 'translateX(100%)';
+                mainContent.style.marginRight = '0';
                 backdrop.style.opacity = '0';
                 backdrop.style.pointerEvents = 'none';
             } else {
                 // Mobile: sidebar closed by default
-                isOpen = false;
                 sidebar.style.transform = ''; // Use CSS default (translateX(100%))
                 mainContent.style.marginRight = ''; // Use CSS default (no margin)
                 backdrop.style.opacity = '0';

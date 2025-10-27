@@ -8,7 +8,7 @@
             </button>
             
             <!-- Dashboard Button - Icon only on mobile, hidden on desktop -->
-            <a href="{{ url('admin') }}" class="md:hidden group inline-flex items-center justify-center p-2.5 bg-gradient-to-r from-blue-600 to-blue-500 text-white rounded-lg hover:from-blue-700 hover:to-blue-600 transition-all duration-200 shadow-sm hover:shadow-md">
+            <a href="{{ url('admin') }}" class="md:hidden group inline-flex items-center justify-center p-2.5 bg-gradient-to-r from-slate-700 to-slate-800 text-white rounded-lg hover:from-slate-800 hover:to-slate-900 transition-all duration-200 shadow-sm hover:shadow-md">
                 <i data-feather="home" class="w-4 h-4 group-hover:scale-110 transition-transform duration-200"></i>
             </a>
 
@@ -35,7 +35,7 @@
                         aria-expanded="false">
                     <!-- User Avatar -->
                     <div class="relative">
-                        <div class="w-9 h-9 bg-gradient-to-br from-blue-600 to-blue-500 rounded-full flex items-center justify-center ring-2 ring-blue-100 shadow-sm">
+                        <div class="w-9 h-9 bg-gradient-to-br from-slate-700 to-slate-800 rounded-full flex items-center justify-center ring-2 ring-slate-200 shadow-sm">
                             <i data-feather="user" class="w-4 h-4 text-white"></i>
                         </div>
                         <span class="absolute -bottom-0.5 -left-0.5 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></span>

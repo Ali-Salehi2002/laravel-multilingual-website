@@ -1,14 +1,14 @@
 <div class="overflow-x-auto">
-    <table class="w-full text-sm text-right border-collapse border border-gray-300">
-        <thead class="bg-gray-50">
-            <tr>
-                <th class="border border-gray-300 px-0.5 py-2 sm:px-2 sm:py-2.5 text-xs sm:text-sm md:text-base font-semibold text-gray-700 text-right" style="width: 30px;">#</th>
-                <th class="border border-gray-300 px-1 py-2 sm:px-3 sm:py-2.5 text-xs sm:text-sm md:text-base font-semibold text-gray-700 text-right">شرح</th>
-                <th class="border border-gray-300 px-1 py-2 sm:px-3 sm:py-2.5 text-xs sm:text-sm md:text-base font-semibold text-gray-700 text-right">توضیحات</th>
+    <table class="w-full text-sm text-right border-collapse">
+        <thead>
+            <tr class="bg-gradient-to-l from-slate-50 to-gray-50 border-b-2 border-slate-200">
+                <th class="px-1 py-2 sm:px-3 sm:py-3 text-xs sm:text-sm font-bold text-slate-800 text-right" style="width: 30px;">#</th>
+                <th class="px-1 py-2 sm:px-3 sm:py-3 text-xs sm:text-sm font-bold text-slate-800 text-right">شرح</th>
+                <th class="px-1 py-2 sm:px-3 sm:py-3 text-xs sm:text-sm font-bold text-slate-800 text-right">توضیحات</th>
                 @if(isset($showStatus) && $showStatus)
-                <th class="border border-gray-300 px-1 py-2 sm:px-3 sm:py-2.5 text-xs sm:text-sm md:text-base font-semibold text-gray-700 text-right" style="width: 80px;">وضعیت</th>
+                <th class="hidden md:table-cell px-1 py-2 sm:px-3 sm:py-3 text-xs sm:text-sm font-bold text-slate-800 text-right" style="width: 100px;">وضعیت</th>
                 @endif
-                <th class="border border-gray-300 px-1 py-2 sm:px-3 sm:py-2.5 text-xs sm:text-sm md:text-base font-semibold text-gray-700 text-center" style="width: 40px;">عملیات</th>
+                <th class="px-1 py-2 sm:px-3 sm:py-3 text-xs sm:text-sm font-bold text-slate-800 text-center" style="min-width: 60px;">عملیات</th>
             </tr>
         </thead>
         <tbody>
@@ -55,36 +55,36 @@
                     }
                 @endphp
                 
-                <tr class="tenders-index-clickable-row transition-colors {{ $rowBgClass }}" data-bs-target="#comments-{{ $rowId }}">
-                    <td class="border border-gray-300 px-0.5 py-2 sm:px-2 sm:py-2.5 text-gray-700 font-semibold text-xs sm:text-sm">{{ $loop->iteration }}</td>
-                    <td class="border border-gray-300 px-1 py-2 sm:px-3 sm:py-2.5">
-                        <div class="font-medium text-gray-800 text-xs sm:text-sm md:text-base leading-tight mb-0.5">{{ $tender->title }}</div>
-                        <div class="text-xs sm:text-sm text-gray-500 leading-tight">{{ $tender->employer }}</div>
+                <tr class="tenders-index-clickable-row transition-all border-b border-gray-200 {{ $rowBgClass }}" data-bs-target="#comments-{{ $rowId }}">
+                    <td class="px-1 py-2 sm:px-3 sm:py-3 text-slate-700 font-bold text-xs sm:text-sm">{{ $loop->iteration }}</td>
+                    <td class="px-1 py-2 sm:px-3 sm:py-3">
+                        <div class="font-semibold text-slate-800 text-xs sm:text-sm leading-tight mb-0.5 sm:mb-1">{{ Str::limit($tender->title, 35, '...') }}</div>
+                        <div class="text-xs text-gray-600 leading-tight">{{ Str::limit($tender->employer, 30, '...') }}</div>
                     </td>
-                    <td class="border border-gray-300 px-1 py-2 sm:px-3 sm:py-2.5">
-                        <div class="space-y-0.5 text-xs sm:text-sm text-gray-600 leading-tight">
+                    <td class="px-1 py-2 sm:px-3 sm:py-3">
+                        <div class="space-y-0.5 sm:space-y-1 text-xs text-gray-700 leading-tight">
                             <div class="flex items-start justify-between gap-1">
-                                <span class="text-gray-500 whitespace-nowrap">مبلغ:</span>
-                                <span class="font-medium text-left">{{ number_format($tender->amount) }}</span>
+                                <span class="text-gray-500 whitespace-nowrap font-medium">مبلغ:</span>
+                                <span class="font-semibold text-left">{{ number_format($tender->amount) }}</span>
                             </div>
                             <div class="flex items-start justify-between gap-1">
-                                <span class="text-gray-500 whitespace-nowrap">دریافت:</span>
+                                <span class="text-gray-500 whitespace-nowrap font-medium">دریافت:</span>
                                 <span class="text-left">{{ $tender->document_receive_date ? \Morilog\Jalali\Jalalian::fromDateTime($tender->document_receive_date)->format('y/m/d') : '-' }}</span>
                             </div>
                             <div class="flex items-start justify-between gap-1">
-                                <span class="text-gray-500 whitespace-nowrap">ارسال:</span>
+                                <span class="text-gray-500 whitespace-nowrap font-medium">ارسال:</span>
                                 <span class="text-left">{{ $tender->proposal_deadline ? \Morilog\Jalali\Jalalian::fromDateTime($tender->proposal_deadline)->format('y/m/d') : '-' }}</span>
                             </div>
                             @if(isset($showTenderType) && $showTenderType)
                             <div class="flex items-start justify-between gap-1">
-                                <span class="text-gray-500 whitespace-nowrap">نوع:</span>
+                                <span class="text-gray-500 whitespace-nowrap font-medium">نوع:</span>
                                 <span class="text-left">{{ $tender->is_two_stage ? '2 مرحله' : '1 مرحله' }}</span>
                             </div>
                             @endif
                         </div>
                     </td>
                     @if(isset($showStatus) && $showStatus)
-                    <td class="border border-gray-300 px-1 py-2 sm:px-3 sm:py-2.5">
+                    <td class="hidden md:table-cell px-1 py-2 sm:px-3 sm:py-3">
                         @php 
                             $controle = $tender->tenderControle;
                             $statusLabels = [
@@ -93,70 +93,64 @@
                                 'estimated' => 'برآورد شده',
                             ];
                             $statusColors = [
-                                'documents_received' => 'bg-yellow-100 text-yellow-700',
-                                'under_review' => 'bg-blue-100 text-blue-700',
-                                'estimated' => 'bg-green-100 text-green-700',
+                                'documents_received' => 'bg-amber-100 text-amber-700 border-amber-300',
+                                'under_review' => 'bg-blue-100 text-blue-700 border-blue-300',
+                                'estimated' => 'bg-emerald-100 text-emerald-700 border-emerald-300',
                             ];
                         @endphp
                         @if($controle)
-                            <div class="space-y-1 text-xs sm:text-sm leading-tight">
-                                <span class="inline-flex px-1.5 py-0.5 rounded-full text-xs font-medium {{ $statusColors[$controle->status] ?? 'bg-gray-100 text-gray-700' }}">
+                            <div class="space-y-1.5 text-xs leading-tight">
+                                <span class="inline-flex px-2 py-1 rounded-md text-xs font-semibold border {{ $statusColors[$controle->status] ?? 'bg-gray-100 text-gray-700 border-gray-300' }}">
                                     {{ $statusLabels[$controle->status] ?? 'نامشخص' }}
                                 </span>
                                 @if($tender->visit_date)
                                     <div class="text-gray-600 text-xs">
-                                        <span class="text-gray-500">بازدید:</span> {{ \Morilog\Jalali\Jalalian::fromDateTime($tender->visit_date)->format('y/m/d') }}
-                                    </div>
-                                @endif
-                                @if($controle->documents_explanation)
-                                    <div class="hidden md:block text-gray-700 text-xs mt-1 p-1.5 bg-gray-50 rounded border border-gray-200">
-                                        <span class="text-gray-500 font-medium">توضیحات:</span>
-                                        <span class="block mt-0.5">{{ $controle->documents_explanation }}</span>
+                                        <span class="text-gray-500 font-medium">بازدید:</span> {{ \Morilog\Jalali\Jalalian::fromDateTime($tender->visit_date)->format('y/m/d') }}
                                     </div>
                                 @endif
                                 
                                 @if($tender->status !== 'in_progress')
                                     @if($tender->guarantee_letter)
-                                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 border border-green-300" title="ضمانت نامه دریافت شده">
+                                        <span class="inline-flex items-center px-2 py-1 rounded-md text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-300" title="ضمانت نامه دریافت شده">
                                             <svg class="w-3 h-3 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4"></path>
                                             </svg>
-                                            ضمانت نامه
+                                            ضمانت
                                         </span>
                                     @else
-                                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800 border border-red-300" title="ضمانت نامه دریافت نشده">
+                                        <span class="inline-flex items-center px-2 py-1 rounded-md text-xs font-semibold bg-rose-100 text-rose-800 border border-rose-300" title="ضمانت نامه دریافت نشده">
                                             <svg class="w-3 h-3 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                                             </svg>
-                                            ضمانت نامه
+                                            ضمانت
                                         </span>
                                     @endif
                                 @endif
                             </div>
                         @else
-                            <div class="space-y-1">
+                            <div class="space-y-1.5">
                                 @if($tender->visit_date)
                                     <div class="text-xs text-gray-600">
-                                        <span class="text-gray-500">بازدید:</span> {{ \Morilog\Jalali\Jalalian::fromDateTime($tender->visit_date)->format('y/m/d') }}
+                                        <span class="text-gray-500 font-medium">بازدید:</span> {{ \Morilog\Jalali\Jalalian::fromDateTime($tender->visit_date)->format('y/m/d') }}
                                     </div>
                                 @else
-                                    <span class="text-gray-400">-</span>
+                                    <span class="text-gray-400 text-xs">-</span>
                                 @endif
                                 
                                 @if($tender->status !== 'in_progress')
                                     @if($tender->guarantee_letter)
-                                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 border border-green-300" title="ضمانت نامه دریافت شده">
+                                        <span class="inline-flex items-center px-2 py-1 rounded-md text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-300" title="ضمانت نامه دریافت شده">
                                             <svg class="w-3 h-3 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4"></path>
                                             </svg>
-                                            ضمانت نامه
+                                            ضمانت
                                         </span>
                                     @else
-                                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800 border border-red-300" title="ضمانت نامه دریافت نشده">
+                                        <span class="inline-flex items-center px-2 py-1 rounded-md text-xs font-semibold bg-rose-100 text-rose-800 border border-rose-300" title="ضمانت نامه دریافت نشده">
                                             <svg class="w-3 h-3 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                                             </svg>
-                                            ضمانت نامه
+                                            ضمانت
                                         </span>
                                     @endif
                                 @endif
@@ -164,13 +158,13 @@
                         @endif
                     </td>
                     @endif
-                    <td class="border border-gray-300 px-0.5 py-1 sm:px-2 sm:py-2" onclick="event.stopPropagation();">
-                        <div class="flex flex-col items-center justify-center gap-0.5">
+                    <td class="px-1 py-2 sm:px-2 sm:py-2" onclick="event.stopPropagation();">
+                        <div class="flex flex-wrap lg:flex-nowrap items-center justify-center gap-0.5 sm:gap-1">
                             @can('tenders.view')
                                 <a href="{{ route('tenders.show', $tender->id) }}" 
-                                   class="inline-flex items-center justify-center p-1.5 sm:p-2 bg-blue-600 hover:bg-blue-700 text-white rounded transition-colors"
+                                   class="inline-flex items-center justify-center p-1 sm:p-1.5 border sm:border-2 border-blue-600 hover:bg-blue-600 text-blue-600 hover:text-white rounded-md transition-all"
                                    title="نمایش">
-                                    <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
                                     </svg>
@@ -178,9 +172,9 @@
                             @endcan
                             @can('tenders.edit')
                                 <a href="{{ route('tenders.edit', $tender->id) }}" 
-                                   class="inline-flex items-center justify-center p-1.5 sm:p-2 bg-yellow-600 hover:bg-yellow-700 text-white rounded transition-colors"
+                                   class="inline-flex items-center justify-center p-1 sm:p-1.5 border sm:border-2 border-amber-600 hover:bg-amber-600 text-amber-600 hover:text-white rounded-md transition-all"
                                    title="ویرایش">
-                                    <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
                                     </svg>
                                 </a>
@@ -193,9 +187,9 @@
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" 
-                                            class="inline-flex items-center justify-center p-1.5 sm:p-2 bg-red-600 hover:bg-red-700 text-white rounded transition-colors"
+                                            class="inline-flex items-center justify-center p-1 sm:p-1.5 border sm:border-2 border-rose-600 hover:bg-rose-600 text-rose-600 hover:text-white rounded-md transition-all"
                                             title="حذف">
-                                        <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
                                         </svg>
                                     </button>
@@ -203,9 +197,9 @@
                             @endcan
                             @can('tenders.controle')
                                 <a href="{{ route('tender_controles.show', $tender) }}" 
-                                   class="inline-flex items-center justify-center p-1.5 sm:p-2 bg-gray-600 hover:bg-gray-700 text-white rounded transition-colors"
+                                   class="inline-flex items-center justify-center p-1 sm:p-1.5 border sm:border-2 border-slate-700 hover:bg-slate-700 text-slate-700 hover:text-white rounded-md transition-all"
                                    title="کنترل">
-                                    <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
                                     </svg>
                                 </a>
@@ -213,9 +207,9 @@
                             @can('Management-of-guarantees')
                                 @if(in_array($tender->status, ['approved', 'participated', 'won', 'lost', 'didnt_participate']))
                                     <a href="{{ route('tender-guarantees.show', $tender) }}" 
-                                       class="inline-flex items-center justify-center p-1.5 sm:p-2 bg-slate-600 hover:bg-slate-700 text-white rounded transition-colors"
+                                       class="inline-flex items-center justify-center p-1 sm:p-1.5 border sm:border-2 border-emerald-600 hover:bg-emerald-600 text-emerald-600 hover:text-white rounded-md transition-all"
                                        title="ضمانت نامه">
-                                        <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
                                         </svg>
                                     </a>
@@ -226,8 +220,8 @@
                 </tr>
                 
                 {{-- Collapsible Comments Row --}}
-                <tr class="tenders-index-collapse" id="comments-{{ $rowId }}" style="display: none;">
-                    <td colspan="{{ isset($showStatus) && $showStatus ? '5' : '4' }}" class="bg-gray-50 px-2 py-2">
+                <tr class="tenders-index-collapse border-b border-gray-200" id="comments-{{ $rowId }}" style="display: none;">
+                    <td colspan="{{ isset($showStatus) && $showStatus ? '5' : '4' }}" class="bg-slate-50 px-3 py-3">
                         @if($groupedComments->count() > 0)
                             <div class="overflow-x-auto">
                                 <table class="w-full text-center">
@@ -263,27 +257,33 @@
                             {{-- Status Update Buttons --}}
                             @if($uniqueCommentersCount >= 4)
                                 @can('tenders.update')
-                                    <div class="border-t border-gray-200 pt-2 mt-2">
+                                    <div class="border-t border-slate-200 pt-3 mt-3">
                                         <form action="{{ route('tenders.update-status', $tender->id) }}" 
                                               method="POST" 
-                                              class="flex items-center justify-center gap-2">
+                                              class="flex items-center justify-center gap-2 flex-wrap">
                                             @csrf
                                             @method('PUT')
-                                            <span class="text-xs sm:text-sm font-medium text-gray-700">شرکت در مناقصه:</span>
+                                            <span class="text-xs sm:text-sm font-semibold text-slate-700">شرکت در مناقصه:</span>
                                             
                                             <button type="submit" 
                                                     name="status" 
                                                     value="approved" 
-                                                    class="inline-flex items-center px-2 py-1 sm:px-3 sm:py-1.5 bg-green-600 hover:bg-green-700 text-white text-xs sm:text-sm rounded-lg transition-colors"
+                                                    class="inline-flex items-center px-4 py-2 border-2 border-emerald-600 hover:bg-emerald-600 text-emerald-700 hover:text-white text-xs sm:text-sm rounded-lg transition-all font-medium"
                                                     onclick="return confirm('آیا از تایید این مناقصه مطمئن هستید؟')">
+                                                <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                                </svg>
                                                 تایید
                                             </button>
 
                                             <button type="submit" 
                                                     name="status" 
                                                     value="rejected" 
-                                                    class="inline-flex items-center px-2 py-1 sm:px-3 sm:py-1.5 bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm rounded-lg transition-colors"
+                                                    class="inline-flex items-center px-4 py-2 border-2 border-rose-600 hover:bg-rose-600 text-rose-700 hover:text-white text-xs sm:text-sm rounded-lg transition-all font-medium"
                                                     onclick="return confirm('آیا از رد این مناقصه مطمئن هستید؟')">
+                                                <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                                </svg>
                                                 رد
                                             </button>
                                         </form>
