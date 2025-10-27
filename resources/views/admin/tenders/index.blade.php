@@ -150,7 +150,7 @@
                         <!-- شرکت نکرده - Hidden on Mobile, Visible on Desktop -->
                         <a href="{{ route('tenders.index', ['status' => 'didnt_participate', 'search' => $search]) }}" 
                            class="hidden lg:flex items-center justify-between px-3 py-2 rounded-lg text-sm transition-colors {{ $status === 'didnt_participate' ? 'bg-blue-600 text-white' : 'bg-gray-50 hover:bg-gray-100 text-gray-700' }}">
-                            <span>شرکت نکرده</span>
+                            <span>شرکت نکرده / برآورد نشده</span>
                             <span class="px-2 py-0.5 rounded-full text-xs font-medium {{ $status === 'didnt_participate' ? 'bg-white text-blue-600' : 'bg-blue-100 text-blue-700' }}">
                                 {{ $statusCounts['didnt_participate'] ?? 0 }}
                             </span>
