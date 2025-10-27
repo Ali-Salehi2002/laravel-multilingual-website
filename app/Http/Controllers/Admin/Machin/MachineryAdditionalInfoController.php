@@ -13,7 +13,7 @@ class MachineryAdditionalInfoController extends Controller
     public function editOrCreate(Machinery $machinery)
     {
         $additionalInfo = $machinery->additionalInfo ?? new MachineryAdditionalInfo();
-        return view('admin.machine_services.additional.form', compact('machinery', 'additionalInfo'));
+        return view('admin.machineries.machine_services.additional.form', compact('machinery', 'additionalInfo'));
     }
 
     // Handle create or update

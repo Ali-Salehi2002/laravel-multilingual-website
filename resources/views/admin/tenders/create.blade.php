@@ -1,4 +1,7 @@
-@component('admin.layouts.content')
+@component('admin.layouts.content', ['breadcrumbs' => [
+    ['label' => 'مناقصات', 'url' => route('tenders.index', ['status' => request('status', 'supervision')])],
+    ['label' => 'افزودن مناقصه']
+]])
 
 <div class="min-h-screen bg-gray-50 py-2 sm:py-4 px-2 sm:px-3" dir="rtl">
     <div class="max-w-6xl mx-auto">
@@ -13,7 +16,7 @@
                 </div>
                 <h1 class="text-base sm:text-lg font-bold text-gray-800">افزودن مناقصه جدید</h1>
             </div>
-            <a href="{{ route('tenders.index') }}" 
+            <a href="{{ route('tenders.index', ['status' => request('status', 'supervision')]) }}" 
                class="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-4 sm:py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg transition-colors duration-200 text-xs sm:text-sm font-medium">
                 <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
@@ -152,8 +155,8 @@
                             <select name="taadil" id="taadil"
                                     class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors text-sm">
                                 <option value="">— نامشخص —</option>
-                                <option value="1" {{ old('taadil') == 1 ? 'selected' : '' }}>دارد</option>
-                                <option value="0" {{ old('taadil') == 0 ? 'selected' : '' }}>ندارد</option>
+                                <option value="1" {{ old('taadil') === '1' ? 'selected' : '' }}>دارد</option>
+                                <option value="0" {{ old('taadil') === '0' ? 'selected' : '' }}>ندارد</option>
                             </select>
                         </div>
 
@@ -168,8 +171,8 @@
                             <select name="pish_pardakht" id="pish_pardakht"
                                     class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors text-sm">
                                 <option value="">— نامشخص —</option>
-                                <option value="1" {{ old('pish_pardakht') == 1 ? 'selected' : '' }}>دارد</option>
-                                <option value="0" {{ old('pish_pardakht') == 0 ? 'selected' : '' }}>ندارد</option>
+                                <option value="1" {{ old('pish_pardakht') === '1' ? 'selected' : '' }}>دارد</option>
+                                <option value="0" {{ old('pish_pardakht') === '0' ? 'selected' : '' }}>ندارد</option>
                             </select>
                         </div>
 
@@ -270,8 +273,8 @@
                             <select name="mandatory_visit" id="mandatory_visit"
                                     class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors text-sm">
                                 <option value="">— نامشخص —</option>
-                                <option value="1" {{ old('mandatory_visit') == 1 ? 'selected' : '' }}>اجباری</option>
-                                <option value="0" {{ old('mandatory_visit') == 0 ? 'selected' : '' }}>اختیاری</option>
+                                <option value="1" {{ old('mandatory_visit') === '1' ? 'selected' : '' }}>اجباری</option>
+                                <option value="0" {{ old('mandatory_visit') === '0' ? 'selected' : '' }}>اختیاری</option>
                             </select>
                         </div>
                     </div>
@@ -328,7 +331,7 @@
                     </svg>
                     <span>ثبت مناقصه</span>
                 </button>
-                <a href="{{ route('tenders.index') }}"
+                <a href="{{ route('tenders.index', ['status' => request('status', 'supervision')]) }}"
                    class="inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-lg transition-colors duration-200 font-medium text-sm">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>

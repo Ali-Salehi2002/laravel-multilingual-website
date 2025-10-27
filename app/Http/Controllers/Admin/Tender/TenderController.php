@@ -56,6 +56,19 @@ class TenderController extends Controller
             'rejected' => 'تایید نشده',
             'participated' => 'برآورد شده',
             'won' => 'مناقصات برنده شده',
+            'lost' => 'مناقصات باخته',
+            'didnt_participate' => 'شرکت نکرده',
+        ];
+
+        // Status labels for breadcrumbs
+        $statusLabels = [
+            'supervision' => 'صندوق ورودی',
+            'approved' => 'تایید جهت برآورد',
+            'rejected' => 'تایید نشده',
+            'participated' => 'برآورد شده',
+            'won' => 'برنده شده',
+            'lost' => 'برنده نشده',
+            'didnt_participate' => 'شرکت نکرده / برآورد نشده',
         ];
 
         // Default status
@@ -81,8 +94,8 @@ class TenderController extends Controller
             }
         }
         
-        // Eager load comments
-        $tenders = $query->with('tenderComments')->get();
+        // Eager load comments and tender control
+        $tenders = $query->with(['tenderComments', 'tenderControle'])->get();
 
         // For supervision status: Split into un-commented and commented
         $uncommentedTenders = collect();
@@ -124,7 +137,7 @@ class TenderController extends Controller
 
         return view('admin.tenders.index', compact(
             'tenders', 'dbStatuses', 'statusCounts', 'hasInProgress', 'status', 'search',
-            'uncommentedTenders', 'commentedTenders'
+            'uncommentedTenders', 'commentedTenders', 'statusLabels'
         ));
     }
 
@@ -222,11 +235,24 @@ class TenderController extends Controller
             ->sortByDesc('created_at')
             ->first();
 
+        // Status label for breadcrumb
+        $statusLabels = [
+            'in_progress' => 'صندوق ورودی',
+            'approved' => 'تایید جهت برآورد',
+            'rejected' => 'تایید نشده',
+            'participated' => 'برآورد شده',
+            'won' => 'برنده شده',
+            'lost' => 'برنده نشده',
+            'didnt_participate' => 'شرکت نکرده / برآورد نشده',
+        ];
+        $statusLabel = $statusLabels[$tender->status] ?? 'نامشخص';
+
         return view('admin.tenders.show', compact(
             'tender',
             'userComment',
             'previousStatuses',
-            'groupedComments'
+            'groupedComments',
+            'statusLabel'
         ));
     }
 
@@ -333,16 +359,32 @@ class TenderController extends Controller
         return back();
     }
 
-    public function exportHtml()
+    public function exportHtml(Request $request)
     {
-        $status = 'in_progress';
+        // Get status from request, default to 'supervision' if not provided
+        $status = $request->get('status', 'supervision');
+
+        // If status is 'supervision', use 'in_progress' for the query
+        $queryStatus = ($status === 'supervision') ? 'in_progress' : $status;
 
         $tenders = Tender::with(['tenderComments.user'])
-            ->where('status', $status)
+            ->where('status', $queryStatus)
             ->orderBy('title')
             ->get();
 
-        return view('admin.tenders.export-html', compact('tenders', 'status'));
+        // Get status label for display
+        $dbStatuses = [
+            'approved' => 'تایید جهت برآورد',
+            'rejected' => 'تایید نشده',
+            'participated' => 'برآورد شده',
+            'won' => 'مناقصات برنده شده',
+            'lost' => 'مناقصات باخته',
+            'didnt_participate' => 'شرکت نکرده',
+        ];
+        
+        $statusLabel = $dbStatuses[$status] ?? ($status === 'supervision' ? 'در حال بررسی' : 'در حال انجام');
+
+        return view('admin.tenders.export-html', compact('tenders', 'status', 'statusLabel'));
     }
 
 }

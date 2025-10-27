@@ -12,7 +12,10 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule): void
     {
-        // $schedule->command('inspire')->hourly();
+        // Send tender deadline SMS notifications daily at 9:00 AM
+        $schedule->command('tender:send-deadline-notifications')
+            ->dailyAt('09:00')
+            ->timezone('Asia/Tehran');
     }
 
     /**

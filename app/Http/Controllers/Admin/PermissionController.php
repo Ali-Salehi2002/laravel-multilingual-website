@@ -13,13 +13,13 @@ class PermissionController extends Controller
     public function index()
     {
         $permissions = Permission::with('children')->whereNull('parent_id')->get();
-        return view('admin.permissions.all', compact('permissions'));
+        return view('admin.helpers-data.permissions.all', compact('permissions'));
     }
 
     public function create()
     {
         $permissions = Permission::all();
-        return view('admin.permissions.create', compact('permissions'));
+        return view('admin.helpers-data.permissions.create', compact('permissions'));
     }
 
     public function store(Request $request)
@@ -42,7 +42,7 @@ class PermissionController extends Controller
     public function edit(Permission $permission)
     {
         $permissions = Permission::where('id', '!=', $permission->id)->get();
-        return view('admin.permissions.edit', compact('permission', 'permissions'));
+        return view('admin.helpers-data.permissions.edit', compact('permission', 'permissions'));
     }
 
     public function update(Request $request, Permission $permission)

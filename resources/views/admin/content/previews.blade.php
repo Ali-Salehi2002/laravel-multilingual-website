@@ -1,4 +1,6 @@
-@component('admin.layouts.content')
+@component('admin.layouts.content', ['breadcrumbs' => [
+    ['label' => 'پیش فرض ها']
+]])
 
     <div class="row" dir="rtl"> 
         <div class="col-12">

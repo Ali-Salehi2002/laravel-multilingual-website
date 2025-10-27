@@ -15,44 +15,7 @@ class AdminController extends Controller
     {
         $user = auth()->user(); 
 
-        // 1. Get all permissions with valid URLs
-        $permissions = Permission::whereNotNull('url')
-            ->where('url', '!=', '')
-            ->get();
-
-        // 2. Keep only those user can access
-        $userPermissions = $permissions->filter(fn($p) => $user->hasAnyPermissionInTree($p));
-
-        // 3. First pass: identify which bases have .create permissions
-        $basesWithCreate = [];
-        foreach ($userPermissions as $perm) {
-            $baseParts = explode('.', $perm->url);
-            $base = $baseParts[0] ?? $perm->url;
-            $action = $baseParts[1] ?? null;
-            
-            if ($action === 'create') {
-                $basesWithCreate[$base] = true;
-            }
-        }
-
-        // 4. Second pass: build the final list
-        $unique = [];
-        foreach ($userPermissions as $perm) {
-            $baseParts = explode('.', $perm->url);
-            $base = $baseParts[0] ?? $perm->url;
-            $action = $baseParts[1] ?? null;
-            
-            // Skip .index if .create exists for this base
-            if ($action === 'index' && isset($basesWithCreate[$base])) {
-                continue;
-            }
-            
-            $unique[$perm->url] = $perm;
-        }
-
-        // 5. Return the final set
-        $userPermissions = collect(array_values($unique));
-
+        // Count uncommented tenders for badge
         $uncommentedTendersCount = 0;
 
         if ($user->can('tender-comments.create')) {
@@ -63,8 +26,84 @@ class AdminController extends Controller
                 ->count();
         }
 
+        return view('admin.index', compact('uncommentedTendersCount'));
+    }
+
+    // Section Index Pages
+    public function machineries()
+    {
+        return view('admin.machineries.index');
+    }
+
+    public function salesOpportunities()
+    {
+        return view('admin.sales-opportunities.index');
+    }
+
+    public function salesOpportunitiesRedirect()
+    {
+        $user = auth()->user();
         
-        return view('admin.index', compact('userPermissions', 'user' , 'uncommentedTendersCount'));
+        // If user can create, redirect to create page
+        if ($user->can('Create-sales-opportunities')) {
+            return redirect()->route('sales.create');
+        }
+        
+        // If user can see, redirect to index page
+        if ($user->can('See-sales-opportunities')) {
+            return redirect()->route('sales.index');
+        }
+        
+        // If no permissions, redirect back to sales opportunities with error
+        return redirect()->route('sales-opportunities.index')
+                         ->with('error', 'شما دسترسی لازم برای مشاهده فرصت‌های فروش را ندارید');
+    }
+
+    public function helpersData()
+    {
+        return view('admin.helpers-data.index');
+    }
+
+    public function tendersRedirect()
+    {
+        $user = auth()->user();
+        
+        // If user can create, redirect to create page
+        if ($user->can('tenders.create')) {
+            return redirect()->route('tenders.create');
+        }
+        
+        // If user can view, redirect to index page
+        if ($user->can('tenders.view')) {
+            return redirect()->route('tenders.index');
+        }
+        
+        // If no permissions, redirect back with error
+        return redirect()->route('admin')
+                         ->with('error', 'شما دسترسی لازم برای مشاهده مناقصات را ندارید');
+    }
+
+    public function dailySales()
+    {
+        return view('admin.daily-sales.index');
+    }
+
+    public function dailySalesReports()
+    {
+        return view('admin.daily-sales.reports.index');
+    }
+
+    public function dailyConcreteSalesRedirect()
+    {
+        $user = auth()->user();
+        
+        // If user can create, redirect to create page
+        if ($user->can('daily-concrete-sales.create')) {
+            return redirect()->route('daily-concrete-sales.create');
+        }
+        
+        // Otherwise redirect to index page
+        return redirect()->route('daily-concrete-sales.index');
     }
 
 } 

@@ -1,4 +1,8 @@
-@component('admin.layouts.content')
+@component('admin.layouts.content', ['breadcrumbs' => [
+    ['label' => 'دسته بندی ها', 'url' => route('categories.index')],
+    ['label' => $category->name ?? 'ویرایش'],
+    ['label' => 'ویرایش']
+]])
 
     <div class="row">
         <div class="col-lg-12">

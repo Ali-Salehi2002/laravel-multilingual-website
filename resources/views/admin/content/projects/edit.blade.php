@@ -1,4 +1,8 @@
-@component('admin.layouts.content')
+@component('admin.layouts.content', ['breadcrumbs' => [
+    ['label' => 'پروژه ها', 'url' => route('projects.index')],
+    ['label' => $project->title ?? 'ویرایش'],
+    ['label' => 'ویرایش']
+]])
 
 @slot('script')
         <script>

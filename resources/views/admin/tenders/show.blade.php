@@ -1,4 +1,8 @@
-@component('admin.layouts.content')
+@component('admin.layouts.content', ['breadcrumbs' => [
+    ['label' => 'مناقصات', 'url' => route('tenders.index', ['status' => $tender->status === 'in_progress' ? 'supervision' : $tender->status])],
+    ['label' => $statusLabel],
+    ['label' => $tender->title]
+]])
 
 @php
 use Morilog\Jalali\Jalalian;
@@ -133,6 +137,23 @@ use Morilog\Jalali\Jalalian;
                                 <td class="px-3 py-2 font-semibold text-gray-700">بازدید</td>
                                 <td class="px-3 py-2 text-gray-600">{{ isset($tender->mandatory_visit) ? ($tender->mandatory_visit ? 'اجباری' : 'اختیاری') : '-' }}</td>
                             </tr>
+                            @if($tender->tenderControle && $tender->tenderControle->assigned_inspectors && count($tender->tenderControle->assigned_inspectors) > 0)
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-3 py-2 font-semibold text-gray-700">افراد اعزامی برای بازدید</td>
+                                <td class="px-3 py-2 text-gray-600">
+                                    <div class="flex flex-wrap gap-1.5">
+                                        @foreach($tender->tenderControle->assigned_inspectors as $inspector)
+                                            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-700">
+                                                <svg class="w-3 h-3 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                                                </svg>
+                                                {{ $inspector }}
+                                            </span>
+                                        @endforeach
+                                    </div>
+                                </td>
+                            </tr>
+                            @endif
                         </tbody>
 
                         <!-- Description -->
@@ -385,52 +406,65 @@ use Morilog\Jalali\Jalalian;
 
         <!-- Navigation Between Tenders -->
         @php
-            $previousTender = \App\Models\Tender::where('status', $tender->status)
-                ->where('id', '<', $tender->id)
-                ->orderBy('id', 'desc')
-                ->first();
-
-            $nextTender = \App\Models\Tender::where('status', $tender->status)
-                ->where('id', '>', $tender->id)
-                ->orderBy('id', 'asc')
-                ->first();
+            $userId = auth()->user()->id;
+            $currentStatus = $tender->status;
+            
+            // Get all tenders with the same status
+            $query = \App\Models\Tender::where('status', $currentStatus);
+            
+            // Apply same ordering as index
+            if ($currentStatus === 'approved') {
+                $allTenders = $query->orderBy('proposal_deadline', 'asc')->get();
+            } elseif ($currentStatus === 'in_progress') {
+                // For supervision: uncommented first, then commented
+                $allTendersBase = $query->with('tenderComments')->get();
+                $uncommented = $allTendersBase->filter(function($t) use ($userId) {
+                    return $t->tenderComments->where('user_id', $userId)->isEmpty();
+                });
+                $commented = $allTendersBase->filter(function($t) use ($userId) {
+                    return $t->tenderComments->where('user_id', $userId)->isNotEmpty();
+                });
+                $allTenders = $uncommented->merge($commented)->values();
+            } else {
+                $allTenders = $query->orderBy('created_at', 'desc')->get();
+            }
+            
+            // Find current tender index
+            $currentIndex = $allTenders->search(function($t) use ($tender) {
+                return $t->id === $tender->id;
+            });
+            
+            // Get previous and next
+            $previousTender = $currentIndex > 0 ? $allTenders[$currentIndex - 1] : null;
+            $nextTender = $currentIndex !== false && $currentIndex < $allTenders->count() - 1 ? $allTenders[$currentIndex + 1] : null;
         @endphp
 
-        <div class="flex items-center justify-center">
-            <div class="flex items-center gap-2">
-                @if($previousTender)
-                    <a href="{{ route('tenders.show', $previousTender->id) }}" 
-                       class="inline-flex items-center gap-1.5 px-4 py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 text-gray-700 text-sm transition-colors">
-                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                        </svg>
-                        قبلی
-                    </a>
-                @else
-                    <button class="inline-flex items-center gap-1.5 px-4 py-2 bg-gray-100 border border-gray-300 rounded-lg text-gray-400 text-sm cursor-not-allowed" disabled>
-                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                        </svg>
-                        قبلی
-                    </button>
-                @endif
-
-                @if($nextTender)
-                    <a href="{{ route('tenders.show', $nextTender->id) }}" 
-                       class="inline-flex items-center gap-1.5 px-4 py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 text-gray-700 text-sm transition-colors">
-                        بعدی
-                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-                        </svg>
-                    </a>
-                @else
-                    <button class="inline-flex items-center gap-1.5 px-4 py-2 bg-gray-100 border border-gray-300 rounded-lg text-gray-400 text-sm cursor-not-allowed" disabled>
-                        بعدی
-                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-                        </svg>
-                    </button>
-                @endif
+        <div class="bg-white rounded-lg shadow-sm border border-gray-200">
+            <div class="bg-gray-50 px-3 py-2.5 sm:px-4 sm:py-3 border-t border-gray-200">
+                <div class="flex flex-col items-center justify-center gap-3">
+                    <!-- Navigation Buttons -->
+                    <div class="flex items-center gap-2">
+                        <a href="{{ $previousTender ? route('tenders.show', $previousTender->id) : '#' }}" 
+                           class="inline-flex items-center px-3 py-2 border border-gray-300 text-xs sm:text-sm font-medium rounded-lg text-gray-700 bg-white hover:bg-gray-50 transition-colors {{ !$previousTender ? 'opacity-50 cursor-not-allowed' : '' }}">
+                            <svg class="w-3.5 h-3.5 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                            قبلی
+                        </a>
+                        <a href="{{ $nextTender ? route('tenders.show', $nextTender->id) : '#' }}" 
+                           class="inline-flex items-center px-3 py-2 border border-gray-300 text-xs sm:text-sm font-medium rounded-lg text-gray-700 bg-white hover:bg-gray-50 transition-colors {{ !$nextTender ? 'opacity-50 cursor-not-allowed' : '' }}">
+                            بعدی
+                            <svg class="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                            </svg>
+                        </a>
+                    </div>
+                    
+                    <!-- Page Info -->
+                    <div class="text-xs sm:text-sm text-gray-600">
+                        مناقصه {{ $currentIndex + 1 }} از {{ $allTenders->count() }}
+                    </div>
+                </div>
             </div>
         </div>
 

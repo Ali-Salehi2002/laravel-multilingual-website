@@ -13,13 +13,13 @@ class VehicleInspectionController extends Controller
     public function index()
     {
         $inspections = VehicleInspection::with('machinery')->latest()->paginate(15);
-        return view('admin.helpers.machineries.vehicle_inspection.index', compact('inspections'));
+        return view('admin.machineries.vehicle_inspection.index', compact('inspections'));
     }
 
     public function create()
     {
         $machineries = Machinery::all();
-        return view('admin.helpers.machineries.vehicle_inspection.form', [
+        return view('admin.machineries.vehicle_inspection.form', [
             'inspection' => new VehicleInspection(),
             'machineries' => $machineries
         ]);
@@ -45,7 +45,7 @@ class VehicleInspectionController extends Controller
     public function edit(VehicleInspection $vehicleInspection)
     {
         $machineries = Machinery::all();
-        return view('admin.helpers.machineries.vehicle_inspection.form', [
+        return view('admin.machineries.vehicle_inspection.form', [
             'inspection' => $vehicleInspection,
             'machineries' => $machineries
         ]);

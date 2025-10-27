@@ -17,7 +17,7 @@ class PermissionController extends Controller
         // Get user's existing permissions
         $userPermissions = $user->permissions()->pluck('id')->toArray();
 
-        return view('admin.permissions.assign', compact('user', 'permissions', 'userPermissions'));
+        return view('admin.helpers-data.permissions.assign', compact('user', 'permissions', 'userPermissions'));
     }
 
     public function updateUserPermissions(Request $request, User $user)

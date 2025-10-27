@@ -25,14 +25,14 @@ class DailyInputMaterialController extends Controller
             ->orderBy('report_date', 'desc')
             ->paginate(15);
 
-        return view('admin.daily.daily_input_materials.index', compact('reports'));
+        return view('admin.daily-sales.daily_input_materials.index', compact('reports'));
     }
 
     public function create()
     {
         $reports = DailyReport::latest()->get();
         $suppliers = Supplier::all();
-        return view('admin.daily.daily_input_materials.create', compact('reports', 'suppliers'));
+        return view('admin.daily-sales.daily_input_materials.create', compact('reports', 'suppliers'));
     }
 
     public function store(Request $request)
@@ -108,7 +108,7 @@ class DailyInputMaterialController extends Controller
         $materials = DailyInputMaterial::where('daily_report_id', $daily_report_id)->with('supplier')->get();
         $compressors = CompressorTankerPerformance::where('daily_report_id', $daily_report_id)->get();
 
-        return view('admin.daily.daily_input_materials.show', compact('materials', 'compressors'));
+        return view('admin.daily-sales.daily_input_materials.show', compact('materials', 'compressors'));
     }
 
     public function edit($id)
@@ -122,7 +122,7 @@ class DailyInputMaterialController extends Controller
         // suppliers for select
         $suppliers = Supplier::orderBy('name')->get();
 
-        return view('admin.daily.daily_input_materials.edit', compact('dailyReport', 'materials', 'compressors', 'suppliers'));
+        return view('admin.daily-sales.daily_input_materials.edit', compact('dailyReport', 'materials', 'compressors', 'suppliers'));
     }
 
     public function update(Request $request, $id)

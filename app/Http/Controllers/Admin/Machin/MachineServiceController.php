@@ -13,13 +13,13 @@ class MachineServiceController extends Controller
      public function index()
     {
         $services = MachineService::with('machinery')->latest()->paginate(10);
-        return view('admin.machine_services.index', compact('services'));
+        return view('admin.machineries.machine_services.index', compact('services'));
     }
 
     public function create()
     {
         $machineries = Machinery::all();
-        return view('admin.machine_services.create', compact('machineries'));
+        return view('admin.machineries.machine_services.create', compact('machineries'));
     }
 
     public function store(Request $request)
@@ -92,7 +92,7 @@ class MachineServiceController extends Controller
             'tire_pressure' => 'تنظیم باد تایرها',
         ];
 
-        return view('admin.machine_services.show', compact('machineService', 'checkboxes'));
+        return view('admin.machineries.machine_services.show', compact('machineService', 'checkboxes'));
     }
 
 
@@ -123,7 +123,7 @@ class MachineServiceController extends Controller
             'tire_pressure',
         ];
 
-        return view('admin.machine_services.edit', compact('machineService', 'machineries', 'checkboxes'));
+        return view('admin.machineries.machine_services.edit', compact('machineService', 'machineries', 'checkboxes'));
     }
 
     public function update(Request $request, MachineService $machineService)

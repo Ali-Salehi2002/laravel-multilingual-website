@@ -1,4 +1,6 @@
-@component('admin.layouts.content', ['title' => 'داشبورد'])
+@component('admin.layouts.content', ['title' => 'داشبورد', 'breadcrumbs' => [
+    ['label' => 'داشبورد']
+]])
 <div class="min-h-screen bg-gray-50" dir="rtl">
     <!-- Page Header -->
     <div class="bg-white shadow-sm border-b border-gray-200 mb-8">

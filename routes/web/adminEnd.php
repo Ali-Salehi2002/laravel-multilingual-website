@@ -35,11 +35,14 @@ use App\Http\Controllers\Admin\Helpers\{
     ProductForSaleController,
     SupplierController,
     MachineryController,
+    TruckMixerInspectionController,
+    InspectionChecklistItemController,
 };
 use App\Http\Controllers\Admin\Tender\{
     TenderController,
     TenderCommentController,
-    TenderControleController
+    TenderControleController,
+    TenderGuaranteeController
 };
 use App\Http\Controllers\Admin\Machin\{
     MachineServiceController,
@@ -59,6 +62,16 @@ Route::get('/', [AdminController::class, 'index'])->name('admin');
 
 // 🏠 Dashboard
 Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('admin.dashboard');
+
+// 📋 Main Section Index Pages
+Route::get('/machineries-section', [AdminController::class, 'machineries'])->name('machineries.section');
+Route::get('/sales-opportunities', [AdminController::class, 'salesOpportunities'])->name('sales-opportunities.index');
+Route::get('/sales-opportunities-redirect', [AdminController::class, 'salesOpportunitiesRedirect'])->name('sales-opportunities.redirect');
+Route::get('/helpers-data', [AdminController::class, 'helpersData'])->name('helpers-data.index');
+Route::get('/tenders-redirect', [AdminController::class, 'tendersRedirect'])->name('tenders.redirect');
+Route::get('/daily-sales-section', [AdminController::class, 'dailySales'])->name('daily-sales.section');
+Route::get('/daily-sales-reports', [AdminController::class, 'dailySalesReports'])->name('daily-sales.reports.index');
+Route::get('/daily-concrete-sales-redirect', [AdminController::class, 'dailyConcreteSalesRedirect'])->name('daily-concrete-sales.redirect');
 
 // 📰 Content Management
 Route::resources([
@@ -177,13 +190,16 @@ Route::put('/tenders/{tender}/update-status', [TenderController::class, 'updateS
 Route::get('machineries/report', [MachineryController::class, 'report'])
     ->name('machineries.report');
 
-Route::get('/machineries/hub', [MachineryController::class, 'hub'])
-    ->name('machinery.hub');
 Route::get('/machineries/data-entry', [MachineryController::class, 'dataEntry'])->name('machineries.data-entry');
 
 Route::get('tender_controles/reviewed', [TenderControleController::class, 'reviewed'])->name('tenders.reviewed');
+Route::get('tender_controles/inspectors', [TenderControleController::class, 'getInspectors'])->name('tender_controles.inspectors');
 Route::resource('tender_controles', TenderControleController::class)->only(['store', 'update']);
 Route::get('tender_controles/{tender}', [TenderControleController::class, 'show'])->name('tender_controles.show');
+
+// 📋 Tender Guarantees
+Route::get('tender-guarantees/{tender}', [TenderGuaranteeController::class, 'show'])->name('tender-guarantees.show');
+Route::put('tender-guarantees/{tender}', [TenderGuaranteeController::class, 'update'])->name('tender-guarantees.update');
 Route::resource('machineries', MachineryController::class);
 Route::get('tenders/export/html', [TenderController::class, 'exportHtml'])
     ->name('tenders.export.html');
@@ -204,3 +220,7 @@ Route::post('{machinery}/additional-info', [MachineryAdditionalInfoController::c
 Route::resource('vehicle-insurances', VehicleInsuranceController::class);
 
 Route::resource('vehicle-inspections', VehicleInspectionController::class);
+
+Route::resource('truck-mixer-inspections', TruckMixerInspectionController::class);
+
+Route::resource('inspection-checklist-items', InspectionChecklistItemController::class)->except(['show']);

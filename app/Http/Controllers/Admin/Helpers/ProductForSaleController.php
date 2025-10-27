@@ -26,12 +26,12 @@ class ProductForSaleController extends Controller
    public function index()
     {
         $products = ProductForSale::all();
-        return view('admin.helpers.productForSale.all', compact('products'));
+        return view('admin.helpers-data.productForSale.all', compact('products'));
     }
 
     public function create()
     {
-        return view('admin.helpers.productForSale.create');
+        return view('admin.helpers-data.productForSale.create');
     }
 
     public function store(Request $request)
@@ -47,7 +47,7 @@ class ProductForSaleController extends Controller
 
     public function edit(ProductForSale $product)
     {
-        return view('admin.helpers.productForSale.edit', compact('product'));
+        return view('admin.helpers-data.productForSale.edit', compact('product'));
     }
 
     public function update(Request $request, ProductForSale $product)

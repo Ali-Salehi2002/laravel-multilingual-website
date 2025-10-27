@@ -47,6 +47,7 @@ use Morilog\Jalali\Jalalian;
             <!-- Header -->
             <div class="bg-blue-600 px-4 py-3 text-center">
                 <h1 class="text-xl font-bold text-white">گزارش مناقصات</h1>
+                <p class="text-sm text-blue-100 mt-1">وضعیت: {{ $statusLabel }}</p>
             </div>
 
             <!-- Table -->
