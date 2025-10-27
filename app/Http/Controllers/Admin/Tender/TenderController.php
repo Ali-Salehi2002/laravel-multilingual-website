@@ -56,6 +56,8 @@ class TenderController extends Controller
             'rejected' => 'تایید نشده',
             'participated' => 'برآورد شده',
             'won' => 'مناقصات برنده شده',
+            'lost' => 'مناقصات باخته',
+            'didnt_participate' => 'شرکت نکرده',
         ];
 
         // Default status
@@ -352,6 +354,8 @@ class TenderController extends Controller
             'rejected' => 'تایید نشده',
             'participated' => 'برآورد شده',
             'won' => 'مناقصات برنده شده',
+            'lost' => 'مناقصات باخته',
+            'didnt_participate' => 'شرکت نکرده',
         ];
         
         $statusLabel = $dbStatuses[$status] ?? ($status === 'supervision' ? 'در حال بررسی' : 'در حال انجام');

@@ -24,6 +24,7 @@
                         'participated' => 'شرکت کرده',
                         'won' => 'برنده',
                         'lost' => 'ناموفق',
+                        'didnt_participate' => 'شرکت نکرده',
                     ];
 
                     $statusColors = [
@@ -31,6 +32,7 @@
                         'participated' => 'bg-blue-500',
                         'won' => 'bg-emerald-500',
                         'lost' => 'bg-rose-500',
+                        'didnt_participate' => 'bg-gray-500',
                     ];
 
                     $statusText = $statusLabels[$tender->status] ?? 'نامشخص';
@@ -78,14 +80,14 @@
                     <input type="hidden" name="tender_id" value="{{ $tender->id }}">
 
                     <!-- Control Table -->
-                    <div class="overflow-hidden rounded-lg border border-gray-200 mb-4">
-                        <table class="w-full text-sm">
+                    <div class="overflow-x-auto rounded-lg border border-gray-200 mb-4">
+                        <table class="w-full text-sm min-w-[900px]">
                             <thead>
                                 <tr class="bg-slate-700 text-white">
-                                    <th class="px-4 py-3 text-xs font-semibold text-center w-1/4">وضعیت</th>
-                                    <th class="px-4 py-3 text-xs font-semibold text-center w-1/4">توضیحات</th>
-                                    <th class="px-4 py-3 text-xs font-semibold text-center w-1/6">نتیجه</th>
-                                    <th class="px-4 py-3 text-xs font-semibold text-center w-1/3">توضیحات نتیجه</th>
+                                    <th class="px-4 py-3 text-xs font-semibold text-center" style="min-width: 180px;">وضعیت</th>
+                                    <th class="px-4 py-3 text-xs font-semibold text-center" style="min-width: 200px;">توضیحات</th>
+                                    <th class="px-4 py-3 text-xs font-semibold text-center" style="min-width: 180px;">نتیجه</th>
+                                    <th class="px-4 py-3 text-xs font-semibold text-center" style="min-width: 200px;">توضیحات نتیجه</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -93,7 +95,8 @@
                                     <!-- Status -->
                                     <td class="px-4 py-4 border-b border-gray-200">
                                         <select name="status" 
-                                            class="w-full px-3 py-2.5 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-slate-500 focus:border-slate-500 transition-all bg-white">
+                                            class="w-full min-w-[150px] px-3 py-2.5 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-slate-500 focus:border-slate-500 transition-all bg-white"
+                                            style="background-position: left 0.5rem center;">
                                             <option value="documents_received" 
                                                 @selected(old('status', $controle?->status) === 'documents_received')>
                                                 📥 دریافت اسناد
@@ -121,38 +124,36 @@
 
                                     <!-- Result -->
                                     <td class="px-4 py-4 border-b border-gray-200">
-                                        <div class="flex justify-center items-center gap-3">
-                                            <label class="relative inline-flex items-center cursor-pointer group">
-                                                <input type="radio" name="won" value="1"
-                                                    class="sr-only peer"
-                                                    @checked(old('won', $controle?->won) === 1)>
-                                                <div class="w-12 h-12 flex items-center justify-center rounded-lg border-2 border-gray-300 peer-checked:border-emerald-500 peer-checked:bg-emerald-50 transition-all group-hover:scale-105">
-                                                    <svg class="w-6 h-6 text-gray-400 peer-checked:text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
-                                                    </svg>
-                                                </div>
-                                            </label>
-                                            <label class="relative inline-flex items-center cursor-pointer group">
-                                                <input type="radio" name="won" value="0"
-                                                    class="sr-only peer"
-                                                    @checked(old('won', $controle?->won) === 0)>
-                                                <div class="w-12 h-12 flex items-center justify-center rounded-lg border-2 border-gray-300 peer-checked:border-rose-500 peer-checked:bg-rose-50 transition-all group-hover:scale-105">
-                                                    <svg class="w-6 h-6 text-gray-400 peer-checked:text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12"></path>
-                                                    </svg>
-                                                </div>
-                                            </label>
-                                        </div>
-                                        @error('won')
-                                            <div class="text-rose-600 text-xs mt-1 text-center font-medium">{{ $message }}</div>
+                                        <select name="result" 
+                                            class="w-full min-w-[150px] px-3 py-2.5 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-slate-500 focus:border-slate-500 transition-all bg-white"
+                                            style="background-position: left 0.5rem center;">
+                                            <option value="" 
+                                                @selected(old('result', $controle?->result) === null)>
+                                                انتخاب کنید...
+                                            </option>
+                                            <option value="won" 
+                                                @selected(old('result', $controle?->result) === 'won')>
+                                                🏆 برنده
+                                            </option>
+                                            <option value="lost" 
+                                                @selected(old('result', $controle?->result) === 'lost')>
+                                                ❌ ناموفق
+                                            </option>
+                                            <option value="didnt_participate" 
+                                                @selected(old('result', $controle?->result) === 'didnt_participate')>
+                                                🚫 شرکت نکرده
+                                            </option>
+                                        </select>
+                                        @error('result')
+                                            <div class="text-rose-600 text-xs mt-1 font-medium">{{ $message }}</div>
                                         @enderror
                                     </td>
 
                                     <!-- Result Description -->
                                     <td class="px-4 py-4 border-b border-gray-200">
-                                        <textarea name="won_explanation" rows="3"
+                                        <textarea name="result_explanation" rows="3"
                                             class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-slate-500 focus:border-slate-500 transition-all resize-none"
-                                            placeholder="دلایل و توضیحات...">{{ old('won_explanation', $controle?->won_explanation) }}</textarea>
+                                            placeholder="دلایل و توضیحات...">{{ old('result_explanation', $controle?->result_explanation) }}</textarea>
                                     </td>
                                 </tr>
                             </tbody>

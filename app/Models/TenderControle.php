@@ -13,13 +13,14 @@ class TenderControle extends Model
         'tender_id',
         'status',
         'documents_explanation',
-        'won',
-        'won_explanation',
+        'result',
+        'result_explanation',
         'assigned_inspectors',
     ];
 
     protected $casts = [
         'status' => 'string',
+        'result' => 'string',
         'assigned_inspectors' => 'array',
     ];
 

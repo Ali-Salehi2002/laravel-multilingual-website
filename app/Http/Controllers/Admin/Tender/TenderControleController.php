@@ -11,7 +11,7 @@ class TenderControleController extends Controller
 {
     public function show(Tender $tender)
     {
-        if (!in_array($tender->status, ['approved', 'participated', 'won' ,'lost' ])) {
+        if (!in_array($tender->status, ['approved', 'participated', 'won', 'lost', 'didnt_participate'])) {
             abort(403, 'این مناقصه در مرحله قابل کنترل نیست.');
         }
 
@@ -26,13 +26,11 @@ class TenderControleController extends Controller
             'tender_id' => 'required|exists:tenders,id',
             'status' => 'required|in:documents_received,under_review,estimated',
             'documents_explanation' => 'nullable|string|max:1000',
-            'won' => 'nullable|boolean', // This allows null, true (1), or false (0)
-            'won_explanation' => 'nullable|string|max:1000',
+            'result' => 'nullable|in:won,lost,didnt_participate',
+            'result_explanation' => 'nullable|string|max:1000',
             'assigned_inspectors' => 'nullable|array',
             'assigned_inspectors.*' => 'nullable|string|max:255',
         ]);
-
-        $data['won'] = isset($data['won']) ? (int) $data['won'] : null;
         
         // Filter out empty values from assigned_inspectors and set to null if empty
         if (isset($data['assigned_inspectors'])) {
@@ -49,18 +47,20 @@ class TenderControleController extends Controller
             $data
         );
 
-        // New status logic
-        // Priority: won/lost, then status-based logic
-        if ($data['won'] === 1) {
-            $tender->status = 'won';
-        } elseif ($data['won'] === 0) {
-            $tender->status = 'lost';
-        } elseif ($data['won'] === null) {
-            // When status is 'estimated' (برآورد شده), update tender to 'participated'
+        // Update tender status based on result
+        if (isset($data['result'])) {
+            if ($data['result'] === 'won') {
+                $tender->status = 'won';
+            } elseif ($data['result'] === 'lost') {
+                $tender->status = 'lost';
+            } elseif ($data['result'] === 'didnt_participate') {
+                $tender->status = 'didnt_participate';
+            }
+        } else {
+            // When no result is set, use status-based logic
             if ($data['status'] === 'estimated') {
                 $tender->status = 'participated';
             } else {
-                // For other statuses, keep as approved
                 $tender->status = 'approved';
             }
         }
@@ -77,13 +77,11 @@ class TenderControleController extends Controller
         $data = $request->validate([
             'status' => 'required|in:documents_received,under_review,estimated',
             'documents_explanation' => 'nullable|string|max:1000',
-            'won' => 'nullable|boolean',
-            'won_explanation' => 'nullable|string|max:1000',
+            'result' => 'nullable|in:won,lost,didnt_participate',
+            'result_explanation' => 'nullable|string|max:1000',
             'assigned_inspectors' => 'nullable|array',
             'assigned_inspectors.*' => 'nullable|string|max:255',
         ]);
-
-        $data['won'] = isset($data['won']) ? (int) $data['won'] : null;
         
         // Filter out empty values from assigned_inspectors and set to null if empty
         if (isset($data['assigned_inspectors'])) {
@@ -96,18 +94,20 @@ class TenderControleController extends Controller
         $tender_controle->update($data);
         $tender = $tender_controle->tender;
 
-        // New status logic
-        // Priority: won/lost, then status-based logic
-        if ($data['won'] === 1) {
-            $tender->status = 'won';
-        } elseif ($data['won'] === 0) {
-            $tender->status = 'lost';
-        } elseif ($data['won'] === null) {
-            // When status is 'estimated' (برآورد شده), update tender to 'participated'
+        // Update tender status based on result
+        if (isset($data['result'])) {
+            if ($data['result'] === 'won') {
+                $tender->status = 'won';
+            } elseif ($data['result'] === 'lost') {
+                $tender->status = 'lost';
+            } elseif ($data['result'] === 'didnt_participate') {
+                $tender->status = 'didnt_participate';
+            }
+        } else {
+            // When no result is set, use status-based logic
             if ($data['status'] === 'estimated') {
                 $tender->status = 'participated';
             } else {
-                // For other statuses, keep as approved
                 $tender->status = 'approved';
             }
         }
