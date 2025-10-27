@@ -22,50 +22,27 @@ class TenderControleController extends Controller
 
     public function store(Request $request)
     {
-        $data = $request->validate([
+        $validated = $request->validate([
             'tender_id' => 'required|exists:tenders,id',
-            'status' => 'required|in:documents_received,under_review,estimated',
+            'status' => 'required|in:documents_received,under_review',
             'documents_explanation' => 'nullable|string|max:1000',
-            'result' => 'nullable|in:won,lost,didnt_participate',
+            'stage2_decision' => 'nullable|in:estimated,didnt_participate',
+            'result' => 'nullable|in:won,lost',
             'result_explanation' => 'nullable|string|max:1000',
             'assigned_inspectors' => 'nullable|array',
             'assigned_inspectors.*' => 'nullable|string|max:255',
         ]);
+
+        $data = $this->processControleData($validated);
         
-        // Filter out empty values from assigned_inspectors and set to null if empty
-        if (isset($data['assigned_inspectors'])) {
-            $data['assigned_inspectors'] = array_values(array_filter($data['assigned_inspectors'], fn($val) => !empty($val)));
-            if (empty($data['assigned_inspectors'])) {
-                $data['assigned_inspectors'] = null;
-            }
-        }
-
-        $tender = Tender::findOrFail($data['tender_id']);
-
+        $tender = Tender::findOrFail($validated['tender_id']);
+        
         $tender->tenderControle()->updateOrCreate(
             ['tender_id' => $tender->id],
             $data
         );
 
-        // Update tender status based on result
-        if (isset($data['result'])) {
-            if ($data['result'] === 'won') {
-                $tender->status = 'won';
-            } elseif ($data['result'] === 'lost') {
-                $tender->status = 'lost';
-            } elseif ($data['result'] === 'didnt_participate') {
-                $tender->status = 'didnt_participate';
-            }
-        } else {
-            // When no result is set, use status-based logic
-            if ($data['status'] === 'estimated') {
-                $tender->status = 'participated';
-            } else {
-                $tender->status = 'approved';
-            }
-        }
-        
-        $tender->save();
+        $this->updateTenderStatus($tender, $data);
         
         alert()->success('موفق', 'تغییر شما با موفقیت ثبت شد');
 
@@ -74,49 +51,101 @@ class TenderControleController extends Controller
 
     public function update(Request $request, TenderControle $tender_controle)
     {
-        $data = $request->validate([
-            'status' => 'required|in:documents_received,under_review,estimated',
+        $validated = $request->validate([
+            'status' => 'required|in:documents_received,under_review',
             'documents_explanation' => 'nullable|string|max:1000',
-            'result' => 'nullable|in:won,lost,didnt_participate',
+            'stage2_decision' => 'nullable|in:estimated,didnt_participate',
+            'result' => 'nullable|in:won,lost',
             'result_explanation' => 'nullable|string|max:1000',
             'assigned_inspectors' => 'nullable|array',
             'assigned_inspectors.*' => 'nullable|string|max:255',
         ]);
+
+        $data = $this->processControleData($validated);
         
-        // Filter out empty values from assigned_inspectors and set to null if empty
-        if (isset($data['assigned_inspectors'])) {
-            $data['assigned_inspectors'] = array_values(array_filter($data['assigned_inspectors'], fn($val) => !empty($val)));
-            if (empty($data['assigned_inspectors'])) {
-                $data['assigned_inspectors'] = null;
-            }
-        }
-
         $tender_controle->update($data);
-        $tender = $tender_controle->tender;
-
-        // Update tender status based on result
-        if (isset($data['result'])) {
-            if ($data['result'] === 'won') {
-                $tender->status = 'won';
-            } elseif ($data['result'] === 'lost') {
-                $tender->status = 'lost';
-            } elseif ($data['result'] === 'didnt_participate') {
-                $tender->status = 'didnt_participate';
-            }
-        } else {
-            // When no result is set, use status-based logic
-            if ($data['status'] === 'estimated') {
-                $tender->status = 'participated';
-            } else {
-                $tender->status = 'approved';
-            }
-        }
-
-        $tender->save();
+        
+        $this->updateTenderStatus($tender_controle->tender, $data);
 
         alert()->success('موفق', 'تغییر شما با موفقیت ثبت شد');
 
         return back();
+    }
+
+    /**
+     * Process the tender controle data based on the stage decisions
+     * 
+     * Logic:
+     * - Stage 1: status is 'documents_received' or 'under_review'
+     * - Stage 2: 
+     *   - If 'estimated': status becomes 'estimated', result can be null/won/lost
+     *   - If 'didnt_participate': status becomes 'documents_received', result is 'didnt_participate'
+     */
+    private function processControleData(array $validated): array
+    {
+        $data = [
+            'status' => $validated['status'],
+            'documents_explanation' => $validated['documents_explanation'] ?? null,
+            'result' => null,
+            'result_explanation' => $validated['result_explanation'] ?? null,
+            'assigned_inspectors' => $this->processInspectors($validated['assigned_inspectors'] ?? null),
+        ];
+
+        // Handle Stage 2 Decision
+        if (isset($validated['stage2_decision'])) {
+            if ($validated['stage2_decision'] === 'estimated') {
+                // Status becomes 'estimated' and result can be won/lost/null
+                $data['status'] = 'estimated';
+                $data['result'] = $validated['result'] ?? null;
+            } elseif ($validated['stage2_decision'] === 'didnt_participate') {
+                // Status goes back to 'documents_received' and result is 'didnt_participate'
+                $data['status'] = 'documents_received';
+                $data['result'] = 'didnt_participate';
+            }
+        }
+
+        return $data;
+    }
+
+    /**
+     * Process assigned inspectors array
+     */
+    private function processInspectors(?array $inspectors): ?array
+    {
+        if (!$inspectors) {
+            return null;
+        }
+
+        $filtered = array_values(array_filter($inspectors, fn($val) => !empty($val)));
+        
+        return empty($filtered) ? null : $filtered;
+    }
+
+    /**
+     * Update tender status based on controle data
+     */
+    private function updateTenderStatus(Tender $tender, array $controleData): void
+    {
+        // Priority 1: If result is set, use it directly
+        if (!empty($controleData['result'])) {
+            $tender->status = match($controleData['result']) {
+                'won' => 'won',
+                'lost' => 'lost',
+                'didnt_participate' => 'didnt_participate',
+                default => $tender->status
+            };
+        } 
+        // Priority 2: Based on controle status
+        else {
+            $tender->status = match($controleData['status']) {
+                'estimated' => 'participated',
+                'under_review' => 'approved',
+                'documents_received' => 'approved',
+                default => $tender->status
+            };
+        }
+
+        $tender->save();
     }
 
     public function reviewed(Request $request)
