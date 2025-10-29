@@ -50,13 +50,91 @@
     table tbody tr td:last-child {
         overflow: visible !important;
     }
+
+    /* Mobile-friendly table styles */
+    @media (max-width: 640px) {
+        .mobile-table {
+            font-size: 0.7rem !important;
+        }
+        
+        .mobile-table th,
+        .mobile-table td {
+            padding: 0.4rem 0.3rem !important;
+            white-space: nowrap;
+        }
+        
+        .mobile-table th {
+            font-size: 0.65rem !important;
+        }
+        
+        /* Make company name wrap if needed */
+        .mobile-table .company-cell {
+            max-width: 80px;
+            white-space: normal;
+            line-height: 1.2;
+        }
+        
+        /* Make registrar column narrower */
+        .mobile-table .registrar-cell {
+            max-width: 60px;
+            white-space: normal;
+            line-height: 1.2;
+        }
+        
+        /* Make status badges smaller */
+        .mobile-table .status-badge {
+            font-size: 0.6rem !important;
+            padding: 0.2rem 0.4rem !important;
+        }
+        
+        /* Make action buttons smaller */
+        .mobile-table .action-btn {
+            padding: 0.3rem 0.5rem !important;
+            font-size: 0.65rem !important;
+        }
+        
+        .mobile-table .action-icon {
+            width: 0.9rem !important;
+            height: 0.9rem !important;
+        }
+        
+        /* Make date column smaller */
+        .mobile-table .date-cell {
+            font-size: 0.65rem !important;
+        }
+        
+        /* Reduce gap between action buttons */
+        .mobile-table .action-buttons {
+            gap: 0.3rem !important;
+        }
+    }
+    
+    /* Extra small screens */
+    @media (max-width: 380px) {
+        .mobile-table {
+            font-size: 0.65rem !important;
+        }
+        
+        .mobile-table th,
+        .mobile-table td {
+            padding: 0.3rem 0.2rem !important;
+        }
+        
+        .mobile-table .company-cell {
+            max-width: 70px;
+        }
+        
+        .mobile-table .registrar-cell {
+            max-width: 50px;
+        }
+    }
 </style>
 
-<div class="min-h-screen bg-gray-50 py-2 sm:py-4 px-2 sm:px-3" dir="rtl">
+<div class="min-h-screen bg-gray-50 py-1 sm:py-4 px-1 sm:px-3" dir="rtl">
     <div class="max-w-7xl mx-auto">
         
         <!-- Header -->
-        <div class="bg-white rounded-lg shadow-sm px-3 py-2.5 sm:px-4 sm:py-3 border border-gray-200 mb-3">
+        <div class="bg-white rounded-lg shadow-sm px-2 py-2 sm:px-4 sm:py-3 border border-gray-200 mb-2 sm:mb-3">
             <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
                     <div class="bg-blue-600 text-white rounded-lg p-1.5 sm:p-2">
@@ -84,9 +162,9 @@
 
         <!-- Table Card -->
         <div class="bg-white rounded-lg shadow-sm border border-gray-200">
-            <div class="bg-blue-600 px-3 py-2 sm:px-4 sm:py-2.5">
-                <h2 class="text-sm sm:text-base font-semibold text-white flex items-center gap-1.5">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div class="bg-blue-600 px-2 py-1.5 sm:px-4 sm:py-2.5">
+                <h2 class="text-xs sm:text-base font-semibold text-white flex items-center gap-1">
+                    <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
                     </svg>
                     <span>لیست فرصت‌ها</span>
@@ -94,47 +172,49 @@
             </div>
             
             <div class="overflow-x-auto">
-                <table class="w-full text-sm text-right">
+                <table class="w-full text-sm text-right mobile-table">
                     <thead class="bg-gray-50 border-b border-gray-200">
                         <tr>
                             <th class="px-3 py-2.5 sm:px-4 sm:py-3 text-xs font-semibold text-gray-700 text-right">ثبت کننده</th>
                             <th class="px-3 py-2.5 sm:px-4 sm:py-3 text-xs font-semibold text-gray-700 text-right">نام شرکت</th>
-                            <th class="px-3 py-2.5 sm:px-4 sm:py-3 text-xs font-semibold text-gray-700 text-right">مرحله مذاکره</th>
-                            <th class="px-3 py-2.5 sm:px-4 sm:py-3 text-xs font-semibold text-gray-700 text-right">تاریخ اقدام بعدی</th>
+                            <th class="px-3 py-2.5 sm:px-4 sm:py-3 text-xs font-semibold text-gray-700 text-right">مرحله / تاریخ</th>
                             <th class="px-3 py-2.5 sm:px-4 sm:py-3 text-xs font-semibold text-gray-700 text-center">اقدامات</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-gray-200">
                         @foreach ($sales as $sale)
                             <tr class="hover:bg-gray-50 transition-colors">
-                                <td class="px-3 py-2.5 sm:px-4 sm:py-3 text-gray-700">{{ $sale->user->name ?? 'نامشخص' }}</td>
-                                <td class="px-3 py-2.5 sm:px-4 sm:py-3 text-gray-700 font-medium">{{ $sale->company_name }}</td>
+                                <td class="px-3 py-2.5 sm:px-4 sm:py-3 text-gray-700 registrar-cell">{{ $sale->user->name ?? 'نامشخص' }}</td>
+                                <td class="px-3 py-2.5 sm:px-4 sm:py-3 text-gray-700 font-medium company-cell">{{ $sale->company_name }}</td>
                                 <td class="px-3 py-2.5 sm:px-4 sm:py-3 text-gray-700">
-                                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium {{ $sale->followUps->count() === 0 ? 'bg-blue-100 text-blue-700' : 'bg-green-100 text-green-700' }}">
-                                        {{ $sale->followUps->count() === 0 ? 'مذاکره اولیه' : 'پیگیری ' . $sale->followUps->count() }}
-                                    </span>
-                                </td>
-                                <td class="px-3 py-2.5 sm:px-4 sm:py-3 text-gray-700">
-                                    @if($sale->next_action_date)
-                                        {{ \Morilog\Jalali\Jalalian::fromDateTime($sale->next_action_date)->format('Y/m/d') }}
-                                    @else
-                                        پیگیری
-                                    @endif
+                                    <div class="flex flex-col gap-1.5">
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium status-badge {{ $sale->followUps->count() === 0 ? 'bg-blue-100 text-blue-700' : 'bg-green-100 text-green-700' }}">
+                                            {{ $sale->followUps->count() === 0 ? 'مذاکره اولیه' : 'پیگیری ' . $sale->followUps->count() }}
+                                        </span>
+                                        <span class="text-xs date-cell text-gray-600">
+                                            <span class="font-semibold">اقدام بعدی:</span>
+                                            @if($sale->next_action_date)
+                                                {{ \Morilog\Jalali\Jalalian::fromDateTime($sale->next_action_date)->format('Y/m/d') }}
+                                            @else
+                                                پیگیری
+                                            @endif
+                                        </span>
+                                    </div>
                                 </td>
                                <td class="px-3 py-2.5 sm:px-4 sm:py-3">
-                                <div class="flex items-center justify-center gap-1.5">
+                                <div class="flex items-center justify-center gap-1.5 action-buttons">
                                     <a href="{{ route('sales.show', $sale->id) }}" 
-                                       class="inline-flex items-center px-2.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs rounded-lg transition-colors">
+                                       class="inline-flex items-center px-2.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs rounded-lg transition-colors action-btn">
                                         نمایش
                                     </a>
                                     <div class="dropdown">
                                         <button type="button" 
-                                                class="dropdown-toggle inline-flex items-center justify-center w-8 h-8 text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors" 
+                                                class="dropdown-toggle inline-flex items-center justify-center w-8 h-8 text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors action-icon" 
                                                 id="dropdownMenuButton{{ $sale->id }}"
                                                 data-bs-toggle="dropdown" 
                                                 data-bs-auto-close="true"
                                                 aria-expanded="false">
-                                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                            <svg class="w-4 h-4 action-icon" fill="currentColor" viewBox="0 0 20 20">
                                                 <path d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z"></path>
                                             </svg>
                                         </button>
@@ -212,26 +292,26 @@
             </div>
 
             <!-- Pagination -->
-            <div class="px-3 py-3 sm:px-4 sm:py-4 border-t border-gray-200 flex flex-col items-center justify-center gap-3">
+            <div class="px-2 py-2 sm:px-4 sm:py-4 border-t border-gray-200 flex flex-col items-center justify-center gap-2">
                 <!-- Navigation Buttons -->
-                <div class="flex items-center gap-2">
+                <div class="flex items-center gap-1.5 sm:gap-2">
                     <a 
                         href="{{ $sales->previousPageUrl() ?? '#' }}" 
-                        class="inline-flex items-center px-3 py-1.5 sm:px-4 sm:py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 text-gray-700 text-xs sm:text-sm transition-colors {{ $sales->onFirstPage() ? 'opacity-50 cursor-not-allowed' : '' }}"
+                        class="inline-flex items-center px-2 py-1 sm:px-4 sm:py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 text-gray-700 text-xs sm:text-sm transition-colors {{ $sales->onFirstPage() ? 'opacity-50 cursor-not-allowed' : '' }}"
                         {{ $sales->onFirstPage() ? 'onclick="return false;"' : '' }}
                     >
-                        <svg class="w-3.5 h-3.5 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 ml-0.5 sm:ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
                         </svg>
                         قبلی
                     </a>
                     <a 
                         href="{{ $sales->nextPageUrl() ?? '#' }}" 
-                        class="inline-flex items-center px-3 py-1.5 sm:px-4 sm:py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 text-gray-700 text-xs sm:text-sm transition-colors {{ !$sales->hasMorePages() ? 'opacity-50 cursor-not-allowed' : '' }}"
+                        class="inline-flex items-center px-2 py-1 sm:px-4 sm:py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 text-gray-700 text-xs sm:text-sm transition-colors {{ !$sales->hasMorePages() ? 'opacity-50 cursor-not-allowed' : '' }}"
                         {{ !$sales->hasMorePages() ? 'onclick="return false;"' : '' }}
                     >
                         بعدی
-                        <svg class="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 mr-0.5 sm:mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
                         </svg>
                     </a>

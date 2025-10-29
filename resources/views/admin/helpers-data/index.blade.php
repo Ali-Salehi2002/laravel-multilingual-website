@@ -131,6 +131,7 @@
                 </a>
             @endcan
 
+            @can('inspection-checklist-items-view')
             <a href="{{ route('inspection-checklist-items.index') }}" 
                class="bg-white rounded-lg shadow-sm border border-gray-200 p-4 hover:shadow-md hover:border-cyan-300 transition-all duration-200 group">
                 <div class="flex items-start gap-3">
@@ -145,6 +146,7 @@
                     </div>
                 </div>
             </a>
+            @endcan
 
         </div>
     </div>

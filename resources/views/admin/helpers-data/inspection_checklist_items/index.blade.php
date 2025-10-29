@@ -3,6 +3,7 @@
     ['label' => 'موارد چک لیست']
 ]])
 
+@can('inspection-checklist-items-view')
 <div class="min-h-screen bg-gray-50 py-2 sm:py-4 px-2 sm:px-3" dir="rtl">
     <div class="max-w-5xl mx-auto">
         
@@ -22,6 +23,7 @@
                 </div>
                 
                 <div class="flex items-center gap-1.5">
+                    @can('inspection-checklist-items-create')
                     <a href="{{ route('inspection-checklist-items.create') }}" 
                        class="inline-flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-2 bg-cyan-600 hover:bg-cyan-700 text-white rounded-lg transition-colors duration-200 text-xs sm:text-sm font-medium">
                         <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -30,6 +32,7 @@
                         <span class="hidden sm:inline">افزودن مورد</span>
                         <span class="sm:hidden">افزودن</span>
                     </a>
+                    @endcan
                     
                     <a href="{{ route('helpers.index') }}" 
                        class="inline-flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-2 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-lg transition-colors text-xs sm:text-sm font-medium">
@@ -75,6 +78,7 @@
                                 </td>
                                 <td class="px-3 py-4 text-sm">
                                     <div class="flex items-center justify-center gap-1">
+                                        @can('inspection-checklist-items-edit')
                                         <a href="{{ route('inspection-checklist-items.edit', $item->id) }}" 
                                            class="inline-flex items-center px-2 py-1 bg-yellow-500 hover:bg-yellow-600 text-white rounded transition-colors text-xs"
                                            title="ویرایش">
@@ -82,6 +86,9 @@
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
                                             </svg>
                                         </a>
+                                        @endcan
+                                        
+                                        @can('inspection-checklist-items-delete')
                                         <form action="{{ route('inspection-checklist-items.destroy', $item->id) }}" method="POST" class="inline-block"
                                               onsubmit="return confirm('آیا از حذف این مورد اطمینان دارید؟');">
                                             @csrf
@@ -94,6 +101,7 @@
                                                 </svg>
                                             </button>
                                         </form>
+                                        @endcan
                                     </div>
                                 </td>
                             </tr>
@@ -113,6 +121,19 @@
         </div>
     </div>
 </div>
+@else
+<div class="min-h-screen bg-gray-50 py-8 px-4" dir="rtl">
+    <div class="max-w-2xl mx-auto">
+        <div class="bg-red-50 border border-red-200 rounded-lg p-6 text-center">
+            <svg class="w-16 h-16 mx-auto text-red-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+            </svg>
+            <h3 class="text-lg font-semibold text-red-800 mb-2">دسترسی محدود</h3>
+            <p class="text-red-600">شما دسترسی لازم برای مشاهده این صفحه را ندارید.</p>
+        </div>
+    </div>
+</div>
+@endcan
 
 @endcomponent
 
