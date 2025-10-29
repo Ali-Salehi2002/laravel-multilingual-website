@@ -18,5 +18,10 @@ class DatabaseSeeder extends Seeder
         //     'name' => 'Test User',
         //     'email' => 'test@example.com',
         // ]);
+        
+        // Seed document places for machinery documents
+        $this->call([
+            DocumentPlaceSeeder::class,
+        ]);
     }
 }

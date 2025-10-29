@@ -53,30 +53,46 @@ class SendTenderDeadlineNotifications extends Command
 
             foreach ($adminNumbers as $number) {
                 try {
-                    // Prepare message content with proper spacing
+                    // Prepare tender title for token20 (max 8 spaces)
                     $tenderTitle = !empty(trim($tender->title))
                         ? trim($tender->title)
                         : 'نامشخص';
+                    
+                    // Count spaces in tender title
+                    $spaceCount = substr_count($tenderTitle, ' ');
+                    
+                    // If more than 8 spaces, truncate and add "..."
+                    if ($spaceCount > 8) {
+                        $words = explode(' ', $tenderTitle);
+                        $tenderTitle = implode(' ', array_slice($words, 0, 9)) . '...';
+                    }
 
+                    // Prepare employer for token10 (max 5 spaces)
                     $employer = !empty(trim($tender->employer))
                         ? trim($tender->employer)
                         : 'نامشخص';
+                    
+                    // Count spaces in employer
+                    $employerSpaceCount = substr_count($employer, ' ');
+                    
+                    // If more than 5 spaces, truncate and add "..."
+                    if ($employerSpaceCount > 5) {
+                        $words = explode(' ', $employer);
+                        $employer = implode(' ', array_slice($words, 0, 6)) . '...';
+                    }
 
                     $deadline = \Morilog\Jalali\Jalalian::fromCarbon(Carbon::parse($tender->proposal_deadline))
                         ->format('Y/m/d');
 
-                    // Build custom message with proper spacing
-                    $message = "سلام\n";
-                    $message .= "یادآوری مناقصه: {$tenderTitle}\n";
-                    $message .= "کارفرما: {$employer}\n";
-                    $message .= "مهلت: {$deadline}\n";
-                    $message .= "پیشرو راه صنعت ساحل";
-
-                    // Send SMS using Kavenegar Send method
-                    Kavenegar::Send(
-                        config('kavenegar.sender'),
+                    // Send SMS using Kavenegar VerifyLookup with template
+                    // Template: tender-deadline-reminder
+                    // Uses: token20 for title, token10 for employer, token for deadline
+                    Kavenegar::VerifyLookup(
                         $number,
-                        $message
+                        $deadline,      // token
+                        $employer,      // token10
+                        $tenderTitle,   // token20
+                        "tender-deadline-reminder"
                     );
 
                     $this->info("✓ SMS sent to {$number}");

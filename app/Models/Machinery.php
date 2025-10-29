@@ -67,4 +67,20 @@ class Machinery extends Model
     {
         return $this->hasOne(TruckMixerInspection::class)->latestOfMany('inspection_date');
     }
+
+    /**
+     * Get all documents for this machinery.
+     */
+    public function documents()
+    {
+        return $this->hasMany(MachineryDocument::class);
+    }
+
+    /**
+     * Get all custody records for this machinery's documents.
+     */
+    public function custodyRecords()
+    {
+        return $this->hasManyThrough(DocumentCustodyRecord::class, MachineryDocument::class);
+    }
 }

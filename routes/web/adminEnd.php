@@ -48,7 +48,8 @@ use App\Http\Controllers\Admin\Machin\{
     MachineServiceController,
     MachineryAdditionalInfoController,
     VehicleInsuranceController,
-    VehicleInspectionController
+    VehicleInspectionController,
+    MachineryDocumentController
 };
 /*
 |--------------------------------------------------------------------------
@@ -201,6 +202,25 @@ Route::get('tender_controles/{tender}', [TenderControleController::class, 'show'
 Route::get('tender-guarantees/{tender}', [TenderGuaranteeController::class, 'show'])->name('tender-guarantees.show');
 Route::put('tender-guarantees/{tender}', [TenderGuaranteeController::class, 'update'])->name('tender-guarantees.update');
 Route::resource('machineries', MachineryController::class);
+
+// 📄 Machinery Documents
+Route::get('machineries-documents', [MachineryDocumentController::class, 'allMachineries'])->name('machineries.documents.all');
+Route::get('machineries/{machinery}/documents', [MachineryDocumentController::class, 'index'])->name('machineries.documents.index');
+Route::get('machineries/{machinery}/documents/create', [MachineryDocumentController::class, 'create'])->name('machineries.documents.create');
+Route::post('machineries/{machinery}/documents', [MachineryDocumentController::class, 'store'])->name('machineries.documents.store');
+Route::get('machineries/{machinery}/documents/{document}/edit', [MachineryDocumentController::class, 'edit'])->name('machineries.documents.edit');
+Route::put('machineries/{machinery}/documents/{document}', [MachineryDocumentController::class, 'update'])->name('machineries.documents.update');
+Route::delete('machineries/{machinery}/documents/{document}', [MachineryDocumentController::class, 'destroy'])->name('machineries.documents.destroy');
+
+// Document Custody Records
+Route::get('machineries/{machinery}/documents/{document}/custody', [MachineryDocumentController::class, 'custodyIndex'])->name('machineries.documents.custody.index');
+Route::get('machineries/{machinery}/documents/{document}/custody/create', [MachineryDocumentController::class, 'custodyCreate'])->name('machineries.documents.custody.create');
+Route::post('machineries/{machinery}/documents/{document}/custody', [MachineryDocumentController::class, 'custodyStore'])->name('machineries.documents.custody.store');
+Route::get('machineries/{machinery}/documents/{document}/custody/{custodyRecord}/edit', [MachineryDocumentController::class, 'custodyEdit'])->name('machineries.documents.custody.edit');
+Route::put('machineries/{machinery}/documents/{document}/custody/{custodyRecord}', [MachineryDocumentController::class, 'custodyUpdate'])->name('machineries.documents.custody.update');
+Route::delete('machineries/{machinery}/documents/{document}/custody/{custodyRecord}', [MachineryDocumentController::class, 'custodyDestroy'])->name('machineries.documents.custody.destroy');
+Route::post('machineries/{machinery}/documents/{document}/custody/{custodyRecord}/mark-returned', [MachineryDocumentController::class, 'markAsReturned'])->name('machineries.documents.custody.mark-returned');
+
 Route::get('tenders/export/html', [TenderController::class, 'exportHtml'])
     ->name('tenders.export.html');
     

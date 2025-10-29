@@ -62,6 +62,23 @@
                 </a>
             @endcan
 
+            @can('view-machineries')
+                <a href="{{ route('machineries.documents.all') }}" 
+                   class="bg-white rounded-lg shadow-sm border border-gray-200 p-4 hover:shadow-md hover:border-indigo-300 transition-all duration-200 group">
+                    <div class="flex items-start gap-3">
+                        <div class="bg-indigo-100 text-indigo-600 rounded-lg p-2.5 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                            <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-sm sm:text-base font-bold text-gray-800 mb-1 group-hover:text-indigo-600">مدیریت مدارک</h3>
+                            <p class="text-xs sm:text-sm text-gray-500">مدیریت مدارک ماشین‌آلات و لیست امانتی</p>
+                        </div>
+                    </div>
+                </a>
+            @endcan
+
         </div>
     </div>
 </div>
