@@ -84,7 +84,15 @@ class CategoryController extends Controller
      */
     public function destroy(Category $category)
     {
+        // Check if category has products or blogs
+        if ($category->products()->exists() || $category->blogs()->exists()) {
+            alert()->error('خطا', 'امکان حذف وجود ندارد. این دسته‌بندی دارای محصول یا مطلب مرتبط است.');
+            return back();
+        }
+
         $category->delete();
+        
+        alert()->success('موفق', 'دسته‌بندی با موفقیت حذف شد.');
         return back();
     }
 }

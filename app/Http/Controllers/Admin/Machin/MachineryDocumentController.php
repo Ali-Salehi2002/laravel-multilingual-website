@@ -93,9 +93,16 @@ class MachineryDocumentController extends Controller
      */
     public function destroy(Machinery $machinery, MachineryDocument $document)
     {
+        // Check if document has custody records
+        if ($document->custodyRecords()->exists()) {
+            alert()->error('خطا', 'امکان حذف وجود ندارد. این مدرک دارای سوابق امانت است.');
+            return redirect()->route('machineries.documents.index', $machinery);
+        }
+
         $document->delete();
 
-        return redirect()->route('machineries.documents.index', $machinery)->with('success', 'مدرک با موفقیت حذف شد.');
+        alert()->success('موفق', 'مدرک با موفقیت حذف شد.');
+        return redirect()->route('machineries.documents.index', $machinery);
     }
 
     /**
@@ -129,11 +136,15 @@ class MachineryDocumentController extends Controller
             'notes' => 'nullable|string',
         ]);
 
-        // Convert Jalali dates to Gregorian
-        $validated['delivery_date'] = Jalalian::fromFormat('Y/m/d', $validated['delivery_date'])->toCarbon()->format('Y-m-d');
-        
-        if (!empty($validated['return_date'])) {
-            $validated['return_date'] = Jalalian::fromFormat('Y/m/d', $validated['return_date'])->toCarbon()->format('Y-m-d');
+        // Convert Jalali dates to Gregorian with error handling
+        try {
+            $validated['delivery_date'] = Jalalian::fromFormat('Y/m/d', $validated['delivery_date'])->toCarbon()->format('Y-m-d');
+            
+            if (!empty($validated['return_date'])) {
+                $validated['return_date'] = Jalalian::fromFormat('Y/m/d', $validated['return_date'])->toCarbon()->format('Y-m-d');
+            }
+        } catch (\Exception $e) {
+            return back()->withErrors(['delivery_date' => 'فرمت تاریخ نامعتبر است. از فرمت YYYY/MM/DD استفاده کنید.'])->withInput();
         }
 
         $document->custodyRecords()->create($validated);
@@ -162,11 +173,15 @@ class MachineryDocumentController extends Controller
             'notes' => 'nullable|string',
         ]);
 
-        // Convert Jalali dates to Gregorian
-        $validated['delivery_date'] = Jalalian::fromFormat('Y/m/d', $validated['delivery_date'])->toCarbon()->format('Y-m-d');
-        
-        if (!empty($validated['return_date'])) {
-            $validated['return_date'] = Jalalian::fromFormat('Y/m/d', $validated['return_date'])->toCarbon()->format('Y-m-d');
+        // Convert Jalali dates to Gregorian with error handling
+        try {
+            $validated['delivery_date'] = Jalalian::fromFormat('Y/m/d', $validated['delivery_date'])->toCarbon()->format('Y-m-d');
+            
+            if (!empty($validated['return_date'])) {
+                $validated['return_date'] = Jalalian::fromFormat('Y/m/d', $validated['return_date'])->toCarbon()->format('Y-m-d');
+            }
+        } catch (\Exception $e) {
+            return back()->withErrors(['delivery_date' => 'فرمت تاریخ نامعتبر است. از فرمت YYYY/MM/DD استفاده کنید.'])->withInput();
         }
 
         $custodyRecord->update($validated);

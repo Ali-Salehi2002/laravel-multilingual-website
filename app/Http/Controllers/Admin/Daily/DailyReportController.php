@@ -40,8 +40,23 @@ class DailyReportController extends Controller
 
     public function destroy(DailyReport $dailyReport)
     {
+        // Check for related records
+        if ($dailyReport->personnels()->exists() || 
+            $dailyReport->foods()->exists() || 
+            $dailyReport->machineries()->exists() ||
+            $dailyReport->breakdowns()->exists() ||
+            $dailyReport->concreteSales()->exists() ||
+            $dailyReport->inventories()->exists() ||
+            $dailyReport->dailyInputMaterials()->exists() ||
+            $dailyReport->compressorTankerPerformances()->exists()) {
+            alert()->error('خطا', 'امکان حذف وجود ندارد. این گزارش دارای اطلاعات مرتبط است.');
+            return redirect()->route('daily-reports.index');
+        }
+
         $dailyReport->delete();
-        return redirect()->route('daily-reports.index')->with('success', 'گزارش روزانه حذف شد.');
+        
+        alert()->success('موفق', 'گزارش روزانه حذف شد.');
+        return redirect()->route('daily-reports.index');
     }
 
     public function show(DailyReport $dailyReport)

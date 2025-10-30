@@ -16,19 +16,19 @@ class MachineryController extends Controller
 
     public function create()
     {
-        $types = Machinery::pluck('type')->unique();
+        $types = Machinery::distinct()->pluck('type');
         
         return view('admin.helpers-data.machineries.create', compact('types'));
     }
         public function store(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
             'type' => 'required|string|max:255',
             'name' => 'required|string|max:255',
             'plate' => 'nullable|string|max:255',
         ]);
 
-        Machinery::create($request->all());
+        Machinery::create($validated);
 
         return redirect()->route('machineries.index')
                          ->with('success', 'ماشین آلات و تجهیزات با موفقیت اضافه شد.');
@@ -36,20 +36,20 @@ class MachineryController extends Controller
 
     public function edit(Machinery $machinery)
     {
-        $types = Machinery::pluck('type')->unique();
+        $types = Machinery::distinct()->pluck('type');
         
         return view('admin.helpers-data.machineries.edit', compact('machinery','types'));
     }
 
     public function update(Request $request, Machinery $machinery)
     {
-        $request->validate([
+        $validated = $request->validate([
             'type' => 'required|string|max:255',
             'name' => 'required|string|max:255',
             'plate' => 'nullable|string|max:255',
         ]);
 
-        $machinery->update($request->all());
+        $machinery->update($validated);
 
         return redirect()->route('machineries.index')
                          ->with('success', 'ماشین آلات و تجهیزات با موفقیت ویرایش شد.');
@@ -57,10 +57,19 @@ class MachineryController extends Controller
 
     public function destroy(Machinery $machinery)
     {
+        // Check for related records
+        if ($machinery->documents()->exists() || 
+            $machinery->insurances()->exists() || 
+            $machinery->inspections()->exists() ||
+            $machinery->services()->exists()) {
+            alert()->error('خطا', 'امکان حذف وجود ندارد. ماشین دارای سوابق مرتبط است.');
+            return redirect()->route('machineries.index');
+        }
+
         $machinery->delete();
 
-        return redirect()->route('machineries.index')
-                         ->with('success', 'ماشین آلات و تجهیزات با موفقیت حذف شد.');
+        alert()->success('موفق', 'ماشین آلات و تجهیزات با موفقیت حذف شد.');
+        return redirect()->route('machineries.index');
     }
 
     public function dataEntry()

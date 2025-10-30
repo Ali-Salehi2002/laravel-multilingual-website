@@ -60,6 +60,12 @@ class InspectionChecklistItemController extends Controller
 
     public function destroy(InspectionChecklistItem $inspectionChecklistItem)
     {
+        // Check if item is used in any inspection responses
+        if ($inspectionChecklistItem->inspectionItemResponses()->exists()) {
+            alert()->error('خطا', 'امکان حذف وجود ندارد. این مورد در بازرسی‌ها استفاده شده است.');
+            return redirect()->route('inspection-checklist-items.index');
+        }
+
         $inspectionChecklistItem->delete();
 
         alert()->success('موفق', 'مورد چک لیست با موفقیت حذف شد');

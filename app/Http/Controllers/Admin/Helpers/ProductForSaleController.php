@@ -63,11 +63,18 @@ class ProductForSaleController extends Controller
     }
 
 
-  public function destroy(ProductForSale $product)
+    public function destroy(ProductForSale $product)
     {
+        // Check if product is used in any sales
+        if ($product->saleProducts()->exists()) {
+            alert()->error('خطا', 'امکان حذف وجود ندارد. این محصول در فروش‌ها استفاده شده است.');
+            return redirect()->route('sale.products.index');
+        }
+
         $product->delete();
-        return redirect()->route('sale.products.index')
-                        ->with('success', 'Product deleted successfully.');
+        
+        alert()->success('موفق', 'محصول با موفقیت حذف شد.');
+        return redirect()->route('sale.products.index');
     }
 
 }

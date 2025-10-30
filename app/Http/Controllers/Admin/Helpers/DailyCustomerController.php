@@ -95,8 +95,16 @@ class DailyCustomerController extends Controller
 
     public function destroy(DailyCustomer $daily_customer)
     {
+        // Check if customer has related concrete sales
+        if ($daily_customer->concreteSales()->exists()) {
+            alert()->error('خطا', 'امکان حذف وجود ندارد. این مشتری دارای فروش‌های ثبت شده است.');
+            return redirect()->route('daily-customers.index');
+        }
+
         $daily_customer->delete();
-        return redirect()->route('daily-customers.index')->with('success', 'مشتری حذف شد.');
+        
+        alert()->success('موفق', 'مشتری حذف شد.');
+        return redirect()->route('daily-customers.index');
     }
 
     public function picker(Request $request)

@@ -61,8 +61,15 @@ class SupplierController extends Controller
 
     public function destroy(Supplier $supplier)
     {
+        // Check if supplier has related daily input materials
+        if ($supplier->dailyInputMaterials()->exists() || $supplier->dailyInputIngredients()->exists()) {
+            alert()->error('خطا', 'امکان حذف وجود ندارد. این تأمین‌کننده دارای سوابق خرید است.');
+            return redirect()->route('suppliers.index');
+        }
+
         $supplier->delete();
-        return redirect()->route('suppliers.index')
-            ->with('success', 'تأمین‌کننده حذف شد.');
+        
+        alert()->success('موفق', 'تأمین‌کننده حذف شد.');
+        return redirect()->route('suppliers.index');
     }
 }

@@ -32,9 +32,13 @@ class MachineryAdditionalInfoController extends Controller
             'car_color' => 'nullable|string|max:255',        // رنگ خودرو
         ]);
 
-        $machinery->additionalInfo()->updateOrCreate([], $data);
+        $machinery->additionalInfo()->updateOrCreate(
+            ['machinery_id' => $machinery->id],
+            $data
+        );
 
-        return redirect()->route('machineries.index');
+        return redirect()->route('machineries.index')
+                         ->with('success', 'اطلاعات تکمیلی با موفقیت ذخیره شد.');
     }
 
 }

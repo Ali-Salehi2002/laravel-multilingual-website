@@ -49,13 +49,17 @@ class VehicleInsuranceController extends Controller
             'end_date' => 'nullable|string',
         ]);
 
-        // Convert Jalali to Gregorian
-        if (!empty($data['start_date'])) {
-            $data['start_date'] = Jalalian::fromFormat('Y/m/d', $data['start_date'])->toCarbon()->format('Y-m-d');
-        }
+        // Convert Jalali to Gregorian with error handling
+        try {
+            if (!empty($data['start_date'])) {
+                $data['start_date'] = Jalalian::fromFormat('Y/m/d', $data['start_date'])->toCarbon()->format('Y-m-d');
+            }
 
-        if (!empty($data['end_date'])) {
-            $data['end_date'] = Jalalian::fromFormat('Y/m/d', $data['end_date'])->toCarbon()->format('Y-m-d');
+            if (!empty($data['end_date'])) {
+                $data['end_date'] = Jalalian::fromFormat('Y/m/d', $data['end_date'])->toCarbon()->format('Y-m-d');
+            }
+        } catch (\Exception $e) {
+            return back()->withErrors(['start_date' => 'فرمت تاریخ نامعتبر است. از فرمت YYYY/MM/DD استفاده کنید.'])->withInput();
         }
 
         VehicleInsurance::create($data);
@@ -89,13 +93,17 @@ class VehicleInsuranceController extends Controller
             'end_date' => 'nullable|string',
         ]);
 
-        // Convert Jalali to Gregorian
-        if (!empty($data['start_date'])) {
-            $data['start_date'] = Jalalian::fromFormat('Y/m/d', $data['start_date'])->toCarbon()->format('Y-m-d');
-        }
+        // Convert Jalali to Gregorian with error handling
+        try {
+            if (!empty($data['start_date'])) {
+                $data['start_date'] = Jalalian::fromFormat('Y/m/d', $data['start_date'])->toCarbon()->format('Y-m-d');
+            }
 
-        if (!empty($data['end_date'])) {
-            $data['end_date'] = Jalalian::fromFormat('Y/m/d', $data['end_date'])->toCarbon()->format('Y-m-d');
+            if (!empty($data['end_date'])) {
+                $data['end_date'] = Jalalian::fromFormat('Y/m/d', $data['end_date'])->toCarbon()->format('Y-m-d');
+            }
+        } catch (\Exception $e) {
+            return back()->withErrors(['start_date' => 'فرمت تاریخ نامعتبر است. از فرمت YYYY/MM/DD استفاده کنید.'])->withInput();
         }
 
         $vehicleInsurance->update($data);

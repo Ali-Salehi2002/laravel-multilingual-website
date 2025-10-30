@@ -97,7 +97,27 @@ class UserController extends Controller
  
     public function destroy(User $user)
     {
+        // Prevent deleting user with related records
+        if ($user->dailyReports()->exists() || 
+            $user->truckMixerInspections()->exists() ||
+            $user->dailyMachinaryBreakdowns()->exists() ||
+            $user->dailyMachineries()->exists()) {
+            alert()->error('خطا', 'امکان حذف وجود ندارد. این کاربر دارای سوابق فعالیت است.');
+            return back();
+        }
+
+        // Prevent deleting the last admin
+        if ($user->is_superuser) {
+            $adminCount = User::where('is_superuser', 1)->count();
+            if ($adminCount <= 1) {
+                alert()->error('خطا', 'امکان حذف آخرین مدیر سیستم وجود ندارد.');
+                return back();
+            }
+        }
+
         $user->delete();
+        
+        alert()->success('موفق', 'کاربر با موفقیت حذف شد.');
         return back();
     }
 }

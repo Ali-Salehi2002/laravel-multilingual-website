@@ -342,8 +342,16 @@ class TenderController extends Controller
 
     public function destroy(Tender $tender)
     {
+        // Check for related records
+        if ($tender->tenderComments()->exists() || $tender->tenderControles()->exists()) {
+            alert()->error('خطا', 'امکان حذف وجود ندارد. این مناقصه دارای نظرات یا کنترل‌های مرتبط است.');
+            return redirect()->route('tenders.index');
+        }
+
         $tender->delete();
-        return redirect()->route('tenders.index')->with('success', 'مناقصه حذف شد.');
+        
+        alert()->success('موفق', 'مناقصه حذف شد.');
+        return redirect()->route('tenders.index');
     }
 
     public function updateStatus(Request $request, Tender $tender)

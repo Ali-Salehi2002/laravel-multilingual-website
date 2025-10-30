@@ -60,12 +60,16 @@ class TruckMixerInspectionController extends Controller
             'inspection_date' => 'required|string',
         ]);
 
-        // Convert Jalali date to Gregorian
-        if (!empty($data['inspection_date'])) {
-            $data['inspection_date'] = Jalalian::fromFormat('Y/m/d', $data['inspection_date'])->toCarbon();
+        // Convert Jalali date to Gregorian with error handling
+        try {
+            if (!empty($data['inspection_date'])) {
+                $data['inspection_date'] = Jalalian::fromFormat('Y/m/d', $data['inspection_date'])->toCarbon();
+            }
+        } catch (\Exception $e) {
+            return back()->withErrors(['inspection_date' => 'فرمت تاریخ نامعتبر است. از فرمت YYYY/MM/DD استفاده کنید.'])->withInput();
         }
 
-        $data['user_id'] = auth()->user()->id;
+        $data['user_id'] = auth()->id();
 
         // Create inspection
         $inspection = TruckMixerInspection::create($data);
@@ -111,9 +115,13 @@ class TruckMixerInspectionController extends Controller
             'inspection_date' => 'required|string',
         ]);
 
-        // Convert Jalali date to Gregorian
-        if (!empty($data['inspection_date'])) {
-            $data['inspection_date'] = Jalalian::fromFormat('Y/m/d', $data['inspection_date'])->toCarbon();
+        // Convert Jalali date to Gregorian with error handling
+        try {
+            if (!empty($data['inspection_date'])) {
+                $data['inspection_date'] = Jalalian::fromFormat('Y/m/d', $data['inspection_date'])->toCarbon();
+            }
+        } catch (\Exception $e) {
+            return back()->withErrors(['inspection_date' => 'فرمت تاریخ نامعتبر است. از فرمت YYYY/MM/DD استفاده کنید.'])->withInput();
         }
 
         $truckMixerInspection->update($data);

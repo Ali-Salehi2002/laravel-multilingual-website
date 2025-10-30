@@ -19,20 +19,24 @@ class DailyMachineryController extends Controller
 
     public function store(Request $request)
     {
-      $validated = $request->validate([
+        $validated = $request->validate([
             'daily_report_id' => 'required|exists:daily_reports,id',
             'machine_name' => 'required|string|max:255',
             'unit' => 'required|string|max:50',
             'count' => 'required|integer|min:0',
-            'active' => 'required|integer|min:0',
-            'inactive' => 'required|integer|min:0',
+            'active' => 'required|integer|min:0|lte:count',
+            'inactive' => 'required|integer|min:0|lte:count',
             'location' => 'required|string|max:255',
             'owner' => 'required|string|max:255',
             'notes' => 'nullable|string',
         ]);
 
+        // Validate that active + inactive <= count
+        if ($validated['active'] + $validated['inactive'] > $validated['count']) {
+            return back()->withErrors(['active' => 'مجموع فعال و غیرفعال نمی‌تواند بیشتر از تعداد کل باشد.'])->withInput();
+        }
 
-        $validated['user_id'] = auth()->user()->id;
+        $validated['user_id'] = auth()->id();
 
         DailyMachinery::create($validated);
 
@@ -53,12 +57,17 @@ class DailyMachineryController extends Controller
             'machine_name' => 'required|string|max:255',
             'unit' => 'required|string|max:50',
             'count' => 'required|integer|min:0',
-            'active' => 'required|integer|min:0',
-            'inactive' => 'required|integer|min:0',
+            'active' => 'required|integer|min:0|lte:count',
+            'inactive' => 'required|integer|min:0|lte:count',
             'location' => 'required|string|max:255',
             'owner' => 'required|string|max:255',
             'notes' => 'nullable|string',
         ]);
+
+        // Validate that active + inactive <= count
+        if ($validated['active'] + $validated['inactive'] > $validated['count']) {
+            return back()->withErrors(['active' => 'مجموع فعال و غیرفعال نمی‌تواند بیشتر از تعداد کل باشد.'])->withInput();
+        }
 
         $dailyMachinery->update($validated);
 

@@ -52,12 +52,16 @@ class MachineServiceController extends Controller
             'tire_pressure' => 'boolean',
         ]);
 
-        // Convert Jalali to Gregorian before saving
-        if (!empty($data['previous_date'])) {
-            $data['previous_date'] = Jalalian::fromFormat('Y/m/d', $data['previous_date'])->toCarbon();
-        }
-        if (!empty($data['next_date'])) {
-            $data['next_date'] = Jalalian::fromFormat('Y/m/d', $data['next_date'])->toCarbon();
+        // Convert Jalali to Gregorian before saving with error handling
+        try {
+            if (!empty($data['previous_date'])) {
+                $data['previous_date'] = Jalalian::fromFormat('Y/m/d', $data['previous_date'])->toCarbon();
+            }
+            if (!empty($data['next_date'])) {
+                $data['next_date'] = Jalalian::fromFormat('Y/m/d', $data['next_date'])->toCarbon();
+            }
+        } catch (\Exception $e) {
+            return back()->withErrors(['next_date' => 'فرمت تاریخ نامعتبر است. از فرمت YYYY/MM/DD استفاده کنید.'])->withInput();
         }
 
         MachineService::create($data);
@@ -156,11 +160,16 @@ class MachineServiceController extends Controller
             'tire_pressure' => 'boolean',
         ]);
 
-        if (!empty($data['previous_date'])) {
-        $data['previous_date'] = Jalalian::fromFormat('Y/m/d', $data['previous_date'])->toCarbon();
-        }
-        if (!empty($data['next_date'])) {
-            $data['next_date'] = Jalalian::fromFormat('Y/m/d', $data['next_date'])->toCarbon();
+        // Convert Jalali to Gregorian with error handling
+        try {
+            if (!empty($data['previous_date'])) {
+                $data['previous_date'] = Jalalian::fromFormat('Y/m/d', $data['previous_date'])->toCarbon();
+            }
+            if (!empty($data['next_date'])) {
+                $data['next_date'] = Jalalian::fromFormat('Y/m/d', $data['next_date'])->toCarbon();
+            }
+        } catch (\Exception $e) {
+            return back()->withErrors(['next_date' => 'فرمت تاریخ نامعتبر است. از فرمت YYYY/MM/DD استفاده کنید.'])->withInput();
         }
 
         $machineService->update($data);
@@ -171,14 +180,14 @@ class MachineServiceController extends Controller
     public function destroy(MachineService $machineService)
     {
         $machineService->delete();
-        return redirect()->route('machine_services.index')->with('success', 'سرویس حذف شد.');
+        return redirect()->route('machine-services.index')->with('success', 'سرویس حذف شد.');
     }
 
     public function lastService(Machinery $machinery)
     {
         $lastService = $machinery->latestService()->select('next_date', 'next_km')->first();
 
-        if ($lastService) {
+        if ($lastService && $lastService->next_date) {
             $lastService->next_date_jalali = Jalalian::fromDateTime($lastService->next_date)->format('Y/m/d');
         }
 

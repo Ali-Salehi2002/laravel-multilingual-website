@@ -32,8 +32,13 @@ class VehicleInspectionController extends Controller
             'valid_until' => 'nullable|string',
         ]);
 
-        if (!empty($data['valid_until'])) {
-            $data['valid_until'] = Jalalian::fromFormat('Y/m/d', $data['valid_until'])->toCarbon()->format('Y-m-d');
+        // Convert Jalali to Gregorian with error handling
+        try {
+            if (!empty($data['valid_until'])) {
+                $data['valid_until'] = Jalalian::fromFormat('Y/m/d', $data['valid_until'])->toCarbon()->format('Y-m-d');
+            }
+        } catch (\Exception $e) {
+            return back()->withErrors(['valid_until' => 'فرمت تاریخ نامعتبر است. از فرمت YYYY/MM/DD استفاده کنید.'])->withInput();
         }
 
         VehicleInspection::create($data);
@@ -58,8 +63,13 @@ class VehicleInspectionController extends Controller
             'valid_until' => 'nullable|string',
         ]);
 
-        if (!empty($data['valid_until'])) {
-            $data['valid_until'] = Jalalian::fromFormat('Y/m/d', $data['valid_until'])->toCarbon()->format('Y-m-d');
+        // Convert Jalali to Gregorian with error handling
+        try {
+            if (!empty($data['valid_until'])) {
+                $data['valid_until'] = Jalalian::fromFormat('Y/m/d', $data['valid_until'])->toCarbon()->format('Y-m-d');
+            }
+        } catch (\Exception $e) {
+            return back()->withErrors(['valid_until' => 'فرمت تاریخ نامعتبر است. از فرمت YYYY/MM/DD استفاده کنید.'])->withInput();
         }
 
         $vehicleInspection->update($data);
