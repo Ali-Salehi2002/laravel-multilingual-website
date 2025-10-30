@@ -72,6 +72,7 @@
                         <tbody class="bg-white divide-y divide-gray-400">
                             @foreach($machineries as $machinery)
                                 @php
+                                    // Insurance expiration check
                                     $endDate = optional($machinery->latestInsurance)->end_date;
                                     $cellClass = '';
                                     $textClass = 'text-gray-900';
@@ -86,6 +87,24 @@
                                         } elseif ($today->diffInDays($end) <= 10) {
                                             $cellClass = 'bg-yellow-100 border-r-4 border-yellow-600';
                                             $textClass = 'text-yellow-900 font-bold';
+                                        }
+                                    }
+
+                                    // Inspection expiration check
+                                    $inspectionDate = optional($machinery->latestInspection)->valid_until;
+                                    $inspectionCellClass = '';
+                                    $inspectionTextClass = 'text-gray-900';
+
+                                    if ($inspectionDate) {
+                                        $today = \Carbon\Carbon::today();
+                                        $inspectionEnd = \Carbon\Carbon::parse($inspectionDate);
+
+                                        if ($inspectionEnd->isPast()) {
+                                            $inspectionCellClass = 'bg-red-100 border-r-4 border-red-600';
+                                            $inspectionTextClass = 'text-red-900 font-bold';
+                                        } elseif ($today->diffInDays($inspectionEnd) <= 10) {
+                                            $inspectionCellClass = 'bg-yellow-100 border-r-4 border-yellow-600';
+                                            $inspectionTextClass = 'text-yellow-900 font-bold';
                                         }
                                     }
                                 @endphp
@@ -104,10 +123,10 @@
                                             {{ $endDate ? \Morilog\Jalali\Jalalian::fromDateTime($endDate)->format('Y/m/d') : '-' }}
                                         </span>
                                     </td>
-                                    <td class="px-2 sm:px-4 py-2 sm:py-3 whitespace-nowrap text-xs sm:text-sm text-gray-900 text-center">
-                                        {{ optional($machinery->latestInspection)->valid_until
-                                            ? \Morilog\Jalali\Jalalian::fromDateTime($machinery->latestInspection->valid_until)->format('Y/m/d')
-                                            : '-' }}
+                                    <td class="px-2 sm:px-4 py-2 sm:py-3 whitespace-nowrap text-xs sm:text-sm text-center {{ $inspectionCellClass }}">
+                                        <span class="{{ $inspectionTextClass }}">
+                                            {{ $inspectionDate ? \Morilog\Jalali\Jalalian::fromDateTime($inspectionDate)->format('Y/m/d') : '-' }}
+                                        </span>
                                     </td>
                                 </tr>
                             @endforeach
