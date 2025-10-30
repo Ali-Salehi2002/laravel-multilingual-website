@@ -41,8 +41,7 @@ use App\Http\Controllers\Admin\Helpers\{
 use App\Http\Controllers\Admin\Tender\{
     TenderController,
     TenderCommentController,
-    TenderControleController,
-    TenderGuaranteeController
+    TenderControleController
 };
 use App\Http\Controllers\Admin\Machin\{
     MachineServiceController,
@@ -198,9 +197,6 @@ Route::get('tender_controles/inspectors', [TenderControleController::class, 'get
 Route::resource('tender_controles', TenderControleController::class)->only(['store', 'update']);
 Route::get('tender_controles/{tender}', [TenderControleController::class, 'show'])->name('tender_controles.show');
 
-// 📋 Tender Guarantees
-Route::get('tender-guarantees/{tender}', [TenderGuaranteeController::class, 'show'])->name('tender-guarantees.show');
-Route::put('tender-guarantees/{tender}', [TenderGuaranteeController::class, 'update'])->name('tender-guarantees.update');
 Route::resource('machineries', MachineryController::class);
 
 // 📄 Machinery Documents

@@ -114,24 +114,6 @@
                                         <span class="text-gray-500 font-medium">بازدید:</span> {{ \Morilog\Jalali\Jalalian::fromDateTime($tender->visit_date)->format('y/m/d') }}
                                     </div>
                                 @endif
-                                
-                                @if($tender->status !== 'in_progress')
-                                    @if($tender->guarantee_letter)
-                                        <span class="inline-flex items-center px-2 py-1 rounded-md text-sm font-semibold bg-emerald-100 text-emerald-800 border border-emerald-300" title="ضمانت نامه دریافت شده">
-                                            <svg class="w-3.5 h-3.5 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4"></path>
-                                            </svg>
-                                            ضمانت
-                                        </span>
-                                    @else
-                                        <span class="inline-flex items-center px-2 py-1 rounded-md text-sm font-semibold bg-rose-100 text-rose-800 border border-rose-300" title="ضمانت نامه دریافت نشده">
-                                            <svg class="w-3.5 h-3.5 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                                            </svg>
-                                            ضمانت
-                                        </span>
-                                    @endif
-                                @endif
                             </div>
                         @else
                             <div class="space-y-1.5">
@@ -141,24 +123,6 @@
                                     </div>
                                 @else
                                     <span class="text-gray-400 text-sm">-</span>
-                                @endif
-                                
-                                @if($tender->status !== 'in_progress')
-                                    @if($tender->guarantee_letter)
-                                        <span class="inline-flex items-center px-2 py-1 rounded-md text-sm font-semibold bg-emerald-100 text-emerald-800 border border-emerald-300" title="ضمانت نامه دریافت شده">
-                                            <svg class="w-3.5 h-3.5 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4"></path>
-                                            </svg>
-                                            ضمانت
-                                        </span>
-                                    @else
-                                        <span class="inline-flex items-center px-2 py-1 rounded-md text-sm font-semibold bg-rose-100 text-rose-800 border border-rose-300" title="ضمانت نامه دریافت نشده">
-                                            <svg class="w-3.5 h-3.5 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                                            </svg>
-                                            ضمانت
-                                        </span>
-                                    @endif
                                 @endif
                             </div>
                         @endif
@@ -209,17 +173,6 @@
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
                                     </svg>
                                 </a>
-                            @endcan
-                            @can('Management-of-guarantees')
-                                @if(in_array($tender->status, ['approved', 'participated', 'won', 'lost', 'didnt_participate']))
-                                    <a href="{{ route('tender-guarantees.show', $tender) }}" 
-                                       class="inline-flex items-center justify-center p-1 sm:p-1.5 border sm:border-2 border-emerald-600 hover:bg-emerald-600 text-emerald-600 hover:text-white rounded-md transition-all"
-                                       title="ضمانت نامه">
-                                        <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
-                                        </svg>
-                                    </a>
-                                @endif
                             @endcan
                         </div>
                     </td>
