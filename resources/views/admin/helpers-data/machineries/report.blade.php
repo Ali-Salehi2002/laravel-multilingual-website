@@ -34,72 +34,8 @@
                     </h2>
                 </div>
 
-                <!-- Mobile Cards View -->
-                <div class="block lg:hidden divide-y divide-gray-200">
-                    @foreach($machineries as $machinery)
-                        @php
-                            $endDate = optional($machinery->latestInsurance)->end_date;
-                            $bgClass = 'bg-gray-50';
-                            $statusClass = 'bg-gray-100 text-gray-800';
-                            $statusText = 'نامشخص';
-
-                            if ($endDate) {
-                                $today = \Carbon\Carbon::today();
-                                $end = \Carbon\Carbon::parse($endDate);
-
-                                if ($end->isPast()) {
-                                    $bgClass = 'bg-red-50';
-                                    $statusClass = 'bg-red-100 text-red-800';
-                                    $statusText = 'منقضی شده';
-                                } elseif ($today->diffInDays($end) <= 10) {
-                                    $bgClass = 'bg-yellow-50';
-                                    $statusClass = 'bg-yellow-100 text-yellow-800';
-                                    $statusText = 'نزدیک انقضا';
-                                } else {
-                                    $statusClass = 'bg-green-100 text-green-800';
-                                    $statusText = 'معتبر';
-                                }
-                            }
-                        @endphp
-                        <div class="p-3 {{ $bgClass }} transition-colors duration-150">
-                            <div class="space-y-2">
-                                <div class="flex items-center justify-between">
-                                    <div class="flex items-center gap-2">
-                                        <span class="inline-flex items-center justify-center w-8 h-8 bg-green-100 text-green-600 rounded font-bold text-xs">
-                                            {{ $loop->iteration }}
-                                        </span>
-                                        <div>
-                                            <div class="text-sm font-semibold text-gray-900">{{ $machinery->name ?? '-' }}</div>
-                                            <div class="text-xs text-gray-500">{{ $machinery->plate ?? '-' }}</div>
-                                        </div>
-                                    </div>
-                                    <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-semibold {{ $statusClass }}">
-                                        {{ $statusText }}
-                                    </span>
-                                </div>
-                                <div class="grid grid-cols-2 gap-2 text-xs">
-                                    <div class="bg-white p-2 rounded">
-                                        <div class="text-gray-500 mb-1">بیمه</div>
-                                        <div class="font-semibold">
-                                            {{ $endDate ? \Morilog\Jalali\Jalalian::fromDateTime($endDate)->format('Y/m/d') : '-' }}
-                                        </div>
-                                    </div>
-                                    <div class="bg-white p-2 rounded">
-                                        <div class="text-gray-500 mb-1">معاینه فنی</div>
-                                        <div class="font-semibold">
-                                            {{ optional($machinery->latestInspection)->valid_until
-                                                ? \Morilog\Jalali\Jalalian::fromDateTime($machinery->latestInspection->valid_until)->format('Y/m/d')
-                                                : '-' }}
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    @endforeach
-                </div>
-
-                <!-- Desktop Table View -->
-                <div class="hidden lg:block overflow-x-auto">
+                <!-- Table View (All Devices) -->
+                <div class="overflow-x-auto">
                     <table class="min-w-full divide-y divide-gray-200">
                         <thead class="bg-gray-50">
                             <tr>

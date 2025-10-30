@@ -62,7 +62,7 @@
                 </a>
             @endcan
 
-            @can('view-machineries')
+            <!-- @can('view-machineries')
                 <a href="{{ route('machineries.documents.all') }}" 
                    class="bg-white rounded-lg shadow-sm border border-gray-200 p-4 hover:shadow-md hover:border-indigo-300 transition-all duration-200 group">
                     <div class="flex items-start gap-3">
@@ -77,7 +77,7 @@
                         </div>
                     </div>
                 </a>
-            @endcan
+            @endcan -->
 
         </div>
     </div>
