@@ -1,6 +1,6 @@
 @component('admin.layouts.content', ['title' => $inspection->exists ? 'ویرایش معاینه فنی' : 'ثبت معاینه فنی جدید', 'breadcrumbs' => [
     ['label' => 'ماشین آلات و تجهیزات', 'url' => route('machineries.section')],
-    ['label' => 'معاینه فنی', 'url' => route('vehicle-inspection.index')],
+    ['label' => 'معاینه فنی', 'url' => route('vehicle-inspections.index')],
     ['label' => $inspection->exists ? 'ویرایش' : 'ثبت']
 ]])
 
