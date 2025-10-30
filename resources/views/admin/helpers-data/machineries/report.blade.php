@@ -24,13 +24,13 @@
             <!-- Table Card -->
             <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
                 <!-- Table Header -->
-                <div class="bg-green-600 px-3 py-2 sm:px-4 sm:py-2.5">
-                    <h2 class="text-sm sm:text-base font-semibold text-white flex items-center gap-2">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="bg-green-600 px-2 py-1.5 sm:px-4 sm:py-2.5">
+                    <h2 class="text-xs sm:text-base font-semibold text-white flex items-center gap-1 sm:gap-2">
+                        <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
                         </svg>
                         <span>وضعیت بیمه و معاینه</span>
-                        <span class="mr-auto text-xs bg-green-700 px-2 py-0.5 rounded">{{ $machineries->total() }} دستگاه</span>
+                        <span class="mr-auto text-xs bg-green-700 px-1.5 py-0.5 sm:px-2 rounded">{{ $machineries->total() }}</span>
                     </h2>
                 </div>
 
@@ -39,37 +39,37 @@
                     <table class="min-w-full divide-y divide-gray-200">
                         <thead class="bg-gray-50">
                             <tr>
-                                <th scope="col" class="px-4 py-2.5 text-center text-xs font-bold text-gray-700 uppercase">
+                                <th scope="col" class="px-2 sm:px-4 py-2 sm:py-2.5 text-center text-xs font-bold text-gray-700 uppercase">
                                     #
                                 </th>
-                                <th scope="col" class="px-4 py-2.5 text-center text-xs font-bold text-gray-700 uppercase">
+                                <th scope="col" class="px-2 sm:px-4 py-2 sm:py-2.5 text-center text-xs font-bold text-gray-700 uppercase">
                                     <div class="flex items-center justify-center gap-1">
-                                        <svg class="w-3.5 h-3.5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <svg class="w-3.5 h-3.5 text-green-600 hidden sm:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"></path>
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"></path>
                                         </svg>
-                                        مشخصات خودرو
+                                        خودرو
                                     </div>
                                 </th>
-                                <th scope="col" class="px-4 py-2.5 text-center text-xs font-bold text-gray-700 uppercase">
+                                <th scope="col" class="px-2 sm:px-4 py-2 sm:py-2.5 text-center text-xs font-bold text-gray-700 uppercase">
                                     <div class="flex items-center justify-center gap-1">
-                                        <svg class="w-3.5 h-3.5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <svg class="w-3.5 h-3.5 text-blue-600 hidden sm:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
                                         </svg>
-                                        تاریخ اعتبار بیمه شخص ثالث
+                                        بیمه
                                     </div>
                                 </th>
-                                <th scope="col" class="px-4 py-2.5 text-center text-xs font-bold text-gray-700 uppercase">
+                                <th scope="col" class="px-2 sm:px-4 py-2 sm:py-2.5 text-center text-xs font-bold text-gray-700 uppercase">
                                     <div class="flex items-center justify-center gap-1">
-                                        <svg class="w-3.5 h-3.5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <svg class="w-3.5 h-3.5 text-purple-600 hidden sm:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
                                         </svg>
-                                        تاریخ اعتبار معاینه فنی
+                                        معاینه فنی
                                     </div>
                                 </th>
                             </tr>
                         </thead>
-                        <tbody class="bg-white divide-y divide-gray-200">
+                        <tbody class="bg-white divide-y divide-gray-400">
                             @foreach($machineries as $machinery)
                                 @php
                                     $endDate = optional($machinery->latestInsurance)->end_date;
@@ -90,21 +90,21 @@
                                     }
                                 @endphp
                                 <tr class="hover:bg-green-50 transition-colors duration-150 group">
-                                    <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-900 text-center">
-                                        <span class="inline-flex items-center justify-center w-7 h-7 bg-gray-100 group-hover:bg-green-100 rounded font-bold text-gray-700 group-hover:text-green-600 text-xs">
+                                    <td class="px-1 sm:px-4 py-2 sm:py-3 whitespace-nowrap text-sm text-gray-900 text-center">
+                                        <span class="inline-flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 bg-gray-100 group-hover:bg-green-100 rounded font-bold text-gray-700 group-hover:text-green-600 text-xs">
                                             {{ $loop->iteration }}
                                         </span>
                                     </td>
-                                    <td class="px-4 py-3 whitespace-nowrap text-sm text-center">
+                                    <td class="px-2 sm:px-4 py-2 sm:py-3 whitespace-nowrap text-xs sm:text-sm text-center">
                                         <div class="font-semibold text-gray-900">{{ $machinery->name ?? '-' }}</div>
                                         <div class="text-xs text-gray-500">{{ $machinery->plate ?? '-' }}</div>
                                     </td>
-                                    <td class="px-4 py-3 whitespace-nowrap text-sm text-center {{ $cellClass }}">
+                                    <td class="px-2 sm:px-4 py-2 sm:py-3 whitespace-nowrap text-xs sm:text-sm text-center {{ $cellClass }}">
                                         <span class="{{ $textClass }}">
                                             {{ $endDate ? \Morilog\Jalali\Jalalian::fromDateTime($endDate)->format('Y/m/d') : '-' }}
                                         </span>
                                     </td>
-                                    <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-900 text-center">
+                                    <td class="px-2 sm:px-4 py-2 sm:py-3 whitespace-nowrap text-xs sm:text-sm text-gray-900 text-center">
                                         {{ optional($machinery->latestInspection)->valid_until
                                             ? \Morilog\Jalali\Jalalian::fromDateTime($machinery->latestInspection->valid_until)->format('Y/m/d')
                                             : '-' }}
