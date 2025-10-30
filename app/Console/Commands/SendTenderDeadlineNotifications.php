@@ -86,13 +86,16 @@ class SendTenderDeadlineNotifications extends Command
 
                     // Send SMS using Kavenegar VerifyLookup with template
                     // Template: tender-deadline-reminder
-                    // Uses: token20 for title, token10 for employer, token for deadline
+                    // IMPORTANT: token10 must be 7th param, token20 must be 8th param
                     Kavenegar::VerifyLookup(
-                        $number,
-                        $deadline,      // token
-                        $employer,      // token10
-                        $tenderTitle,   // token20
-                        "tender-deadline-reminder"
+                        $number,                        // 1. receptor (phone number)
+                        $deadline,                      // 2. token
+                        null,                           // 3. token2 (not used)
+                        null,                           // 4. token3 (not used)
+                        "tender-deadline-reminder",     // 5. template name
+                        null,                           // 6. type
+                        $employer,                      // 7. token10 (MUST be 7th param!)
+                        $tenderTitle                    // 8. token20 (MUST be 8th param!)
                     );
 
                     $this->info("✓ SMS sent to {$number}");
