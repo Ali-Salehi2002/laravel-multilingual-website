@@ -1,6 +1,6 @@
 @component('admin.layouts.content', ['title' => $insurance->exists ? 'ویرایش بیمه نامه' : 'ثبت بیمه نامه جدید', 'breadcrumbs' => [
     ['label' => 'ماشین آلات و تجهیزات', 'url' => route('machineries.section')],
-    ['label' => 'بیمه نامه‌ها', 'url' => route('vehicle-insurance.index')],
+    ['label' => 'بیمه نامه‌ها', 'url' => route('vehicle-insurances.index')],
     ['label' => $insurance->exists ? 'ویرایش' : 'ثبت']
 ]])
 
