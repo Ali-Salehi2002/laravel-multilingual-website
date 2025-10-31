@@ -65,7 +65,7 @@
                     </form>
 
                     <!-- Action buttons -->
-                    @can('tenders.create')
+                    @can('central-office.tenders.create')
                         <div class="d-flex flex-wrap gap-1">
                             <a href="{{ route('tenders.create') }}" class="btn btn-success btn-sm rounded-pill px-3 d-flex align-items-center gap-1">
                                 <i class="bi bi-plus-circle"></i> افزودن
@@ -151,7 +151,7 @@
                                     @endphp
                                 <tr class="tender-row"
                                     style="
-                                        @can('tenders.update')
+                                        @can('central-office.tenders.update')
                                             @if($uniqueCommentersCount >= 4)
                                                 background-color: #c9ffc9; cursor:pointer;
                                             @elseif($userCanComment && !$userHasCommented)
@@ -167,7 +167,7 @@
                                             @endif
                                         @endcan
                                     "
-                                    @can('tenders.update')
+                                    @can('central-office.tenders.update')
                                         data-bs-toggle="collapse"
                                         data-bs-target="#comments-{{ $tender->id }}"
                                     @endcan
@@ -205,12 +205,12 @@
                                          </td>
                                          <td>
                                              <div class="d-flex justify-content-center gap-1 tenders-btn">
-                                                 @can('tenders.view')
+                                                 @can('central-office.tender-details.show')
                                                  <a href="{{ route('tenders.show', $tender->id) }}" class="btn btn-sm btn-outline-info rounded-pill">
                                                      <i data-feather="eye"></i>
                                                  </a>
                                                  @endcan
-                                                 @can('tenders.controle')
+                                                 @can('central-office.tender-details.controle')
                                                      @if(in_array($tender->status, ['approved', 'participated', 'won', 'lost', 'not_participated']))
                                                          <a href="{{ route('tender_controles.show', $tender->id) }}"
                                                          class="btn btn-sm btn-outline-success rounded-pill"
@@ -219,12 +219,12 @@
                                                          </a>
                                                      @endif
                                                  @endcan
-                                                 @can('tenders.edit')
+                                                 @can('central-office.tenders.edit')
                                                  <a href="{{ route('tenders.edit', $tender->id) }}" class="btn btn-sm btn-outline-primary rounded-pill">
                                                      <i data-feather="edit"></i>
                                                  </a>
                                                  @endcan
-                                                 @can('tenders.delete')
+                                                 @can('central-office.tenders.delete')
                                                  <form action="{{ route('tenders.destroy', $tender->id) }}" method="POST"
                                                      onsubmit="return confirm('آیا از حذف این مناقصه مطمئن هستید؟')">
                                                      @csrf
@@ -249,12 +249,12 @@
                                          </td>
                                          <td class="tenders-btn">
                                              <div class="d-flex justify-content-center gap-1">
-                                                 @can('tenders.view')
+                                                 @can('central-office.tenders.view')
                                                      <a href="{{ route('tenders.show', $tender->id) }}" class="btn btn-sm btn-outline-info rounded-pill">
                                                          <i data-feather="eye"></i>
                                                      </a>
                                                  @endcan
-                                                 @can('tenders.controle')
+                                                 @can('central-office.tender-details.controle')
                                                      @if(in_array($tender->status, ['approved', 'participated', 'won', 'lost', 'not_participated']))
                                                          <a href="{{ route('tender_controles.show', $tender->id) }}"
                                                          class="btn btn-sm btn-outline-success rounded-pill"
@@ -263,12 +263,12 @@
                                                          </a>
                                                      @endif
                                                  @endcan
-                                                 @can('tenders.edit')
+                                                 @can('central-office.tenders.edit')
                                                      <a href="{{ route('tenders.edit', $tender->id) }}" class="btn btn-sm btn-outline-primary rounded-pill">
                                                          <i data-feather="edit"></i>
                                                      </a>
                                                  @endcan
-                                                 @can('tenders.delete')
+                                                 @can('central-office.tenders.delete')
                                                      <form action="{{ route('tenders.destroy', $tender->id) }}" method="POST"
                                                          onsubmit="return confirm('آیا از حذف این مناقصه مطمئن هستید؟')">
                                                          @csrf
@@ -342,7 +342,7 @@
                                     {{-- Repeat the same row rendering as above --}}
                                 <tr class="tender-row"
                                     style="
-                                        @can('tenders.update')
+                                        @can('central-office.tenders.update')
                                             @if($uniqueCommentersCount >= 4)
                                                 background-color: #c9ffc9; cursor:pointer;
                                             @elseif($userCanComment && !$userHasCommented)
@@ -358,7 +358,7 @@
                                             @endif
                                         @endcan
                                     "
-                                    @can('tenders.update')
+                                    @can('central-office.tenders.update')
                                         data-bs-toggle="collapse"
                                         data-bs-target="#comments-{{ $tender->id }}"
                                     @endcan
@@ -394,12 +394,12 @@
                                         </td>
                                         <td>
                                             <div class="d-flex justify-content-center gap-1 tenders-btn">
-                                                @can('tenders.view')
+                                                @can('central-office.tenders.view')
                                                 <a href="{{ route('tenders.show', $tender->id) }}" class="btn btn-sm btn-outline-info rounded-pill">
                                                     <i data-feather="eye"></i>
                                                 </a>
                                                 @endcan
-                                                @can('tenders.controle')
+                                                @can('central-office.tender-details.controle')
                                                     @if(in_array($tender->status, ['approved', 'participated', 'won', 'lost', 'not_participated']))
                                                         <a href="{{ route('tender_controles.show', $tender->id) }}"
                                                         class="btn btn-sm btn-outline-success rounded-pill"
@@ -408,12 +408,12 @@
                                                         </a>
                                                     @endif
                                                 @endcan
-                                                @can('tenders.edit')
+                                                @can('central-office.tenders.edit')
                                                 <a href="{{ route('tenders.edit', $tender->id) }}" class="btn btn-sm btn-outline-primary rounded-pill">
                                                     <i data-feather="edit"></i>
                                                 </a>
                                                 @endcan
-                                                @can('tenders.delete')
+                                                @can('central-office.tenders.delete')
                                                 <form action="{{ route('tenders.destroy', $tender->id) }}" method="POST"
                                                     onsubmit="return confirm('آیا از حذف این مناقصه مطمئن هستید؟')">
                                                     @csrf
@@ -438,12 +438,12 @@
                                         </td>
                                         <td class="tenders-btn">
                                             <div class="d-flex justify-content-center gap-1">
-                                                @can('tenders.view')
+                                                @can('central-office.tenders.view')
                                                     <a href="{{ route('tenders.show', $tender->id) }}" class="btn btn-sm btn-outline-info rounded-pill">
                                                         <i data-feather="eye"></i>
                                                     </a>
                                                 @endcan
-                                                @can('tenders.controle')
+                                                @can('central-office.tender-details.controle')
                                                     @if(in_array($tender->status, ['approved', 'participated', 'won', 'lost', 'not_participated']))
                                                         <a href="{{ route('tender_controles.show', $tender->id) }}"
                                                         class="btn btn-sm btn-outline-success rounded-pill"
@@ -452,12 +452,12 @@
                                                         </a>
                                                     @endif
                                                 @endcan
-                                                @can('tenders.edit')
+                                                @can('central-office.tenders.edit')
                                                     <a href="{{ route('tenders.edit', $tender->id) }}" class="btn btn-sm btn-outline-primary rounded-pill">
                                                         <i data-feather="edit"></i>
                                                     </a>
                                                 @endcan
-                                                @can('tenders.delete')
+                                                @can('central-office.tenders.delete')
                                                     <form action="{{ route('tenders.destroy', $tender->id) }}" method="POST"
                                                         onsubmit="return confirm('آیا از حذف این مناقصه مطمئن هستید؟')">
                                                         @csrf
@@ -523,7 +523,7 @@
                                     @endphp
                                     <tr class="tender-row"
                                         style="
-                                            @can('tenders.update')
+                                            @can('central-office.tenders.update')
                                                 @if($uniqueCommentersCount >= 4)
                                                     background-color: #c9ffc9; cursor:pointer;
                                                 @elseif($userCanComment && !$userHasCommented)
@@ -539,7 +539,7 @@
                                                 @endif
                                             @endcan
                                         "
-                                        @can('tenders.update')
+                                        @can('central-office.tenders.update')
                                             data-bs-toggle="collapse"
                                             data-bs-target="#comments-{{ $tender->id }}"
                                         @endcan
@@ -571,12 +571,12 @@
                                             </td>
                                             <td>
                                                 <div class="d-flex justify-content-center gap-1 tenders-btn">
-                                                    @can('tenders.view')
+                                                    @can('central-office.tenders.view')
                                                     <a href="{{ route('tenders.show', $tender->id) }}" class="btn btn-sm btn-outline-info rounded-pill">
                                                         <i data-feather="eye"></i>
                                                     </a>
                                                     @endcan
-                                                    @can('tenders.controle')
+                                                    @can('central-office.tender-details.controle')
                                                         @if(in_array($tender->status, ['approved', 'participated', 'won', 'lost', 'not_participated']))
                                                             <a href="{{ route('tender_controles.show', $tender->id) }}"
                                                             class="btn btn-sm btn-outline-success rounded-pill"
@@ -585,12 +585,12 @@
                                                             </a>
                                                         @endif
                                                     @endcan
-                                                    @can('tenders.edit')
+                                                    @can('central-office.tenders.edit')
                                                     <a href="{{ route('tenders.edit', $tender->id) }}" class="btn btn-sm btn-outline-primary rounded-pill">
                                                         <i data-feather="edit"></i>
                                                     </a>
                                                     @endcan
-                                                    @can('tenders.delete')
+                                                    @can('central-office.tenders.delete')
                                                     <form action="{{ route('tenders.destroy', $tender->id) }}" method="POST"
                                                         onsubmit="return confirm('آیا از حذف این مناقصه مطمئن هستید؟')">
                                                         @csrf
@@ -615,12 +615,12 @@
                                             </td>
                                             <td class="tenders-btn">
                                                 <div class="d-flex justify-content-center gap-1">
-                                                    @can('tenders.view')
+                                                    @can('central-office.tenders.view')
                                                         <a href="{{ route('tenders.show', $tender->id) }}" class="btn btn-sm btn-outline-info rounded-pill">
                                                             <i data-feather="eye"></i>
                                                         </a>
                                                     @endcan
-                                                    @can('tenders.controle')
+                                                    @can('central-office.tender-details.controle')
                                                         @if(in_array($tender->status, ['approved', 'participated', 'won', 'lost', 'not_participated']))
                                                             <a href="{{ route('tender_controles.show', $tender->id) }}"
                                                             class="btn btn-sm btn-outline-success rounded-pill"
@@ -629,12 +629,12 @@
                                                             </a>
                                                         @endif
                                                     @endcan
-                                                    @can('tenders.edit')
+                                                    @can('central-office.tenders.edit')
                                                         <a href="{{ route('tenders.edit', $tender->id) }}" class="btn btn-sm btn-outline-primary rounded-pill">
                                                             <i data-feather="edit"></i>
                                                         </a>
                                                     @endcan
-                                                    @can('tenders.delete')
+                                                    @can('central-office.tenders.delete')
                                                         <form action="{{ route('tenders.destroy', $tender->id) }}" method="POST"
                                                             onsubmit="return confirm('آیا از حذف این مناقصه مطمئن هستید؟')">
                                                             @csrf
