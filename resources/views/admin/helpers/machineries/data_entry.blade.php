@@ -25,7 +25,7 @@
     @endcan
 
     {{-- ثبت سرویس و نگهداری دوره‌ای --}}
-    @can('machine-services.edit')
+    @can('View-periodic-service-and-maintenance')
       <a href="{{ route('machine-services.index') }}" class="helper" aria-label="ثبت سرویس و نگهداری دوره‌ای">
         <span class="icon icon--warning" aria-hidden="true">
           <i data-feather="refresh-cw" style="width:1.35rem;height:1.35rem;"></i>

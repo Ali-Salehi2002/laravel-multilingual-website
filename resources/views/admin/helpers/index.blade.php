@@ -12,23 +12,13 @@
       </a>
     @endcan
 
-    @can('Adding-customers-daily')
+    @can('initial-information.daily-customers')
       <a href="{{ route('daily-customers.index') }}" class="helper" aria-label="مشتریان">
         <span class="icon icon--success" aria-hidden="true">
           <i data-feather="users" style="width:1.35rem;height:1.35rem;"></i>
         </span>
         <span class="title">مشتریان</span>
         <span class="subtitle">اطلاعات مشتریان و تماس‌ها</span>
-      </a>
-    @endcan
-
-    @can('initial-information.suppliers.view')
-      <a href="{{ route('suppliers.index') }}" class="helper" aria-label="تأمین‌کنندگان">
-        <span class="icon icon--info" aria-hidden="true">
-          <i data-feather="truck" style="width:1.35rem;height:1.35rem;"></i>
-        </span>
-        <span class="title">تأمین‌کنندگان</span>
-        <span class="subtitle">مدیریت اطلاعات تأمین‌کنندگان</span>
       </a>
     @endcan
 

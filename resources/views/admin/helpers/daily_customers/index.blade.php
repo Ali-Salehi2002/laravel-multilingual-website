@@ -6,7 +6,7 @@
             <div class="card-header d-flex justify-content-between align-items-center">
                 <h3 class="card-title">مشتریان روزانه</h3>
 
-                @can('initial-information.suppliers.create')
+                @can('initial-information.daily-customers.create')
                 <div class="card-tools d-flex">
                     <div class="btn-group-sm">
                         <button id="toggleCreateForm" class="btn btn-outline-dark m-2">ایجاد مشتری جدید</button>                           
@@ -95,12 +95,12 @@
                                 <td>{{ $customer->name }}</td>
                                 <td>{{ $customer->phone ?: '-' }}</td>
                                 <td>
-                                @can('initial-information.suppliers.edit')
+                                @can('initial-information.daily-customers.edit')
                                     <a href="{{ route('daily-customers.edit', $customer->id) }}" class="btn btn-sm btn-warning">
                                         <i class="bi bi-pencil"></i> ویرایش
                                     </a>
                                 @endcan
-                                @can('initial-information.suppliers.delete')
+                                @can('initial-information.daily-customers.delete')
                                     <form action="{{ route('daily-customers.destroy', $customer->id) }}" method="POST" class="d-inline">
                                         @csrf
                                         @method('DELETE')
