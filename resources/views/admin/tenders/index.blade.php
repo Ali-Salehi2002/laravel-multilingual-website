@@ -130,10 +130,10 @@
                                 $userId = auth()->user()->id;
                                 $currentPageTenders = collect($tenders->items());
                                 $uncommented = $currentPageTenders->filter(function($t){
-                                    return $t->tenderComments->where('user_id', auth()->id())->isEmpty();
+                                    return $t->tenderComments->where('user_id', auth()->user()->id)->isEmpty();
                                 });
                                 $commented = $currentPageTenders->filter(function($t){
-                                    return $t->tenderComments->where('user_id', auth()->id())->isNotEmpty();
+                                    return $t->tenderComments->where('user_id', auth()->user()->id)->isNotEmpty();
                                 });
                             @endphp
                             {{-- Supervision: Un-commented first --}}
