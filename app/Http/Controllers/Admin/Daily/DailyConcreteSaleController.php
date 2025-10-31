@@ -33,17 +33,20 @@ class DailyConcreteSaleController extends Controller
         // Delete
         $this->middleware("can:{$base}.delete")->only(['destroy']);
         
-        // 🔹 Monthly sales summary / chart
-        $this->middleware('can:Monthly-Sales-Report')
+        // 🔹 Reports permissions
+        $reportsBase = 'concrete-workshop.reports';
+        
+        // Detailed sales by customer (فروش به تفصیل مشتری)
+        $this->middleware("can:{$reportsBase}.detailed-sales.view")
+            ->only(['report']);
+        
+        // Monthly sales (فروش ماهیانه)
+        $this->middleware("can:{$reportsBase}.monthly-sales.view")
             ->only(['yearlyReport', 'monthlyUserReport']);
         
-        // 🔹 Weekly concrete sales chart/report
-        $this->middleware('can:weekly-concrete-sales')
+        // Weekly sales (فروش هفتگی)
+        $this->middleware("can:{$reportsBase}.weekly-sales.view")
             ->only(['weeklySalesReport']);
-        
-        // 🔹 Detailed sales report by customer
-        $this->middleware('can:Daily-sales-report-of-concrete')
-            ->only(['report']);
     }
     public function index()
     {

@@ -14,13 +14,10 @@ class DailyReportController extends Controller
 
     public function __construct()
     {
-        // 🔹 View the list of daily reports
-        $this->middleware('can:Daily-reports')
-            ->only(['index']);
+        $base = 'concrete-workshop.daily-workshop-reports';
 
-        // 🔹 View individual detailed reports
-        $this->middleware('can:viewing-daily-report-of-the-concrete-workshop')
-            ->only(['show']);
+        // View list and individual reports (مشاهده)
+        $this->middleware("can:{$base}.view")->only(['index', 'show']);
 
         // 🔹 Delete daily workshop reports
         $this->middleware('can:deleting-daily-workshop-report_of-concrete')

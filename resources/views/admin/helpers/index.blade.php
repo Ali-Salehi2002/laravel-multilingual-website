@@ -2,7 +2,7 @@
 <div class="container my-4 helpers-wrap">
   <div class="helpers-grid">
 
-    @can('Add-sales-opportunity-products')
+    @can('initial-information.sales-opportunity-products.view')
       <a href="{{ route('sale.products.index') }}" class="helper" aria-label="محصولات فرصت فروش">
         <span class="icon icon--primary" aria-hidden="true">
           <i data-feather="box" style="width:1.35rem;height:1.35rem;"></i>
@@ -22,7 +22,7 @@
       </a>
     @endcan
 
-    @can('Add-Suppliers')
+    @can('initial-information.suppliers.view')
       <a href="{{ route('suppliers.index') }}" class="helper" aria-label="تأمین‌کنندگان">
         <span class="icon icon--info" aria-hidden="true">
           <i data-feather="truck" style="width:1.35rem;height:1.35rem;"></i>

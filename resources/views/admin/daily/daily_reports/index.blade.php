@@ -28,7 +28,7 @@
                             </td>
                             <td>
                                 <div class="d-flex justify-content-center gap-2">
-                                    @can('viewing-daily-report-of-the-concrete-workshop')
+                                    @can('concrete-workshop.daily-workshop-reports.view')
                                         <a href="{{ route('daily-reports.show', $report->id) }}" 
                                            class="btn btn-sm btn-outline-primary rounded-pill px-3">
                                             <i class="bi bi-eye me-1"></i> نمایش

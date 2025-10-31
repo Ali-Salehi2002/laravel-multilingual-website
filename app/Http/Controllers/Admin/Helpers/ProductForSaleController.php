@@ -10,17 +10,20 @@ class ProductForSaleController extends Controller
 {
     public function __construct()
     {
-        // Only users with 'Add-sales-opportunity-products' can access create/store
-        $this->middleware('can:Add-sales-opportunity-products')->only(['create', 'store']);
+        // اطلاعات اولیه / محصولات فرصت فروش
+        $base = 'initial-information.sales-opportunity-products';
 
-        // Only users with 'Edit-sales-opportunity-products' can access edit/update
-        $this->middleware('can:Edit-sales-opportunity-products')->only(['edit', 'update']);
+        // View index
+        $this->middleware("can:{$base}.view")->only(['index']);
 
-        // Only users with 'Remove-sales-opportunity-products' can access destroy
-        $this->middleware('can:Remove-sales-opportunity-products')->only(['destroy']);
+        // Create/store
+        $this->middleware("can:{$base}.create")->only(['create', 'store']);
 
-        // Viewing products is assumed open, but can be restricted if needed
-        // $this->middleware('can:View-sales-opportunity-products')->only(['index']);
+        // Edit/update
+        $this->middleware("can:{$base}.edit")->only(['edit', 'update']);
+
+        // Delete
+        $this->middleware("can:{$base}.delete")->only(['destroy']);
     }
 
    public function index()

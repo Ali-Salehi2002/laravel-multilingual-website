@@ -8,7 +8,9 @@
 
                 <div class="card-tools d-flex">
                     <div class="btn-group-sm">
-                        <a href="{{ route('sale.products.create') }}" class="btn btn-outline-dark m-2">ایجاد محصول جدید</a>                           
+                        @can('initial-information.sales-opportunity-products.create')
+                            <a href="{{ route('sale.products.create') }}" class="btn btn-outline-dark m-2">ایجاد محصول جدید</a>
+                        @endcan
                     </div>
                 </div>
             </div>
@@ -30,11 +32,11 @@
                                 <td>{{ $product->name }}</td>
                                 <td>{{ number_format($product->price) }} تومان</td>
                                 <td>
-                                @can('Editing-daily-customers')
+                                @can('initial-information.sales-opportunity-products.edit')
                                     <a href="{{ route('sale.products.edit', $product->id) }}" class="btn btn-sm btn-secondary m-1">ویرایش</a>
                                 @endcan
 
-                                @can('Eliminate-daily-customers')
+                                @can('initial-information.sales-opportunity-products.delete')
                                     <form action="{{ route('sale.products.destroy', $product->id) }}" method="POST" class="d-inline">
                                         @csrf
                                         @method('DELETE')
