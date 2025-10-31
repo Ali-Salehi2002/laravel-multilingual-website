@@ -128,48 +128,27 @@
                         <tbody>
                             @php
                                 $userId = auth()->user()->id;
-                                $currentPageTenders = $tenders->items();
-                                $hasUncommented = false;
-                                $hasCommented = false;
-                                foreach ($currentPageTenders as $tender) {
-                                    if ($tender->tenderComments->where('user_id', $userId)->isEmpty()) {
-                                        $hasUncommented = true;
-                                    } else {
-                                        $hasCommented = true;
-                                    }
-                                }
-                                $uncommentedHeaderShown = false;
-                                $commentedHeaderShown = false;
+                                $currentPageTenders = collect($tenders->items());
+                                $uncommented = $currentPageTenders->filter(function($t){
+                                    return $t->tenderComments->where('user_id', auth()->id())->isEmpty();
+                                });
+                                $commented = $currentPageTenders->filter(function($t){
+                                    return $t->tenderComments->where('user_id', auth()->id())->isNotEmpty();
+                                });
                             @endphp
-                            @if($status === 'supervision' && $hasUncommented)
-                                <!-- Un-commented Section Header -->
+                            {{-- Supervision: Un-commented first --}}
+                            @if($status === 'supervision' && $uncommented->count() > 0)
                                 <tr class="section-divider">
                                     <td colspan="3" class="bg-warning bg-opacity-10 fw-bold text-dark py-2">
-                                        <i class="bi bi-exclamation-circle me-2"></i>
-                                        مناقصات نیازمند بررسی شما
+                                        <i class="bi bi-exclamation-circle me-2"></i> مناقصات نیازمند بررسی شما
                                     </td>
                                 </tr>
-                                @php $uncommentedHeaderShown = true; @endphp
-                            @endif
-                            @foreach($tenders as $tender)
-                                @php
-                                    $userCanComment = auth()->user()->can('tender-comments.create');
-                                    $userHasCommented = $tender->tenderComments->where('user_id', $userId)->isNotEmpty();
-                                    $uniqueCommentersCount = $tender->tenderComments->pluck('user_id')->unique()->count();
-                                    $showCommentedHeader = false;
-                                    if ($status === 'supervision' && $userHasCommented && !$commentedHeaderShown && $uncommentedHeaderShown) {
-                                        $showCommentedHeader = true;
-                                        $commentedHeaderShown = true;
-                                    }
-                                @endphp
-                                @if($showCommentedHeader)
-                                    <tr class="section-divider">
-                                        <td colspan="3" class="bg-success bg-opacity-10 fw-bold text-dark py-2">
-                                            <i class="bi bi-check-circle me-2"></i>
-                                            مناقصات بررسی شده توسط شما
-                                        </td>
-                                    </tr>
-                                @endif
+                                @foreach($uncommented as $tender)
+                                    @php
+                                        $userCanComment = auth()->user()->can('tender-comments.create');
+                                        $userHasCommented = $tender->tenderComments->where('user_id', $userId)->isNotEmpty();
+                                        $uniqueCommentersCount = $tender->tenderComments->pluck('user_id')->unique()->count();
+                                    @endphp
                                 <tr class="tender-row"
                                     style="
                                         @can('tenders.update')
@@ -303,7 +282,413 @@
                                          </td>
                                      @endif
                                  </tr>
-                            @endforeach
+
+                                {{-- Collapsible Comments --}}
+                                <tr class="tender-row" data-bs-target="#comments-{{ $tender->id }}" style="cursor: pointer;">
+                                    <td colspan="{{ in_array($status, ['supervision','participated','approved']) ? 3 : 6 }}" class="p-0 border-0">
+                                        <div class="comment-wrapper">
+                                            <div class="collapse comment-collapse" id="comments-{{ $tender->id }}">
+                                                <div class=" bg-light border-top">
+                                                    @php
+                                                        $latestComments = $tender->tenderComments
+                                                            ->groupBy('user_id')
+                                                            ->map(fn($comments) => $comments->sortByDesc('updated_at')->first());
+                                                    @endphp
+                                                    @if($latestComments->count() > 0)
+                                                        <div class="table-responsive">
+                                                            <table class="table text-center align-middle compact-user-status-table mb-0">
+                                                                <thead class="table-light">
+                                                                    <tr>
+                                                                        <th class="small">کاربر</th>
+                                                                        <th class="small">آخرین نظر</th>
+                                                                        <th class="small">تاریخ</th>
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                    @foreach($latestComments as $comment)
+                                                                        <tr>
+                                                                            <td class="small">{{ optional($comment->user)->name ?? 'نامشخص' }}</td>
+                                                                            <td class="text-start small">{{ $comment->comment }}</td>
+                                                                            <td class="small">{{ \Morilog\Jalali\Jalalian::fromDateTime($comment->updated_at)->format('Y/m/d H:i') }}</td>
+                                                                        </tr>
+                                                                    @endforeach
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                    @else
+                                                        <div class="text-muted text-center py-2 small">نظری ثبت نشده است.</div>
+                                                    @endif
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                @endforeach
+                            @endif
+
+                            {{-- Supervision: Commented later --}}
+                            @if($status === 'supervision' && $commented->count() > 0)
+                                <tr class="section-divider">
+                                    <td colspan="3" class="bg-success bg-opacity-10 fw-bold text-dark py-2">
+                                        <i class="bi bi-check-circle me-2"></i> مناقصات بررسی شده توسط شما
+                                    </td>
+                                </tr>
+                                @foreach($commented as $tender)
+                                    @php
+                                        $userCanComment = auth()->user()->can('tender-comments.create');
+                                        $userHasCommented = $tender->tenderComments->where('user_id', $userId)->isNotEmpty();
+                                        $uniqueCommentersCount = $tender->tenderComments->pluck('user_id')->unique()->count();
+                                    @endphp
+                                    {{-- Repeat the same row rendering as above --}}
+                                <tr class="tender-row"
+                                    style="
+                                        @can('tenders.update')
+                                            @if($uniqueCommentersCount >= 4)
+                                                background-color: #c9ffc9; cursor:pointer;
+                                            @elseif($userCanComment && !$userHasCommented)
+                                                background-color: #fdff90; cursor:pointer;
+                                            @else
+                                                cursor:pointer;
+                                            @endif
+                                        @else
+                                            @if($userCanComment && !$userHasCommented)
+                                                background-color: #fdff90; cursor:pointer;
+                                            @else
+                                                cursor:pointer;
+                                            @endif
+                                        @endcan
+                                    "
+                                    @can('tenders.update')
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#comments-{{ $tender->id }}"
+                                    @endcan
+                                >
+                                    @if(in_array($status, ['supervision','participated','approved']))
+                                        <td>
+                                            <strong>{{ $tender->title }}</strong><br>
+                                            <span class="text-muted">{{ $tender->employer }}</span>
+                                        </td>
+                                        <td>
+                                            @if($status === 'supervision')
+                                                مبلغ: <span class="fw-bold">{{ number_format($tender->amount) }}</span><br>
+                                                دریافت اسناد: <span>{{ $tender->document_receive_date ? \Morilog\Jalali\Jalalian::fromDateTime($tender->document_receive_date)->format('Y/m/d') : '-' }}</span><br>
+                                                ارسال اسناد: <span>{{ $tender->proposal_deadline ? \Morilog\Jalali\Jalalian::fromDateTime($tender->proposal_deadline)->format('Y/m/d') : '-' }}</span>
+                                            @elseif($status === 'participated')
+                                                نوع مناقصه: <span class="fw-bold">{{ ($tender->is_two_stage ?? false) ? 'دو مرحله‌ای' : 'یک مرحله‌ای' }}</span><br>
+                                                بازگشایی پاکت: <span>{{ $tender->proposal_deadline ? \Morilog\Jalali\Jalalian::fromDateTime($tender->proposal_deadline)->format('Y/m/d') : '-' }}</span>
+                                            @else {{-- approved --}}
+                                                وضعیت کنترل:
+                                                @php
+                                                    $controle = $tender->tenderControle ?? null;
+                                                    $controleStatus = '-';
+                                                    if ($controle) {
+                                                        $controleStatus = $controle->documents_status
+                                                            ?? $controle->participation_status
+                                                            ?? $controle->final_result
+                                                            ?? '-';
+                                                    }
+                                                @endphp
+                                                <span class="fw-bold">{{ $controleStatus }}</span><br>
+                                                تاریخ بازدید: <span>{{ $tender->visit_date ? \Morilog\Jalali\Jalalian::fromDateTime($tender->visit_date)->format('Y/m/d') : '-' }}</span>
+                                            @endif
+                                        </td>
+                                        <td>
+                                            <div class="d-flex justify-content-center gap-1 tenders-btn">
+                                                @can('tenders.view')
+                                                <a href="{{ route('tenders.show', $tender->id) }}" class="btn btn-sm btn-outline-info rounded-pill">
+                                                    <i data-feather="eye"></i>
+                                                </a>
+                                                @endcan
+                                                @can('tenders.controle')
+                                                    @if(in_array($tender->status, ['approved', 'participated', 'won']))
+                                                        <a href="{{ route('tender_controles.show', $tender->id) }}"
+                                                        class="btn btn-sm btn-outline-success rounded-pill"
+                                                        title="کنترل مناقصه">
+                                                            <i data-feather="clipboard"></i>
+                                                        </a>
+                                                    @endif
+                                                @endcan
+                                                @can('tenders.edit')
+                                                <a href="{{ route('tenders.edit', $tender->id) }}" class="btn btn-sm btn-outline-primary rounded-pill">
+                                                    <i data-feather="edit"></i>
+                                                </a>
+                                                @endcan
+                                                @can('tenders.delete')
+                                                <form action="{{ route('tenders.destroy', $tender->id) }}" method="POST"
+                                                    onsubmit="return confirm('آیا از حذف این مناقصه مطمئن هستید؟')">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill">
+                                                        <i data-feather="trash-2"></i>
+                                                    </button>
+                                                </form>
+                                                @endcan
+                                            </div>
+                                        </td>
+                                    @else
+                                        <td class="fw-semibold">{{ $loop->iteration }}</td>
+                                        <td>{{ $tender->title }}</td>
+                                        <td>{{ $tender->employer }}</td>
+                                        <td class="text-center">
+                                            {{ number_format($tender->amount) }}<hr class="m-1">
+                                            {{ $tender->document_receive_date ? \Morilog\Jalali\Jalalian::fromDateTime($tender->document_receive_date)->format('Y/m/d') : '-' }}
+                                        </td>
+                                        <td class="text-center">
+                                            {{ $tender->proposal_deadline ? \Morilog\Jalali\Jalalian::fromDateTime($tender->proposal_deadline)->format('Y/m/d') : '-' }}
+                                        </td>
+                                        <td class="tenders-btn">
+                                            <div class="d-flex justify-content-center gap-1">
+                                                @can('tenders.view')
+                                                    <a href="{{ route('tenders.show', $tender->id) }}" class="btn btn-sm btn-outline-info rounded-pill">
+                                                        <i data-feather="eye"></i>
+                                                    </a>
+                                                @endcan
+                                                @can('tenders.controle')
+                                                    @if(in_array($tender->status, ['approved', 'participated', 'won']))
+                                                        <a href="{{ route('tender_controles.show', $tender->id) }}"
+                                                        class="btn btn-sm btn-outline-success rounded-pill"
+                                                        title="کنترل مناقصه">
+                                                            <i data-feather="clipboard"></i>
+                                                        </a>
+                                                    @endif
+                                                @endcan
+                                                @can('tenders.edit')
+                                                    <a href="{{ route('tenders.edit', $tender->id) }}" class="btn btn-sm btn-outline-primary rounded-pill">
+                                                        <i data-feather="edit"></i>
+                                                    </a>
+                                                @endcan
+                                                @can('tenders.delete')
+                                                    <form action="{{ route('tenders.destroy', $tender->id) }}" method="POST"
+                                                        onsubmit="return confirm('آیا از حذف این مناقصه مطمئن هستید؟')">
+                                                        @csrf
+                                                        @method('DELETE')
+                                                        <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill">
+                                                            <i data-feather="trash-2"></i>
+                                                        </button>
+                                                    </form>
+                                                @endcan
+                                            </div>
+                                        </td>
+                                    @endif
+                                </tr>
+                                <tr class="tender-row" data-bs-target="#comments-{{ $tender->id }}" style="cursor: pointer;">
+                                    <td colspan="{{ in_array($status, ['supervision','participated','approved']) ? 3 : 6 }}" class="p-0 border-0">
+                                        <div class="comment-wrapper">
+                                            <div class="collapse comment-collapse" id="comments-{{ $tender->id }}">
+                                                <div class=" bg-light border-top">
+                                                    @php
+                                                        $latestComments = $tender->tenderComments
+                                                            ->groupBy('user_id')
+                                                            ->map(fn($comments) => $comments->sortByDesc('updated_at')->first());
+                                                    @endphp
+                                                    @if($latestComments->count() > 0)
+                                                        <div class="table-responsive">
+                                                            <table class="table text-center align-middle compact-user-status-table mb-0">
+                                                                <thead class="table-light">
+                                                                    <tr>
+                                                                        <th class="small">کاربر</th>
+                                                                        <th class="small">آخرین نظر</th>
+                                                                        <th class="small">تاریخ</th>
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                    @foreach($latestComments as $comment)
+                                                                        <tr>
+                                                                            <td class="small">{{ optional($comment->user)->name ?? 'نامشخص' }}</td>
+                                                                            <td class="text-start small">{{ $comment->comment }}</td>
+                                                                            <td class="small">{{ \Morilog\Jalali\Jalalian::fromDateTime($comment->updated_at)->format('Y/m/d H:i') }}</td>
+                                                                        </tr>
+                                                                    @endforeach
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                    @else
+                                                        <div class="text-muted text-center py-2 small">نظری ثبت نشده است.</div>
+                                                    @endif
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                @endforeach
+                            @endif
+
+                            {{-- Non-supervision statuses: render all tenders normally --}}
+                            @if($status !== 'supervision')
+                                @foreach($tenders as $tender)
+                                    @php
+                                        $userCanComment = auth()->user()->can('tender-comments.create');
+                                        $userHasCommented = $tender->tenderComments->where('user_id', $userId)->isNotEmpty();
+                                        $uniqueCommentersCount = $tender->tenderComments->pluck('user_id')->unique()->count();
+                                    @endphp
+                                    <tr class="tender-row"
+                                        style="
+                                            @can('tenders.update')
+                                                @if($uniqueCommentersCount >= 4)
+                                                    background-color: #c9ffc9; cursor:pointer;
+                                                @elseif($userCanComment && !$userHasCommented)
+                                                    background-color: #fdff90; cursor:pointer;
+                                                @else
+                                                    cursor:pointer;
+                                                @endif
+                                            @else
+                                                @if($userCanComment && !$userHasCommented)
+                                                    background-color: #fdff90; cursor:pointer;
+                                                @else
+                                                    cursor:pointer;
+                                                @endif
+                                            @endcan
+                                        "
+                                        @can('tenders.update')
+                                            data-bs-toggle="collapse"
+                                            data-bs-target="#comments-{{ $tender->id }}"
+                                        @endcan
+                                    >
+                                        @if(in_array($status, ['participated','approved']))
+                                            <td>
+                                                <strong>{{ $tender->title }}</strong><br>
+                                                <span class="text-muted">{{ $tender->employer }}</span>
+                                            </td>
+                                            <td>
+                                                @if($status === 'participated')
+                                                    نوع مناقصه: <span class="fw-bold">{{ ($tender->is_two_stage ?? false) ? 'دو مرحله‌ای' : 'یک مرحله‌ای' }}</span><br>
+                                                    بازگشایی پاکت: <span></span>
+                                                @else {{-- approved --}}
+                                                    وضعیت کنترل:
+                                                    @php
+                                                        $controle = $tender->tenderControle ?? null;
+                                                        $controleStatus = '-';
+                                                        if ($controle) {
+                                                            $controleStatus = $controle->documents_status
+                                                                ?? $controle->participation_status
+                                                                ?? $controle->final_result
+                                                                ?? '-';
+                                                        }
+                                                    @endphp
+                                                    <span class="fw-bold">{{ $controleStatus }}</span><br>
+                                                    تاریخ بازدید: <span>{{ $tender->visit_date ? \Morilog\Jalali\Jalalian::fromDateTime($tender->visit_date)->format('Y/m/d') : '-' }}</span>
+                                                @endif
+                                            </td>
+                                            <td>
+                                                <div class="d-flex justify-content-center gap-1 tenders-btn">
+                                                    @can('tenders.view')
+                                                    <a href="{{ route('tenders.show', $tender->id) }}" class="btn btn-sm btn-outline-info rounded-pill">
+                                                        <i data-feather="eye"></i>
+                                                    </a>
+                                                    @endcan
+                                                    @can('tenders.controle')
+                                                        @if(in_array($tender->status, ['approved', 'participated', 'won']))
+                                                            <a href="{{ route('tender_controles.show', $tender->id) }}"
+                                                            class="btn btn-sm btn-outline-success rounded-pill"
+                                                            title="کنترل مناقصه">
+                                                                <i data-feather="clipboard"></i>
+                                                            </a>
+                                                        @endif
+                                                    @endcan
+                                                    @can('tenders.edit')
+                                                    <a href="{{ route('tenders.edit', $tender->id) }}" class="btn btn-sm btn-outline-primary rounded-pill">
+                                                        <i data-feather="edit"></i>
+                                                    </a>
+                                                    @endcan
+                                                    @can('tenders.delete')
+                                                    <form action="{{ route('tenders.destroy', $tender->id) }}" method="POST"
+                                                        onsubmit="return confirm('آیا از حذف این مناقصه مطمئن هستید؟')">
+                                                        @csrf
+                                                        @method('DELETE')
+                                                        <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill">
+                                                            <i data-feather="trash-2"></i>
+                                                        </button>
+                                                    </form>
+                                                    @endcan
+                                                </div>
+                                            </td>
+                                        @else
+                                            <td class="fw-semibold">{{ $loop->iteration }}</td>
+                                            <td>{{ $tender->title }}</td>
+                                            <td>{{ $tender->employer }}</td>
+                                            <td class="text-center">
+                                                {{ number_format($tender->amount) }}<hr class="m-1">
+                                                {{ $tender->document_receive_date ? \Morilog\Jalali\Jalalian::fromDateTime($tender->document_receive_date)->format('Y/m/d') : '-' }}
+                                            </td>
+                                            <td class="text-center">
+                                                {{ $tender->proposal_deadline ? \Morilog\Jalali\Jalalian::fromDateTime($tender->proposal_deadline)->format('Y/m/d') : '-' }}
+                                            </td>
+                                            <td class="tenders-btn">
+                                                <div class="d-flex justify-content-center gap-1">
+                                                    @can('tenders.view')
+                                                        <a href="{{ route('tenders.show', $tender->id) }}" class="btn btn-sm btn-outline-info rounded-pill">
+                                                            <i data-feather="eye"></i>
+                                                        </a>
+                                                    @endcan
+                                                    @can('tenders.controle')
+                                                        @if(in_array($tender->status, ['approved', 'participated', 'won']))
+                                                            <a href="{{ route('tender_controles.show', $tender->id) }}"
+                                                            class="btn btn-sm btn-outline-success rounded-pill"
+                                                            title="کنترل مناقصه">
+                                                                <i data-feather="clipboard"></i>
+                                                            </a>
+                                                        @endif
+                                                    @endcan
+                                                    @can('tenders.edit')
+                                                        <a href="{{ route('tenders.edit', $tender->id) }}" class="btn btn-sm btn-outline-primary rounded-pill">
+                                                            <i data-feather="edit"></i>
+                                                        </a>
+                                                    @endcan
+                                                    @can('tenders.delete')
+                                                        <form action="{{ route('tenders.destroy', $tender->id) }}" method="POST"
+                                                            onsubmit="return confirm('آیا از حذف این مناقصه مطمئن هستید؟')">
+                                                            @csrf
+                                                            @method('DELETE')
+                                                            <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill">
+                                                                <i data-feather="trash-2"></i>
+                                                            </button>
+                                                        </form>
+                                                    @endcan
+                                                </div>
+                                            </td>
+                                        @endif
+                                    </tr>
+                                    <tr class="tender-row" data-bs-target="#comments-{{ $tender->id }}" style="cursor: pointer;">
+                                        <td colspan="{{ in_array($status, ['participated','approved']) ? 3 : 6 }}" class="p-0 border-0">
+                                            <div class="comment-wrapper">
+                                                <div class="collapse comment-collapse" id="comments-{{ $tender->id }}">
+                                                    <div class=" bg-light border-top">
+                                                        @php
+                                                            $latestComments = $tender->tenderComments
+                                                                ->groupBy('user_id')
+                                                                ->map(fn($comments) => $comments->sortByDesc('updated_at')->first());
+                                                        @endphp
+                                                        @if($latestComments->count() > 0)
+                                                            <div class="table-responsive">
+                                                                <table class="table text-center align-middle compact-user-status-table mb-0">
+                                                                    <thead class="table-light">
+                                                                        <tr>
+                                                                            <th class="small">کاربر</th>
+                                                                            <th class="small">آخرین نظر</th>
+                                                                            <th class="small">تاریخ</th>
+                                                                        </tr>
+                                                                    </thead>
+                                                                    <tbody>
+                                                                        @foreach($latestComments as $comment)
+                                                                            <tr>
+                                                                                <td class="small">{{ optional($comment->user)->name ?? 'نامشخص' }}</td>
+                                                                                <td class="text-start small">{{ $comment->comment }}</td>
+                                                                                <td class="small">{{ \Morilog\Jalali\Jalalian::fromDateTime($comment->updated_at)->format('Y/m/d H:i') }}</td>
+                                                                            </tr>
+                                                                        @endforeach
+                                                                    </tbody>
+                                                                </table>
+                                                            </div>
+                                                        @else
+                                                            <div class="text-muted text-center py-2 small">نظری ثبت نشده است.</div>
+                                                        @endif
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            @endif
                         </tbody>
                     </table>
 
