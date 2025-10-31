@@ -10,7 +10,7 @@
 
                     <!-- Buttons -->
                     <div class="modern-card__actions">
-                        @can('Create-sales-opportunities')
+                        @can('concrete-workshop.marketing-sales.sales-opportunities.create')
                             <a href="{{ route('sales.create') }}" 
                             class="btn btn-primary btn-lg px-4 btn-modern">
                             ایجاد فرصت فروش 
@@ -53,14 +53,14 @@
                                             <i data-feather="edit"></i>
                                         </button>
                                         <ul class="dropdown-menu dropdown-menu-end">
-                                            @can('Create-sales-opportunities')
+                                            @can('concrete-workshop.marketing-sales.sales-opportunities.create')
                                                 <li><a class="dropdown-item" href="{{ route('followups.create', ['sale' => $sale->id]) }}">
                                                     <i data-feather="plus" width="16" height="16"></i>
                                                     افزودن پیگیری
                                                 </a></li>
                                                 <li><hr class="dropdown-divider"></li>
                                             @endcan
-                                            @can('final-sales-opportunities')
+                                            @can('concrete-workshop.marketing-sales.sales-opportunities.finalize')
                                                 <li><a href="#" class="dropdown-item final-result-option" data-value="lost">
                                                     <i data-feather="x-circle" width="16" height="16"></i>
                                                     فرصت از دست رفته
@@ -71,7 +71,7 @@
                                                 </a></li>
                                                 <li><hr class="dropdown-divider"></li>
                                             @endcan
-                                            @can('Edit-sales-opportunities')
+                                            @can('concrete-workshop.marketing-sales.sales-opportunities.edit')
                                                 <li><a class="dropdown-item" href="{{ route('sales.edit', $sale->id) }}">
                                                     <i data-feather="edit-2" width="16" height="16"></i>
                                                     ویرایش
@@ -81,7 +81,7 @@
                                                 <i data-feather="file-text" width="16" height="16"></i>
                                                 نامه همکاری
                                             </a></li>
-                                            @can('Eliminate-sales-opportunities')
+                                            @can('concrete-workshop.marketing-sales.sales-opportunities.delete')
                                                 <li>
                                                     <form action="{{ route('sales.destroy', $sale->id) }}" method="POST" onsubmit="return confirm('آیا مطمئن هستید که می‌خواهید این مورد حذف شود؟');">
                                                         @csrf

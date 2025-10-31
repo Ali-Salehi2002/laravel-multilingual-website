@@ -16,19 +16,23 @@ class SalesController extends Controller
 { 
     public function __construct()
     {
-        // Only users with 'See-sales-opportunities' can access index/show
-        $this->middleware('can:See-sales-opportunities')->only(['index', 'show']);
-        
-        // Only users with 'Create-sales-opportunities' can access create/store
-        $this->middleware('can:Create-sales-opportunities')->only(['create', 'store','followupsCreate','followupsStore']);
+        // Concrete Workshop > Marketing & Sales > Sales Opportunities
+        $base = 'concrete-workshop.marketing-sales.sales-opportunities';
 
-        // Only users with 'Edit-sales-opportunities' can access edit/update
-        $this->middleware('can:Edit-sales-opportunities')->only(['edit', 'update']);
+        // View index/show
+        $this->middleware("can:{$base}.view")->only(['index', 'show']);
 
-        // Only users with 'Eliminate-sales-opportunities' can access destroy
-        $this->middleware('can:Eliminate-sales-opportunities')->only(['destroy']);
-        
-        $this->middleware('can:final-sales-opportunities')->only(['finalResult', 'updateFinalResult']);
+        // Create/store and followups create/store
+        $this->middleware("can:{$base}.create")->only(['create', 'store', 'followupsCreate', 'followupsStore']);
+
+        // Edit/update
+        $this->middleware("can:{$base}.edit")->only(['edit', 'update']);
+
+        // Delete
+        $this->middleware("can:{$base}.delete")->only(['destroy']);
+
+        // Finalize result (اعلام نتیجه)
+        $this->middleware("can:{$base}.finalize")->only(['finalResult', 'updateFinalResult']);
     }
 
 

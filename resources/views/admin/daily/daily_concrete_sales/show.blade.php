@@ -36,14 +36,14 @@
                                 <td>{{ number_format($sale->sale, 2) }}</td>
                                 <td class="text-nowrap">
                                     <div class="action-buttons">
-                                        @can('Edit-Daily-Sales')
+                                        @can('concrete-workshop.marketing-sales.daily-sales.edit')
                                             <a href="{{ route('daily-concrete-sales.edit', $sale->id) }}" 
                                                class="btn btn-primary btn-sm btn-modern">
                                                 <i data-feather="edit-2"></i> ویرایش
                                             </a>
                                         @endcan
 
-                                        @can('Delete-daily-sales')
+                                        @can('concrete-workshop.marketing-sales.daily-sales.delete')
                                             <form action="{{ route('daily-concrete-sales.destroy', $sale->id) }}" 
                                                   method="POST" class="d-inline"
                                                   onsubmit="return confirm('آیا مطمئن هستید که می‌خواهید این فروش را حذف کنید؟');">

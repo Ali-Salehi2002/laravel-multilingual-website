@@ -19,21 +19,19 @@ class DailyConcreteSaleController extends Controller
 {
     public function __construct()
     {
-        // 🔹 Viewing permissions
-        $this->middleware('can:seein-selling-concrete')
-            ->only(['index', 'show']);
-        
-        // 🔹 Creating sales (manual or import)
-        $this->middleware('can:Selling-concrete')
-            ->only(['create', 'store', 'import']);
-        
-        // 🔹 Editing existing daily sales
-        $this->middleware('can:Edit-Daily-Sales')
-            ->only(['edit', 'update']);
-        
-        // 🔹 Deleting daily sales
-        $this->middleware('can:Delete-daily-sales')
-            ->only(['destroy']);
+        $base = 'concrete-workshop.marketing-sales.daily-sales';
+
+        // View index/show
+        $this->middleware("can:{$base}.view")->only(['index', 'show']);
+
+        // Create/store/import
+        $this->middleware("can:{$base}.create")->only(['create', 'store', 'import']);
+
+        // Edit/update
+        $this->middleware("can:{$base}.edit")->only(['edit', 'update']);
+
+        // Delete
+        $this->middleware("can:{$base}.delete")->only(['destroy']);
         
         // 🔹 Monthly sales summary / chart
         $this->middleware('can:Monthly-Sales-Report')

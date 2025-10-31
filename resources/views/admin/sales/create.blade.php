@@ -11,7 +11,7 @@
 
                         <!-- Buttons -->
                         <div class="d-flex flex-wrap justify-content-center gap-2">
-                            @can('See-sales-opportunities')
+                            @can('concrete-workshop.marketing-sales.sales-opportunities.view')
                                 <a href="{{ route('sales.index') }}" 
                                 class="btn btn-outline-primary btn-lg px-4 rounded-pill">
                                 لیست فرصت فروش

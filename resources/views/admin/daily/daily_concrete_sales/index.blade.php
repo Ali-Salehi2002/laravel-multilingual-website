@@ -10,7 +10,7 @@
 
                 <!-- Action Buttons -->
                 <div class="modern-card__actions">
-                    @can('Selling-concrete')
+                    @can('concrete-workshop.marketing-sales.daily-sales.create')
                         <a href="{{ route('daily-concrete-sales.create') }}" 
                            class="btn btn-primary btn-lg px-4 btn-modern">
                             <i class="bi bi-plus-circle me-1"></i> ایجاد فروش روزانه
@@ -19,7 +19,7 @@
                 </div>
 
                 <!-- Import Excel Form -->
-                @can('Selling-concrete')
+                @can('concrete-workshop.marketing-sales.daily-sales.create')
                     <form action="{{ route('daily-concrete-sales.import') }}" method="POST" enctype="multipart/form-data" 
                           class="w-100 mt-3" style="max-width:560px;">
                         @csrf
@@ -41,7 +41,7 @@
     </div>
 
     <!-- Table Card -->
-    @can('seein-selling-concrete')
+    @can('concrete-workshop.marketing-sales.daily-sales.view')
         <div class="modern-card">
             <div class="modern-table-container">
                 <table class="modern-table">

@@ -33,7 +33,7 @@
                                 <td>
                                     <div class="action-buttons">
                                         <a href="{{ route('client_orders.show', $order->id) }}" class="btn btn-primary btn-sm btn-modern">نمایش</a>
-                                        @can('delete-client_orders')
+                                        @can('concrete-workshop.marketing-sales.client-orders.delete')
                                             <form action="{{ route('client_orders.destroy', $order->id) }}" method="POST" class="d-inline">
                                                 @csrf
                                                 @method('DELETE')

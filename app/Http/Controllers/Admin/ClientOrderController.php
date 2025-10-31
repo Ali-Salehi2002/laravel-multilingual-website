@@ -8,6 +8,12 @@ use Illuminate\Http\Request;
 
 class ClientOrderController extends Controller
 { 
+    public function __construct()
+    {
+        $base = 'concrete-workshop.marketing-sales.client-orders';
+        $this->middleware("can:{$base}.view")->only(['index', 'show']);
+        $this->middleware("can:{$base}.delete")->only(['destroy']);
+    }
     
     public function index()
     {
