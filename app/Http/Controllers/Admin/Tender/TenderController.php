@@ -55,6 +55,7 @@ class TenderController extends Controller
             'approved' => 'تایید جهت برآورد',
             'rejected' => 'تایید نشده',
             'participated' => 'برآورد شده',
+            'not_participated' => 'شرکت نکرده',
             'won' => 'مناقصات برنده شده',
         ];
 

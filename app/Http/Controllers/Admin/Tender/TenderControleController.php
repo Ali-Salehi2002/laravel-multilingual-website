@@ -11,7 +11,7 @@ class TenderControleController extends Controller
 {
     public function show(Tender $tender)
     {
-        if (!in_array($tender->status, ['approved', 'participated', 'won' ,'lost' ])) {
+        if (!in_array($tender->status, ['approved', 'participated', 'won' ,'lost' ,'not_participated' ])) {
             abort(403, 'این مناقصه در مرحله قابل کنترل نیست.');
         }
 
@@ -24,76 +24,73 @@ class TenderControleController extends Controller
     {
         $data = $request->validate([
             'tender_id' => 'required|exists:tenders,id',
-            'documents_sent' => 'required|boolean',
-            'documents_explanation' => 'nullable|string|max:1000',
-            'won' => 'nullable|boolean', // This allows null, true (1), or false (0)
-            'won_explanation' => 'nullable|string|max:1000',
+            'documents_status' => 'nullable|string',
+            'documents_status_explanation' => 'nullable|string|max:1000',
+            'participation_status' => 'nullable|string',
+            'participation_status_explanation' => 'nullable|string|max:1000',
+            'final_result' => 'nullable|string',
+            'final_result_explanation' => 'nullable|string|max:1000',
         ]);
 
-        $data['documents_sent'] = isset($data['documents_sent']) ? (int) $data['documents_sent'] : null;
-        $data['won'] = isset($data['won']) ? (int) $data['won'] : null;
-
-        $data['won'] = $data['won'] ?? null;
-
         $tender = Tender::findOrFail($data['tender_id']);
+
+        foreach (['documents_status','participation_status','final_result'] as $nullableField) {
+            if (array_key_exists($nullableField, $data) && $data[$nullableField] === '') {
+                $data[$nullableField] = null;
+            }
+        }
 
         $tender->tenderControle()->updateOrCreate(
             ['tender_id' => $tender->id],
             $data
         );
 
-        // New status logic
-        // Priority: won/lost, then participated/approved
-        if ($data['won'] === 1) {
+        if (($data['final_result'] ?? null) === 'برنده شده') {
             $tender->status = 'won';
-        } elseif ($data['won'] === 0) {
+        } elseif (($data['final_result'] ?? null) === 'برنده نشده') {
             $tender->status = 'lost';
-        } elseif ($data['won'] === null && $data['documents_sent'] == 0) {
-            $tender->status = 'approved';
-        } elseif ($data['won'] === null && $data['documents_sent'] == 1) {
+        } elseif (($data['participation_status'] ?? null) === 'شرکت نکرده') {
+            $tender->status = 'not_participated';
+        } elseif (($data['participation_status'] ?? null) === 'برآورد شده') {
             $tender->status = 'participated';
         }
-        
         $tender->save();
-        
-        alert()->success('موفق', 'تغییر شما با موفقیت ثبت شد');
 
+        alert()->success('موفق', 'تغییر شما با موفقیت ثبت شد');
         return back();
     }
 
     public function update(Request $request, TenderControle $tender_controle)
     {
         $data = $request->validate([
-            'documents_sent' => 'required|boolean',
-            'documents_explanation' => 'nullable|string|max:1000',
-            'won' => 'nullable|boolean',
-            'won_explanation' => 'nullable|string|max:1000',
+            'documents_status' => 'nullable|string',
+            'documents_status_explanation' => 'nullable|string|max:1000',
+            'participation_status' => 'nullable|string',
+            'participation_status_explanation' => 'nullable|string|max:1000',
+            'final_result' => 'nullable|string',
+            'final_result_explanation' => 'nullable|string|max:1000',
         ]);
-
-        $data['documents_sent'] = isset($data['documents_sent']) ? (int) $data['documents_sent'] : null;
-        $data['won'] = isset($data['won']) ? (int) $data['won'] : null;
-
-        $data['won'] = $data['won'] ?? null;
-
         $tender_controle->update($data);
         $tender = $tender_controle->tender;
 
-        // New status logic
-        // Priority: won/lost, then participated/approved
-        if ($data['won'] === 1) {
-            $tender->status = 'won';
-        } elseif ($data['won'] === 0) {
-            $tender->status = 'lost';
-        } elseif ($data['won'] === null && $data['documents_sent'] == 0) {
-            $tender->status = 'approved';
-        } elseif ($data['won'] === null && $data['documents_sent'] == 1) {
-            $tender->status = 'participated';
+        foreach (['documents_status','participation_status','final_result'] as $nullableField) {
+            if (array_key_exists($nullableField, $data) && $data[$nullableField] === '') {
+                $data[$nullableField] = null;
+            }
         }
 
+        if (($data['final_result'] ?? null) === 'برنده شده') {
+            $tender->status = 'won';
+        } elseif (($data['final_result'] ?? null) === 'برنده نشده') {
+            $tender->status = 'lost';
+        } elseif (($data['participation_status'] ?? null) === 'شرکت نکرده') {
+            $tender->status = 'not_participated';
+        } elseif (($data['participation_status'] ?? null) === 'برآورد شده') {
+            $tender->status = 'participated';
+        }
         $tender->save();
 
         alert()->success('موفق', 'تغییر شما با موفقیت ثبت شد');
-
         return back();
     }
 

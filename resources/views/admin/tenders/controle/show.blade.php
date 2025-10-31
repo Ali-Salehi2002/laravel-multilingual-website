@@ -16,6 +16,7 @@
                         $statusLabels = [
                             'approved' => 'تایید جهت براورد',
                             'participated' => 'اسناد ارسال شده',
+                            'not_participated' => 'شرکت نکرده',
                             'won' => 'برنده شده',
                             'lost' => 'برنده نشده',
                         ];
@@ -23,6 +24,7 @@
                         $statusColors = [
                             'approved' => 'secondary',
                             'participated' => 'info',
+                            'not_participated' => 'warning',
                             'won' => 'success',
                             'lost' => 'danger',
                         ];
@@ -57,62 +59,56 @@
                     <table class="table table-bordered align-middle text-center">
                         <thead class="table-light">
                             <tr>
-                                <th> آیا اسناد ارسال شد؟ </th>
-                                <th>توضیح</th>
-                                <th> آیا برنده شدیم ؟ </th>
-                                <th>توضیح  </th>
+                                <th>وضعیت اسناد</th>
+                                <th>توضیح وضعیت اسناد</th>
+                                <th>وضعیت مشارکت</th>
+                                <th>توضیح مشارکت</th>
+                                <th>نتیجه نهایی</th>
+                                <th>توضیح نتیجه نهایی</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                {{-- Documents sent --}}
+                                {{-- وضعیت کنترل مناقصه (documents_status) --}}
                                 <td>
-                                    <div class="d-flex justify-content-center gap-3">
-                                        <label class="d-flex align-items-center gap-1 cursor-pointer">
-                                            <input type="radio" name="documents_sent" value="1"
-                                                @checked(old('documents_sent', $controle?->documents_sent) === 1)>
-                                            <span class="text-success fs-4">✔</span>
-                                        </label>
-                                        <label class="d-flex align-items-center gap-1 cursor-pointer">
-                                            <input type="radio" name="documents_sent" value="0"
-                                                @checked(old('documents_sent', $controle?->documents_sent) === 0)>
-                                            <span class="text-danger fs-4">✖</span>
-                                        </label>
+                                    <div class="d-flex flex-column align-items-center gap-1">
+                                        <input type="hidden" name="documents_status" value="">
+                                        <label><input type="radio" name="documents_status" value="دریافت اسناد" @checked(old('documents_status', $controle?->documents_status) === 'دریافت اسناد')> دریافت اسناد</label>
+                                        <label><input type="radio" name="documents_status" value="در حال بررسی" @checked(old('documents_status', $controle?->documents_status) === 'در حال بررسی')> در حال بررسی</label>
+                                        @error('documents_status')
+                                            <div class="text-danger small mt-1">{{ $message }}</div>
+                                        @enderror
                                     </div>
-                                    @error('documents_sent')
-                                        <div class="text-danger small mt-1">{{ $message }}</div>
-                                    @enderror
                                 </td>
-
-                                {{-- Documents explanation --}}
+                                {{-- Documents Explanation --}}
                                 <td>
-                                    <textarea name="documents_explanation" rows="2" class="form-control rounded-3"
-                                        placeholder="توضیح ارسال اسناد">{{ old('documents_explanation', $controle?->documents_explanation) }}</textarea>
+                                    <textarea name="documents_status_explanation" rows="2" class="form-control rounded-3" placeholder="توضیح وضعیت اسناد">{{ old('documents_status_explanation', $controle?->documents_status_explanation) }}</textarea>
                                 </td>
-
-                                {{-- Won --}}
+                                {{-- وضعیت مشارکت (participation_status) --}}
                                 <td>
-                                    <div class="d-flex justify-content-center gap-3">
-                                            <label class="d-flex align-items-center gap-1 cursor-pointer">
-                                                <input type="radio" name="won" value="1"
-                                                    @checked(old('won', $controle?->won) === 1)>
-                                                <span class="text-success fs-4">✔</span>
-                                            </label>
-                                            <label class="d-flex align-items-center gap-1 cursor-pointer">
-                                                <input type="radio" name="won" value="0"
-                                                    @checked(old('won', $controle?->won) === 0)>
-                                                <span class="text-danger fs-4">✖</span>
-                                            </label>
+                                    <div class="d-flex flex-column align-items-center gap-1">
+                                        <input type="hidden" name="participation_status" value="">
+                                        <label><input type="radio" name="participation_status" value="برآورد شده" @checked(old('participation_status', $controle?->participation_status) === 'برآورد شده')> برآورد شده</label>
+                                        <label><input type="radio" name="participation_status" value="شرکت نکرده" @checked(old('participation_status', $controle?->participation_status) === 'شرکت نکرده')> شرکت نکرده</label>
+                                        @error('participation_status')
+                                            <div class="text-danger small mt-1">{{ $message }}</div>
+                                        @enderror
                                     </div>
-                                    @error('won')
-                                        <div class="text-danger small mt-1">{{ $message }}</div>
-                                    @enderror
                                 </td>
-
-                                {{-- Won explanation --}}
+                                {{-- Participation Explanation --}}
                                 <td>
-                                    <textarea name="won_explanation" rows="2" class="form-control rounded-3"
-                                        placeholder="توضیح برنده شدن">{{ old('won_explanation', $controle?->won_explanation) }}</textarea>
+                                    <textarea name="participation_status_explanation" rows="2" class="form-control rounded-3" placeholder="توضیح مشارکت">{{ old('participation_status_explanation', $controle?->participation_status_explanation) }}</textarea>
+                                </td>
+                                {{-- نتیجه نهایی (final_result) --}}
+                                <td>
+                                    <div class="d-flex flex-column align-items-center gap-1">
+                                        <input type="hidden" name="final_result" value="">
+                                        <label><input type="radio" name="final_result" value="برنده شده" @checked(old('final_result', $controle?->final_result) === 'برنده شده')> برنده شده</label>
+                                        <label><input type="radio" name="final_result" value="برنده نشده" @checked(old('final_result', $controle?->final_result) === 'برنده نشده')> برنده نشده</label>
+                                    </div>
+                                </td>
+                                <td>
+                                    <textarea name="final_result_explanation" rows="2" class="form-control rounded-3" placeholder="توضیح نتیجه نهایی">{{ old('final_result_explanation', $controle?->final_result_explanation) }}</textarea>
                                 </td>
                             </tr>
                         </tbody>
@@ -134,3 +130,26 @@
 
 </div>
 @endcomponent
+
+<script>
+// Makes radio groups deselectable by clicking again on the checked one
+function makeRadiosDeselectable(name) {
+    const radios = document.querySelectorAll('input[type="radio"][name="' + name + '"]');
+    radios.forEach(radio => {
+        let prevChecked = radio.checked;
+        radio.addEventListener('mousedown', function(e) {
+            prevChecked = radio.checked;
+        });
+        radio.addEventListener('click', function(e) {
+            if (prevChecked) {
+                setTimeout(() => radio.checked = false, 1);
+            }
+        });
+    });
+}
+document.addEventListener('DOMContentLoaded', function() {
+    makeRadiosDeselectable('documents_status');
+    makeRadiosDeselectable('participation_status');
+    makeRadiosDeselectable('final_result');
+});
+</script>

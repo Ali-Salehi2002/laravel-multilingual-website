@@ -11,10 +11,12 @@ class TenderControle extends Model
     
     protected $fillable = [
         'tender_id',
-        'documents_sent',
-        'documents_explanation',
-        'won',
-        'won_explanation',
+        'documents_status',
+        'documents_status_explanation',
+        'participation_status',
+        'participation_status_explanation',
+        'final_result',
+        'final_result_explanation',
     ];
 
     public function tender()
