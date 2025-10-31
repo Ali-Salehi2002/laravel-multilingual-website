@@ -3,9 +3,11 @@
 
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h4>لیست معاینه فنی خودرو</h4>
+        @can('Add-technical-examination')
         <a href="{{ route('vehicle-inspections.create') }}" class="btn btn-sm btn-primary">
             <i data-feather="plus"></i> ثبت معاینه فنی جدید
         </a>
+        @endcan
     </div>
  
     @if($inspections->count())
@@ -29,9 +31,12 @@
                         : '-' }}
                 </td>
                 <td>
+                    @can('Edit-technical-examination')
                     <a href="{{ route('vehicle-inspections.edit', $inspection->id) }}" class="btn btn-sm btn-warning">
                         <i data-feather="edit"></i>
                     </a>
+                    @endcan
+                    @can('Removal-of-technical-examination')
                     <form action="{{ route('vehicle-inspections.destroy', $inspection->id) }}" method="POST" class="d-inline">
                         @csrf
                         @method('DELETE')
@@ -39,6 +44,7 @@
                             <i data-feather="trash"></i>
                         </button>
                     </form>
+                    @endcan
                 </td>
             </tr>
             @endforeach

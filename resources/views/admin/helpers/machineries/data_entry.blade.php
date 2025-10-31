@@ -2,13 +2,13 @@
 <div class="container my-4 helpers-wrap">
   <div class="helpers-grid">
 
-    {{-- ثبت بیمه نامه --}}
-    @can('machine-services.edit')
-      <a href="{{ route('vehicle-insurances.index') }}" class="helper" aria-label="ثبت بیمه نامه">
+    {{--  بیمه نامه --}}
+    @can('machinery-and-equipment.insurance-policy.view')
+      <a href="{{ route('vehicle-insurances.index') }}" class="helper" aria-label=" بیمه نامه">
         <span class="icon icon--primary" aria-hidden="true">
           <i data-feather="file-text" style="width:1.35rem;height:1.35rem;"></i>
         </span>
-        <span class="title">ثبت بیمه نامه و معاینه فنی</span>
+        <span class="title"> بیمه نامه و معاینه فنی</span>
         <span class="subtitle">ثبت و بروزرسانی بیمه ماشین‌آلات</span>
       </a>
     @endcan

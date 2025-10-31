@@ -9,20 +9,7 @@ use Illuminate\Http\Request;
 class SupplierController extends Controller
 {
 
-    public function __construct()
-    {
-        // Only users with 'Add-Suppliers' can access store
-        $this->middleware('can:Add-Suppliers')->only(['store', 'create']);
 
-        // Only users with 'edit-suppliers' can access edit/update
-        $this->middleware('can:edit-suppliers')->only(['edit', 'update']);
-
-        // Only users with 'delete-suppliers' can access destroy
-        $this->middleware('can:delete-suppliers')->only(['destroy']);
-
-        // Viewing suppliers assumed open, but can be restricted if needed
-        // $this->middleware('can:view-suppliers')->only(['index']);
-    }
 
    public function index()
     {

@@ -8,17 +8,17 @@
         </h4>
 
         <div class="d-flex flex-wrap gap-2">
-            @can('machine-services.edit')
+            @can('machinery-and-equipment.insurance-policy.create')
                 <a href="{{ route('vehicle-insurances.create') }}" class="btn btn-primary d-flex align-items-center gap-1 shadow-sm rounded-pill px-3">
                     <i data-feather="plus-circle" class="me-1"></i>
                     <span>ثبت بیمه‌نامه جدید</span>
                 </a>
             @endcan
 
-            @can('machine-services.edit')
+            @can('See-technical-inspection')
                 <a href="{{ route('vehicle-inspections.index') }}" class="btn btn-outline-secondary d-flex align-items-center gap-1 shadow-sm rounded-pill px-3">
                     <i data-feather="tool" class="me-1"></i>
-                    <span>ثبت معاینه فنی</span>
+                    <span> معاینه فنی</span>
                 </a>
             @endcan
         </div>
@@ -51,10 +51,12 @@
                 </td>
 
                 <td>
-                    @can('machine-services.edit')
+                    @can('machinery-and-equipment.insurance-policy.edit')
                         <a href="{{ route('vehicle-insurances.edit', $insurance->id) }}" class="btn btn-sm btn-warning">
                             <i data-feather="edit"></i>
                         </a>
+                    @endcan
+                    @can('machinery-and-equipment.insurance-policy.delete')
                         <form action="{{ route('vehicle-insurances.destroy', $insurance->id) }}" method="POST" class="d-inline">
                             @csrf
                             @method('DELETE')

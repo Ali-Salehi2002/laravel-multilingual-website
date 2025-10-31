@@ -3,7 +3,7 @@
   <div class="helpers-grid">
 
     {{-- ورود اطلاعات --}}
-    @can('machine-services.edit')
+    @can('Machinery-info-input')
     <a href="{{ route('machineries.data-entry') }}" class="helper" aria-label="ورود اطلاعات ماشین‌آلات">
         <span class="icon icon--primary" aria-hidden="true">
         <i data-feather="edit" style="width:1.35rem;height:1.35rem;"></i>
@@ -15,7 +15,7 @@
 
 
     {{-- گزارشات --}}
-    @can('view-machineries')
+    @can('Insurance-policy-status-report-and-technical-inspection')
       <a href="{{ route('machineries.report') }}" class="helper" aria-label="گزارشات ماشین‌آلات">
         <span class="icon icon--success" aria-hidden="true">
           <i data-feather="bar-chart-2" style="width:1.35rem;height:1.35rem;"></i>
