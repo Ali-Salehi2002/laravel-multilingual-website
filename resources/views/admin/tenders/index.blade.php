@@ -211,7 +211,7 @@
                                                  </a>
                                                  @endcan
                                                  @can('tenders.controle')
-                                                     @if(in_array($tender->status, ['approved', 'participated', 'won']))
+                                                     @if(in_array($tender->status, ['approved', 'participated', 'won', 'lost', 'not_participated']))
                                                          <a href="{{ route('tender_controles.show', $tender->id) }}"
                                                          class="btn btn-sm btn-outline-success rounded-pill"
                                                          title="کنترل مناقصه">
@@ -255,7 +255,7 @@
                                                      </a>
                                                  @endcan
                                                  @can('tenders.controle')
-                                                     @if(in_array($tender->status, ['approved', 'participated', 'won']))
+                                                     @if(in_array($tender->status, ['approved', 'participated', 'won', 'lost', 'not_participated']))
                                                          <a href="{{ route('tender_controles.show', $tender->id) }}"
                                                          class="btn btn-sm btn-outline-success rounded-pill"
                                                          title="کنترل مناقصه">
@@ -400,7 +400,7 @@
                                                 </a>
                                                 @endcan
                                                 @can('tenders.controle')
-                                                    @if(in_array($tender->status, ['approved', 'participated', 'won']))
+                                                    @if(in_array($tender->status, ['approved', 'participated', 'won', 'lost', 'not_participated']))
                                                         <a href="{{ route('tender_controles.show', $tender->id) }}"
                                                         class="btn btn-sm btn-outline-success rounded-pill"
                                                         title="کنترل مناقصه">
@@ -444,7 +444,7 @@
                                                     </a>
                                                 @endcan
                                                 @can('tenders.controle')
-                                                    @if(in_array($tender->status, ['approved', 'participated', 'won']))
+                                                    @if(in_array($tender->status, ['approved', 'participated', 'won', 'lost', 'not_participated']))
                                                         <a href="{{ route('tender_controles.show', $tender->id) }}"
                                                         class="btn btn-sm btn-outline-success rounded-pill"
                                                         title="کنترل مناقصه">
@@ -577,7 +577,7 @@
                                                     </a>
                                                     @endcan
                                                     @can('tenders.controle')
-                                                        @if(in_array($tender->status, ['approved', 'participated', 'won']))
+                                                        @if(in_array($tender->status, ['approved', 'participated', 'won', 'lost', 'not_participated']))
                                                             <a href="{{ route('tender_controles.show', $tender->id) }}"
                                                             class="btn btn-sm btn-outline-success rounded-pill"
                                                             title="کنترل مناقصه">
@@ -621,7 +621,7 @@
                                                         </a>
                                                     @endcan
                                                     @can('tenders.controle')
-                                                        @if(in_array($tender->status, ['approved', 'participated', 'won']))
+                                                        @if(in_array($tender->status, ['approved', 'participated', 'won', 'lost', 'not_participated']))
                                                             <a href="{{ route('tender_controles.show', $tender->id) }}"
                                                             class="btn btn-sm btn-outline-success rounded-pill"
                                                             title="کنترل مناقصه">

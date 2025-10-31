@@ -70,14 +70,16 @@ class TenderControleController extends Controller
             'final_result' => 'nullable|string',
             'final_result_explanation' => 'nullable|string|max:1000',
         ]);
-        $tender_controle->update($data);
-        $tender = $tender_controle->tender;
 
+        // Normalize empty strings to null BEFORE update
         foreach (['documents_status','participation_status','final_result'] as $nullableField) {
             if (array_key_exists($nullableField, $data) && $data[$nullableField] === '') {
                 $data[$nullableField] = null;
             }
         }
+
+        $tender_controle->update($data);
+        $tender = $tender_controle->tender;
 
         if (($data['final_result'] ?? null) === 'برنده شده') {
             $tender->status = 'won';

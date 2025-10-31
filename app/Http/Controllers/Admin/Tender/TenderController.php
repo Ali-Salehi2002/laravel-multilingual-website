@@ -34,9 +34,6 @@ class TenderController extends Controller
             'permissions' => $permissions,
         ]);
 
-        // Also send to browser console via JS
-        echo "<script>console.log('User permissions:', " . json_encode($permissions) . ");</script>";
-
 
         $userId = auth()->user()->id;
         $query = Tender::query();
