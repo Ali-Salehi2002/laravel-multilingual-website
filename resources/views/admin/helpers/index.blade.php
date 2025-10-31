@@ -32,7 +32,7 @@
       </a>
     @endcan
 
-    @can('show-users')
+    @can('initial-information.users')
       <a href="{{ route('users.index') }}" class="helper" aria-label="کاربران">
         <span class="icon icon--info" aria-hidden="true">
           <i data-feather="user-check" style="width:1.35rem;height:1.35rem;"></i>
@@ -42,7 +42,7 @@
       </a>
     @endcan
 
-    @can('permission-controll')
+    @can('initial-information.permitions')
       <a href="{{ route('permissions.index') }}" class="helper" aria-label="دسترسی‌ها">
         <span class="icon icon--warning" aria-hidden="true">
           <i data-feather="lock" style="width:1.35rem;height:1.35rem;"></i>
@@ -52,7 +52,7 @@
       </a>
     @endcan
 
-    @can('view-machineries')
+    @can('initial-information.machinery-and-equipment.view')
       <a href="{{ route('machineries.index') }}" class="helper" aria-label="ماشین آلات و تجهیزات">
         <span class="icon icon--success" aria-hidden="true">
           <i data-feather="tool" style="width:1.35rem;height:1.35rem;"></i>

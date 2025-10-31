@@ -2,7 +2,7 @@
 <div class="container py-4" dir="rtl">
     <h4 class="mb-4">ماشین آلات و تجهیزات</h4>
 
-    @can('create-machineries')
+    @can('initial-information.machinery-and-equipment.create')
         <a href="{{ route('machineries.create') }}" class="btn btn-primary mb-3">افزودن وسیله جدید</a>
     @endcan
 
@@ -28,11 +28,11 @@
                             <td>{{ $machinery->name }}</td>
                             <td>{{ $machinery->plate }}</td>
                             <td>
-                                @can('update-machineries')
+                                @can('initial-information.machinery-and-equipment.edit')
                                     <a href="{{ route('machineries.edit', $machinery->id) }}" class="btn btn-sm btn-warning">ویرایش</a>
                                 @endcan
 
-                                @can('delete-machineries')
+                                @can('initial-information.machinery-and-equipment.delete')
                                     <form action="{{ route('machineries.destroy', $machinery->id) }}" method="POST" class="d-inline">
                                         @csrf
                                         @method('DELETE')
@@ -41,7 +41,7 @@
                                 @endcan
 
                                 {{-- Additional Info create/edit --}}
-                                @can('machine-services.edit')
+                                @can('initial-information.machinery-and-equipment.edit')
                                     <a href="{{ route('additional-info.form', $machinery->id) }}" 
                                     class="btn btn-sm btn-outline-primary rounded-pill">
                                         <i data-feather="{{ $machinery->additionalInfo ? 'edit' : 'plus' }}"></i>
