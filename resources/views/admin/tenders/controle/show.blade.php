@@ -44,7 +44,7 @@
                 </a>
             </div>
 
-            @can('tenders.controle')
+            @can('central-office.tender-details.controle')
                 <form action="{{ $controle && $controle->exists 
                                 ? route('tender_controles.update', $controle->id) 
                                 : route('tender_controles.store') }}" 
