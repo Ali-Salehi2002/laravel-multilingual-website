@@ -9,6 +9,12 @@ class InspectionChecklistItem extends Model
 {
     use HasFactory;
 
+    protected $fillable = [
+        'item_number',
+        'item_title',
+        'is_active',
+    ];
+
     public function responses()
     {
         return $this->hasMany(InspectionItemResponse::class);

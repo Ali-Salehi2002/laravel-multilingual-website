@@ -8,6 +8,12 @@ use Illuminate\Database\Eloquent\Model;
 class TruckMixerInspection extends Model
 {
     use HasFactory;
+    
+    protected $fillable = [
+        'machinery_id',
+        'inspection_date',
+        'user_id',
+    ];
 
     public function items()
 {

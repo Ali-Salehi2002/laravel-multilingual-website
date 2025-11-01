@@ -15,13 +15,13 @@
 
     {{-- ثبت چکلیست بازرسی --}}
     @can('machine-services.edit')
-      <a href="" class="helper" aria-label="ثبت چکلیست بازرسی">
+      <a href="{{ route('truck-mixer-inspections.index') }}" class="helper" aria-label="ثبت چکلیست بازرسی">
         <span class="icon icon--info" aria-hidden="true">
-          <i data-feather="clipboard" style="width:1.35rem;height:1.35rem;"></i>
+            <i data-feather="clipboard" style="width:1.35rem;height:1.35rem;"></i>
         </span>
-        <span class="title">ثبت چکلیست بازرسی</span>
-        <span class="subtitle">ثبت و مدیریت چکلیست‌های بازرسی</span>
-      </a>
+        <span class="title">ثبت چک‌لیست بازرسی</span>
+        <span class="subtitle">ثبت و مدیریت چک‌لیست‌های بازرسی</span>
+    </a>
     @endcan
 
     {{-- ثبت سرویس و نگهداری دوره‌ای --}}
