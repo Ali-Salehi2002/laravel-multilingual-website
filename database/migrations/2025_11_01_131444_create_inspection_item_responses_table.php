@@ -12,7 +12,11 @@ return new class extends Migration
     public function up(): void
     {
 
+        Schema::disableForeignKeyConstraints();
+
         Schema::dropIfExists('inspection_item_responses');
+
+        Schema::enableForeignKeyConstraints();
 
         Schema::create('inspection_item_responses', function (Blueprint $table) {
             $table->id();

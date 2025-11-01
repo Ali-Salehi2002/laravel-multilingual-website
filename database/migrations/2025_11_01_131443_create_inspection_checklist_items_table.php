@@ -12,8 +12,11 @@ return new class extends Migration
     public function up(): void
     {
 
+        Schema::disableForeignKeyConstraints();
+
         Schema::dropIfExists('inspection_checklist_items');
 
+        Schema::enableForeignKeyConstraints();
 
         Schema::create('inspection_checklist_items', function (Blueprint $table) {
             $table->id();
