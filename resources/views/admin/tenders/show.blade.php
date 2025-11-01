@@ -241,7 +241,7 @@ use Morilog\Jalali\Jalalian;
 
         <!-- Status Update -->
         @if($uniqueCommentersCount >= 4)
-            @can('tenders.update')
+            @can('central-office.tenders.update')
                 <form action="{{ route('tenders.update-status', $tender->id) }}" method="POST" class="d-flex gap-3 justify-content-start">
                     @csrf
                     @method('PUT')
