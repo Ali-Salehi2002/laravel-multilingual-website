@@ -52,13 +52,15 @@
       </a>
     @endcan
 
-     <a href="{{ route('inspection-checklist-items.index') }}" class="helper" aria-label="موارد چک‌لیست بازرسی">
-        <span class="icon icon--info" aria-hidden="true">
-            <i data-feather="check-square" style="width:1.35rem;height:1.35rem;"></i>
-        </span>
-        <span class="title">موارد چک‌لیست</span>
-        <span class="subtitle">مدیریت آیتم‌های بازرسی ماشین</span>
-    </a>
+    @can('initial-information.checklist-items.view') 
+      <a href="{{ route('inspection-checklist-items.index') }}" class="helper" aria-label="موارد چک‌لیست بازرسی">
+          <span class="icon icon--info" aria-hidden="true">
+              <i data-feather="check-square" style="width:1.35rem;height:1.35rem;"></i>
+          </span>
+          <span class="title">موارد چک‌لیست</span>
+          <span class="subtitle">مدیریت آیتم‌های بازرسی ماشین</span>
+      </a>
+    @endcan
 
   </div>
 </div>

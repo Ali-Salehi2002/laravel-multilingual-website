@@ -6,9 +6,11 @@
             <div class="modern-card__header text-center">
                 <h3 class="modern-card__title">چک‌لیست‌های بازرسی</h3>
                 <div class="modern-card__actions mt-2">
-                    <a href="{{ route('truck-mixer-inspections.create') }}" class="btn btn-primary btn-modern btn-lg px-4">
-                        ایجاد چک‌لیست جدید
-                    </a>
+                    @can('Record-the-inspection-checklist.create')
+                        <a href="{{ route('truck-mixer-inspections.create') }}" class="btn btn-primary btn-modern btn-lg px-4">
+                            ایجاد چک‌لیست جدید
+                        </a>
+                    @endcan
                 </div>
             </div>
 
@@ -33,12 +35,16 @@
                                 <td class="text-nowrap">
                                     <div class="action-buttons">
                                         <a href="{{ route('truck-mixer-inspections.show', $inspection->id) }}" class="btn btn-primary btn-sm btn-modern">نمایش</a>
-                                        <a href="{{ route('truck-mixer-inspections.edit', $inspection->id) }}" class="btn btn-secondary btn-sm btn-modern">ویرایش</a>
-                                        <form action="{{ route('truck-mixer-inspections.destroy', $inspection->id) }}" method="POST" class="d-inline" onsubmit="return confirm('آیا مطمئن هستید؟')">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="btn btn-danger btn-sm btn-modern">حذف</button>
-                                        </form>
+                                        @can('Record-the-inspection-checklist.edit')
+                                            <a href="{{ route('truck-mixer-inspections.edit', $inspection->id) }}" class="btn btn-secondary btn-sm btn-modern">ویرایش</a>
+                                        @endcan
+                                        @can('Record-the-inspection-checklist.delete')
+                                            <form action="{{ route('truck-mixer-inspections.destroy', $inspection->id) }}" method="POST" class="d-inline" onsubmit="return confirm('آیا مطمئن هستید؟')">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="btn btn-danger btn-sm btn-modern">حذف</button>
+                                            </form>
+                                        @endcan
                                     </div>
                                 </td>
                             </tr>

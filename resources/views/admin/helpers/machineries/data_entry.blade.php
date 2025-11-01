@@ -14,7 +14,7 @@
     @endcan
 
     {{-- ثبت چکلیست بازرسی --}}
-    @can('machine-services.edit')
+    @can('Record-the-inspection-checklist.view')
       <a href="{{ route('truck-mixer-inspections.index') }}" class="helper" aria-label="ثبت چکلیست بازرسی">
         <span class="icon icon--info" aria-hidden="true">
             <i data-feather="clipboard" style="width:1.35rem;height:1.35rem;"></i>

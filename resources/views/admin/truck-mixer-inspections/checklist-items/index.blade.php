@@ -6,9 +6,11 @@
             <div class="modern-card__header text-center">
                 <h3 class="modern-card__title">مدیریت موارد چک‌لیست بازرسی</h3>
                 <div class="modern-card__actions mt-2">
-                    <a href="{{ route('inspection-checklist-items.create') }}" class="btn btn-primary btn-modern btn-lg px-4">
-                        افزودن مورد جدید
-                    </a>
+                    @can('initial-information.checklist-items.create')
+                        <a href="{{ route('inspection-checklist-items.create') }}" class="btn btn-primary btn-modern btn-lg px-4">
+                            افزودن مورد جدید
+                        </a>
+                    @endcan
                 </div>
             </div>
 
@@ -37,12 +39,16 @@
                                     @endif
                                 </td>
                                 <td class="text-nowrap">
-                                    <a href="{{ route('inspection-checklist-items.edit', $item->id) }}" class="btn btn-secondary btn-sm btn-modern">ویرایش</a>
-                                    <form action="{{ route('inspection-checklist-items.destroy', $item->id) }}" method="POST" class="d-inline" onsubmit="return confirm('آیا از حذف این مورد اطمینان دارید؟')">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="btn btn-danger btn-sm btn-modern">حذف</button>
-                                    </form>
+                                    @can('initial-information.checklist-items.edit')
+                                        <a href="{{ route('inspection-checklist-items.edit', $item->id) }}" class="btn btn-secondary btn-sm btn-modern">ویرایش</a>
+                                    @endcan
+                                    @can('initial-information.checklist-items.delete')
+                                        <form action="{{ route('inspection-checklist-items.destroy', $item->id) }}" method="POST" class="d-inline" onsubmit="return confirm('آیا از حذف این مورد اطمینان دارید؟')">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-danger btn-sm btn-modern">حذف</button>
+                                        </form>
+                                    @endcan
                                 </td>
                             </tr>
                         @empty
