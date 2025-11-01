@@ -74,22 +74,25 @@
                            class="form-control rounded-pill shadow-sm text-center"
                            placeholder="مثلاً 25,000,000">
                 </div>
+
                 <div class="col-md-6">
                     <label for="taadil" class="form-label fw-semibold">تعدیل</label>
                     <select name="taadil" id="taadil" class="form-select rounded-pill shadow-sm text-center">
-                        <option value="" {{ old('taadil') === null ? 'selected' : '' }}>— نامشخص —</option>
-                        <option value="1" {{ old('taadil') == 1 ? 'selected' : '' }}>دارد</option>
-                        <option value="0" {{ old('taadil') == 0 ? 'selected' : '' }}>ندارد</option>
+                        <option value="" {{ old('taadil', '') === '' ? 'selected' : '' }}>— نامشخص —</option>
+                        <option value="1" {{ old('taadil', '') === '1' ? 'selected' : '' }}>دارد</option>
+                        <option value="0" {{ old('taadil', '') === '0' ? 'selected' : '' }}>ندارد</option>
                     </select>
                 </div>
+
                 <div class="col-md-6">
                     <label for="pish_pardakht" class="form-label fw-semibold">پیش‌پرداخت</label>
                     <select name="pish_pardakht" id="pish_pardakht" class="form-select rounded-pill shadow-sm text-center">
-                        <option value="" {{ old('pish_pardakht') === null ? 'selected' : '' }}>— نامشخص —</option>
-                        <option value="1" {{ old('pish_pardakht') == 1 ? 'selected' : '' }}>دارد</option>
-                        <option value="0" {{ old('pish_pardakht') == 0 ? 'selected' : '' }}>ندارد</option>
+                        <option value="" {{ old('pish_pardakht', '') === '' ? 'selected' : '' }}>— نامشخص —</option>
+                        <option value="1" {{ old('pish_pardakht', '') === '1' ? 'selected' : '' }}>دارد</option>
+                        <option value="0" {{ old('pish_pardakht', '') === '0' ? 'selected' : '' }}>ندارد</option>
                     </select>
                 </div>
+
                 <div class="col-md-6">
                     <label for="payment_method" class="form-label fw-semibold">نحوه پرداخت کارفرما</label>
                     <select name="payment_method" id="payment_method" class="form-select rounded-pill shadow-sm">
@@ -99,6 +102,7 @@
                         @endforeach
                     </select>
                 </div>
+
                 <div class="col-md-12">
                     <label for="pish_pardakht_percent" class="form-label fw-semibold">درصد پیش پرداخت</label>
                     <textarea name="pish_pardakht_percent" id="pish_pardakht_percent"
@@ -128,12 +132,13 @@
                            value="{{ old('visit_date') }}"
                            class="form-control rounded-pill shadow-sm text-center">
                 </div>
+
                 <div class="col-md-6">
                     <label for="mandatory_visit" class="form-label fw-semibold">بازدید</label>
                     <select name="mandatory_visit" id="mandatory_visit" class="form-select rounded-pill shadow-sm text-center">
-                        <option value="" {{ old('mandatory_visit') === '' ? 'selected' : '' }}>— نامشخص —</option>
-                        <option value="1" {{ old('mandatory_visit') == 1 ? 'selected' : '' }}>اجباری</option>
-                        <option value="0" {{ old('mandatory_visit') == 0 ? 'selected' : '' }}>اختیاری</option>
+                        <option value="" {{ old('mandatory_visit', '') === '' ? 'selected' : '' }}>— نامشخص —</option>
+                        <option value="1" {{ old('mandatory_visit', '') === '1' ? 'selected' : '' }}>اجباری</option>
+                        <option value="0" {{ old('mandatory_visit', '') === '0' ? 'selected' : '' }}>اختیاری</option>
                     </select>
                 </div>
             </div>
