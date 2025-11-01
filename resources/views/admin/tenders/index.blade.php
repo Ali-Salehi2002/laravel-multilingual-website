@@ -332,6 +332,26 @@
                                                     @else
                                                         <div class="text-muted text-center py-2 small">نظری ثبت نشده است.</div>
                                                     @endif
+
+                                                       @if($uniqueCommentersCount >= 4)
+                                                        @can('central-office.tenders.update')
+                                                            <div class="d-flex justify-content-center py-3 border-top">
+                                                                <form action="{{ route('tenders.update-status', $tender->id) }}" method="POST" class="d-flex gap-3 justify-content-center">
+                                                                    @csrf
+                                                                    @method('PUT')
+                                                                    <label class="fw-bold mt-1">شرکت در مناقصه :</label>
+
+                                                                    <button type="submit" name="status" value="approved" class="btn btn-outline-success rounded-pill px-4">
+                                                                        ✔
+                                                                    </button>
+
+                                                                    <button type="submit" name="status" value="rejected" class="btn btn-outline-danger rounded-pill px-4">
+                                                                        ✖
+                                                                    </button>
+                                                                </form>
+                                                            </div>
+                                                        @endcan
+                                                    @endif
                                                 </div>
                                             </div>
                                         </div>
