@@ -12,7 +12,13 @@ return new class extends Migration
     public function up(): void
     {
 
+        Schema::disableForeignKeyConstraints();
+
+        // Drop the table if it exists
         Schema::dropIfExists('truck_mixer_inspections');
+
+        // Re-enable foreign key checks
+        Schema::enableForeignKeyConstraints();
 
         Schema::create('truck_mixer_inspections', function (Blueprint $table) {
             $table->id();
