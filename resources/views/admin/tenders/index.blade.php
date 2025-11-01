@@ -74,6 +74,7 @@
                                 class="btn btn-outline-danger btn-sm rounded-pill px-3 d-flex align-items-center gap-1" target="_blank">
                                 <i class="bi bi-file-earmark-pdf"></i> خروجی PDF
                             </a>
+
                         </div>
                     @endcan
 
@@ -309,7 +310,16 @@
                                                                 <tbody>
                                                                     @foreach($latestComments as $comment)
                                                                         <tr>
-                                                                            <td class="small">{{ optional($comment->user)->name ?? 'نامشخص' }}</td>
+                                                                            <td class="small">
+                                                                                @php
+                                                                                    // Clean the name by removing known prefixes (and optionally more names)
+                                                                                    $rawName = optional($comment->user)->name ?? '';
+                                                                                    $cleanName = preg_replace('/^(رسول|مهندس|آقای)\s*/u', '', $rawName);
+                                                                                @endphp
+
+                                                                                {{ $cleanName ?: 'نامشخص' }}
+                                                                            </td>
+
                                                                             <td class="text-center small">
                                                                                 {{ $comment->approved ? '✅' : '❌' }}
                                                                             </td>
@@ -499,7 +509,16 @@
                                                                 <tbody>
                                                                     @foreach($latestComments as $comment)
                                                                         <tr>
-                                                                            <td class="small">{{ optional($comment->user)->name ?? 'نامشخص' }}</td>
+                                                                            <td class="small">
+                                                                                @php
+                                                                                    // Clean the name by removing known prefixes (and optionally more names)
+                                                                                    $rawName = optional($comment->user)->name ?? '';
+                                                                                    $cleanName = preg_replace('/^(رسول|مهندس|آقای)\s*/u', '', $rawName);
+                                                                                @endphp
+
+                                                                                {{ $cleanName ?: 'نامشخص' }}
+                                                                            </td>
+
                                                                             <td class="text-center small">
                                                                                 {{ $comment->approved ? '✅' : '❌' }}
                                                                             </td>
@@ -679,7 +698,16 @@
                                                                     <tbody>
                                                                         @foreach($latestComments as $comment)
                                                                             <tr>
-                                                                                <td class="small">{{ optional($comment->user)->name ?? 'نامشخص' }}</td>
+                                                                                <td class="small">
+                                                                                @php
+                                                                                    // Clean the name by removing known prefixes (and optionally more names)
+                                                                                    $rawName = optional($comment->user)->name ?? '';
+                                                                                    $cleanName = preg_replace('/^(رسول|مهندس|آقای)\s*/u', '', $rawName);
+                                                                                @endphp
+
+                                                                                {{ $cleanName ?: 'نامشخص' }}
+                                                                            </td>
+
                                                                                 <td class="text-center small">
                                                                                     {{ $comment->approved ? '✅' : '❌' }}
                                                                                 </td>

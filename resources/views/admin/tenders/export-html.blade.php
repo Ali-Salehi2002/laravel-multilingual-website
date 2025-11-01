@@ -85,23 +85,32 @@ use Morilog\Jalali\Jalalian;
                             ? Jalalian::fromDateTime($tender->document_receive_date)->format('Y/m/d')
                             : '-' }}
                     </td>
-                    <td class="comments">
-                        @if($tender->tendercomments->count())
-                            @foreach($tender->tendercomments as $comment)
+                  <td class="comments">
+                        @if($tender->tenderComments->isNotEmpty())
+                            @foreach($tender->tenderComments as $comment)
+                                @php
+                                    // Clean the name by removing "مهندس" and "آقای"
+                                    $cleanName = preg_replace('/^(رسول|مهندس|آقای)\s*/u', '', $comment->user->name ?? '');
+                                @endphp
+
                                 <span>
-                                    {{ $comment->user->name ?? '-' }}:
+                                    {{ $cleanName ?: '—' }}:
                                     @if($comment->approved)
-                                        <span class="approved">✔</span>
+                                        <span class="approved text-success">✔</span>
                                     @else
-                                        <span class="rejected">✖</span>
+                                        <span class="rejected text-danger">✖</span>
                                     @endif
                                 </span>
-                                @if(!$loop->last) | @endif
+
+                                @if(!$loop->last)
+                                    <span class="text-muted mx-1">|</span>
+                                @endif
                             @endforeach
                         @else
                             <span class="text-muted">—</span>
                         @endif
                     </td>
+
                 </tr>
             @endforeach
         </tbody>

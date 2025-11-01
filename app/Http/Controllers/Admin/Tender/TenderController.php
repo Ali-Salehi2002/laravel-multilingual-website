@@ -322,14 +322,28 @@ class TenderController extends Controller
         return back();
     }
 
-    public function exportHtml()
+    public function exportHtml($status)
     {
-        $status = 'in_progress';
+        // Map 'supervision' → 'in_progress'
+        $queryStatus = $status === 'supervision' ? 'in_progress' : $status;
 
-        $tenders = Tender::with(['tenderComments.user'])
-            ->where('status', $status)
-            ->orderBy('title')
-            ->get();
+        $tenders = Tender::with([
+            'tenderComments' => function ($query) {
+                $query->select('id', 'tender_id', 'user_id', 'approved', 'created_at')
+                    ->whereIn('id', function ($sub) {
+                        // Select the latest comment per (user_id, tender_id)
+                        $sub->selectRaw('MAX(id)')
+                            ->from('tender_comments')
+                            ->groupBy('user_id', 'tender_id');
+                    })
+                    ->orderByDesc('created_at');
+            },
+            'tenderComments.user',
+            'creator',
+        ])
+        ->where('status', $queryStatus)
+        ->orderBy('title')
+        ->get();
 
         return view('admin.tenders.export-html', compact('tenders', 'status'));
     }

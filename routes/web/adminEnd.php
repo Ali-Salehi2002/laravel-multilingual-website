@@ -188,9 +188,8 @@ Route::get('tender_controles/reviewed', [TenderControleController::class, 'revie
 Route::resource('tender_controles', TenderControleController::class)->only(['store', 'update']);
 Route::get('tender_controles/{tender}', [TenderControleController::class, 'show'])->name('tender_controles.show');
 Route::resource('machineries', MachineryController::class);
-Route::get('tenders/export/html', [TenderController::class, 'exportHtml'])
-    ->name('tenders.export.html');
-    
+Route::get('/tenders/export/{status}', [TenderController::class, 'exportHtml'])->name('tenders.export.html');
+
 Route::get('/machineries/{machinery}/last-service', [MachineServiceController::class, 'lastService'])
     ->name('machineries.lastService');
     
