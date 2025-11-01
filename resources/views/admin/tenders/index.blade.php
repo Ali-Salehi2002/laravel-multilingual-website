@@ -89,6 +89,7 @@
                         <thead class="table-light small">
                             <tr>
                                 @if(in_array($status, ['supervision','participated','approved']))
+                                    <th>#</th>
                                     <th>شرح </th>
                                     <th>توضیحات</th>
                                     <th>عملیات</th>
@@ -139,7 +140,7 @@
                             {{-- Supervision: Un-commented first --}}
                             @if($status === 'supervision' && $uncommented->count() > 0)
                                 <tr class="section-divider">
-                                    <td colspan="3" class="bg-warning bg-opacity-10 fw-bold text-dark py-2">
+                                    <td colspan="4" class="bg-warning bg-opacity-10 fw-bold text-dark py-2">
                                         <i class="bi bi-exclamation-circle me-2"></i> مناقصات نیازمند بررسی شما
                                     </td>
                                 </tr>
@@ -175,6 +176,7 @@
 
                                     {{-- Row number and cells --}}
                                     @if(in_array($status, ['supervision','participated','approved']))
+                                        <td class="fw-semibold">{{ $loop->iteration }}</td>
                                         <td>
                                             <strong>{{ $tender->title }}</strong><br>
                                             <span class="text-muted">{{ $tender->employer }}</span>
@@ -285,7 +287,7 @@
 
                                 {{-- Collapsible Comments --}}
                                 <tr class="tender-row" data-bs-target="#comments-{{ $tender->id }}" style="cursor: pointer;">
-                                    <td colspan="{{ in_array($status, ['supervision','participated','approved']) ? 3 : 6 }}" class="p-0 border-0">
+                                    <td colspan="{{ in_array($status, ['supervision','participated','approved']) ? 4 : 6 }}" class="p-0 border-0">
                                         <div class="comment-wrapper">
                                             <div class="collapse comment-collapse" id="comments-{{ $tender->id }}">
                                                 <div class=" bg-light border-top">
@@ -331,7 +333,7 @@
                             {{-- Supervision: Commented later --}}
                             @if($status === 'supervision' && $commented->count() > 0)
                                 <tr class="section-divider">
-                                    <td colspan="3" class="bg-success bg-opacity-10 fw-bold text-dark py-2">
+                                    <td colspan="4" class="bg-success bg-opacity-10 fw-bold text-dark py-2">
                                         <i class="bi bi-check-circle me-2"></i> مناقصات بررسی شده توسط شما
                                     </td>
                                 </tr>
@@ -366,6 +368,7 @@
                                     @endcan
                                 >
                                     @if(in_array($status, ['supervision','participated','approved']))
+                                        <td class="fw-semibold">{{ $loop->iteration }}</td>
                                         <td>
                                             <strong>{{ $tender->title }}</strong><br>
                                             <span class="text-muted">{{ $tender->employer }}</span>
@@ -474,7 +477,7 @@
                                     @endif
                                 </tr>
                                 <tr class="tender-row" data-bs-target="#comments-{{ $tender->id }}" style="cursor: pointer;">
-                                    <td colspan="{{ in_array($status, ['supervision','participated','approved']) ? 3 : 6 }}" class="p-0 border-0">
+                                    <td colspan="{{ in_array($status, ['supervision','participated','approved']) ? 4 : 6 }}" class="p-0 border-0">
                                         <div class="comment-wrapper">
                                             <div class="collapse comment-collapse" id="comments-{{ $tender->id }}">
                                                 <div class=" bg-light border-top">
@@ -547,6 +550,7 @@
                                         @endcan
                                     >
                                         @if(in_array($status, ['participated','approved']))
+                                            <td class="fw-semibold">{{ $loop->iteration }}</td>
                                             <td>
                                                 <strong>{{ $tender->title }}</strong><br>
                                                 <span class="text-muted">{{ $tender->employer }}</span>
@@ -651,7 +655,7 @@
                                         @endif
                                     </tr>
                                     <tr class="tender-row" data-bs-target="#comments-{{ $tender->id }}" style="cursor: pointer;">
-                                        <td colspan="{{ in_array($status, ['participated','approved']) ? 3 : 6 }}" class="p-0 border-0">
+                                        <td colspan="{{ in_array($status, ['participated','approved']) ? 4 : 6 }}" class="p-0 border-0">
                                             <div class="comment-wrapper">
                                                 <div class="collapse comment-collapse" id="comments-{{ $tender->id }}">
                                                     <div class=" bg-light border-top">
