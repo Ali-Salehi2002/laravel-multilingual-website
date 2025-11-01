@@ -18,7 +18,7 @@ class TruckMixerInspection extends Model
     public function items()
 {
     return $this->hasMany(InspectionItemResponse::class);
-}
+} 
 
 public function machinery()
 {

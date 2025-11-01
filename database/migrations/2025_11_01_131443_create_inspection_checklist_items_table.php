@@ -11,6 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
+
+        Schema::dropIfExists('inspection_checklist_items');
+
+
         Schema::create('inspection_checklist_items', function (Blueprint $table) {
             $table->id();
             $table->integer('item_number');

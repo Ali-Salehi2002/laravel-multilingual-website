@@ -11,6 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
+
+        Schema::dropIfExists('truck_mixer_inspections');
+
         Schema::create('truck_mixer_inspections', function (Blueprint $table) {
             $table->id();
             $table->foreignId('machinery_id')
