@@ -500,7 +500,9 @@
                                                                     @foreach($latestComments as $comment)
                                                                         <tr>
                                                                             <td class="small">{{ optional($comment->user)->name ?? 'نامشخص' }}</td>
-                                                                            <td class="text-start small">{{ $comment->comment }}</td>
+                                                                            <td class="text-center small">
+                                                                                {{ $comment->approved ? '✅' : '❌' }}
+                                                                            </td>
                                                                             <td class="small">{{ \Morilog\Jalali\Jalalian::fromDateTime($comment->updated_at)->format('Y/m/d H:i') }}</td>
                                                                         </tr>
                                                                     @endforeach
@@ -678,7 +680,9 @@
                                                                         @foreach($latestComments as $comment)
                                                                             <tr>
                                                                                 <td class="small">{{ optional($comment->user)->name ?? 'نامشخص' }}</td>
-                                                                                <td class="text-start small">{{ $comment->comment }}</td>
+                                                                                <td class="text-center small">
+                                                                                    {{ $comment->approved ? '✅' : '❌' }}
+                                                                                </td>
                                                                                 <td class="small">{{ \Morilog\Jalali\Jalalian::fromDateTime($comment->updated_at)->format('Y/m/d H:i') }}</td>
                                                                             </tr>
                                                                         @endforeach
