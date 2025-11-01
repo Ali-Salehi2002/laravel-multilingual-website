@@ -16,7 +16,7 @@
                         <strong>تاریخ بازرسی:</strong> {{ \Morilog\Jalali\Jalalian::fromDateTime($truckMixerInspection->inspection_date)->format('Y/m/d') }}
                     </div>
                     <div class="col-md-4">
-                        <strong>بازرس:</strong> {{ $truckMixerInspection->user->name ?? '---' }}
+                        <strong>ثبت کننده:</strong> {{ $truckMixerInspection->user->name ?? '---' }}
                     </div>
                 </div>
 

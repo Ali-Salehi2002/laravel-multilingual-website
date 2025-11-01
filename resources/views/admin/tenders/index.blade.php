@@ -333,7 +333,7 @@
                                                         <div class="text-muted text-center py-2 small">نظری ثبت نشده است.</div>
                                                     @endif
 
-                                                       @if($uniqueCommentersCount >= 4)
+                                                    @if($uniqueCommentersCount >= 4)
                                                         @can('central-office.tenders.update')
                                                             <div class="d-flex justify-content-center py-3 border-top">
                                                                 <form action="{{ route('tenders.update-status', $tender->id) }}" method="POST" class="d-flex gap-3 justify-content-center">

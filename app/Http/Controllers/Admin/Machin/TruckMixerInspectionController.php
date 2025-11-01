@@ -4,8 +4,11 @@ namespace App\Http\Controllers\Admin\Machin;
 
 use App\Http\Controllers\Controller;
 use App\Models\TruckMixerInspection;
+use App\Models\Machinery;
 use App\Models\InspectionChecklistItem;
+use App\Models\InspectionItemResponse;
 use Illuminate\Http\Request;
+use Morilog\Jalali\CalendarUtils;
 
 class TruckMixerInspectionController extends Controller
 {
@@ -27,30 +30,44 @@ class TruckMixerInspectionController extends Controller
 
     public function store(Request $request)
     {
-        $validated = $request->validate([
+        $request->validate([
             'machinery_id' => 'required|exists:machineries,id',
             'inspection_date' => 'required|date',
+            'responses' => 'array',
         ]);
 
-        $validated['user_id'] = auth()->id();
-
-        // Create inspection
-        $inspection = TruckMixerInspection::create($validated);
-
-        // Auto attach all active checklist items
-        $items = InspectionChecklistItem::where('is_active', true)->get();
-
-        foreach ($items as $item) {
-            $inspection->items()->create([
-                'inspection_checklist_item_id' => $item->id,
-                'is_checked' => false,
-                'description' => null,
-            ]);
+        // ✅ Convert Jalali to Gregorian manually
+        $parts = explode('/', $request->inspection_date);
+        if (count($parts) !== 3) {
+            return back()->withErrors(['inspection_date' => 'فرمت تاریخ نامعتبر است'])->withInput();
         }
 
-        return redirect()->route('truck-mixer-inspections.show', $inspection->id)
-                         ->with('success', 'Inspection created successfully.');
+        [$jy, $jm, $jd] = $parts;
+        [$gy, $gm, $gd] = \Morilog\Jalali\CalendarUtils::toGregorian((int)$jy, (int)$jm, (int)$jd);
+        $inspectionDate = \Carbon\Carbon::create($gy, $gm, $gd)->startOfDay();
+
+        
+        $inspection = TruckMixerInspection::create([
+            'machinery_id' => $request->machinery_id,
+            'inspection_date' => $inspectionDate->toDateString(),
+            'user_id' => auth()->user()->id,
+        ]);
+
+        if ($request->has('items')) {
+            foreach ($request->items as $itemId => $responseData) {
+                InspectionItemResponse::create([
+                    'truck_mixer_inspection_id' => $inspection->id,
+                    'inspection_checklist_item_id' => $itemId,
+                    'is_checked' => isset($responseData['is_checked']) ? (bool)$responseData['is_checked'] : false,
+                    'description' => $responseData['description'] ?? null,
+                ]);
+            }
+        }
+
+        return redirect()->route('truck-mixer-inspections.index')
+            ->with('success', 'بازرسی با موفقیت ثبت شد.');
     }
+
 
     public function show(TruckMixerInspection $truckMixerInspection)
     {
@@ -60,33 +77,63 @@ class TruckMixerInspectionController extends Controller
 
     public function edit(TruckMixerInspection $truckMixerInspection)
     {
-        $machineries = \App\Models\Machinery::all(['id', 'name']);
+        // Get all machineries (id and name)
+        $machineries = Machinery::all(['id', 'name']);
+        
+        // Load the relationships needed in the form
         $truckMixerInspection->load('items.checklistItem', 'machinery');
-        return view('admin.truck-mixer-inspections.edit', compact('truckMixerInspection', 'machineries'));
+
+        // Get all active checklist items ordered by item_number
+        $items = InspectionChecklistItem::where('is_active', true)
+                    ->orderBy('item_number')
+                    ->get();
+
+        // Pass all necessary data to the edit view
+        return view('admin.truck-mixer-inspections.edit', compact('truckMixerInspection', 'machineries', 'items'));
     }
 
 
     public function update(Request $request, TruckMixerInspection $truckMixerInspection)
     {
-        $validated = $request->validate([
+        $request->validate([
+            'machinery_id' => 'required|exists:machineries,id',
             'inspection_date' => 'required|date',
+            'responses' => 'array',
         ]);
 
-        $truckMixerInspection->update($validated);
+        // ✅ Convert Jalali to Gregorian manually
+        $parts = explode('/', $request->inspection_date);
+        if (count($parts) !== 3) {
+            return back()->withErrors(['inspection_date' => 'فرمت تاریخ نامعتبر است'])->withInput();
+        }
 
-        // Update responses (if editing results)
+        [$jy, $jm, $jd] = $parts;
+        [$gy, $gm, $gd] = \Morilog\Jalali\CalendarUtils::toGregorian((int)$jy, (int)$jm, (int)$jd);
+        $inspectionDate = \Carbon\Carbon::create($gy, $gm, $gd)->startOfDay();
+
+        
+        $truckMixerInspection->update([
+            'machinery_id' => $request->machinery_id,
+            'inspection_date' => $inspectionDate->toDateString(),
+        ]);
+
         if ($request->has('items')) {
-            foreach ($request->items as $itemId => $data) {
-                $truckMixerInspection->items()->where('id', $itemId)->update([
-                    'is_checked' => $data['is_checked'] ?? false,
-                    'description' => $data['description'] ?? null,
-                ]);
+            foreach ($request->items as $itemId => $responseData) {
+                $truckMixerInspection->items()
+                    ->updateOrCreate(
+                        ['inspection_checklist_item_id' => $itemId],
+                        [
+                            'is_checked' => isset($responseData['is_checked']) ? (bool)$responseData['is_checked'] : false,
+                            'description' => $responseData['description'] ?? null,
+                        ]
+                    );
             }
         }
 
-        return redirect()->route('truck-mixer-inspections.show', $truckMixerInspection)
-                         ->with('success', 'Inspection updated successfully.');
+        return redirect()->route('truck-mixer-inspections.index')
+            ->with('success', 'بازرسی با موفقیت ویرایش شد.');
     }
+
 
     public function destroy(TruckMixerInspection $truckMixerInspection)
     {

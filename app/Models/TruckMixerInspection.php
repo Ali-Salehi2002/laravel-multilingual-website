@@ -13,7 +13,7 @@ class TruckMixerInspection extends Model
         'machinery_id',
         'inspection_date',
         'user_id',
-    ];
+    ]; 
 
     public function items()
 {

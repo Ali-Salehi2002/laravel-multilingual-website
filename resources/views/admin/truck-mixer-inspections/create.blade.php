@@ -27,7 +27,7 @@
                         <!-- Machinery -->
                         <div class="col-md-6 mb-3">
                             <label for="machinery_id" class="form-label">ماشین مورد بازرسی</label>
-                            <select name="machinery_id" id="machinery_id" class="form-control">
+                            <select name="machinery_id" id="machinery_id" class="form-control" required>
                                 <option value="">انتخاب کنید...</option>
                                 @foreach($machineries as $machinery)
                                     <option value="{{ $machinery->id }}" {{ old('machinery_id') == $machinery->id ? 'selected' : '' }}>
@@ -37,24 +37,31 @@
                             </select>
                         </div>
 
-                        <!-- Inspection Date -->
+                        <!-- Jalali Date -->
                         <div class="col-md-6 mb-3">
                             <label for="inspection_date" class="form-label">تاریخ بازرسی</label>
-                            <input type="date" name="inspection_date" id="inspection_date" class="form-control"
-                                   value="{{ old('inspection_date', now()->toDateString()) }}">
+                            <div class="group-sale w-100">
+                                <input data-jdp
+                                       data-jdp-max-date="today"
+                                       name="inspection_date"
+                                       id="inspection_date"
+                                       required
+                                       value="{{ old('inspection_date') }}">
+                                <label for="inspection_date">تاریخ بازرسی</label>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Optional: Preview of active checklist items -->
+                    <!-- Checklist items -->
                     <div class="mt-4">
-                        <h5 class="fw-bold text-primary mb-2">موارد بررسی فعال</h5>
+                        <h5 class="fw-bold text-primary mb-2">موارد بررسی</h5>
                         <div class="table-responsive">
                             <table class="table table-sm table-bordered align-middle text-center">
                                 <thead class="table-light">
                                     <tr>
                                         <th>#</th>
                                         <th>عنوان مورد</th>
-                                        <th>وضعیت</th>
+                                        <th>تایید</th>
                                         <th>توضیحات</th>
                                     </tr>
                                 </thead>
@@ -64,9 +71,12 @@
                                             <td>{{ $item->item_number }}</td>
                                             <td class="text-start">{{ $item->item_title }}</td>
                                             <td>
-                                                <input type="checkbox" disabled>
+                                                <input type="hidden" name="items[{{ $item->id }}][is_checked]" value="0">
+                                                <input type="checkbox" name="items[{{ $item->id }}][is_checked]" value="1">
                                             </td>
-                                            <td class="text-muted">—</td>
+                                            <td>
+                                                <textarea name="items[{{ $item->id }}][description]" class="form-control" rows="1" placeholder="توضیحات (اختیاری)">{{ old('items.' . $item->id . '.description') }}</textarea>
+                                            </td>
                                         </tr>
                                     @endforeach
                                 </tbody>
@@ -84,5 +94,13 @@
         </div>
     </div>
 </div>
+
+<script>
+    // Initialize Jalali datepicker
+    jalaliDatepicker.startWatch({
+        minDate: "attr",
+        maxDate: "attr",
+    });
+</script>
 
 @endcomponent
