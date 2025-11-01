@@ -45,7 +45,10 @@ use App\Http\Controllers\Admin\Machin\{
     MachineServiceController,
     MachineryAdditionalInfoController,
     VehicleInsuranceController,
-    VehicleInspectionController
+    VehicleInspectionController,
+    TruckMixerInspectionController,
+    InspectionChecklistItemController,
+    InspectionItemResponseController
 };
 /*
 |--------------------------------------------------------------------------
@@ -204,3 +207,7 @@ Route::post('{machinery}/additional-info', [MachineryAdditionalInfoController::c
 Route::resource('vehicle-insurances', VehicleInsuranceController::class);
 
 Route::resource('vehicle-inspections', VehicleInspectionController::class);
+
+Route::resource('truck-mixer-inspections', TruckMixerInspectionController::class);
+Route::resource('inspection-checklist-items', InspectionChecklistItemController::class);
+Route::resource('inspection-item-responses', InspectionItemResponseController::class);

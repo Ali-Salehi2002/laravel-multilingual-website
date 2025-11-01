@@ -210,7 +210,7 @@ class TenderController extends Controller
             ->where('user_id', auth()->id())
             ->sortByDesc('created_at')
             ->first();
-
+            
         return view('admin.tenders.show', compact(
             'tender',
             'userComment',
