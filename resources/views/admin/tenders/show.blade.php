@@ -267,7 +267,7 @@ use Morilog\Jalali\Jalalian;
 
 
     <!-- User Comment Form -->
-    @can('tender-comments.create')
+    @can('central-office.tender-details.create')
         @if($tender->status === 'in_progress')
             <div class="card border-0 shadow-sm rounded-4 p-4 mt-4">
                 <h5 class="fw-semibold mb-3">ثبت نظر جدید</h5>
