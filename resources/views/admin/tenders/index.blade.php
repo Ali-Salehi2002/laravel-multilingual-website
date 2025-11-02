@@ -189,7 +189,10 @@
                                                 ارسال اسناد: <span>{{ $tender->proposal_deadline ? \Morilog\Jalali\Jalalian::fromDateTime($tender->proposal_deadline)->format('Y/m/d') : '-' }}</span>
                                             @elseif($status === 'participated')
                                                 نوع مناقصه: <span class="fw-bold">{{ ($tender->is_two_stage ?? false) ? 'دو مرحله‌ای' : 'یک مرحله‌ای' }}</span><br>
-                                                بازگشایی پاکت: <span>{{ $tender->proposal_deadline ? \Morilog\Jalali\Jalalian::fromDateTime($tender->proposal_deadline)->format('Y/m/d') : '-' }}</span>
+                                                بازگشایی پاکت: 
+                                                <span>
+                                                    {{ $tender->envelope_opening_date ? \Morilog\Jalali\Jalalian::fromDateTime($tender->envelope_opening_date)->format('Y/m/d') : '-' }}
+                                                </span>
                                             @else {{-- approved --}}
                                                  
                                                 @php
@@ -410,8 +413,11 @@
                                                 ارسال اسناد: <span>{{ $tender->proposal_deadline ? \Morilog\Jalali\Jalalian::fromDateTime($tender->proposal_deadline)->format('Y/m/d') : '-' }}</span>
                                             @elseif($status === 'participated')
                                                 نوع مناقصه: <span class="fw-bold">{{ ($tender->is_two_stage ?? false) ? 'دو مرحله‌ای' : 'یک مرحله‌ای' }}</span><br>
-                                                بازگشایی پاکت: <span>{{ $tender->proposal_deadline ? \Morilog\Jalali\Jalalian::fromDateTime($tender->proposal_deadline)->format('Y/m/d') : '-' }}</span>
-                                            @else {{-- approved --}}
+                                                بازگشایی پاکت:
+                                                <span>
+                                                    {{ $tender->envelope_opening_date ? \Morilog\Jalali\Jalalian::fromDateTime($tender->envelope_opening_date)->format('Y/m/d') : '-' }}
+                                                </span>
+                                                @else {{-- approved --}}
                                                 وضعیت کنترل:
                                                 @php
                                                     $controle = $tender->tenderControle ?? null;
@@ -599,7 +605,10 @@
                                             <td>
                                                 @if($status === 'participated')
                                                     نوع مناقصه: <span class="fw-bold">{{ ($tender->is_two_stage ?? false) ? 'دو مرحله‌ای' : 'یک مرحله‌ای' }}</span><br>
-                                                    بازگشایی پاکت: <span></span>
+                                                    بازگشایی پاکت: 
+                                                    <span>
+                                                        {{ $tender->envelope_opening_date ? \Morilog\Jalali\Jalalian::fromDateTime($tender->envelope_opening_date)->format('Y/m/d') : '-' }}
+                                                    </span>
                                                 @else {{-- approved --}}
                                                     وضعیت کنترل:
                                                     @php

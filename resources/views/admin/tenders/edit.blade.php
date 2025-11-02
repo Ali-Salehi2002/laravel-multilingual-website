@@ -132,6 +132,13 @@
                         class="form-control rounded-pill text-center shadow-sm">
                 </div>
                 <div class="col-md-6">
+                    <label for="envelope_opening_date" class="form-label fw-semibold">تاریخ بازگشایی پاکت</label>
+                    <input type="text" name="envelope_opening_date" id="envelope_opening_date" data-jdp
+                        value="{{ old('envelope_opening_date', $tender->envelope_opening_date ? \Morilog\Jalali\Jalalian::fromDateTime($tender->envelope_opening_date)->format('Y/m/d') : '') }}"
+                        class="form-control rounded-pill text-center shadow-sm">
+                </div>
+
+                <div class="col-md-6">
                     <label for="mandatory_visit" class="form-label fw-semibold">بازدید</label>
                     <select name="mandatory_visit" id="mandatory_visit" class="form-select rounded-pill text-center shadow-sm">
                         <option value="" {{ old('mandatory_visit', $tender->mandatory_visit ?? '') === '' ? 'selected' : '' }}>— نامشخص —</option>

@@ -151,6 +151,7 @@ class TenderController extends Controller
             'pish_pardakht_percent' => 'nullable|string|max:400',
             'description' => 'nullable|string',
             'contract_duration' => 'nullable|string',
+            'envelope_opening_date' => 'nullable|date',
         ]); 
 
         // Convert Jalali dates to Gregorian
@@ -163,8 +164,10 @@ class TenderController extends Controller
         if (!empty($data['visit_date'])) {
             $data['visit_date'] = Jalalian::fromFormat('Y/m/d', $data['visit_date'])->toCarbon();
         }
-
-
+        if (!empty($data['envelope_opening_date'])) {
+            $data['envelope_opening_date'] = Jalalian::fromFormat('Y/m/d', $data['envelope_opening_date'])->toCarbon();
+        }
+        
         // Handle PDF upload
         if ($request->hasFile('pdf_path')) {
             $path = $request->file('pdf_path')->store('tenders', 'public');
@@ -252,6 +255,7 @@ class TenderController extends Controller
             'pish_pardakht_percent' => 'nullable|string|max:400',
             'description' => 'nullable|string',
             'contract_duration' => 'nullable|string',
+            'envelope_opening_date' => 'nullable|date',
         ]);
 
         if ($request->hasFile('pdf_path')) {
@@ -276,7 +280,9 @@ class TenderController extends Controller
         if (!empty($data['visit_date'])) {
             $data['visit_date'] = Jalalian::fromFormat('Y/m/d', $data['visit_date'])->toCarbon();
         }
-
+        if (!empty($data['envelope_opening_date'])) {
+            $data['envelope_opening_date'] = Jalalian::fromFormat('Y/m/d', $data['envelope_opening_date'])->toCarbon();
+        }
 
         // Handle PDF upload if exists
         if ($request->hasFile('pdf_path')) {

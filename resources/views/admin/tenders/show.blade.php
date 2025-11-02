@@ -103,6 +103,10 @@ use Morilog\Jalali\Jalalian;
                     <td>{{ $tender->proposal_deadline ? Jalalian::fromDateTime($tender->proposal_deadline)->format('Y/m/d') : '-' }}</td>
                 </tr>
                 <tr>
+                    <td><strong>تاریخ بازگشایی پاکت</strong></td>
+                    <td>{{ $tender->envelope_opening_date ? \Morilog\Jalali\Jalalian::fromDateTime($tender->envelope_opening_date)->format('Y/m/d') : '-' }}</td>
+                </tr>
+                <tr>
                     <td><strong>تاریخ بازدید</strong></td>
                     <td>{{ $tender->visit_date ? Jalalian::fromDateTime($tender->visit_date)->format('Y/m/d') : '-' }}</td>
                 </tr>
