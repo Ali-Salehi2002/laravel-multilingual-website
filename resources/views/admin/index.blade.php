@@ -2,7 +2,7 @@
 <div class="admin-dashboard container my-4" dir="rtl">
     <h4 class="mb-4 text-dark fw-bold">دسترسی‌های من</h4>
 
-    <div class="row g-4 justify-content-center">
+    <div class="row g-4">
         @forelse($userPermissions as $permission)
             <div class="col-4 col-sm-3 dashboard-item">
                 <a href="{{ route($permission->url) }}" class="dashboard-link">
@@ -26,5 +26,6 @@
             <p class="text-center text-muted">هیچ دسترسی فعالی یافت نشد.</p>
         @endforelse
     </div>
+    
 </div>
 @endcomponent
