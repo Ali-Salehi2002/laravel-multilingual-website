@@ -1068,54 +1068,80 @@ input:-webkit-autofill:active {
 /*--------------------------------------------------------------
 # dashboard 
 --------------------------------------------------------------*/
-
+/* Circular Icon */
 .app-icon-circle {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 80px;
-  height: 80px;
+  width: 72px;
+  height: 72px;
   border-radius: 50%;
+  transition: all 0.3s ease;
+  background: var(--icon-color, #6c63ff);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
+
 .app-icon-circle .badge {
-  font-size: 0.7rem;
-  padding: 0.25em 0.5em;
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  font-size: 0.65rem;
+  padding: 0.2em 0.45em;
+  background: rgba(255, 255, 255, 0.9);
+  color: #333;
+  border-radius: 8px;
+  font-weight: 600;
 }
 
+/* Smooth hover with depth + subtle lift */
 .app-icon-circle:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
 }
 
+/* Modern minimal SVG icon */
 .app-icon-circle svg {
-    stroke: white;           /* set icon color */
-    width: 30px;             /* larger icon */
-    height: 30px;
+  width: 28px;
+  height: 28px;
+  stroke: #fff;
+  stroke-width: 1.6;
+  transition: all 0.3s ease;
+  opacity: 0.9;
 }
 
+.app-icon-circle:hover svg {
+  opacity: 1;
+  stroke-width: 1.8;
+}
+
+/* Label below icon */
 .app-icon-label {
-    font-size: 0.75rem;
-    color: #555;
-    font-weight: 500;
-    line-height: 1.3;
-    text-align: center;
-    margin-top: 4px;
+  font-size: 0.8rem;
+  color: #444;
+  font-weight: 500;
+  margin-top: 6px;
+  text-align: center;
+  transition: color 0.3s ease;
 }
 
+/* Dashboard item container */
 .dashboard-item {
-    text-align: center;
-    padding: 10px;
+  text-align: center;
+  padding: 8px;
 }
 
+/* Link styling */
 .dashboard-link {
-    text-decoration: none;
-    display: block;
-    transition: all 0.3s ease;
+  display: inline-block;
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.3s ease;
 }
 
 .dashboard-link:hover {
-    text-decoration: none;
+  text-decoration: none;
+  transform: translateY(-2px);
 }
 
 /*--------------------------------------------------------------
