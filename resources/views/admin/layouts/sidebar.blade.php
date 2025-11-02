@@ -1,4 +1,4 @@
-	<nav id="sidebar" class="sidebar js-sidebar">
+	<nav id="sidebar" class="sidebar js-sidebar collapsed">
 	<div class="sidebar-content js-simplebar">
 		<a class="sidebar-brand" href="{{ url('/') }}">
         <span class="align-middle">Prss</span>
