@@ -43,15 +43,6 @@
 <body>
 	@include('sweetalert::alert')
 	
-	<!-- 🔄 Dot-Wave Preloader -->
-	<div id="preloader">
-		<div class="dot-wave">
-			<div class="dot-wave__dot"></div>
-			<div class="dot-wave__dot"></div>
-			<div class="dot-wave__dot"></div>
-			<div class="dot-wave__dot"></div>
-		</div>
-	</div>
 
 	<div class="wrapper">
 		@include('admin.layouts.sidebar')
@@ -70,14 +61,6 @@
 
 	<script src="/js/app.js"></script>
 	<script src="/js/ckeditor/ckeditor.js"></script>
-
-	<script>
-	window.addEventListener("load", function () {
-		const preloader = document.getElementById("preloader");
-		preloader.classList.add("hidden");
-		setTimeout(() => preloader.remove(), 600);
-	});
-	</script>
 
 
 	@yield('script')
