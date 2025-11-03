@@ -67,56 +67,74 @@
 
 
 
-                {{-- --- Section 2: چک‌لیست سرویس (جدولی و فشرده) --- --}}
+                {{-- --- Section 2: چک‌لیست سرویس (بهینه‌شده و فشرده‌تر) --- --}}
                 <div class="border rounded-3 p-3 bg-light">
                     <div class="table-responsive">
-                        <table class="table table-borderless align-middle mb-0">
-                            <tbody>
-                                @php
-                                    $items = [
-                                        'oil_filter_change' => 'تعویض فیلتر روغن',
-                                        'oil_change' => 'تعویض روغن',
-                                        'fuel_filter_inspect' => 'بازدید صافی سوخت',
-                                        'fuel_filter_change' => 'تعویض صافی سوخت',
-                                        'gearbox_oil_check' => 'بازدید سطح روغن گیربکس',
-                                        'gearbox_oil_change' => 'تعویض روغن گیربکس',
-                                        'diff_oil_check' => 'بازدید سطح روغن دیفرانسیل',
-                                        'diff_oil_change' => 'تعویض روغن دیفرانسیل',
-                                        'belt_check' => 'بازدید تسمه',
-                                        'belt_change' => 'تعویض تسمه',
-                                        'brake_oil_check' => 'بازدید سطح روغن ترمز',
-                                        'steering_oil_check' => 'بازدید سطح روغن فرمان',
-                                        'steering_oil_change' => 'تعویض روغن فرمان',
-                                        'water_level' => 'بررسی سطح آب',
-                                        'antifreeze' => 'ضد یخ',
-                                        'air_filter_change' => 'تعویض اتاق هواکش',
-                                        'engine_filter_change' => 'تعویض موتور هواکش',
-                                        'air_filter_inspect' => 'بازدید هواکش',
-                                        'grease' => 'گریس کاری',
-                                        'tire_pressure' => 'تنظیم باد تایرها',
-                                    ];
-                                @endphp
+                            <table class="table align-middle text-center table-hover checklist-table" dir="rtl"
+                                style="border-collapse: separate; border-spacing: 0 4px;">
+                                <thead class="table-light">
+                                    <tr class="align-middle">
+                                        <th class="text-center" style="width: 60px;">ردیف</th>
+                                        <th class="text-end pe-3">شرح آیتم</th>
+                                        <th class="text-center" style="width: 80px;">✔</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @php
+                                        $items = [
+                                            'oil_filter_change' => 'تعویض فیلتر روغن',
+                                            'oil_change' => 'تعویض روغن',
+                                            'fuel_filter_inspect' => 'بازدید صافی سوخت',
+                                            'fuel_filter_change' => 'تعویض صافی سوخت',
+                                            'gearbox_oil_check' => 'بازدید سطح روغن گیربکس',
+                                            'gearbox_oil_change' => 'تعویض روغن گیربکس',
+                                            'diff_oil_check' => 'بازدید سطح روغن دیفرانسیل',
+                                            'diff_oil_change' => 'تعویض روغن دیفرانسیل',
+                                            'belt_check' => 'بازدید تسمه',
+                                            'belt_change' => 'تعویض تسمه',
+                                            'brake_oil_check' => 'بازدید سطح روغن ترمز',
+                                            'steering_oil_check' => 'بازدید سطح روغن فرمان',
+                                            'steering_oil_change' => 'تعویض روغن فرمان',
+                                            'water_level' => 'بررسی سطح آب',
+                                            'antifreeze' => 'ضد یخ',
+                                            'air_filter_change' => 'تعویض اتاق هواکش',
+                                            'engine_filter_change' => 'تعویض موتور هواکش',
+                                            'air_filter_inspect' => 'بازدید هواکش',
+                                            'grease' => 'گریس کاری',
+                                            'tire_pressure' => 'تنظیم باد تایرها',
+                                        ];
+                                        $i = 1;
+                                    @endphp
 
-                                <tr>
-                                    <td colspan="3" class="p-0">
-                                        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-2 px-2 py-2">
-                                            @foreach($items as $key => $label)
-                                                <div class="col">
-                                                    <label for="{{ $key }}" class="d-flex justify-content-between align-items-center border rounded-3 p-2 bg-light">
-                                                        <span>{{ $label }}</span>
-                                                        <input class="form-check-input m-0" type="checkbox" name="{{ $key }}" id="{{ $key }}" value="1"
-                                                            {{ old($key) ? 'checked' : '' }}>
-                                                    </label>
-                                                </div>
-                                            @endforeach
-                                        </div>
-                                    </td>
-                                </tr>
-                            </tbody>
-
-                        </table>
+                                    @foreach($items as $key => $label)
+                                        <tr class="bg-white border rounded-3 shadow-sm-sm checklist-row" style="cursor: pointer;">
+                                            <td class="text-center small text-muted">{{ $i++ }}</td>
+                                            <td class="text-end fw-medium pe-3">{{ $label }}</td>
+                                            <td class="text-center">
+                                                <input class="form-check-input m-0 p-0" type="checkbox" name="{{ $key }}" id="{{ $key }}" value="1"
+                                                    style="transform: scale(1.2); cursor: pointer;"
+                                                    {{ old($key) ? 'checked' : '' }}>
+                                            </td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
-                </div>
+
+                    <style>
+                        .checklist-table td, .checklist-table th {
+                            vertical-align: middle !important;
+                            padding-top: .45rem !important;
+                            padding-bottom: .45rem !important;
+                        }
+                        .checklist-row:hover {
+                            background-color: #f1f5f9 !important;
+                        }
+                        .checklist-row.checked {
+                            background-color: #e8f5e9 !important;
+                        }
+                    </style>
 
                 <div class="text-center mt-4">
                     <button type="submit" class="btn btn-primary rounded-pill px-5 shadow-sm">
@@ -247,5 +265,22 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 });
 </script>
+                <script>
+                    document.addEventListener('DOMContentLoaded', () => {
+                        document.querySelectorAll('.checklist-row').forEach(row => {
+                            const checkbox = row.querySelector('input[type="checkbox"]');
 
+                            // Prevent double toggle when clicking directly on the checkbox
+                            checkbox.addEventListener('click', e => e.stopPropagation());
+
+                            row.addEventListener('click', () => {
+                                checkbox.checked = !checkbox.checked;
+                                row.classList.toggle('checked', checkbox.checked);
+                            });
+
+                            // Initial state styling
+                            if (checkbox.checked) row.classList.add('checked');
+                        });
+                    });
+                </script>
 @endcomponent

@@ -192,7 +192,7 @@
                                             @if($status === 'supervision')
                                                 مبلغ: <span class="fw-bold">{{ number_format($tender->amount) }}</span><br>
                                                 دریافت اسناد: <span>{{ $tender->document_receive_date ? \Morilog\Jalali\Jalalian::fromDateTime($tender->document_receive_date)->format('Y/m/d') : '-' }}</span><br>
-                                                ارسال اسناد: <span>{{ $tender->proposal_deadline ? \Morilog\Jalali\Jalalian::fromDateTime($tender->proposal_deadline)->format('Y/m/d') : '-' }}</span>
+                                                ارسال اسناد: <span>{{ $tender->proposal_deadline ? \Morilog\Jalali\Jalalian::fromDateTime($tender->proposal_deadline)->format('Y/m/d') : '-' }}</span><br>
                                             @elseif($status === 'participated')
                                                 نوع مناقصه: <span class="fw-bold">{{ ($tender->is_two_stage ?? false) ? 'دو مرحله‌ای' : 'یک مرحله‌ای' }}</span><br>
                                                 بازگشایی پاکت: 
@@ -212,6 +212,7 @@
                                                     }
                                                 @endphp
                                                 <span class="fw-bold">{{ $controleStatus }}</span><br>
+                                                ارسال اسناد: <span>{{ $tender->proposal_deadline ? \Morilog\Jalali\Jalalian::fromDateTime($tender->proposal_deadline)->format('Y/m/d') : '-' }}</span><br>
                                                 تاریخ بازدید: <span>{{ $tender->visit_date ? \Morilog\Jalali\Jalalian::fromDateTime($tender->visit_date)->format('Y/m/d') : '-' }}</span>
                                              @endif
                                          </td>
@@ -436,6 +437,7 @@
                                                     }
                                                 @endphp
                                                 <span class="fw-bold">{{ $controleStatus }}</span><br>
+                                                ارسال اسناد: <span>{{ $tender->proposal_deadline ? \Morilog\Jalali\Jalalian::fromDateTime($tender->proposal_deadline)->format('Y/m/d') : '-' }}</span><br>
                                                 تاریخ بازدید: <span>{{ $tender->visit_date ? \Morilog\Jalali\Jalalian::fromDateTime($tender->visit_date)->format('Y/m/d') : '-' }}</span>
                                             @endif
                                         </td>
@@ -628,6 +630,7 @@
                                                         }
                                                     @endphp
                                                     <span class="fw-bold">{{ $controleStatus }}</span><br>
+                                                ارسال اسناد: <span>{{ $tender->proposal_deadline ? \Morilog\Jalali\Jalalian::fromDateTime($tender->proposal_deadline)->format('Y/m/d') : '-' }}</span><br>
                                                     تاریخ بازدید: <span>{{ $tender->visit_date ? \Morilog\Jalali\Jalalian::fromDateTime($tender->visit_date)->format('Y/m/d') : '-' }}</span>
                                                 @endif
                                             </td>
