@@ -15,14 +15,27 @@ class VehicleInsuranceController extends Controller
      */
     public function index(Request $request)
     {
-        // Optional filter by machinery
         $machineryId = $request->get('machinery_id');
-        $insurances = VehicleInsurance::when($machineryId, function ($q, $machineryId) {
-            $q->where('machinery_id', $machineryId);
-        })->latest()->paginate(15);
-
-        return view('admin.helpers.machineries.vehicle_insurance.index', compact('insurances', 'machineryId'));
+        $search = $request->get('search');
+    
+        $insurances = VehicleInsurance::with('machinery')
+            ->when($machineryId, function ($q, $machineryId) {
+                $q->where('machinery_id', $machineryId);
+            })
+            ->when($search, function ($q, $search) {
+                $q->where(function ($query) use ($search) {
+                    $query->whereHas('machinery', function ($mq) use ($search) {
+                        $mq->where('name', 'like', "%{$search}%");
+                    })
+                    ->orWhere('insurer', 'like', "%{$search}%");
+                });
+            })
+            ->latest()
+            ->paginate(15);
+    
+        return view('admin.helpers.machineries.vehicle_insurance.index', compact('insurances', 'machineryId', 'search'));
     }
+    
 
     /**
      * Show the form for creating a new resource.
