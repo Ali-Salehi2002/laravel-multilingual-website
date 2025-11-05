@@ -13,7 +13,7 @@ class Tender extends Model
         'title', 'employer', 'amount', 'is_two_stage',
         'document_receive_date', 'proposal_deadline', 'status', 'user_id' ,
         'pdf_path','payment_method','taadil','pish_pardakht' , 'visit_date','mandatory_visit',
-        'pish_pardakht_percent' , 'description' , 'contract_duration'
+        'pish_pardakht_percent' , 'description' , 'contract_duration','envelope_opening_date',
     ];
 
     public function tenderComments()

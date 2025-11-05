@@ -120,17 +120,26 @@
                            value="{{ old('document_receive_date') }}"
                            class="form-control rounded-pill shadow-sm text-center">
                 </div>
+
                 <div class="col-md-6">
                     <label for="proposal_deadline" class="form-label fw-semibold">مهلت ارسال پیشنهاد</label>
                     <input type="text" name="proposal_deadline" id="proposal_deadline" data-jdp
                            value="{{ old('proposal_deadline') }}"
                            class="form-control rounded-pill shadow-sm text-center">
                 </div>
+
                 <div class="col-md-6">
                     <label for="visit_date" class="form-label fw-semibold">تاریخ بازدید</label>
                     <input type="text" name="visit_date" id="visit_date" data-jdp
                            value="{{ old('visit_date') }}"
                            class="form-control rounded-pill shadow-sm text-center">
+                </div>
+
+                <div class="col-md-6">
+                    <label for="envelope_opening_date" class="form-label fw-semibold">تاریخ بازگشایی پاکت</label>
+                    <input type="text" name="envelope_opening_date" id="envelope_opening_date" data-jdp
+                        value="{{ old('envelope_opening_date') }}"
+                        class="form-control rounded-pill shadow-sm text-center">
                 </div>
 
                 <div class="col-md-6">

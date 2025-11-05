@@ -6,29 +6,32 @@
         <!-- Sidebar / Filter Section --> 
         <div class="col-lg-2">
             <div class="card border-0 shadow-sm rounded-4 h-100">
-                <div class="card-body py-3 px-3">
+                <div class="card-body py-3 px-2">
                     <h6 class="fw-bold mb-3 text-primary">فیلتر بر اساس وضعیت</h6>
                 
                     <div class="list-group small">
                         {{-- Supervision / صندوق نظارت --}}
                         @if($hasInProgress)
                             <a href="{{ route('tenders.index', array_merge(request()->only('sort','direction'), ['status' => 'supervision'])) }}"
-                            class="list-group-item list-group-item-action rounded-pill mb-2 {{ $status === 'supervision' ? 'active' : '' }}">
-                                صندوق ورودی ({{ $statusCounts['supervision'] ?? 0 }})
+                            class="list-group-item list-group-item-action rounded-pill mb-2 d-flex justify-content-between {{ $status === 'supervision' ? 'active' : '' }}">
+                                صندوق ورودی
+                                <span>({{ $statusCounts['supervision'] ?? 0 }})</span>
                             </a>
                         @endif
 
                         {{-- مشاهده نظرات --}}
                         <a href="{{ route('tenders.reviewed') }}"
-                        class="list-group-item list-group-item-action rounded-pill mb-2 {{ request()->routeIs('tenders.reviewed') ? 'active' : '' }}">
+                        class="list-group-item list-group-item-action rounded-pill mb-2 d-flex justify-content-between {{ request()->routeIs('tenders.reviewed') ? 'active' : '' }}">
                             مشاهده نظرات
+                            <span></span>
                         </a>
 
                         {{-- DB statuses --}}
                         @foreach($dbStatuses as $key => $label)
                             <a href="{{ route('tenders.index', array_merge(request()->only('sort','direction'), ['status' => $key])) }}"
-                            class="list-group-item list-group-item-action rounded-pill mb-2 {{ $status === $key ? 'active' : '' }}">
-                                {{ $label }} ({{ $statusCounts[$key] ?? 0 }})
+                            class="list-group-item list-group-item-action rounded-pill mb-2 d-flex justify-content-between {{ $status === $key ? 'active' : '' }}">
+                                {{ $label }}
+                                <span>({{ $statusCounts[$key] ?? 0 }})</span>
                             </a>
                         @endforeach
                     </div>
@@ -46,10 +49,11 @@
             <div class="card-body d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center py-2 gap-2">
 
                 <!-- Title -->
-                <h5 class="fw-bold text-primary m-0">لیست مناقصات</h5>
+                <h5 class="fw-bold text-primary m-0 fs-6 fs-md-5">لیست مناقصات</h5>
+                <!-- fs-6 on mobile, fs-5 on md+ screens -->
 
                 <!-- Right controls: search + buttons -->
-                <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center gap-2 w-100 w-md-auto">
+                <div class="d-flex flex-column flex-md-row align-items-stretch align-items-md-center gap-2 w-100 w-md-auto">
 
                     <!-- Search form -->
                     <form method="GET" class="d-flex flex-grow-1 flex-md-grow-0 gap-1" action="{{ route('tenders.index') }}">
@@ -57,30 +61,32 @@
                         <input type="hidden" name="sort" value="{{ request('sort') }}">
                         <input type="hidden" name="direction" value="{{ request('direction') }}">
                         <input type="text" name="search" value="{{ $search ?? '' }}"
-                            class="form-control form-control-sm rounded-pill text-center flex-grow-1"
-                            placeholder="جستجو در عنوان و کارفرما">
-                        <button type="submit" class="btn btn-sm btn-primary rounded-pill d-flex align-items-center gap-1">
-                            <i data-feather="search"></i>
+                            class="form-control form-control-sm rounded-pill text-center flex-grow-1 fs-6 fs-md-5"
+                            placeholder=" جستجو ">
+                        <button type="submit" class="btn btn-sm btn-primary rounded-pill d-flex justify-content-center align-items-center">
+                            <i data-feather="search" class="align-middle"></i>
                         </button>
                     </form>
 
                     <!-- Action buttons -->
                     @can('central-office.tenders.create')
-                        <div class="d-flex flex-wrap gap-1">
-                            <a href="{{ route('tenders.create') }}" class="btn btn-success btn-sm rounded-pill px-3 d-flex align-items-center gap-1">
+                        <div class="d-flex flex-wrap gap-1 justify-content-start">
+                            <a href="{{ route('tenders.create') }}" 
+                                class="btn btn-success btn-sm rounded-pill px-3 d-flex align-items-center gap-1 fs-6 fs-md-5">
                                 <i class="bi bi-plus-circle"></i> افزودن
                             </a>
                             <a href="{{ route('tenders.export.html', ['status' => $status]) }}"
-                                class="btn btn-outline-danger btn-sm rounded-pill px-3 d-flex align-items-center gap-1" target="_blank">
+                                class="btn btn-outline-danger btn-sm rounded-pill px-3 d-flex align-items-center gap-1 fs-6 fs-md-5" target="_blank">
                                 <i class="bi bi-file-earmark-pdf"></i> خروجی PDF
                             </a>
-
                         </div>
                     @endcan
 
                 </div>
+
             </div>
         </div>
+
 
 
             <!-- Table -->
@@ -189,7 +195,10 @@
                                                 ارسال اسناد: <span>{{ $tender->proposal_deadline ? \Morilog\Jalali\Jalalian::fromDateTime($tender->proposal_deadline)->format('Y/m/d') : '-' }}</span>
                                             @elseif($status === 'participated')
                                                 نوع مناقصه: <span class="fw-bold">{{ ($tender->is_two_stage ?? false) ? 'دو مرحله‌ای' : 'یک مرحله‌ای' }}</span><br>
-                                                بازگشایی پاکت: <span>{{ $tender->proposal_deadline ? \Morilog\Jalali\Jalalian::fromDateTime($tender->proposal_deadline)->format('Y/m/d') : '-' }}</span>
+                                                بازگشایی پاکت: 
+                                                <span>
+                                                    {{ $tender->envelope_opening_date ? \Morilog\Jalali\Jalalian::fromDateTime($tender->envelope_opening_date)->format('Y/m/d') : '-' }}
+                                                </span>
                                             @else {{-- approved --}}
                                                  
                                                 @php
@@ -410,8 +419,11 @@
                                                 ارسال اسناد: <span>{{ $tender->proposal_deadline ? \Morilog\Jalali\Jalalian::fromDateTime($tender->proposal_deadline)->format('Y/m/d') : '-' }}</span>
                                             @elseif($status === 'participated')
                                                 نوع مناقصه: <span class="fw-bold">{{ ($tender->is_two_stage ?? false) ? 'دو مرحله‌ای' : 'یک مرحله‌ای' }}</span><br>
-                                                بازگشایی پاکت: <span>{{ $tender->proposal_deadline ? \Morilog\Jalali\Jalalian::fromDateTime($tender->proposal_deadline)->format('Y/m/d') : '-' }}</span>
-                                            @else {{-- approved --}}
+                                                بازگشایی پاکت:
+                                                <span>
+                                                    {{ $tender->envelope_opening_date ? \Morilog\Jalali\Jalalian::fromDateTime($tender->envelope_opening_date)->format('Y/m/d') : '-' }}
+                                                </span>
+                                                @else {{-- approved --}}
                                                 وضعیت کنترل:
                                                 @php
                                                     $controle = $tender->tenderControle ?? null;
@@ -599,7 +611,10 @@
                                             <td>
                                                 @if($status === 'participated')
                                                     نوع مناقصه: <span class="fw-bold">{{ ($tender->is_two_stage ?? false) ? 'دو مرحله‌ای' : 'یک مرحله‌ای' }}</span><br>
-                                                    بازگشایی پاکت: <span></span>
+                                                    بازگشایی پاکت: 
+                                                    <span>
+                                                        {{ $tender->envelope_opening_date ? \Morilog\Jalali\Jalalian::fromDateTime($tender->envelope_opening_date)->format('Y/m/d') : '-' }}
+                                                    </span>
                                                 @else {{-- approved --}}
                                                     وضعیت کنترل:
                                                     @php

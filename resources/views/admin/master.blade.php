@@ -31,6 +31,7 @@
 	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 	<script src="https://cdn.jsdelivr.net/npm/chartjs-chart-financial/dist/chartjs-chart-financial.min.js"></script>
 
+	
 	<!-- file manager -->
 	<link rel="stylesheet" href="{{ asset('vendor/file-manager/css/file-manager.css') }}">
 	<script src="{{ asset('vendor/file-manager/js/file-manager.js') }}"></script>
@@ -41,6 +42,8 @@
 
 <body>
 	@include('sweetalert::alert')
+	
+
 	<div class="wrapper">
 		@include('admin.layouts.sidebar')
 
@@ -58,6 +61,7 @@
 
 	<script src="/js/app.js"></script>
 	<script src="/js/ckeditor/ckeditor.js"></script>
+
 
 	@yield('script')
 </body>
