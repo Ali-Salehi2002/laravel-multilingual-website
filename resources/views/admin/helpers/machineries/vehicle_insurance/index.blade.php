@@ -96,9 +96,28 @@
         </tbody>
     </table>
 
-    <div class="mt-3">
-        {{ $insurances->links() }}
+    <div class="modern-pagination d-flex justify-content-between align-items-center mt-3">
+        <div class="modern-pagination__nav">
+            <a 
+                href="{{ $insurances->previousPageUrl() ?? '#' }}" 
+                class="btn btn-sm btn-outline-primary rounded-pill px-3 {{ $insurances->onFirstPage() ? 'disabled' : '' }}"
+            >
+                قبلی
+            </a>
+
+            <a 
+                href="{{ $insurances->nextPageUrl() ?? '#' }}" 
+                class="btn btn-sm btn-outline-primary rounded-pill px-3 {{ !$insurances->hasMorePages() ? 'disabled' : '' }}"
+            >
+                بعدی
+            </a>
+        </div>
+
+        <div class="modern-pagination__info text-muted small">
+            صفحه {{ $insurances->currentPage() }} از {{ $insurances->lastPage() }}
+        </div>
     </div>
+
     @else
         <p class="text-center text-muted">هیچ بیمه نامه‌ای یافت نشد.</p>
     @endif
