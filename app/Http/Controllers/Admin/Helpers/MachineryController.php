@@ -8,11 +8,21 @@ use App\Models\Machinery;
 
 class MachineryController extends Controller
 {
-     public function index()
+    public function index(Request $request)
     {
-        $machineries = Machinery::latest()->paginate(10);
+        $query = Machinery::query();
+    
+        // If a search term exists, filter by name or plate
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->where('name', 'like', "%{$search}%")
+                  ->orWhere('plate', 'like', "%{$search}%");
+        }
+    
+        $machineries = $query->latest()->paginate(10);
+    
         return view('admin.helpers.machineries.index', compact('machineries'));
-    }
+    }    
 
     public function create()
     {
