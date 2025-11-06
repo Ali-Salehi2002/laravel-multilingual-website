@@ -27,10 +27,11 @@
               <div class="col-xl-4 col-md-6">
                 <div class="post-item position-relative h-100">
                   <div class="post-img d-flex justify-content-center overflow-hidden">
-                    <a href="{{ $product->mainimg }}" class="progressive replace" style="width:250px">
-                      <img src="{{ $product->dmainimg }}" class="preview img-fluid mt-3" alt="image"  style="width:250px">
+                    <a href="{{ $product->mainimg }}" style="width:250px">
+                      <img src="{{ $product->mainimg }}" class="img-fluid mt-3" alt="image" style="width:250px">
                     </a>
                   </div>
+
                   <div class="post-content d-flex flex-column">
                     <h3 class="post-title"> {{ $product->title }} </h3>
                     <hr>

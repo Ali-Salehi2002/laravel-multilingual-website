@@ -3161,3 +3161,18 @@ section {
 .product-detail-image{
   max-width: 250px;
 }
+.post-img {
+  height: 250px;
+}
+
+@media (max-width: 768px) {
+  .post-img {
+    height: 200px;
+  }
+}
+
+@media (max-width: 576px) {
+  .post-img {
+    height: 150px;
+  }
+}

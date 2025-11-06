@@ -43,6 +43,16 @@
 <body>
 	@include('sweetalert::alert')
 	
+	<!-- From Uiverse.io by dovatgabriel -->
+	<div id="preloader">
+	<div class="newtons-cradle">
+		<div class="newtons-cradle__dot"></div>
+		<div class="newtons-cradle__dot"></div>
+		<div class="newtons-cradle__dot"></div>
+		<div class="newtons-cradle__dot"></div>
+	</div>
+	</div>
+
 
 	<div class="wrapper">
 		@include('admin.layouts.sidebar')
@@ -62,7 +72,14 @@
 	<script src="/js/app.js"></script>
 	<script src="/js/ckeditor/ckeditor.js"></script>
 
-
+	<script>
+		window.addEventListener('load', function() {
+			const preloader = document.getElementById('preloader');
+			if(preloader){
+			preloader.style.display = 'none';
+			}
+		});
+	</script>
 	@yield('script')
 </body>
 
