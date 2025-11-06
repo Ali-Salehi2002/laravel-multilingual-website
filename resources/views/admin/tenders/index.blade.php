@@ -188,7 +188,7 @@
                                             <strong>{{ $tender->title }}</strong><br>
                                             <span class="text-muted">{{ $tender->employer }}</span>
                                         </td>
-                                        <td>
+                                        <td> 
                                             @if($status === 'supervision')
                                                 مبلغ: <span class="fw-bold">{{ number_format($tender->amount) }}</span><br>
                                                 دریافت اسناد: <span>{{ $tender->document_receive_date ? \Morilog\Jalali\Jalalian::fromDateTime($tender->document_receive_date)->format('Y/m/d') : '-' }}</span><br>
