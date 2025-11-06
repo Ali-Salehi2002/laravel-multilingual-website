@@ -13,7 +13,7 @@
                     <i data-feather="plus-circle" class="me-1"></i>
                     <span>ثبت بیمه‌نامه جدید</span>
                 </a>
-            @endcan
+            @endcan 
 
             @can('See-technical-inspection')
                 <a href="{{ route('vehicle-inspections.index') }}" class="btn btn-outline-secondary d-flex align-items-center gap-1 shadow-sm rounded-pill px-3">
@@ -23,6 +23,31 @@
             @endcan
         </div>
     </div>
+
+    {{-- 🔍 Search Form --}}
+    <form method="GET" action="{{ route('vehicle-insurances.index') }}" class="mb-4" dir="rtl">
+        <div class="d-flex flex-wrap align-items-center gap-2">
+            <div class="flex-grow-1 position-relative">
+                <input 
+                    type="text" 
+                    name="search" 
+                    class="form-control ps-5 text-end rounded-pill shadow-sm"
+                    placeholder="🔍 جستجو بر اساس نام ماشین یا بیمه‌گذار..."
+                    value="{{ request('search') }}"
+                    style="border: 1px solid #dee2e6;"
+                >
+                <i class="bi bi-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"></i>
+            </div>
+
+            <button class="btn btn-primary rounded-pill px-4">جستجو</button>
+
+            @if(request('search'))
+                <a href="{{ route('vehicle-insurances.index') }}" class="btn btn-outline-secondary rounded-pill px-4">
+                    پاک کردن
+                </a>
+            @endif
+        </div>
+    </form>
 
 
     @if($insurances->count())
@@ -71,9 +96,28 @@
         </tbody>
     </table>
 
-    <div class="mt-3">
-        {{ $insurances->links() }}
+    <div class="modern-pagination d-flex justify-content-between align-items-center mt-3">
+        <div class="modern-pagination__nav">
+            <a 
+                href="{{ $insurances->previousPageUrl() ?? '#' }}" 
+                class="btn btn-sm btn-outline-primary rounded-pill px-3 {{ $insurances->onFirstPage() ? 'disabled' : '' }}"
+            >
+                قبلی
+            </a>
+
+            <a 
+                href="{{ $insurances->nextPageUrl() ?? '#' }}" 
+                class="btn btn-sm btn-outline-primary rounded-pill px-3 {{ !$insurances->hasMorePages() ? 'disabled' : '' }}"
+            >
+                بعدی
+            </a>
+        </div>
+
+        <div class="modern-pagination__info text-muted small">
+            صفحه {{ $insurances->currentPage() }} از {{ $insurances->lastPage() }}
+        </div>
     </div>
+
     @else
         <p class="text-center text-muted">هیچ بیمه نامه‌ای یافت نشد.</p>
     @endif

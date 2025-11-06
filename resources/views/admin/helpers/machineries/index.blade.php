@@ -12,6 +12,31 @@
 
     <div class="card border-0 shadow-sm rounded-4">
         <div class="card-body p-4">
+            <form method="GET" action="{{ route('machineries.index') }}" class="mb-4" dir="rtl">
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <div class="flex-grow-1 position-relative">
+                        <input 
+                            type="text" 
+                            name="search" 
+                            class="form-control ps-5 text-end rounded-pill shadow-sm"
+                            placeholder="🔍 جستجو بر اساس نام یا پلاک..."
+                            value="{{ request('search') }}"
+                            style="border: 1px solid #dee2e6;"
+                        >
+                        <i class="bi bi-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"></i>
+                    </div>
+
+                    <button class="btn btn-primary rounded-pill px-4">جستجو</button>
+
+                    @if(request('search'))
+                        <a href="{{ route('machineries.index') }}" class="btn btn-outline-secondary rounded-pill px-4">
+                            پاک کردن
+                        </a>
+                    @endif
+                </div>
+            </form>
+
+
             <table class="table table-bordered text-end">
                 <thead class="table-light">
                     <tr>
