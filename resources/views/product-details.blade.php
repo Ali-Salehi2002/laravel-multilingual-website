@@ -27,7 +27,7 @@
 
              
               <div class="d-flex justify-content-center">
-                <img src="{{ $product->mainimg }}" alt="" class="w-100 w-md-50 w-lg-50">
+                <img src="{{ $product->mainimg }}" alt="" class="product-detail-image">
               </div>
 
               <div id="imgresponsive">

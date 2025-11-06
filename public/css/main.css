@@ -1920,7 +1920,7 @@ section {
 
 .hero .carousel {
   width: 100%;
-  min-height: 75vh;
+  min-height: 80vh;
 }
 
 .hero .carousel-item {
@@ -1945,6 +1945,7 @@ section {
   position: absolute;
   inset: 0;
   z-index: 2;
+  padding-top: 90px;
 }
 
 .hero .info h2 {
@@ -3153,4 +3154,10 @@ section {
 .client-order {
     background: #f9f9f9;
     direction: rtl;
+}
+/*--------------------------------------------------------------
+# product-detail
+--------------------------------------------------------------*/
+.product-detail-image{
+  max-width: 250px;
 }

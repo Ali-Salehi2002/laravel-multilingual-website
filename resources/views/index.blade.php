@@ -14,7 +14,7 @@
             </div>
           </div>
         </div>
-      </div>
+      </div> 
 
       <div id="hero-carousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
 
