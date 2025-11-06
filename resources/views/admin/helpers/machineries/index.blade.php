@@ -42,6 +42,7 @@
                     <tr>
                         <th>شناسه</th>
                         <th>نام</th>
+                        <th>وضعیت</th>
                         <th>پلاک</th>
                         <th>عملیات</th>
                     </tr>
@@ -51,6 +52,13 @@
                         <tr>
                             <td>{{ $machinery->id }}</td>
                             <td>{{ $machinery->name }}</td>
+                            <td>
+                                @if($machinery->active)
+                                    <span class="badge bg-success">فعال</span>
+                                @else
+                                    <span class="badge bg-secondary">غیرفعال</span>
+                                @endif
+                            </td>
                             <td>{{ $machinery->plate }}</td>
                             <td>
                                 @can('initial-information.machinery-and-equipment.edit')

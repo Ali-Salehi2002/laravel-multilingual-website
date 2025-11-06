@@ -12,6 +12,7 @@ class Machinery extends Model
         'type',
         'name',
         'plate',
+        'active'
     ];
 
     public function services()

@@ -36,6 +36,7 @@ class MachineryController extends Controller
             'type' => 'required|string|max:255',
             'name' => 'required|string|max:255',
             'plate' => 'nullable|string|max:255',
+            'active' => 'required|boolean',
         ]);
 
         Machinery::create($request->all());
@@ -53,10 +54,12 @@ class MachineryController extends Controller
 
     public function update(Request $request, Machinery $machinery)
     {
+
         $request->validate([
             'type' => 'required|string|max:255',
             'name' => 'required|string|max:255',
             'plate' => 'nullable|string|max:255',
+            'active' => 'required|boolean',
         ]);
 
         $machinery->update($request->all());

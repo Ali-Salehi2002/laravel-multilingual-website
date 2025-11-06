@@ -26,6 +26,16 @@
                     <input type="text" name="plate" class="form-control" value="{{ old('plate', $machinery->plate) }}">
                 </div>
 
+                <div class="mb-3 text-end form-check">
+                    <!-- Hidden input ensures 0 is sent if checkbox is unchecked -->
+                    <input type="hidden" name="active" value="0">
+                    
+                    <input type="checkbox" name="active" class="form-check-input" value="1" {{ old('active', $machinery->active) ? 'checked' : '' }}>
+                    <label class="form-check-label">فعال</label>
+                </div>
+
+
+
                 <button class="btn btn-success">به‌روزرسانی</button>
                 <a href="{{ route('machineries.index') }}" class="btn btn-secondary">بازگشت</a>
             </form>
