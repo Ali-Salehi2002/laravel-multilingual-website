@@ -10,11 +10,17 @@ use Morilog\Jalali\Jalalian;
 
 class MachineServiceController extends Controller
 {
-     public function index()
+    public function index()
     {
-        $services = MachineService::with('machinery')->latest()->paginate(10);
+        $services = MachineService::with('machinery')
+            ->whereHas('machinery', function ($q) {
+                $q->where('active', 1); // only active machineries
+            })
+            ->latest()
+            ->paginate(10);
+    
         return view('admin.machine_services.index', compact('services'));
-    }
+    }    
 
     public function create()
     {

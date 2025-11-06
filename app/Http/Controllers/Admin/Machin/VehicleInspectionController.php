@@ -12,7 +12,13 @@ class VehicleInspectionController extends Controller
 {
     public function index()
     {
-        $inspections = VehicleInspection::with('machinery')->latest()->paginate(15);
+        $inspections = VehicleInspection::with('machinery')
+            ->whereHas('machinery', function ($q) {
+                $q->where('active', 1); // only active machineries
+            })
+            ->latest()
+            ->paginate(15);
+
         return view('admin.helpers.machineries.vehicle_inspection.index', compact('inspections'));
     }
 

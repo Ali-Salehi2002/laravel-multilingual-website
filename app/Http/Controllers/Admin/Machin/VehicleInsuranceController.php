@@ -10,7 +10,7 @@ use Morilog\Jalali\Jalalian;
 
 class VehicleInsuranceController extends Controller
 {
-   /**
+    /**
      * Display a listing of the resource.
      */
     public function index(Request $request)
@@ -19,6 +19,9 @@ class VehicleInsuranceController extends Controller
         $search = $request->get('search');
     
         $insurances = VehicleInsurance::with('machinery')
+            ->whereHas('machinery', function ($q) {
+                $q->where('active', 1); // only active machineries
+            })
             ->when($machineryId, function ($q, $machineryId) {
                 $q->where('machinery_id', $machineryId);
             })
