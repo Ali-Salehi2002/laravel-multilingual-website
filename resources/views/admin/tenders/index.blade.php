@@ -17,7 +17,7 @@
                                 صندوق ورودی
                                 <span>({{ $statusCounts['supervision'] ?? 0 }})</span>
                             </a>
-                        @endif
+                        @endif 
 
                         {{-- مشاهده نظرات --}}
                         <a href="{{ route('tenders.reviewed') }}"

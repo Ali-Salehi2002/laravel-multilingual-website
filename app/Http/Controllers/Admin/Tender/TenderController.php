@@ -44,8 +44,9 @@ class TenderController extends Controller
             'rejected' => 'تایید نشده',
             'participated' => 'برآورد شده',
             'not_participated' => 'شرکت نکرده',
-            'won' => 'مناقصات برنده شده',
-        ];
+            'won' => ' برنده شده',
+            'lost' => 'برنده نشده'
+        ]; 
 
         // Default status
         $status = $request->status ?? 'supervision';
