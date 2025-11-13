@@ -149,7 +149,7 @@ class TenderController extends Controller
             'pish_pardakht' => 'nullable|boolean',       // پیش‌پرداخت
             'visit_date' => 'nullable|date',
             'mandatory_visit' => 'nullable|boolean',
-            'pish_pardakht_percent' => 'nullable|string|max:400',
+            'pish_pardakht_percent' => 'nullable|string|max:2000', 
             'description' => 'nullable|string',
             'contract_duration' => 'nullable|string',
             'envelope_opening_date' => 'nullable|date',
@@ -253,7 +253,7 @@ class TenderController extends Controller
             'pish_pardakht' => 'nullable|boolean',       // پیش‌پرداخت
             'visit_date' => 'nullable|date',
             'mandatory_visit' => 'nullable|boolean',
-            'pish_pardakht_percent' => 'nullable|string|max:400',
+            'pish_pardakht_percent' => 'nullable|string|max:2000',
             'description' => 'nullable|string',
             'contract_duration' => 'nullable|string',
             'envelope_opening_date' => 'nullable|date',
