@@ -41,6 +41,8 @@ require __DIR__.'/../auth.php';
 
 Route::get('/about' , [AboutController::class , 'index']);
 
+Route::view('/concrete', 'concrete')->name('concrete');
+
 Route::get('/projects' , [ProjectsController::class , 'index']);
 Route::get('/projects/{project}' , [ProjectsController::class , 'details']);
 

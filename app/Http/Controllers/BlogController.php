@@ -22,6 +22,14 @@ class BlogController extends Controller
         ->seo()
         ->setTitle($blog->title)
         ->setDescription($blog->metadesc);
-        return view('blog-details' , compact('blog'));
+        
+        $relatedBlogs = Blog::query()
+            ->where('recyclebin', 0)
+            ->where('id', '!=', $blog->id)
+            ->latest()
+            ->take(3)
+            ->get();
+
+        return view('blog-details' , compact('blog', 'relatedBlogs'));
     }
 }

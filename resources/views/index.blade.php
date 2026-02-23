@@ -33,7 +33,7 @@
             }
         }"
         x-init="start()"
-        class="relative h-[70vh] min-h-[500px] overflow-hidden"
+        class="relative h-[60vh] min-h-[420px] overflow-hidden"
         dir="rtl">
 
         {{-- Slides --}}
@@ -59,7 +59,7 @@
                 <h1 class="text-3xl md:text-5xl font-extrabold text-[#e0e1dd] leading-tight mb-6 drop-shadow-lg">
                     تولید کننده محصولات بتن صنعت ساختمان
                 </h1>
-                <p class="text-[#778da9] text-sm md:text-base leading-8 mb-8 max-w-2xl mx-auto">
+                <p class="text-[#778da9] text-sm md:text-base leading-7 mb-6 max-w-2xl mx-auto">
                     شرکت پیشرو راه صنعت ساحل با تکیه بر توانمندی مهندسین مجرب، پس از سالها فعالیت عمرانی به ویژه در منطقه پارس جنوبی، اقدام به تولید مواد افزودنی بتن و محصولات ساختمانی نموده است.
                 </p>
                 <a href="{{ url('/about') }}"
@@ -111,11 +111,11 @@
     {{-- End Hero --}}
 
     {{-- ===== ABOUT SECTION ===== --}}
-    <section class="py-16 sm:py-20 bg-[#e0e1dd]">
+    <section class="py-12 sm:py-14 bg-[#e0e1dd]">
         <div class="max-w-7xl mx-auto px-6">
-            <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
+            <div class="flex flex-col lg:flex-row items-center gap-10 lg:gap-12">
                 <div class="flex-1">
-                    <h2 class="text-2xl sm:text-3xl font-bold text-[#1b263b] mb-6">درباره ما</h2>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-[#1b263b] mb-4">درباره ما</h2>
                     <p class="text-[#415a77] leading-relaxed mb-4">
                         شرکت پیشرو راه صنعت ساحل با تکیه بر توانمندی مهندسین مجرب و با دانش خود، پس از سالها فعالیت عمرانی (به ویژه در منطقه پارس جنوبی)، در سال ۱۳۹۵، اقدام به تأسیس کارخانه و تولید مواد افزودنی بتن، چسب کاشی و رنگ ساختمانی با نام تجاری «PRSS» پیشرو کرده است.
                     </p>
@@ -132,15 +132,52 @@
         </div>
     </section>
 
-    {{-- ===== PROJECTS SECTION ===== --}}
-    <section class="py-16 sm:py-20 bg-[#d0d1cc]/50">
+    {{-- ===== CONCRETE SECTION ===== --}}
+    <section class="py-12 sm:py-14 bg-[#d0d1cc]/50">
         <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center mb-12">
-                <h2 class="text-2xl sm:text-3xl font-bold text-[#1b263b] mb-2">پروژه‌ها</h2>
-                <p class="text-[#415a77]">پروژه‌های در حال اجرا</p>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                <div class="lg:col-span-7">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-[#1b263b] mb-3">
+                        بتن آماده و خدمات بتن
+                    </h2>
+                    <p class="text-[#415a77] leading-relaxed mb-3">
+                        تمرکز اصلی ما بر تامین و فروش بتن آماده با کیفیت بالا برای انواع پروژه‌های عمرانی و ساختمانی است. از فونداسیون و اسکلت بتنی تا روسازی‌ها، متناسب با شرایط پروژه شما طرح اختلاط بهینه ارائه می‌شود.
+                    </p>
+                    <p class="text-[#415a77] leading-relaxed mb-4">
+                        برای آشنایی با انواع بتن، شیوه تامین و خدمات مرتبط می‌توانید صفحه اختصاصی بتن را ببینید یا مستقیماً با ما تماس بگیرید.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-3">
+                        <a href="{{ route('concrete') }}"
+                           class="inline-flex items-center px-6 py-3 rounded-lg bg-[#1b263b] text-[#e0e1dd] text-sm font-semibold shadow-sm hover:bg-[#0d1b2a] active:scale-95 transition-all duration-150">
+                            خدمات بتن آماده
+                        </a>
+                        <a href="tel:07136470048"
+                           class="inline-flex items-center px-6 py-3 rounded-lg border border-[#1b263b]/50 text-[#1b263b] text-sm font-semibold hover:bg-[#1b263b]/5 active:scale-95 transition-all duration-150"
+                           dir="ltr">
+                            07136470048 - 9
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5">
+                    <div class="rounded-xl overflow-hidden shadow-xl bg-cover bg-center aspect-[4/3] max-h-[260px] lg:max-h-none"
+                         style="background-image: url('{{ asset('img/concrete/main.png') }}');">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- ===== PROJECTS SECTION ===== --}}
+    <section class="py-12 sm:py-14 bg-[#d0d1cc]/50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-8">
+                <h2 class="text-2xl sm:text-3xl font-bold text-[#1b263b] mb-1">پروژه‌ها</h2>
+                <p class="text-sm text-[#415a77]">پروژه‌های در حال اجرا</p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                 @foreach($projects as $project)
                 <a href="{{ url('/projects/' . $project->id) }}"
                    class="group block bg-[#e0e1dd] rounded-xl overflow-hidden shadow-md hover:shadow-xl
@@ -148,7 +185,7 @@
                     <div class="flex flex-col sm:flex-row">
                         <div class="sm:w-2/5 min-h-[180px] sm:min-h-[200px] bg-cover bg-center shrink-0"
                              style="background-image: url('{{ $project->mainimg }}');"></div>
-                        <div class="flex-1 p-6 flex flex-col justify-center">
+                        <div class="flex-1 p-5 flex flex-col justify-center">
                             <h3 class="text-lg font-bold text-[#1b263b] group-hover:text-[#415a77] transition-colors mb-2">
                                 {{ $project->title }}
                             </h3>
@@ -162,6 +199,87 @@
             </div>
         </div>
     </section>
+
+    {{-- ===== BLOGS SECTION ===== --}}
+    @if(isset($blogs) && $blogs->count())
+    <section class="py-12 sm:py-14 bg-[#e0e1dd]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex items-center justify-between gap-4 mb-6">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-[#1b263b] mb-1">مقالات</h2>
+                    <p class="text-sm text-[#415a77]">آخرین مطالب و مقالات تخصصی</p>
+                </div>
+                <a href="{{ url('/blogs') }}"
+                   class="hidden sm:inline-flex items-center gap-2 text-xs font-semibold text-[#415a77] hover:text-[#1b263b] transition-colors">
+                    مشاهده همه مقالات
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                    </svg>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                @foreach($blogs as $blog)
+                <a href="/blogs/{{ $blog->id }}"
+                   class="group flex flex-col bg-white rounded-2xl overflow-hidden
+                          border border-[#778da9]/15 shadow-sm
+                          hover:shadow-md hover:border-[#415a77]/30
+                          transition-all duration-300">
+
+                    <div class="overflow-hidden relative aspect-[16/10] bg-[#1b263b]">
+                        <img src="{{ $blog->mainimg }}"
+                             alt="{{ $blog->title }}"
+                             class="w-full h-full object-cover opacity-90
+                                    group-hover:scale-105 group-hover:opacity-100
+                                    transition-all duration-500">
+
+                        <span class="absolute bottom-3 right-3
+                                     px-2.5 py-1 rounded-lg text-xs font-medium
+                                     bg-[#1b263b]/80 text-[#e0e1dd] backdrop-blur-sm">
+                            {{ jdate($blog->created_at)->format(' %d %B ') }}
+                        </span>
+                    </div>
+
+                    <div class="flex flex-col flex-1 p-5 gap-3">
+                        <h3 class="font-bold text-[#1b263b] text-base leading-snug
+                                   group-hover:text-[#415a77] transition-colors line-clamp-2">
+                            {{ $blog->title }}
+                        </h3>
+
+                        @if($blog->minidescription)
+                        <p class="text-[#778da9] text-xs leading-6 line-clamp-3 flex-1">
+                            {{ $blog->minidescription }}
+                        </p>
+                        @endif
+
+                        <div class="flex items-center gap-1.5 text-xs font-semibold
+                                    text-[#415a77] group-hover:text-[#1b263b]
+                                    transition-colors pt-2 border-t border-[#778da9]/15 mt-auto">
+                            بیشتر بخوانید
+                            <svg class="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform duration-200"
+                                 fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                </a>
+                @endforeach
+            </div>
+
+            <div class="mt-8 flex justify-center sm:hidden">
+                <a href="{{ url('/blogs') }}"
+                   class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs font-semibold
+                          border border-[#1b263b]/40 text-[#1b263b] hover:bg-[#1b263b]/5 transition-colors">
+                    مشاهده همه مقالات
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+    @endif
 
 </div>
 @endsection
