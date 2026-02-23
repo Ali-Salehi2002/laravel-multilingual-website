@@ -7,14 +7,28 @@ use Illuminate\Http\Request;
 
 class BlogController extends Controller
 {
-    public function index(){
-        
+    public function index(Request $request)
+    {
         $this
-        ->seo()
-        ->setTitle('پیشرو راه صنعت صاحل | مقاله ها');
-    
-        $blogs = Blog::where('recyclebin',0)->latest()->simplepaginate(18);
-        return view('blog' , compact('blogs'));
+            ->seo()
+            ->setTitle('پیشرو راه صنعت صاحل | مقاله ها');
+
+        $query = Blog::query()
+            ->where('recyclebin', 0);
+
+        if ($search = $request->input('q')) {
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'like', "%{$search}%")
+                    ->orWhere('minidescription', 'like', "%{$search}%");
+            });
+        }
+
+        $blogs = $query->latest()->simplePaginate(18)->withQueryString();
+
+        return view('blog', [
+            'blogs'  => $blogs,
+            'search' => $search ?? null,
+        ]);
     }
 
     public function details(Blog $blog){

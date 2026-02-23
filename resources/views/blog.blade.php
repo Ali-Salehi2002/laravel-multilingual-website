@@ -4,32 +4,69 @@
 <div dir="rtl" class="bg-[#e0e1dd]">
 
     {{-- =============================================
-         BREADCRUMB
+         HERO / BREADCRUMB + SEARCH
          ============================================= --}}
-    <div class="bg-[#1b263b]">
-        <div class="max-w-7xl mx-auto px-6 py-4">
-            <nav class="flex items-center gap-2 text-xs text-[#778da9] flex-wrap">
-                <a href="{{ url('/') }}" class="hover:text-[#e0e1dd] transition-colors">خانه</a>
-                <span>/</span>
-                <span class="text-[#e0e1dd]">مقالات</span>
-            </nav>
+    <section class="relative py-10 sm:py-12 bg-[#1b263b] overflow-hidden">
+        <img src="{{ asset('img/breadcrumbs-bg.jpg') }}"
+             alt=""
+             aria-hidden="true"
+             class="absolute inset-0 w-full h-full object-cover opacity-30">
+        <div class="absolute inset-0 bg-[#1b263b]/80"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-6">
+            <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+                <div class="text-center lg:text-right">
+                    <nav class="flex items-center justify-center lg:justify-start gap-2 text-xs sm:text-sm text-[#778da9] mb-3 flex-wrap">
+                        <a href="{{ url('/') }}" class="hover:text-[#e0e1dd] transition-colors">خانه</a>
+                        <span>/</span>
+                        <span class="text-[#e0e1dd]">مقالات</span>
+                    </nav>
+                    <h1 class="text-2xl sm:text-3xl font-bold text-[#e0e1dd] mb-2">
+                        مقالات و آموزش‌ها
+                    </h1>
+                    <p class="text-[11px] sm:text-xs text-[#adb5bd] max-w-xl mx-auto lg:mx-0">
+                        آخرین مقالات تخصصی در زمینه بتن، افزودنی‌ها و راهکارهای اجرایی.
+                    </p>
+                </div>
+
+                <form method="GET"
+                      action="{{ url('/blogs') }}"
+                      class="w-full max-w-md bg-[#0d1b2a]/70 rounded-xl border border-[#415a77]/50 p-3 sm:p-4 backdrop-blur">
+                    <label class="block text-[11px] sm:text-xs font-medium text-[#e0e1dd] mb-2">
+                        جستجو در عنوان و توضیح کوتاه
+                    </label>
+                    <div class="flex items-stretch gap-2">
+                        <input
+                            type="text"
+                            name="q"
+                            value="{{ request('q') }}"
+                            placeholder="مثلاً بتن خودتراکم، افزودنی‌ها، دوام سازه..."
+                            class="flex-1 rounded-lg border border-transparent bg-[#e0e1dd] px-3 py-2 text-sm text-[#1b263b]
+                                   focus:outline-none focus:ring-2 focus:ring-[#e0e1dd] focus:border-transparent"
+                        >
+                        <button
+                            type="submit"
+                            class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold
+                                   bg-[#e0e1dd] text-[#1b263b] hover:bg-white transition-colors whitespace-nowrap">
+                            جستجو
+                        </button>
+                    </div>
+                    @if(request('q'))
+                        <p class="mt-2 text-[11px] text-[#adb5bd]">
+                            نتایج برای:
+                            <span class="font-semibold text-[#e0e1dd]">"{{ request('q') }}"</span>
+                        </p>
+                    @endif
+                </form>
+            </div>
         </div>
-    </div>
-
-
-    {{-- =============================================
-         PAGE HEADER
-         ============================================= --}}
-    <div class="max-w-7xl mx-auto px-6 pt-10 pb-6">
-        <h1 class="text-2xl sm:text-3xl font-extrabold text-[#1b263b]">مقالات</h1>
-        <div class="w-10 h-1 bg-[#415a77] rounded-full mt-3"></div>
-    </div>
+    </section>
 
 
     {{-- =============================================
          BLOG GRID
          ============================================= --}}
-    <section class="max-w-7xl mx-auto px-6 pb-14">
+    <section class="max-w-7xl mx-auto px-6 pt-8 pb-14">
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             @foreach($blogs as $blog)
@@ -91,7 +128,15 @@
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
                       d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
             </svg>
-            <p class="text-sm">هیچ مقاله‌ای یافت نشد</p>
+            @if(request('q'))
+                <p class="text-sm">
+                    هیچ مقاله‌ای با عبارت
+                    <span class="font-semibold text-[#1b263b]">"{{ request('q') }}"</span>
+                    پیدا نشد.
+                </p>
+            @else
+                <p class="text-sm">هیچ مقاله‌ای یافت نشد</p>
+            @endif
         </div>
         @endif
 
