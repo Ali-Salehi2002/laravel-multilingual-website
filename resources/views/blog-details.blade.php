@@ -1,58 +1,80 @@
-@extends('layouts.welcome')
+@extends('layouts.app')
 
 @section('content')
- <!-- ======= Breadcrumbs ======= -->
- <div class="breadcrumbs d-flex align-items-center" style="background-image: url('/img/breadcrumbs-bg.jpg');">
-      <div class="container position-relative d-flex flex-column align-items-center" data-aos="fade">
 
-        <h2> جزیات مقاله </h2>
-        <ol>
-          <li><a href="index.html"> خانه </a></li>
-          <li> جزیات مقاله </li>
-        </ol>
+<!-- Breadcrumb -->
+<div class="w-full bg-[#1b263b] text-[#e0e1dd] py-6">
+    <div class="max-w-5xl mx-auto flex flex-col items-center">
+        <h2 class="text-xl font-semibold">جزیات مقاله</h2>
 
-      </div>
-    </div><!-- End Breadcrumbs -->
+        <div class="mt-2 text-sm">
+            <a href="/" class="hover:text-[#778da9] transition">خانه</a>
+            <span class="mx-2">/</span>
+            <span>جزیات مقاله</span>
+        </div>
+    </div>
+</div>
 
-    <!-- ======= Blog Details Section ======= -->
-    <section id="blog" class="blog">
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
+<!-- Blog Detail -->
+<main class="max-w-5xl mx-auto px-4 py-10 text-[#1b263b] rtl">
 
-        <div class="row g-5">
-          <div class="col-lg-2"></div>
-          <div class="col-lg-8">
+    <article class="space-y-8">
 
-            <article class="blog-details" id="vidresponsive">
-
-              <div class="post-img">
-                <img src="{{ $blog->mainimg }}" alt="" class="img-fluid">
-              </div>
-
-              <h2 class="title"> {{ $blog->title }} </h2>
-
-              <div class="content removeal" id="imgresponsive">
-              <blockquote><p> {{ $blog->minidescription }} </p></blockquote>
-                {!! $blog->description !!}
-              </div><!-- End post content -->
-
-            </article><!-- End blog post -->
-          </div>
-          </div>
-          <div class="col-lg-2"></div>
+        <!-- Image -->
+        <div class="w-full rounded-2xl overflow-hidden shadow-lg">
+            <img 
+                src="{{ $blog->mainimg }}" 
+                alt="{{ $blog->title }}"
+                class="w-full h-auto object-cover"
+            >
         </div>
 
-      </div>
-    </section><!-- End Blog Details Section -->
+        <!-- Title -->
+        <h1 class="text-3xl font-bold leading-relaxed text-[#1b263b]">
+            {{ $blog->title }}
+        </h1>
+
+        <!-- Mini Description -->
+        @if(!empty($blog->minidescription))
+        <blockquote class="border-r-4 border-[#415a77] pr-4 text-[#415a77] italic">
+            {{ $blog->minidescription }}
+        </blockquote>
+        @endif
+
+        <!-- Content -->
+        <div class="prose prose-lg max-w-none text-[#1b263b] removeal" id="imgresponsive">
+            {!! $blog->description !!}
+        </div>
+
+    </article>
+
+</main>
+
 @endsection
+
+
 @section('javascript')
-  <script>
-    var el = document.querySelector('.removeal');
-    el.innerHTML = el.innerHTML.replace(/&nbsp;/g,' ');
-  </script>
-  <script>
-    $('#vidresponsive').find('video').addClass('w-100');
-    $('#vidresponsive').find('video').css('height', 'auto');
-    $('#imgresponsive').find('img').addClass('img-fluid');
-    $('#imgresponsive').find('img').css('height', 'auto');;
-  </script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+    const removeal = document.querySelector('.removeal');
+    if(removeal){
+        removeal.innerHTML = removeal.innerHTML.replace(/&nbsp;/g,' ');
+    }
+
+    // Responsive media inside blog content
+    const container = document.getElementById('imgresponsive');
+
+    if(container){
+        container.querySelectorAll('img').forEach(img=>{
+            img.classList.add('w-full','h-auto','rounded-xl','my-4');
+        });
+
+        container.querySelectorAll('video').forEach(video=>{
+            video.classList.add('w-full','h-auto','rounded-xl','my-4');
+        });
+    }
+
+});
+</script>
 @endsection

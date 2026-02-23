@@ -1,105 +1,80 @@
-@extends('layouts.welcome')
+@extends('layouts.app')
 
 @section('content')
-   <!-- ======= Breadcrumbs ======= -->
-   <div class="breadcrumbs d-flex align-items-center" style="background-image: url('./img/breadcrumbs-bg.jpg');">
-      <div class="container position-relative d-flex flex-column align-items-center" data-aos="fade">
+<div dir="rtl" class="font-[vazirmatn,Vazirmatn,sans-serif]">
 
-        <h2>تماس با ما</h2>
-        <ol>
-          <li><a href="index.html"> خانه </a></li>
-          <li> تماس با ما </li>
-        </ol>
-
-      </div>
-    </div><!-- End Breadcrumbs -->
-
-    <!-- ======= Contact Section ======= -->
-    <section id="contact" class="contact">
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row gy-4">
-          <div class="col-lg-6">
-            <div class="info-item  d-flex flex-column justify-content-center align-items-center">
-            <lord-icon
-                src="https://cdn.lordicon.com/zzcjjxew.json"
-                trigger="loop"
-                delay="1000"
-                colors="primary:#121331,secondary:#002349"
-                state="hover-jump"
-                style="width:50px;height:50px">
-            </lord-icon>
-              <h3> آدرس </h3>
-              <p> شیراز بلوار ستارخان مجتمع تجاری شیراز مال واحد 615</p>
-            </div>
-          </div><!-- End Info Item -->
-
-          <div class="col-lg-3 col-md-6">
-            <div class="info-item d-flex flex-column justify-content-center align-items-center">
-            <lord-icon
-                src="https://cdn.lordicon.com/diihvcfp.json"
-                trigger="loop"
-                delay="1000"
-                colors="primary:#121331"
-                state="intro"
-                style="width:30px;height:30px">
-            </lord-icon>
-              <h3> ایمیل </h3>
-              <p>peshrorss@yahoo.com</p>
-            </div>
-          </div><!-- End Info Item -->
-
-          <div class="col-lg-3 col-md-6">
-            <div class="info-item  d-flex flex-column justify-content-center align-items-center">
-            <lord-icon
-                src="https://cdn.lordicon.com/ssvybplt.json"
-                trigger="loop"
-                delay="1000"
-                colors="primary:#121331"
-                state="intro"
-                style="width:35px;height:35px">
-            </lord-icon>
-              <h3> شماره تماس </h3>
-              <p><a href="tel:07136470048" class="text-dark" dir="ltr">07136470048_9</a></p>
-            </div>
-          </div><!-- End Info Item -->
-
+    {{-- ===== BREADCRUMB ===== --}}
+    <section class="relative py-16 bg-[#1b263b] overflow-hidden">
+        <img src="{{ asset('img/breadcrumbs-bg.jpg') }}"
+             alt=""
+             aria-hidden="true"
+             class="absolute inset-0 w-full h-full object-cover opacity-30">
+        <div class="absolute inset-0 bg-[#1b263b]/80"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-6 text-center">
+            <h1 class="text-2xl sm:text-3xl font-bold text-[#e0e1dd] mb-2">تماس با ما</h1>
+            <nav class="flex items-center justify-center gap-2 text-sm text-[#778da9]">
+                <a href="{{ url('/') }}" class="hover:text-[#e0e1dd] transition-colors">خانه</a>
+                <span>/</span>
+                <span class="text-[#e0e1dd]">تماس با ما</span>
+            </nav>
         </div>
+    </section>
 
-        <div class="row gy-4 mt-1">
-
-          <div class="col-lg-6 ">
-            <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=52.48765468597413%2C29.630137049397625%2C52.49962806701661%2C29.635807024741126&amp;layer=transportmap&amp;marker=29.63297207696638%2C52.49364137649536" frameborder="0" style="border:0; width: 100%; height: 355px;" allowfullscreen></iframe><br/><small><a target="blank" class="btn btn-outline-dark btn-sm" href="https://www.openstreetmap.org/?mlat=29.63297&amp;mlon=52.49364#map=17/29.63297/52.49364&amp;layers=T">مشاهده کامل نقشه </a></small>
-          </div><!-- End Google Maps -->
-
-          <div class="col-lg-6">
-            <img src="/img/DJI_0563.jpg" class="img-fluid" alt="">
-            <!-- <form action="forms/contact.php" method="post" role="form" class="php-email-form">
-              <div class="row gy-4">
-                <div class="col-lg-6 form-group">
-                  <input type="text" name="name" class="form-control" id="name" placeholder="نام و نام خانوادگی" required>
+    {{-- ===== CONTACT INFO CARDS ===== --}}
+    <section class="py-12 sm:py-16 bg-[#e0e1dd]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="flex flex-col items-center text-center p-8 rounded-xl bg-white shadow-md border border-[#778da9]/10 hover:shadow-lg hover:border-[#415a77]/20 transition-all duration-300">
+                    <lord-icon src="https://cdn.lordicon.com/zzcjjxew.json" trigger="loop" delay="1000"
+                               colors="primary:#1b263b,secondary:#778da9" style="width:50px;height:50px" class="mb-4"></lord-icon>
+                    <h3 class="font-bold text-[#1b263b] mb-2">آدرس</h3>
+                    <p class="text-[#415a77] text-sm leading-relaxed">شیراز، بلوار ستارخان، مجتمع تجاری شیراز مال، واحد ۶۱۵</p>
                 </div>
-                <div class="col-lg-6 form-group">
-                  <input type="email" class="form-control" name="email" id="email" placeholder="ایمیل" required>
+                <div class="flex flex-col items-center text-center p-8 rounded-xl bg-white shadow-md border border-[#778da9]/10 hover:shadow-lg hover:border-[#415a77]/20 transition-all duration-300">
+                    <lord-icon src="https://cdn.lordicon.com/diihvcfp.json" trigger="loop" delay="1000"
+                               colors="primary:#1b263b" style="width:40px;height:40px" class="mb-4"></lord-icon>
+                    <h3 class="font-bold text-[#1b263b] mb-2">ایمیل</h3>
+                    <a href="mailto:peshrorss@yahoo.com" class="text-[#415a77] text-sm hover:text-[#1b263b] transition-colors">peshrorss@yahoo.com</a>
                 </div>
-              </div>
-              <div class="form-group">
-                <input type="text" class="form-control" name="subject" id="subject" placeholder="موضوع" required>
-              </div>
-              <div class="form-group">
-                <textarea class="form-control" name="message" rows="5" placeholder="پیام" required></textarea>
-              </div>
-              <div class="my-3">
-                <div class="loading"> بارگذاری </div>
-                <div class="error-message"></div>
-                <div class="sent-message"> با تشکر از شما پیام شما ارسال شد </div>
-              </div>
-              <div class="text-center"><button type="submit"> ارسال پیام </button></div>
-            </form> -->
-          </div><!-- End Contact Form -->
-
+                <div class="flex flex-col items-center text-center p-8 rounded-xl bg-white shadow-md border border-[#778da9]/10 hover:shadow-lg hover:border-[#415a77]/20 transition-all duration-300">
+                    <lord-icon src="https://cdn.lordicon.com/ssvybplt.json" trigger="loop" delay="1000"
+                               colors="primary:#1b263b" style="width:40px;height:40px" class="mb-4"></lord-icon>
+                    <h3 class="font-bold text-[#1b263b] mb-2">شماره تماس</h3>
+                    <a href="tel:07136470048" class="text-[#415a77] text-sm hover:text-[#1b263b] transition-colors" dir="ltr">07136470048 - 9</a>
+                </div>
+            </div>
         </div>
+    </section>
 
-      </div>
-    </section><!-- End Contact Section -->
+    {{-- ===== MAP & IMAGE ===== --}}
+    <section class="py-12 sm:py-16 bg-[#d0d1cc]/50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="rounded-xl overflow-hidden shadow-xl border border-[#778da9]/10">
+                    <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=52.48765468597413%2C29.630137049397625%2C52.49962806701661%2C29.635807024741126&amp;layer=transportmap&amp;marker=29.63297207696638%2C52.49364137649536"
+                            class="w-full h-[355px] border-0"
+                            allowfullscreen
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="موقعیت شرکت روی نقشه"></iframe>
+                    <div class="p-4 bg-white">
+                        <a href="https://www.openstreetmap.org/?mlat=29.63297&amp;mlon=52.49364#map=17/29.63297/52.49364&amp;layers=T"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2 text-sm font-medium text-[#415a77] hover:text-[#1b263b] transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+                            مشاهده کامل نقشه
+                        </a>
+                    </div>
+                </div>
+                <div class="rounded-xl overflow-hidden shadow-xl border border-[#778da9]/10">
+                    <img src="{{ asset('img/DJI_0563.jpg') }}"
+                         alt="نمای شرکت پیشرو راه صنعت ساحل"
+                         class="w-full h-[355px] object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div>
 @endsection

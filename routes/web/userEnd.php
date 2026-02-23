@@ -44,8 +44,8 @@ Route::get('/about' , [AboutController::class , 'index']);
 Route::get('/projects' , [ProjectsController::class , 'index']);
 Route::get('/projects/{project}' , [ProjectsController::class , 'details']);
 
-Route::get('/blog' , [BlogController::class , 'index']);
-Route::get('/blog/{blog}' , [BlogController::class , 'details']);
+Route::get('/blogs' , [BlogController::class , 'index']);
+Route::get('/blogs/{blog}' , [BlogController::class , 'details']);
 
 Route::get('/contact' , [ContactController::class , 'index']);
 

@@ -1,57 +1,123 @@
-<section dir="rtl">
-<x-guest-layout>
-    <!-- وضعیت سشن -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
+@extends('layouts.app')
 
-    <form method="POST" action="{{ route('login') }}">
-        @csrf
+@section('content')
+<div dir="rtl" class="min-h-[80vh] flex items-center justify-center px-4 py-16 bg-[#e0e1dd]">
 
-        <!-- نام کاربری یا ایمیل -->
-        <div class="mt-4">
-            <x-input-label for="login" :value="__('نام کاربری یا ایمیل')" />
+    <div class="w-full max-w-md">
 
-            <x-text-input id="login" class="block mt-1 w-full text-right"
-                        type="text"
-                        name="login"
-                        required
-                        autofocus
-                        autocomplete="username" />
+        {{-- Card --}}
+        <div class="bg-white rounded-2xl shadow-md border border-[#778da9]/15 overflow-hidden">
 
-            <x-input-error :messages="$errors->get('login')" class="mt-2" />
+            {{-- Card header --}}
+            <div class="bg-[#1b263b] px-8 py-7 text-center">
+                <img src="/img/icon/prss-light.png"
+                     alt="پیشرو راه صنعت ساحل"
+                     class="h-10 w-auto object-contain mx-auto mb-4">
+                <h1 class="text-lg font-bold text-[#e0e1dd]">ورود به حساب کاربری</h1>
+                <p class="text-[#778da9] text-xs mt-1">خوش آمدید، لطفاً وارد شوید</p>
+            </div>
+
+            {{-- Form --}}
+            <div class="px-8 py-8">
+
+                {{-- Session status --}}
+                @if(session('status'))
+                    <div class="mb-5 px-4 py-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm text-right">
+                        {{ session('status') }}
+                    </div>
+                @endif
+
+                <form method="POST" action="{{ route('login') }}" class="space-y-5">
+                    @csrf
+
+                    {{-- Username / Email --}}
+                    <div class="space-y-1.5">
+                        <label for="login" class="block text-sm font-medium text-[#1b263b]">
+                            نام کاربری یا ایمیل
+                        </label>
+                        <input id="login"
+                               type="text"
+                               name="login"
+                               value="{{ old('login') }}"
+                               required
+                               autofocus
+                               autocomplete="username"
+                               class="w-full px-4 py-2.5 rounded-lg text-sm text-right
+                                      bg-[#e0e1dd]/50 border border-[#778da9]/30
+                                      text-[#1b263b] placeholder-[#778da9]
+                                      focus:outline-none focus:border-[#415a77] focus:ring-2 focus:ring-[#415a77]/20
+                                      transition-colors"
+                               placeholder="نام کاربری یا ایمیل خود را وارد کنید">
+                        @error('login')
+                            <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    {{-- Password --}}
+                    <div class="space-y-1.5">
+                        <label for="password" class="block text-sm font-medium text-[#1b263b]">
+                            رمز عبور
+                        </label>
+                        <input id="password"
+                               type="password"
+                               name="password"
+                               required
+                               autocomplete="current-password"
+                               class="w-full px-4 py-2.5 rounded-lg text-sm text-right
+                                      bg-[#e0e1dd]/50 border border-[#778da9]/30
+                                      text-[#1b263b] placeholder-[#778da9]
+                                      focus:outline-none focus:border-[#415a77] focus:ring-2 focus:ring-[#415a77]/20
+                                      transition-colors"
+                               placeholder="رمز عبور خود را وارد کنید">
+                        @error('password')
+                            <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    {{-- Remember me + Forgot password --}}
+                    <div class="flex items-center justify-between">
+                        <label for="remember_me" class="flex items-center gap-2 cursor-pointer">
+                            <input id="remember_me"
+                                   type="checkbox"
+                                   name="remember"
+                                   class="w-4 h-4 rounded border-[#778da9]/40
+                                          text-[#415a77] focus:ring-[#415a77]/30">
+                            <span class="text-sm text-[#415a77]">مرا به خاطر بسپار</span>
+                        </label>
+
+                        @if(Route::has('password.request'))
+                            <a href="{{ route('password.request') }}"
+                               class="text-xs text-[#415a77] hover:text-[#1b263b] transition-colors underline underline-offset-2">
+                                فراموشی رمز عبور؟
+                            </a>
+                        @endif
+                    </div>
+
+                    {{-- Submit — dark bg → light text ✓ --}}
+                    <button type="submit"
+                            class="w-full py-3 px-4
+                                   bg-[#1b263b] text-[#e0e1dd] font-bold text-sm
+                                   rounded-lg hover:bg-[#0d1b2a]
+                                   active:scale-[0.98] transition-all duration-150">
+                        ورود
+                    </button>
+
+                </form>
+            </div>
+
+            {{-- Footer link --}}
+            <div class="border-t border-[#778da9]/15 px-8 py-5 text-center bg-[#e0e1dd]/30">
+                <p class="text-sm text-[#778da9]">
+                    حساب کاربری ندارید؟
+                    <a href="{{ route('register') }}"
+                       class="text-[#1b263b] font-semibold hover:text-[#415a77] transition-colors mr-1">
+                        ثبت‌نام کنید
+                    </a>
+                </p>
+            </div>
+
         </div>
 
-
-        <!-- رمز عبور -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('رمز عبور')" />
-
-            <x-text-input id="password" class="block mt-1 w-full text-right"
-                            type="password"
-                             name="password"
-                            required autocomplete="current-password" />
-
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
-
-        <!-- مرا به خاطر بسپار -->
-        <div class="block mt-4">
-            <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500" name="remember">
-                <span class="mr-2 text-sm text-gray-600">{{ __('مرا به خاطر بسپار') }}</span>
-            </label>
-        </div>
-
-        <div class="flex items-center justify-start mt-4">
-            @if (Route::has('password.request'))
-                <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 ml-3" href="{{ route('password.request') }}">
-                    {{ __('رمز عبور خود را فراموش کرده‌اید؟') }}
-                </a>
-            @endif
-
-            <x-primary-button>
-                {{ __('ورود') }}
-            </x-primary-button>
-        </div>
-    </form>
-</x-guest-layout>
-</section>
+    </div>
+</div>
+@endsection
