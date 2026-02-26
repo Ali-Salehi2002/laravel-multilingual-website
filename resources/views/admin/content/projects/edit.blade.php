@@ -23,36 +23,54 @@
             window.open('/file-manager/fm-button', 'fm', 'width=1400,height=800');
             });
 
-            // second button
-            document.getElementById('button-image2').addEventListener('click', (event) => {
-            event.preventDefault();
-
-            inputId = 'secondimg';
-
-            window.open('/file-manager/fm-button', 'fm', 'width=1400,height=800');
+            document.getElementById('add-gallery-image').addEventListener('click', function (event) {
+                event.preventDefault();
+                addGalleryInput('');
             });
 
-             // third button
-             document.getElementById('button-image3').addEventListener('click', (event) => {
-            event.preventDefault();
+            document.getElementById('gallery-images-container').addEventListener('click', function (event) {
+                if (event.target.classList.contains('gallery-picker')) {
+                    event.preventDefault();
+                    inputId = event.target.getAttribute('data-input-id');
+                    window.open('/file-manager/fm-button', 'fm', 'width=1400,height=800');
+                }
 
-            inputId = 'thirdimg';
-
-            window.open('/file-manager/fm-button', 'fm', 'width=1400,height=800');
+                if (event.target.classList.contains('remove-gallery-image')) {
+                    event.preventDefault();
+                    const row = event.target.closest('.gallery-row');
+                    if (row) {
+                        row.remove();
+                    }
+                }
             });
 
-             // forth button
-             document.getElementById('button-image4').addEventListener('click', (event) => {
-            event.preventDefault();
-
-            inputId = 'forthimg';
-
-            window.open('/file-manager/fm-button', 'fm', 'width=1400,height=800');
-            });
+            @php
+                $existingGallery = old('gallery_images', $project->images->pluck('path')->toArray());
+            @endphp
+            @foreach($existingGallery as $img)
+                addGalleryInput(@json($img));
+            @endforeach
         });
 
         // input
         let inputId = '';
+        let galleryIndex = 0;
+
+        function addGalleryInput(value) {
+            const container = document.getElementById('gallery-images-container');
+            const currentIndex = galleryIndex++;
+            const inputIdLocal = 'gallery_image_' + currentIndex;
+            const wrapper = document.createElement('div');
+            wrapper.className = 'input-group mb-2 gallery-row';
+            wrapper.innerHTML = `
+                <input value="${value || ''}" dir="ltr" type="text" id="${inputIdLocal}" class="form-control" name="gallery_images[]" aria-label="gallery image">
+                <div class="input-group-append">
+                    <button class="btn btn-outline-secondary gallery-picker" type="button" data-input-id="${inputIdLocal}">انتخاب</button>
+                    <button class="btn btn-outline-danger remove-gallery-image" type="button">حذف</button>
+                </div>
+            `;
+            container.appendChild(wrapper);
+        }
 
         // set file link
         function fmSetLink($url) {
@@ -60,15 +78,6 @@
             switch(inputId){
                 case'mainimg':
                     $("#masterimg").attr("src", $("#mainimg").val());
-                break;
-                case'secondimg':
-                    $("#masterimg2").attr("src", $("#secondimg").val());
-                break;
-                case'thirdimg':
-                    $("#masterimg3").attr("src", $("#thirdimg").val());
-                break;
-                case'forthimg':
-                    $("#masterimg4").attr("src", $("#forthimg").val());
                 break;
             }
         }
@@ -172,34 +181,9 @@
                             <img id="masterimg" class="w-25 rounded mx-auto d-block" src="{{ old('mainimg' , $project->mainimg) }}" alt="not found">
                         </div>
                         <div class="form-group">
-                            <label for="image_label">تصویر دوم</label>
-                            <div class="input-group mb-3">
-                                <input  value="{{ old('secondimg' , $project->secondimg) }}" type="text" dir="ltr" id="secondimg" class="form-control" name="secondimg" aria-label="secondimg" aria-describedby="button-image">
-                                <div class="input-group-append">
-                                    <button class="btn btn-outline-secondary" type="button" id="button-image2">انتخاب</button>
-                                </div>
-                            </div>
-                            <img id="masterimg2" class="w-25 rounded mx-auto d-block" src="{{ old('secondimg' , $project->secondimg) }}" alt="not found">
-                        </div>
-                        <div class="form-group">
-                            <label for="image_label">تصویر سوم</label>
-                            <div class="input-group mb-3">
-                                <input  value="{{ old('thirdimg' , $project->thirdimg) }}" type="text" dir="ltr" id="thirdimg" class="form-control" name="thirdimg" aria-label="thirdimg" aria-describedby="button-image">
-                                <div class="input-group-append">
-                                    <button class="btn btn-outline-secondary" type="button" id="button-image3">انتخاب</button>
-                                </div>
-                            </div>
-                            <img id="masterimg3" class="w-25 rounded mx-auto d-block" src="{{ old('thirdimg' , $project->thirdimg) }}" alt="not found">
-                        </div>
-                        <div class="form-group">
-                            <label for="image_label">تصویر چهارم</label>
-                            <div class="input-group mb-3">
-                                <input  value="{{ old('forthimg' , $project->forthimg) }}" type="text" dir="ltr" id="forthimg" class="form-control" name="forthimg" aria-label="forthimg" aria-describedby="button-image">
-                                <div class="input-group-append">
-                                    <button class="btn btn-outline-secondary" type="button" id="button-image4">انتخاب</button>
-                                </div>
-                            </div>
-                            <img id="masterimg4" class="w-25 rounded mx-auto d-block" src="{{ old('forthimg' , $project->forthimg) }}" alt="not found">
+                            <label class="col-form-label">گالری تصاویر (بی‌نهایت تصویر)</label>
+                            <div id="gallery-images-container"></div>
+                            <button type="button" class="btn btn-outline-secondary mt-2" id="add-gallery-image">افزودن تصویر</button>
                         </div>
                         <div class="form-group">
                             <label for="description" class="col-sm-2 control-label m-2"> توضیحات </label>

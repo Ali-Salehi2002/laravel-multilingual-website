@@ -27,4 +27,9 @@ class Projects extends Model
         'preview',
         'metadesc',
     ];
+
+    public function images()
+    {
+        return $this->hasMany(ProjectImage::class, 'project_id')->orderBy('sort_order');
+    }
 }

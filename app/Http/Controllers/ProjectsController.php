@@ -25,6 +25,8 @@ class ProjectsController extends Controller
         ->setTitle($project->title)
         ->setDescription($project->metadesc);
 
+        $project->load('images');
+        
         return view('projects-details', compact('project'));
     }
 }

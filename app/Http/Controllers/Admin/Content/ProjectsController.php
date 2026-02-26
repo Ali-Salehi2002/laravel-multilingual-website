@@ -44,9 +44,6 @@ class ProjectsController extends Controller
             'waiting' => 'required_unless:active,1|max:365',
             'description' =>'required',
             'mainimg' => 'required',
-            'secondimg' => '',
-            'thirdimg' => '',
-            'forthimg' => '',
             'pin' => 'required|boolean',
             'client' => 'required|max:255',
             'month' => 'required',
@@ -55,6 +52,8 @@ class ProjectsController extends Controller
             'status' => 'required|boolean',
             'preview' => 'required',
             'metadesc' => 'max:160',
+            'gallery_images' => 'array',
+            'gallery_images.*' => 'nullable|string|max:255',
         ]);
 
         $project = Projects::create($validData);
@@ -62,6 +61,16 @@ class ProjectsController extends Controller
         $waitingday = $project->waiting;
         if($project->waiting != null){
             DB::unprepared("CREATE EVENT waiting_$id ON SCHEDULE EVERY 1 DAY STARTS CURRENT_TIMESTAMP + INTERVAL 1 DAY  ENDS CURRENT_TIMESTAMP + INTERVAL $waitingday DAY + INTERVAL 1 HOUR DO UPDATE projects SET waiting = waiting-1 WHERE id = $id ");
+        }
+
+        if($request->filled('gallery_images')) {
+            $paths = array_values(array_filter($request->input('gallery_images', [])));
+            foreach ($paths as $index => $path) {
+                $project->images()->create([
+                    'path' => $path,
+                    'sort_order' => $index,
+                ]);
+            }
         }
 
         if($validData['preview']){
@@ -93,9 +102,6 @@ class ProjectsController extends Controller
             'waiting' => 'required_unless:active,1|max:365',
             'description' =>'required',
             'mainimg' => 'required',
-            'secondimg' => '',
-            'thirdimg' => '',
-            'forthimg' => '',
             'pin' => 'required|boolean',
             'client' => 'required|max:255',
             'month' => 'required',
@@ -104,6 +110,8 @@ class ProjectsController extends Controller
             'status' => 'required|boolean',
             'preview' => 'required',
             'metadesc' => 'max:160',
+            'gallery_images' => 'array',
+            'gallery_images.*' => 'nullable|string|max:255',
         ]);
         
 
@@ -116,6 +124,17 @@ class ProjectsController extends Controller
             DB::unprepared("CREATE EVENT waiting_$id ON SCHEDULE EVERY 1 DAY STARTS CURRENT_TIMESTAMP + INTERVAL 1 DAY  ENDS CURRENT_TIMESTAMP + INTERVAL $waitingday DAY + INTERVAL 1 HOUR DO UPDATE projects SET waiting = waiting-1 WHERE id = $id ");
         }else{
             DB::unprepared("DROP EVENT IF EXISTS waiting_$id");
+        }
+
+        $project->images()->delete();
+        if($request->filled('gallery_images')) {
+            $paths = array_values(array_filter($request->input('gallery_images', [])));
+            foreach ($paths as $index => $path) {
+                $project->images()->create([
+                    'path' => $path,
+                    'sort_order' => $index,
+                ]);
+            }
         }
         
         if($validData['preview']){

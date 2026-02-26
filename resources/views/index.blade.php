@@ -131,46 +131,60 @@
 
 
     {{-- =============================================
-         WHY US — 4 trust signals, dark band
+         STATS
          ============================================= --}}
-    <section class="bg-[#1b263b] py-12">
+    <section class="py-10 bg-[#d0d1cc]/50">
         <div class="max-w-7xl mx-auto px-6">
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-[#415a77]/20 rounded-2xl overflow-hidden">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
                 @foreach([
                     [
+                        'icon'  => 'https://cdn.lordicon.com/ggqtvqxi.json',
                         'num'   => '+۶۰',
                         'label' => 'پروژه موفق',
                         'sub'   => 'ابنیه، راه، صنعت و تعمیرات تخصصی',
-                        'icon'  => 'M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z',
+                        'ranks' => [],
                     ],
                     [
-                        'num'   => '۴',
-                        'label' => 'گواهینامه معتبر',
-                        'sub'   => 'ISO 9001 · ISO 14001 · ISO 45001 · ایمنی',
-                        'icon'  => 'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z',
+                        'icon'  => 'https://cdn.lordicon.com/yxyampao.json',
+                        'num'   => null,
+                        'label' => 'صلاحیت پیمانکاری',
+                        'sub'   => null,
+                        'ranks' => ['رتبه ۳ ابنیه', 'رتبه ۵ راه و ترابری', 'رتبه ۵ نفت و گاز'],
                     ],
                     [
-                        'num'   => 'رتبه ۳',
-                        'label' => 'ابنیه',
-                        'sub'   => 'رتبه ۵ راه و ترابری · رتبه ۵ نفت و گاز',
-                        'icon'  => 'M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4',
-                    ],
-                    [
+                        'icon'  => 'https://cdn.lordicon.com/abfverha.json',
                         'num'   => '+۱۰',
                         'label' => 'سال تجربه',
-                        'sub'   => 'از جمله پارس جنوبی — حساس‌ترین منطقه صنعتی',
-                        'icon'  => 'M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z M15 11a3 3 0 11-6 0 3 3 0 016 0z',
+                        'sub'   => 'از جمله پارس جنوبی',
+                        'ranks' => [],
                     ],
-                ] as $item)
-                <div class="bg-[#1b263b] p-6 sm:p-8 flex flex-col gap-3">
-                    <svg class="w-6 h-6 text-[#415a77]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="{{ $item['icon'] }}"/>
-                    </svg>
-                    <div>
-                        <span class="text-2xl sm:text-3xl font-extrabold text-[#e0e1dd]">{{ $item['num'] }}</span>
-                        <p class="text-sm font-semibold text-[#778da9] mt-0.5">{{ $item['label'] }}</p>
+                    [
+                        'icon'  => 'https://cdn.lordicon.com/ljvjsnvh.json',
+                        'num'   => '۱۲۰',
+                        'label' => 'کارمند',
+                        'sub'   => 'مهندسین و متخصصین مجرب',
+                        'ranks' => [],
+                    ],
+                ] as $stat)
+                <div class="flex items-center gap-4 px-5 py-4 bg-[#e0e1dd] rounded-xl
+                            border border-[#778da9]/10 hover:border-[#415a77]/20
+                            shadow-sm hover:shadow-md transition-all duration-300">
+                    <lord-icon src="{{ $stat['icon'] }}"
+                               trigger="loop" delay="1000"
+                               colors="primary:#1b263b,secondary:#415a77"
+                               style="width:52px;height:52px;flex-shrink:0"></lord-icon>
+                    <div class="min-w-0">
+                        @if(!empty($stat['ranks']))
+                            <p class="text-xs font-semibold text-[#415a77] mb-1">{{ $stat['label'] }}</p>
+                            @foreach($stat['ranks'] as $rank)
+                                <p class="text-xs text-[#1b263b] font-medium leading-5">{{ $rank }}</p>
+                            @endforeach
+                        @else
+                            <span class="block text-xl font-extrabold text-[#1b263b] leading-tight">{{ $stat['num'] }}</span>
+                            <p class="text-xs font-semibold text-[#415a77] mt-0.5">{{ $stat['label'] }}</p>
+                            <p class="text-[10px] text-[#778da9] leading-4 mt-0.5 hidden sm:block">{{ $stat['sub'] }}</p>
+                        @endif
                     </div>
-                    <p class="text-xs text-[#415a77] leading-5">{{ $item['sub'] }}</p>
                 </div>
                 @endforeach
             </div>
@@ -189,7 +203,7 @@
                         بتن آماده و خدمات بتن
                     </h2>
                     <p class="text-[#415a77] leading-relaxed mb-3">
-                        تمرکز اصلی ما بر تامین و فروش بتن آماده با کیفیت بالا برای انواع پروژه‌های عمرانی و ساختمانی است. از فونداسیون و اسکلت بتنی تا روسازی‌ها، متناسب با شرایط پروژه شما طرح اختلاط بهینه ارائه می‌شود.
+                        تمرکز اصلی ما بر تامین و فروش بتن آماده با کیفیت بالا برای انواع پروژه‌های عمرانی و ساختمانی است. از فونداسیون و اسکلت بتنی تا روسازی‌ها. متناسب با شرایط پروژه شما طرح اختلاط بهینه ارائه می‌شود.
                     </p>
                     <p class="text-[#415a77] leading-relaxed mb-4">
                         برای آشنایی با انواع بتن، شیوه تامین و خدمات مرتبط می‌توانید صفحه اختصاصی بتن را ببینید یا مستقیماً با ما تماس بگیرید.
@@ -252,30 +266,80 @@
     {{-- =============================================
          CLIENT LOGOS
          ============================================= --}}
-    <section class="bg-[#e0e1dd] py-12 border-y border-[#778da9]/15">
-        <div class="max-w-7xl mx-auto px-6">
-            <p class="text-center text-xs font-semibold tracking-[0.2em] uppercase text-[#778da9] mb-8">
-                مورد اعتماد کارفرمایان بزرگ
-            </p>
-            {{-- Add your logo files to /public/img/clients/ and update paths below --}}
-            <div class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-4 items-center">
-                @foreach([
-                    '/img/clients/client-1.png',
-                    '/img/clients/client-2.png',
-                    '/img/clients/client-3.png',
-                    '/img/clients/client-4.png',
-                    '/img/clients/client-5.png',
-                    '/img/clients/client-6.png',
-                ] as $logo)
-                <div class="flex items-center justify-center p-3 rounded-xl
-                            grayscale opacity-50 hover:grayscale-0 hover:opacity-100
-                            transition-all duration-300">
-                    <img src="{{ $logo }}" alt="client" class="max-h-10 w-auto object-contain">
-                </div>
-                @endforeach
+         <section class="bg-[#e0e1dd] py-10 border-y border-[#778da9]/15 overflow-hidden">
+            <div class="max-w-7xl mx-auto px-6 mb-8">
+                <p class="text-center text-xs font-semibold tracking-[0.2em] uppercase text-[#778da9]">
+                    مورد اعتماد کارفرمایان بزرگ
+                </p>
             </div>
-        </div>
-    </section>
+
+            <div class="relative">
+                {{-- Fade edges --}}
+                <div class="absolute right-0 top-0 bottom-0 w-20 z-10
+                            bg-gradient-to-l from-[#e0e1dd] to-transparent pointer-events-none"></div>
+                <div class="absolute left-0 top-0 bottom-0 w-20 z-10
+                            bg-gradient-to-r from-[#e0e1dd] to-transparent pointer-events-none"></div>
+
+                <div class="swiper clients-swiper">
+                    <div class="swiper-wrapper items-center">
+                        @foreach([
+                            '/img/clients/client-1.png',
+                            '/img/clients/client-2.png',
+                            '/img/clients/client-3.png',
+                            '/img/clients/client-4.png',
+                            '/img/clients/client-5.png',
+                            '/img/clients/client-6.png',
+                            '/img/clients/client-7.png',
+                            '/img/clients/client-8.png',
+                        ] as $logo)
+                        <div class="swiper-slide !flex items-center justify-center px-4">
+                            <img src="{{ $logo }}"
+                                alt="client logo"
+                                class="max-h-20 w-auto object-contain opacity-90 hover:opacity-100
+                                        transition-opacity duration-300">
+                        </div>
+                        @endforeach
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        @push('styles')
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.0.5/swiper-bundle.min.css">
+        <style>
+            .clients-swiper .swiper-wrapper {
+                transition-timing-function: linear !important;
+            }
+        </style>
+        @endpush
+
+        @push('scripts')
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.0.5/swiper-bundle.min.js"></script>
+        <script>
+            new Swiper('.clients-swiper', {
+                slidesPerView: 2,
+                spaceBetween: 8,
+                loop: true,
+                speed: 4000,
+                autoplay: {
+                    delay: 0,
+                    disableOnInteraction: false,
+                },
+                allowTouchMove: false,
+                cssMode: false,
+                freeMode: {
+                    enabled: true,
+                    momentum: false,
+                },
+                breakpoints: {
+                    480:  { slidesPerView: 3 },
+                    768:  { slidesPerView: 4 },
+                    1024: { slidesPerView: 5 },
+                    1280: { slidesPerView: 6 },
+                },
+            });
+        </script>
+        @endpush
 
 
     {{-- =============================================
