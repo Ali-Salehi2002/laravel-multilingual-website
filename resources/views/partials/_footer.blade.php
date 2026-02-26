@@ -4,6 +4,7 @@
 
         <img src="/img/footer-bg.webp"
              alt="" aria-hidden="true"
+             loading="lazy"
              class="absolute inset-0 w-full h-full object-cover opacity-20 select-none pointer-events-none">
         <div class="absolute inset-0 bg-gradient-to-b from-[#1b263b]/70 via-[#1b263b]/80 to-[#0d1b2a]/95 pointer-events-none"></div>
 
@@ -14,10 +15,11 @@
                 <div class="space-y-5">
                     <img src="/img/icon/prss-light.png"
                          alt="پیشرو راه صنعت ساحل"
+                         loading="lazy"
                          class="h-11 w-auto object-contain">
 
                     <p class="text-[#a8b5c3] text-sm leading-7">
-                        تولیدکننده بتن و پیمانکار پروژه‌های عمرانی با بیش از ۱۰ سال تجربه در مناطق صنعتی ایران.
+                        تولیدکننده مواد افزودنی بتن و پیمانکار پروژه‌های عمرانی با بیش از ۱۰ سال تجربه در مناطق صنعتی ایران.
                     </p>
 
                     <div class="flex gap-2 pt-1">

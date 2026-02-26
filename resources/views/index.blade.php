@@ -222,7 +222,7 @@
                 </div>
                 <div class="lg:col-span-5">
                     <div class="rounded-xl overflow-hidden shadow-xl bg-cover bg-center aspect-[4/3] max-h-[260px] lg:max-h-none"
-                         style="background-image: url('{{ asset('img/concrete/main.png') }}');">
+                         style="background-image: url('{{ asset('img/concrete/main.webp') }}');">
                     </div>
                 </div>
             </div>
