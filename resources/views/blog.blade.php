@@ -30,31 +30,61 @@
                 </div>
 
                 <form method="GET"
-                      action="{{ url('/blogs') }}"
-                      class="w-full max-w-md bg-[#0d1b2a]/70 rounded-xl border border-[#415a77]/50 p-3 sm:p-4 backdrop-blur">
-                    <label class="block text-[11px] sm:text-xs font-medium text-[#e0e1dd] mb-2">
-                        جستجو در عنوان و توضیح کوتاه
+                    action="{{ url('/blogs') }}"
+                    class="w-full lg:max-w-md
+                            bg-[#0d1b2a]/70
+                            rounded-2xl
+                            border border-[#415a77]/40
+                            p-4 sm:p-5
+                            backdrop-blur
+                            shadow-lg">
+
+                    <label class="block text-xs font-medium text-[#e0e1dd] mb-3">
+                        جستجو در مقالات
                     </label>
-                    <div class="flex items-stretch gap-2">
+
+                    <div class="flex flex-col sm:flex-row gap-3">
+
                         <input
                             type="text"
                             name="q"
                             value="{{ request('q') }}"
-                            placeholder="مثلاً بتن خودتراکم، افزودنی‌ها، دوام سازه..."
-                            class="flex-1 rounded-lg border border-transparent bg-[#e0e1dd] px-3 py-2 text-sm text-[#1b263b]
-                                   focus:outline-none focus:ring-2 focus:ring-[#e0e1dd] focus:border-transparent"
+                            placeholder="مثلاً بتن مگر "
+                            class="w-full
+                                rounded-xl
+                                bg-[#e0e1dd]
+                                px-4 py-3
+                                text-sm text-[#1b263b]
+                                placeholder:text-[#778da9]
+                                focus:outline-none
+                                focus:ring-2
+                                focus:ring-[#e0e1dd]
+                                transition"
                         >
+
                         <button
                             type="submit"
-                            class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold
-                                   bg-[#e0e1dd] text-[#1b263b] hover:bg-white transition-colors whitespace-nowrap">
+                            class="w-full sm:w-auto
+                                min-h-[44px]
+                                px-6
+                                rounded-xl
+                                text-sm font-semibold
+                                bg-[#e0e1dd]
+                                text-[#1b263b]
+                                hover:bg-white
+                                active:scale-95
+                                transition-all">
                             جستجو
                         </button>
+
                     </div>
+
                     @if(request('q'))
-                        <p class="mt-2 text-[11px] text-[#adb5bd]">
+                        <p class="mt-3 text-xs text-[#adb5bd]">
                             نتایج برای:
-                            <span class="font-semibold text-[#e0e1dd]">"{{ request('q') }}"</span>
+                            <span class="font-semibold text-[#e0e1dd]">
+                                "{{ request('q') }}"
+                            </span>
                         </p>
                     @endif
                 </form>

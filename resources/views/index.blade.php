@@ -131,11 +131,12 @@
 
 
     {{-- =============================================
-         STATS
-         ============================================= --}}
-    <section class="py-10 bg-[#d0d1cc]/50">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+     STATS (Optimized Mobile-First)
+     ============================================= --}}
+    <section class="py-12 bg-[#d0d1cc]/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
                 @foreach([
                     [
                         'icon'  => 'https://cdn.lordicon.com/ggqtvqxi.json',
@@ -166,26 +167,63 @@
                         'ranks' => [],
                     ],
                 ] as $stat)
-                <div class="flex items-center gap-4 px-5 py-4 bg-[#e0e1dd] rounded-xl
-                            border border-[#778da9]/10 hover:border-[#415a77]/20
-                            shadow-sm hover:shadow-md transition-all duration-300">
-                    <lord-icon src="{{ $stat['icon'] }}"
-                               trigger="loop" delay="1000"
-                               colors="primary:#1b263b,secondary:#415a77"
-                               style="width:52px;height:52px;flex-shrink:0"></lord-icon>
-                    <div class="min-w-0">
+
+                <div class="flex flex-col sm:flex-row sm:items-center gap-4
+                            px-5 py-5 bg-[#e0e1dd] rounded-2xl
+                            border border-[#778da9]/10
+                            hover:border-[#415a77]/20
+                            shadow-sm hover:shadow-md
+                            transition-all duration-300">
+
+                    {{-- Icon --}}
+                    <div class="flex justify-center sm:justify-start">
+                        <lord-icon src="{{ $stat['icon'] }}"
+                                trigger="loop"
+                                delay="1000"
+                                colors="primary:#1b263b,secondary:#415a77"
+                                style="width:44px;height:44px;"
+                                class="sm:w-[52px] sm:h-[52px]">
+                        </lord-icon>
+                    </div>
+
+                    {{-- Content --}}
+                    <div class="text-center sm:text-right min-w-0">
+
                         @if(!empty($stat['ranks']))
-                            <p class="text-xs font-semibold text-[#415a77] mb-1">{{ $stat['label'] }}</p>
-                            @foreach($stat['ranks'] as $rank)
-                                <p class="text-xs text-[#1b263b] font-medium leading-5">{{ $rank }}</p>
-                            @endforeach
+
+                            <p class="text-sm font-bold text-[#415a77] mb-2">
+                                {{ $stat['label'] }}
+                            </p>
+
+                            <div class="space-y-1">
+                                @foreach($stat['ranks'] as $rank)
+                                    <p class="text-xs sm:text-sm text-[#1b263b] font-medium">
+                                        {{ $rank }}
+                                    </p>
+                                @endforeach
+                            </div>
+
                         @else
-                            <span class="block text-xl font-extrabold text-[#1b263b] leading-tight">{{ $stat['num'] }}</span>
-                            <p class="text-xs font-semibold text-[#415a77] mt-0.5">{{ $stat['label'] }}</p>
-                            <p class="text-[10px] text-[#778da9] leading-4 mt-0.5 hidden sm:block">{{ $stat['sub'] }}</p>
+
+                            <span class="block text-2xl sm:text-xl lg:text-2xl font-extrabold text-[#1b263b] leading-tight">
+                                {{ $stat['num'] }}
+                            </span>
+
+                            <p class="text-sm font-semibold text-[#415a77] mt-1">
+                                {{ $stat['label'] }}
+                            </p>
+
+                            @if($stat['sub'])
+                                <p class="text-xs text-[#778da9] mt-1 hidden sm:block">
+                                    {{ $stat['sub'] }}
+                                </p>
+                            @endif
+
                         @endif
+
                     </div>
                 </div>
+
                 @endforeach
             </div>
         </div>
