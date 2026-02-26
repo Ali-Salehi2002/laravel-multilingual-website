@@ -13,7 +13,7 @@ $categoryLabels = [
 
     {{-- ===== BREADCRUMB ===== --}}
     <section class="relative py-16 bg-[#1b263b] overflow-hidden">
-        <img src="{{ asset('img/breadcrumbs-bg.jpg') }}"
+        <img src="{{ asset('img/breadcrumbs-bg.webp') }}"
              alt=""
              aria-hidden="true"
              class="absolute inset-0 w-full h-full object-cover opacity-30">

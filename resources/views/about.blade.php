@@ -7,7 +7,7 @@
          BREADCRUMB
          ============================================= --}}
     <section class="relative py-16 bg-[#1b263b] overflow-hidden">
-        <img src="{{ asset('img/breadcrumbs-bg.jpg') }}"
+        <img src="{{ asset('img/breadcrumbs-bg.webp') }}"
              alt="" aria-hidden="true"
              class="absolute inset-0 w-full h-full object-cover opacity-30">
         <div class="absolute inset-0 bg-[#1b263b]/80"></div>
@@ -128,33 +128,80 @@
     {{-- =============================================
          CLIENT LOGOS
          ============================================= --}}
-    <section class="bg-[#1b263b] py-14">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center mb-10">
-                <span class="text-xs font-semibold tracking-[0.2em] uppercase text-[#415a77]">کارفرمایان ما</span>
-                <h2 class="text-xl sm:text-2xl font-bold text-[#e0e1dd] mt-2">
-                    مورد اعتماد پروژه‌های بزرگ
-                </h2>
+         <section class="bg-[#e0e1dd] py-10 border-y border-[#778da9]/15 overflow-hidden">
+            <div class="max-w-7xl mx-auto px-6 mb-8">
+                <p class="text-center text-xs font-semibold tracking-[0.2em] uppercase text-[#778da9]">
+                    مورد اعتماد کارفرمایان بزرگ
+                </p>
             </div>
-            {{-- Add logo files to /public/img/clients/ --}}
-            <div class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-4 items-center">
-                @foreach([
-                    '/img/clients/client-1.png',
-                    '/img/clients/client-2.png',
-                    '/img/clients/client-3.png',
-                    '/img/clients/client-4.png',
-                    '/img/clients/client-5.png',
-                    '/img/clients/client-6.png',
-                ] as $logo)
-                <div class="flex items-center justify-center p-4 rounded-xl bg-[#e0e1dd]/5
-                            hover:bg-[#e0e1dd]/10 transition-all duration-300
-                            grayscale opacity-60 hover:grayscale-0 hover:opacity-100">
-                    <img src="{{ $logo }}" alt="client" class="max-h-10 w-auto object-contain">
+
+            <div class="relative">
+                {{-- Fade edges --}}
+                <div class="absolute right-0 top-0 bottom-0 w-20 z-10
+                            bg-gradient-to-l from-[#e0e1dd] to-transparent pointer-events-none"></div>
+                <div class="absolute left-0 top-0 bottom-0 w-20 z-10
+                            bg-gradient-to-r from-[#e0e1dd] to-transparent pointer-events-none"></div>
+
+                <div class="swiper clients-swiper">
+                    <div class="swiper-wrapper items-center">
+                        @foreach([
+                            '/img/clients/client-1.png',
+                            '/img/clients/client-2.png',
+                            '/img/clients/client-3.png',
+                            '/img/clients/client-4.png',
+                            '/img/clients/client-5.png',
+                            '/img/clients/client-6.png',
+                            '/img/clients/client-7.png',
+                            '/img/clients/client-8.png',
+                        ] as $logo)
+                        <div class="swiper-slide !flex items-center justify-center px-4">
+                            <img src="{{ $logo }}"
+                                alt="client logo"
+                                class="max-h-20 w-auto object-contain opacity-90 hover:opacity-100
+                                        transition-opacity duration-300">
+                        </div>
+                        @endforeach
+                    </div>
                 </div>
-                @endforeach
             </div>
-        </div>
-    </section>
+        </section>
+
+        @push('styles')
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.0.5/swiper-bundle.min.css">
+        <style>
+            .clients-swiper .swiper-wrapper {
+                transition-timing-function: linear !important;
+            }
+        </style>
+        @endpush
+
+        @push('scripts')
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.0.5/swiper-bundle.min.js"></script>
+        <script>
+            new Swiper('.clients-swiper', {
+                slidesPerView: 2,
+                spaceBetween: 8,
+                loop: true,
+                speed: 4000,
+                autoplay: {
+                    delay: 0,
+                    disableOnInteraction: false,
+                },
+                allowTouchMove: false,
+                cssMode: false,
+                freeMode: {
+                    enabled: true,
+                    momentum: false,
+                },
+                breakpoints: {
+                    480:  { slidesPerView: 3 },
+                    768:  { slidesPerView: 4 },
+                    1024: { slidesPerView: 5 },
+                    1280: { slidesPerView: 6 },
+                },
+            });
+        </script>
+        @endpush
 
 
     {{-- =============================================

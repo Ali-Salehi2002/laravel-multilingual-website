@@ -5,7 +5,7 @@
 
     {{-- ===== BREADCRUMB ===== --}}
     <section class="relative py-16 bg-[#1b263b] overflow-hidden">
-        <img src="{{ asset('img/breadcrumbs-bg.jpg') }}"
+        <img src="{{ asset('img/breadcrumbs-bg.webp') }}"
              alt=""
              aria-hidden="true"
              class="absolute inset-0 w-full h-full object-cover opacity-30">
@@ -68,7 +68,7 @@
                     </div>
                 </div>
                 <div class="rounded-xl overflow-hidden shadow-xl border border-[#778da9]/10">
-                    <img src="{{ asset('img/DJI_0563.jpg') }}"
+                    <img src="{{ asset('img/DJI_0563.webp') }}"
                          alt="نمای شرکت پیشرو راه صنعت ساحل"
                          class="w-full h-[355px] object-cover">
                 </div>

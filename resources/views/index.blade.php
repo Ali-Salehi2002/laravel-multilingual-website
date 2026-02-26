@@ -10,10 +10,10 @@
         x-data="{
             current: 0,
             slides: [
-                { src: '/img/hero-carousel/hero-carousel-1.jpg', pos: 'center' },
-                { src: '/img/hero-carousel/hero-carousel-2.jpg', pos: 'top' },
-                { src: '/img/hero-carousel/hero-carousel-3.jpg', pos: 'center' },
-                { src: '/img/hero-carousel/hero-carousel-4.jpg', pos: 'top' },
+                { src: '/img/hero-carousel/hero-carousel-1.webp', pos: 'center' },
+                { src: '/img/hero-carousel/hero-carousel-2.webp', pos: 'top' },
+                { src: '/img/hero-carousel/hero-carousel-3.webp', pos: 'center' },
+                { src: '/img/hero-carousel/hero-carousel-4.webp', pos: 'top' },
             ],
             autoplay: null,
             start() {
@@ -54,7 +54,7 @@
         <div class="relative z-10 h-full flex items-center justify-center text-center px-4">
             <div class="max-w-3xl mx-auto">
                 <h1 class="text-3xl md:text-5xl font-extrabold text-[#e0e1dd] leading-tight mb-6 drop-shadow-lg">
-                    تولید کننده محصولات بتن صنعت ساختمان
+                تولیدکننده بتن و پیمانکار پروژه‌های عمرانی
                 </h1>
                 <p class="text-[#778da9] text-sm md:text-base leading-7 mb-6 max-w-2xl mx-auto">
                     شرکت پیشرو راه صنعت ساحل با تکیه بر توانمندی مهندسین مجرب، پس از سالها فعالیت عمرانی به ویژه در منطقه پارس جنوبی، اقدام به تولید مواد افزودنی بتن و محصولات ساختمانی نموده است.
@@ -121,7 +121,7 @@
                     </p>
                 </div>
                 <div class="shrink-0">
-                    <img src="{{ asset('img/BYL.jpg') }}"
+                    <img src="{{ asset('img/BYL.webp') }}"
                          alt="شرکت پیشرو راه صنعت ساحل"
                          class="rounded-xl shadow-xl w-full max-w-md max-h-[300px] object-cover object-top">
                 </div>

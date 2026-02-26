@@ -27,6 +27,10 @@
                    class="px-3 py-2 rounded-lg transition-all duration-200
                           {{ request()->is('blogs') ? 'text-[#1b263b] bg-[#1b263b]/10 font-semibold' : 'text-[#415a77] hover:text-[#1b263b] hover:bg-[#1b263b]/8' }}"> مقالات </a>
 
+                <a href="{{ url('concrete') }}"
+                   class="px-3 py-2 rounded-lg transition-all duration-200
+                          {{ request()->is('concrete') ? 'text-[#1b263b] bg-[#1b263b]/10 font-semibold' : 'text-[#415a77] hover:text-[#1b263b] hover:bg-[#1b263b]/8' }}"> بتن </a>
+
                 <a href="{{ url('/about') }}"
                    class="px-3 py-2 rounded-lg transition-all duration-200
                           {{ request()->is('about') ? 'text-[#1b263b] bg-[#1b263b]/10 font-semibold' : 'text-[#415a77] hover:text-[#1b263b] hover:bg-[#1b263b]/8' }}">درباره ما</a>
