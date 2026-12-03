@@ -74,3 +74,45 @@ Artisan::command('translation:check {--project= : Check a published project and 
     $this->info($name.' returned a Persian-to-English translation: '.$text);
     return 0;
 })->purpose('Check the configured Persian-to-English translation service');
+
+Artisan::command('translation:warm-projects', function () {
+    $translator = app(PublicContentTranslations::class);
+    if ($translator->configuredProvider() === null) {
+        $this->error('Set LIBRETRANSLATE_URL in .env and refresh the Laravel configuration cache.');
+        return 1;
+    }
+
+    app()->setLocale('en');
+    config(['services.libretranslate.timeout' => max(90, (float) config('services.libretranslate.timeout'))]);
+    $ready = 0;
+    $missing = 0;
+
+    Projects::query()
+        ->where('active', 1)
+        ->where('preview', 0)
+        ->where('recyclebin', 0)
+        ->select('id', 'title', 'active', 'preview', 'recyclebin')
+        ->chunkById(8, function ($projects) use ($translator, &$ready, &$missing) {
+            $translations = $translator->cards($projects);
+            foreach ($projects as $project) {
+                $title = $translations[$project->id]['title'] ?? $project->title;
+                if (!preg_match('/\p{Arabic}/u', $project->title) || trim($title) !== trim($project->title)) {
+                    $ready++;
+                } else {
+                    $missing++;
+                }
+            }
+
+            $this->line("Project titles ready: {$ready}");
+
+            return $missing === 0;
+        });
+
+    if ($missing > 0) {
+        $this->error('Some titles in the last batch did not translate. Check the Laravel translation warnings before retrying.');
+        return 1;
+    }
+
+    $this->info('Published project titles are ready for the English listing.');
+    return 0;
+})->purpose('Cache English titles for all published projects without a web request');

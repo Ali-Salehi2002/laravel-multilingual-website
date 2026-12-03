@@ -214,6 +214,7 @@ class PublicContentTranslations
         $cooldownKey = 'project-translation:'.$provider.':cooldown:'.hash('sha256', $endpointSetting);
         if ($provider === 'libretranslate') {
             $cooldownKey .= $descriptions ? ':descriptions' : ':plain';
+            $cooldownKey .= ':'.(float) config('services.libretranslate.timeout', 25);
         }
         if (Cache::has($cooldownKey)) {
             return $translated;

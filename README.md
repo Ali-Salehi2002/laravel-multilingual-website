@@ -29,6 +29,8 @@ Run `php artisan config:cache` and then `php artisan translation:check` on the s
 
 Use `php artisan translation:check --project=64` to test and cache an actual project. LibreTranslate requests allow 25 seconds per batch by default. Change `LIBRETRANSLATE_TIMEOUT` in the server's `.env` and rebuild the config cache if the deployment needs a different limit.
 
+On a slower server, run `php artisan translation:warm-projects` as the Laravel user to prepare the English project listing before visitors open it. This command gives each batch more time and reuses titles that are already cached.
+
 ## Learning Laravel
 
 Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
