@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\PublicSite;
 use Illuminate\Http\Request;
 
 class AboutController extends Controller
@@ -10,7 +11,7 @@ class AboutController extends Controller
         
         $this
         ->seo()
-        ->setTitle('پیشرو راه صنعت صاحل |  درباره ما');
+        ->setTitle(PublicSite::title(__('site.nav.about')));
 
         return view('about');
     }

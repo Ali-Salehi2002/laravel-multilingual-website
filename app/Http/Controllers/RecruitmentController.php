@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Recruitment;
+use App\Support\PublicSite;
 
 class RecruitmentController extends Controller
 {
@@ -16,7 +17,7 @@ class RecruitmentController extends Controller
         
         $this
         ->seo()
-        ->setTitle('پیشرو راه صنعت صاحل | استخدام');
+        ->setTitle(PublicSite::title(__('site.nav.careers')));
 
         return view('recruitmentSuccess');
     }
@@ -29,7 +30,7 @@ class RecruitmentController extends Controller
 
         $this
         ->seo()
-        ->setTitle('پیشرو راه صنعت صاحل | استخدام');
+        ->setTitle(PublicSite::title(__('site.nav.careers')));
 
         return view('recruitment');
     }
@@ -132,10 +133,10 @@ class RecruitmentController extends Controller
             'homeaddress' => 'required',
             'homenumber' => 'required|digits:11|numeric',
 
-        ]);
+        ], [], app()->isLocale('en') ? __('recruitment.fields') : []);
 
         $product = Recruitment::create($validData);
-        return redirect(url('recruitment'));
+        return redirect(PublicSite::route('site.recruitment'));
     }
 
     /**

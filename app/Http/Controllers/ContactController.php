@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\PublicSite;
 use Illuminate\Http\Request;
 
 class ContactController extends Controller
@@ -10,7 +11,7 @@ class ContactController extends Controller
 
         $this
         ->seo()
-        ->setTitle('پیشرو راه صنعت صاحل | تماس با ما');
+        ->setTitle(PublicSite::title(__('site.nav.contact')));
 
         return view('contact');
     }

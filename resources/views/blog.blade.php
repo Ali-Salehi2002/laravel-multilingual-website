@@ -1,7 +1,9 @@
 @extends('layouts.app')
 
+@use('App\Support\PublicSite')
+
 @section('content')
-<div dir="rtl" class="bg-[#e0e1dd]">
+<div class="bg-[#e0e1dd]">
 
     {{-- =============================================
          HERO / BREADCRUMB + SEARCH
@@ -15,22 +17,22 @@
 
         <div class="relative z-10 max-w-7xl mx-auto px-6">
             <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-                <div class="text-center lg:text-right">
+                <div class="text-center lg:text-start">
                     <nav class="flex items-center justify-center lg:justify-start gap-2 text-xs sm:text-sm text-[#778da9] mb-3 flex-wrap">
-                        <a href="{{ url('/') }}" class="hover:text-[#e0e1dd] transition-colors">خانه</a>
+                        <a href="{{ PublicSite::route('site.home') }}" class="hover:text-[#e0e1dd] transition-colors">{{ __('site.nav.home') }}</a>
                         <span>/</span>
-                        <span class="text-[#e0e1dd]">مقالات</span>
+                        <span class="text-[#e0e1dd]">{{ __('site.nav.blogs') }}</span>
                     </nav>
                     <h1 class="text-2xl sm:text-3xl font-bold text-[#e0e1dd] mb-2">
-                        مقالات و آموزش‌ها
+                        {{ __('site.blogs.heading') }}
                     </h1>
                     <p class="text-[11px] sm:text-xs text-[#adb5bd] max-w-xl mx-auto lg:mx-0">
-                        آخرین مقالات تخصصی در زمینه بتن، افزودنی‌ها و راهکارهای اجرایی.
+                        {{ __('site.blogs.intro') }}
                     </p>
                 </div>
 
                 <form method="GET"
-                    action="{{ url('/blogs') }}"
+                    action="{{ PublicSite::route('site.blogs') }}"
                     class="w-full lg:max-w-md
                             bg-[#0d1b2a]/70
                             rounded-2xl
@@ -40,7 +42,7 @@
                             shadow-lg">
 
                     <label class="block text-xs font-medium text-[#e0e1dd] mb-3">
-                        جستجو در مقالات
+                        {{ __('site.blogs.search_label') }}
                     </label>
 
                     <div class="flex flex-col sm:flex-row gap-3">
@@ -48,8 +50,9 @@
                         <input
                             type="text"
                             name="q"
+                            dir="auto"
                             value="{{ request('q') }}"
-                            placeholder="مثلاً بتن مگر "
+                            placeholder="{{ __('site.blogs.search_hint') }}"
                             class="w-full
                                 rounded-xl
                                 bg-[#e0e1dd]
@@ -59,8 +62,7 @@
                                 focus:outline-none
                                 focus:ring-2
                                 focus:ring-[#e0e1dd]
-                                transition"
-                        >
+                                transition">
 
                         <button
                             type="submit"
@@ -74,17 +76,17 @@
                                 hover:bg-white
                                 active:scale-95
                                 transition-all">
-                            جستجو
+                            {{ __('site.blogs.search') }}
                         </button>
 
                     </div>
 
                     @if(request('q'))
                         <p class="mt-3 text-xs text-[#adb5bd]">
-                            نتایج برای:
-                            <span class="font-semibold text-[#e0e1dd]">
+                            {{ __('site.blogs.results') }}
+                            <bdi class="font-semibold text-[#e0e1dd]">
                                 "{{ request('q') }}"
-                            </span>
+                            </bdi>
                         </p>
                     @endif
                 </form>
@@ -100,7 +102,7 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             @foreach($blogs as $blog)
-            <a href="/blogs/{{ $blog->id }}"
+            <a href="{{ PublicSite::route('site.blog', ['blog' => $blog]) }}"
                class="group flex flex-col bg-white rounded-2xl overflow-hidden
                       border border-[#778da9]/15 shadow-sm
                       hover:shadow-md hover:border-[#415a77]/30
@@ -108,29 +110,29 @@
 
                 {{-- Image --}}
                 <div class="overflow-hidden relative aspect-[16/10] bg-[#1b263b]">
-                    <img src="{{ $blog->mainimg }}"
+                    <img src="{{ asset($blog->mainimg) }}"
                          alt="{{ $blog->title }}"
                          class="w-full h-full object-cover opacity-90
                                 group-hover:scale-105 group-hover:opacity-100
                                 transition-all duration-500">
 
                     {{-- Date badge --}}
-                    <span class="absolute bottom-3 right-3
+                    <span class="absolute bottom-3 start-3
                                  px-2.5 py-1 rounded-lg text-xs font-medium
                                  bg-[#1b263b]/80 text-[#e0e1dd] backdrop-blur-sm">
-                        {{ jdate($blog->created_at)->format(' %d %B ') }}
+                        {{ PublicSite::articleDate($blog->created_at) }}
                     </span>
                 </div>
 
                 {{-- Content --}}
                 <div class="flex flex-col flex-1 p-5 gap-3">
                     <h3 class="font-bold text-[#1b263b] text-base leading-snug
-                               group-hover:text-[#415a77] transition-colors line-clamp-2">
+                               group-hover:text-[#415a77] transition-colors line-clamp-2" dir="auto">
                         {{ $blog->title }}
                     </h3>
 
                     @if($blog->minidescription)
-                    <p class="text-[#778da9] text-xs leading-6 line-clamp-3 flex-1">
+                    <p class="text-[#778da9] text-xs leading-6 line-clamp-3 flex-1" dir="auto">
                         {{ $blog->minidescription }}
                     </p>
                     @endif
@@ -139,8 +141,8 @@
                     <div class="flex items-center gap-1.5 text-xs font-semibold
                                 text-[#415a77] group-hover:text-[#1b263b]
                                 transition-colors pt-2 border-t border-[#778da9]/15 mt-auto">
-                        بیشتر بخوانید
-                        <svg class="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform duration-200"
+                        {{ __('site.common.read_more') }}
+                        <svg class="w-3.5 h-3.5 rtl:group-hover:-translate-x-1 ltr:group-hover:translate-x-1 ltr:rotate-180 transition-transform duration-200"
                              fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
                         </svg>
@@ -159,20 +161,16 @@
                       d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
             </svg>
             @if(request('q'))
-                <p class="text-sm">
-                    هیچ مقاله‌ای با عبارت
-                    <span class="font-semibold text-[#1b263b]">"{{ request('q') }}"</span>
-                    پیدا نشد.
-                </p>
+                <p class="text-sm">{{ __('site.blogs.no_matches', ['query' => request('q')]) }}</p>
             @else
-                <p class="text-sm">هیچ مقاله‌ای یافت نشد</p>
+                <p class="text-sm">{{ __('site.blogs.empty') }}</p>
             @endif
         </div>
         @endif
 
         {{-- Pagination --}}
         @if($blogs->hasPages())
-        <div class="mt-12 flex justify-center" dir="rtl">
+        <div class="mt-12 flex justify-center">
             {{ $blogs->links() }}
         </div>
         @endif

@@ -1,17 +1,10 @@
 <?php
 
-use App\Http\Controllers\ClientOrderController;
-use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\IndexController;
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\AboutController;
-use App\Http\Controllers\ProjectsController;
-use App\Http\Controllers\BlogController;
-use App\Http\Controllers\ContactController;
-use App\Http\Controllers\RecruitmentController;
-use App\Http\Controllers\ProductsController;
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\ExporterController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Middleware\SetPublicLocale;
+use Illuminate\Support\Facades\Route;
 
 
 /*
@@ -25,7 +18,12 @@ use App\Http\Controllers\ExporterController;
 |
 */
 
-Route::get('/', [IndexController::class , 'index']);
+Route::group([], __DIR__.'/public.php');
+
+Route::prefix('en')
+    ->name('en.')
+    ->middleware(SetPublicLocale::class)
+    ->group(__DIR__.'/public.php');
 
 Route::get('/dashboard', function () {
     return view('dashboard');
@@ -39,24 +37,6 @@ Route::middleware('auth')->group(function () {
 
 require __DIR__.'/../auth.php';
 
-Route::get('/about' , [AboutController::class , 'index']);
-
-Route::view('/concrete', 'concrete')->name('concrete');
-
-Route::get('/projects' , [ProjectsController::class , 'index']);
-Route::get('/projects/{project}' , [ProjectsController::class , 'details']);
-
-Route::get('/blogs' , [BlogController::class , 'index']);
-Route::get('/blogs/{blog}' , [BlogController::class , 'details']);
-
-Route::get('/contact' , [ContactController::class , 'index']);
-
-Route::get('/products' , [ProductsController::class , 'index'])->name('product');
-Route::get('/category/{category}' , [ProductsController::class , 'category'])->name('productcategory');
-Route::get('/products/{product}' , [ProductsController::class , 'details'])->name('productdetail');
-
-Route::resource('recruitment', RecruitmentController::class);
-
 Route::group(['middleware' => ['auth']], function() {
     Route::get('/logout', [LogoutController::class , 'perform'])->name('logout.perform');
  });
@@ -64,5 +44,3 @@ Route::group(['middleware' => ['auth']], function() {
 Route::group(['middleware' => ['auth.admin']], function() {
     Route::get('/export', [ExporterController::class, 'export']);
 });
-
-Route::resource('client_orders', ClientOrderController::class)->only(['create', 'store']);

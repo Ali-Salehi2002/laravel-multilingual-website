@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Product;
 use App\Models\Category;
+use App\Support\PublicSite;
 use Illuminate\Http\Request;
 
 class ProductsController extends Controller
@@ -11,7 +12,7 @@ class ProductsController extends Controller
     public function index(){
         $this
         ->seo()
-        ->setTitle(' پیشرو راه صنعت صاحل | محصولات ');
+        ->setTitle(PublicSite::title(__('site.nav.products')));
 
         $products = Product::where('recyclebin',0)->latest()->simplepaginate(18);
 

@@ -1,7 +1,9 @@
 @extends('layouts.app')
 
+@use('App\Support\PublicSite')
+
 @section('content')
-<div dir="rtl">
+<div>
 
     {{-- =============================================
          BREADCRUMB
@@ -12,11 +14,11 @@
              class="absolute inset-0 w-full h-full object-cover opacity-30">
         <div class="absolute inset-0 bg-[#1b263b]/80"></div>
         <div class="relative z-10 max-w-7xl mx-auto px-6 text-center">
-            <h1 class="text-2xl sm:text-3xl font-bold text-[#e0e1dd] mb-2">درباره ما</h1>
+            <h1 class="text-2xl sm:text-3xl font-bold text-[#e0e1dd] mb-2">{{ __('site.nav.about') }}</h1>
             <nav class="flex items-center justify-center gap-2 text-sm text-[#778da9]">
-                <a href="{{ url('/') }}" class="hover:text-[#e0e1dd] transition-colors">خانه</a>
+                <a href="{{ PublicSite::route('site.home') }}" class="hover:text-[#e0e1dd] transition-colors">{{ __('site.nav.home') }}</a>
                 <span>/</span>
-                <span class="text-[#e0e1dd]">درباره ما</span>
+                <span class="text-[#e0e1dd]">{{ __('site.nav.about') }}</span>
             </nav>
         </div>
     </section>
@@ -29,15 +31,15 @@
         <div class="max-w-7xl mx-auto px-6">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
                 <div class="lg:col-span-7">
-                    <span class="text-xs font-semibold tracking-[0.2em] uppercase text-[#778da9]">تاسیس ۱۳۹۵</span>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-[#1b263b] mt-2 mb-6">داستان ما</h2>
+                    <span class="text-xs font-semibold tracking-[0.2em] uppercase text-[#778da9]">{{ __('site.about.founded') }}</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-[#1b263b] mt-2 mb-6">{{ __('site.about.story') }}</h2>
                     <p class="text-[#415a77] leading-relaxed mb-5">
-                        شرکت پیشرو راه صنعت ساحل با تکیه بر توانمندی مهندسین مجرب و با دانش خود، پس از سالها فعالیت عمرانی (به ویژه در منطقه پارس جنوبی) و با توجه به نیازمندی‌های داخلی در جهت ساخت مصالح با مقاومت بالا به ویژه در زمینه بتن، رنگ و چسب کاشی، اقدام به تولید مواد افزودنی صنایع ساختمان نموده است. همچنین این شرکت با اخذ گواهینامه‌های صلاحیت پیمانکاری، ایمنی و ایزو اجرای موفق بیش از ۶۰ پروژه مختلف پیمانکاری در زمینه‌های مختلف ابنیه، راه، صنعت، تعمیرات تخصصی و … را در کارنامه دارد.
+                        {{ __('site.about.intro') }}
                     </p>
 
                     {{-- Rankings --}}
                     <ul class="space-y-3 mb-8">
-                        @foreach(['رتبه ۳ رشته ابنیه', 'رتبه ۵ راه و ترابری', 'رتبه ۵ نفت و گاز'] as $rank)
+                        @foreach([__('site.company_info.building_grade'), __('site.company_info.roads_grade'), __('site.company_info.oil_grade')] as $rank)
                         <li class="flex items-center gap-3 text-[#415a77]">
                             <svg class="w-5 h-5 text-[#1b263b] shrink-0" fill="currentColor" viewBox="0 0 20 20">
                                 <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
@@ -51,7 +53,7 @@
                        target="_blank" rel="noopener noreferrer"
                        class="inline-flex items-center gap-2 text-[#1b263b] hover:text-[#415a77] font-medium transition-colors">
                         <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                        تماشای ویدئو
+                        {{ __('site.about.watch_video') }}
                     </a>
                 </div>
                 <div class="lg:col-span-5">
@@ -73,30 +75,30 @@
                 @foreach([
                     [
                         'icon'  => 'https://cdn.lordicon.com/ggqtvqxi.json',
-                        'num'   => '+۶۰',
-                        'label' => 'پروژه موفق',
-                        'sub'   => 'ابنیه، راه، صنعت و تعمیرات تخصصی',
+                        'num'   => __('site.company_info.project_count'),
+                        'label' => __('site.company_info.projects'),
+                        'sub'   => __('site.company_info.project_types'),
                         'ranks' => [],
                     ],
                     [
                         'icon'  => 'https://cdn.lordicon.com/yxyampao.json',
                         'num'   => null,
-                        'label' => 'صلاحیت پیمانکاری',
+                        'label' => __('site.company_info.qualifications'),
                         'sub'   => null,
-                        'ranks' => ['رتبه ۳ ابنیه', 'رتبه ۵ راه و ترابری', 'رتبه ۵ نفت و گاز'],
+                        'ranks' => [__('site.company_info.building_grade'), __('site.company_info.roads_grade'), __('site.company_info.oil_grade')],
                     ],
                     [
                         'icon'  => 'https://cdn.lordicon.com/abfverha.json',
-                        'num'   => '+۱۰',
-                        'label' => 'سال تجربه',
-                        'sub'   => 'از جمله پارس جنوبی',
+                        'num'   => __('site.company_info.years_count'),
+                        'label' => __('site.company_info.years'),
+                        'sub'   => __('site.company_info.south_pars'),
                         'ranks' => [],
                     ],
                     [
                         'icon'  => 'https://cdn.lordicon.com/ljvjsnvh.json',
-                        'num'   => '۱۲۰',
-                        'label' => 'کارمند',
-                        'sub'   => 'مهندسین و متخصصین مجرب',
+                        'num'   => __('site.company_info.staff_count'),
+                        'label' => __('site.company_info.staff'),
+                        'sub'   => __('site.company_info.specialists'),
                         'ranks' => [],
                     ],
                 ] as $stat)
@@ -120,7 +122,7 @@
                     </div>
 
                     {{-- Content --}}
-                    <div class="text-center sm:text-right min-w-0">
+                    <div class="text-center sm:text-start min-w-0">
 
                         @if(!empty($stat['ranks']))
 
@@ -169,7 +171,7 @@
          <section class="bg-[#e0e1dd] py-10 border-y border-[#778da9]/15 overflow-hidden">
             <div class="max-w-7xl mx-auto px-6 mb-8">
                 <p class="text-center text-xs font-semibold tracking-[0.2em] uppercase text-[#778da9]">
-                    مورد اعتماد کارفرمایان بزرگ
+                    {{ __('site.company_info.clients') }}
                 </p>
             </div>
 
@@ -194,7 +196,7 @@
                         ] as $logo)
                         <div class="swiper-slide !flex items-center justify-center px-4">
                             <img src="{{ $logo }}"
-                                alt="client logo"
+                                alt="{{ __('site.company_info.client_logo') }}"
                                 class="max-h-20 w-auto object-contain opacity-90 hover:opacity-100
                                         transition-opacity duration-300">
                         </div>
@@ -257,9 +259,9 @@
         <div class="max-w-7xl mx-auto px-6">
 
             <div class="flex items-center gap-3 mb-6">
-                <span class="text-xs font-semibold tracking-[0.2em] uppercase text-[#778da9]">اعتبار مستند</span>
+                <span class="text-xs font-semibold tracking-[0.2em] uppercase text-[#778da9]">{{ __('site.about.accreditation') }}</span>
                 <div class="flex-1 h-px bg-[#778da9]/20"></div>
-                <h2 class="text-base font-bold text-[#1b263b]">گواهینامه‌ها</h2>
+                <h2 class="text-base font-bold text-[#1b263b]">{{ __('site.about.certificates') }}</h2>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
@@ -268,7 +270,7 @@
                 <div class="lg:col-span-5 order-2 lg:order-1">
                     <div class="rounded-xl overflow-hidden shadow-md bg-white
                                 flex items-center justify-center p-6 aspect-[4/3]">
-                        <img :src="imgs[active]" :alt="'گواهینامه ' + active"
+                        <img :src="imgs[active]" :alt="__('site.about.certificate') + active"
                              class="max-h-full max-w-full object-contain">
                     </div>
                 </div>
@@ -276,26 +278,26 @@
                 {{-- Tab buttons --}}
                 <div class="lg:col-span-7 order-1 lg:order-2 space-y-2">
                     @foreach([
-                        ['key' => 'iso9001',  'title' => 'ISO 9001',  'sub' => 'سیستم‌های مدیریت کیفیت'],
-                        ['key' => 'safety',   'title' => 'صلاحیت ایمنی پیمانکار', 'sub' => ''],
-                        ['key' => 'iso14001', 'title' => 'ISO 14001', 'sub' => 'سیستم‌های مدیریت محیط زیست'],
-                        ['key' => 'iso45001', 'title' => 'ISO 45001', 'sub' => 'سیستم‌های مدیریت ایمنی و بهداشت'],
+                        ['key' => 'iso9001',  'title' => 'ISO 9001',  'sub' => __('site.about.quality')],
+                        ['key' => 'safety',   'title' => __('site.about.contractor_safety'), 'sub' => ''],
+                        ['key' => 'iso14001', 'title' => 'ISO 14001', 'sub' => __('site.about.environment')],
+                        ['key' => 'iso45001', 'title' => 'ISO 45001', 'sub' => __('site.about.health_safety')],
                     ] as $cert)
                     <button @click="active = '{{ $cert['key'] }}'"
                             :class="active === '{{ $cert['key'] }}' ? 'bg-[#1b263b]/8 border-[#415a77]' : 'border-transparent hover:bg-[#1b263b]/5'"
-                            class="w-full text-right flex items-center gap-3 px-4 py-3
+                            class="w-full text-start flex items-center gap-3 px-4 py-3
                                    rounded-xl border-2 transition-all duration-200 group">
                         <div class="w-7 h-7 rounded-lg bg-[#415a77]/15 flex items-center justify-center shrink-0">
                             <svg class="w-4 h-4 text-[#1b263b]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
                             </svg>
                         </div>
-                        <div class="text-right">
+                        <div class="text-start">
                             <span class="font-bold text-[#1b263b] group-hover:text-[#415a77] text-sm transition-colors">
                                 {{ $cert['title'] }}
                             </span>
                             @if($cert['sub'])
-                            <span class="text-xs text-[#778da9] mr-2">— {{ $cert['sub'] }}</span>
+                            <span class="text-xs text-[#778da9] ms-2">— {{ $cert['sub'] }}</span>
                             @endif
                         </div>
                     </button>
@@ -313,20 +315,20 @@
     <section class="py-10 bg-[#e0e1dd]">
         <div class="max-w-7xl mx-auto px-6">
             <div class="flex items-center gap-3 mb-6">
-                <span class="text-xs font-semibold tracking-[0.2em] uppercase text-[#778da9]">محصولات استاندارد</span>
+                <span class="text-xs font-semibold tracking-[0.2em] uppercase text-[#778da9]">{{ __('site.about.certified_products') }}</span>
                 <div class="flex-1 h-px bg-[#778da9]/20"></div>
-                <h2 class="text-base font-bold text-[#1b263b]">استانداردها</h2>
+                <h2 class="text-base font-bold text-[#1b263b]">{{ __('site.about.standards') }}</h2>
             </div>
 
             @php
             $standards = [
-                ['img' => 'super lubricant renew.jpg',   'title' => 'مواد افزودنی بتن — فوق روان کننده'],
-                ['img' => 'Gray stainless steel.jpg',    'title' => 'رنگ پوشش زیرین آلکید'],
-                ['img' => 'matte oily.jpg',              'title' => 'رنگ روغنی مات آلکیدی'],
-                ['img' => 'Ocher stainless steel.jpg',   'title' => 'رنگ آستری آلکید'],
-                ['img' => 'plastic and half plastic.jpg','title' => 'پوشرنگ امولسینی پلاستیک'],
-                ['img' => 'polished oil.jpg',            'title' => 'جلای الکیدی براق'],
-                ['img' => 'shiny oily.jpg',              'title' => 'پوشرنگ روغنی براق'],
+                ['img' => 'super lubricant renew.jpg',   'title' => __('site.about.superplasticizer')],
+                ['img' => 'Gray stainless steel.jpg',    'title' => __('site.about.alkyd_undercoat')],
+                ['img' => 'matte oily.jpg',              'title' => __('site.about.matte_alkyd')],
+                ['img' => 'Ocher stainless steel.jpg',   'title' => __('site.about.alkyd_primer')],
+                ['img' => 'plastic and half plastic.jpg','title' => __('site.about.emulsion_paint')],
+                ['img' => 'polished oil.jpg',            'title' => __('site.about.gloss_varnish')],
+                ['img' => 'shiny oily.jpg',              'title' => __('site.about.gloss_oil_paint')],
             ];
             @endphp
 
@@ -369,10 +371,10 @@
                             flex flex-col items-center justify-center gap-4 p-6">
 
                     <button @click="active = null"
-                            class="absolute top-4 left-4 w-10 h-10 rounded-full
+                            class="absolute top-4 end-4 w-10 h-10 rounded-full
                                    bg-[#e0e1dd]/10 hover:bg-[#e0e1dd]/20
                                    text-[#e0e1dd] flex items-center justify-center transition-colors"
-                            aria-label="بستن">
+                            aria-label="{{ __('site.common.close') }}">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                         </svg>

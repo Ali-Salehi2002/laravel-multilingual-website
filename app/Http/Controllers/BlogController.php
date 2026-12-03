@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Blog;
+use App\Support\PublicSite;
 use Illuminate\Http\Request;
 
 class BlogController extends Controller
@@ -11,7 +12,7 @@ class BlogController extends Controller
     {
         $this
             ->seo()
-            ->setTitle('پیشرو راه صنعت صاحل | مقاله ها');
+            ->setTitle(PublicSite::title(__('site.nav.blogs')));
 
         $query = Blog::query()
             ->where('recyclebin', 0);

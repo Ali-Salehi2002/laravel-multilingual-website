@@ -1,20 +1,22 @@
 @extends('layouts.app')
 
+@use('App\Support\PublicSite')
+
 @section('content')
-<div dir="rtl" class="font-[vazirmatn,Vazirmatn,sans-serif]">
+<div class="font-[vazirmatn,Vazirmatn,sans-serif]">
 
     {{-- ===== BREADCRUMB / HERO ===== --}}
     <section class="py-8 sm:py-10 bg-[#1b263b]">
         <div class="max-w-7xl mx-auto px-6 text-center">
             <p class="text-[11px] sm:text-xs text-[#778da9] mb-2">
-                <a href="{{ url('/') }}" class="hover:text-[#e0e1dd] transition-colors">خانه</a>
+                <a href="{{ PublicSite::route('site.home') }}" class="hover:text-[#e0e1dd] transition-colors">{{ __('site.nav.home') }}</a>
                 <span class="mx-2">/</span>
-                <a href="{{ url('/blogs') }}" class="hover:text-[#e0e1dd] transition-colors">مقالات</a>
+                <a href="{{ PublicSite::route('site.blogs') }}" class="hover:text-[#e0e1dd] transition-colors">{{ __('site.nav.blogs') }}</a>
                 <span class="mx-2">/</span>
-                <span class="text-[#e0e1dd]">جزئیات مقاله</span>
+                <span class="text-[#e0e1dd]">{{ __('site.blogs.details') }}</span>
             </p>
 
-            <h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-[#e0e1dd] leading-snug">
+            <h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-[#e0e1dd] leading-snug" dir="auto">
                 {{ $blog->title }}
             </h1>
 
@@ -24,7 +26,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
                     </svg>
                     <span class="text-[#e0e1dd]">
-                        {{ jdate($blog->created_at)->format(' %d %B %Y ') }}
+                        {{ PublicSite::articleDate($blog->created_at, withYear: true) }}
                     </span>
                 </span>
             </div>
@@ -40,7 +42,7 @@
                 <article class="lg:col-span-8">
                     <div class="bg-white rounded-2xl shadow-sm border border-[#778da9]/15 overflow-hidden">
                         <div class="bg-[#1b263b] overflow-hidden max-h-[280px]">
-                            <img src="{{ $blog->mainimg }}"
+                            <img src="{{ asset($blog->mainimg) }}"
                                  alt="{{ $blog->title }}"
                                  class="w-full h-full object-cover opacity-95">
                         </div>
@@ -48,13 +50,13 @@
                         <div class="p-6 sm:p-8">
                             @if(!empty($blog->minidescription))
                                 <div class="mb-6 p-4 rounded-xl bg-[#d0d1cc]/50 border border-[#778da9]/20">
-                                    <p class="text-[#415a77] leading-7 text-sm sm:text-base">
+                                    <p class="text-[#415a77] leading-7 text-sm sm:text-base" dir="auto">
                                         {{ $blog->minidescription }}
                                     </p>
                                 </div>
                             @endif
 
-                            <div class="prose prose-slate max-w-none removeal leading-8 prose-img:rounded-xl prose-table:border prose-table:border-[#778da9]/30" id="blogContent">
+                            <div class="prose prose-slate max-w-none removeal leading-8 prose-img:rounded-xl prose-table:border prose-table:border-[#778da9]/30" id="blogContent" dir="auto">
                                 {!! $blog->description !!}
                             </div>
 
@@ -66,14 +68,14 @@
                 {{-- Sidebar --}}
                 <aside class="lg:col-span-4 space-y-6">
                     <div class="bg-white rounded-2xl shadow-sm border border-[#778da9]/15 p-6">
-                        <h2 class="font-bold text-[#1b263b] mb-3">ثبت سفارش بتن</h2>
+                        <h2 class="font-bold text-[#1b263b] mb-3">{{ __('site.concrete.order') }}</h2>
                         <p class="text-sm text-[#415a77] leading-7 mb-4">
-                            برای استعلام و ثبت سفارش، می‌توانید فرم سفارش را تکمیل کنید یا مستقیم تماس بگیرید.
+                            {{ __('site.blogs.order_help') }}
                         </p>
                         <div class="flex flex-col gap-3">
-                            <a href="{{ url('client_orders/create') }}"
+                            <a href="{{ PublicSite::route('client_orders.create') }}"
                                class="inline-flex items-center justify-center px-5 py-3 rounded-lg bg-[#1b263b] text-[#e0e1dd] text-sm font-semibold hover:bg-[#0d1b2a] active:scale-95 transition-all duration-150">
-                                ثبت سفارش
+                                {{ __('site.nav.order') }}
                             </a>
                             <a href="tel:07136470048"
                                class="inline-flex items-center justify-center px-5 py-3 rounded-lg border border-[#1b263b]/40 text-[#1b263b] text-sm font-semibold hover:bg-[#1b263b]/5 active:scale-95 transition-all duration-150"
@@ -85,23 +87,23 @@
 
                     @if(isset($relatedBlogs) && $relatedBlogs->count())
                         <div class="bg-white rounded-2xl shadow-sm border border-[#778da9]/15 p-6">
-                            <h2 class="font-bold text-[#1b263b] mb-4">مقالات جدید</h2>
+                            <h2 class="font-bold text-[#1b263b] mb-4">{{ __('site.blogs.related') }}</h2>
 
                             <div class="space-y-4">
                                 @foreach($relatedBlogs as $item)
-                                    <a href="{{ url('/blogs/' . $item->id) }}"
+                                    <a href="{{ PublicSite::route('site.blog', ['blog' => $item]) }}"
                                        class="group flex gap-3 rounded-xl p-2 hover:bg-[#d0d1cc]/40 transition-colors">
                                         <div class="w-20 h-16 rounded-lg overflow-hidden bg-[#1b263b] shrink-0">
-                                            <img src="{{ $item->mainimg }}"
+                                            <img src="{{ asset($item->mainimg) }}"
                                                  alt="{{ $item->title }}"
                                                  class="w-full h-full object-cover opacity-95 group-hover:opacity-100 transition-opacity">
                                         </div>
                                         <div class="min-w-0">
-                                            <p class="text-sm font-bold text-[#1b263b] group-hover:text-[#415a77] transition-colors line-clamp-2">
+                                            <p class="text-sm font-bold text-[#1b263b] group-hover:text-[#415a77] transition-colors line-clamp-2" dir="auto">
                                                 {{ $item->title }}
                                             </p>
                                             <p class="text-xs text-[#778da9] mt-1">
-                                                {{ jdate($item->created_at)->format(' %d %B ') }}
+                                                {{ PublicSite::articleDate($item->created_at) }}
                                             </p>
                                         </div>
                                     </a>
@@ -121,9 +123,6 @@
 
 @push('styles')
 <style>
-  #blogContent {
-    direction: rtl;
-  }
   #blogContent h1,
   #blogContent h2,
   #blogContent h3,
@@ -143,7 +142,7 @@
   #blogContent ol {
     margin-top: 0.5rem;
     margin-bottom: 0.75rem;
-    padding-right: 1.25rem;
+    padding-inline-start: 1.25rem;
   }
   #blogContent ul li,
   #blogContent ol li {

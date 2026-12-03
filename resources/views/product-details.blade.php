@@ -1,144 +1,104 @@
-@extends('layouts.welcome')
+@extends('layouts.app')
+
+@use('App\Support\PublicSite')
 
 @section('content')
- <!-- ======= Breadcrumbs ======= -->
-    <div class="breadcrumbs d-flex align-items-center" style="background-image: url('/img/breadcrumbs-bg.webp');">
-      <div class="container position-relative d-flex flex-column align-items-center" data-aos="fade">
+    @include('partials._page_heading', [
+        'heading' => __('site.products.details'),
+        'parentRoute' => 'product',
+        'parentLabel' => __('site.nav.products'),
+    ])
 
-        <h2> جزئیات محصول </h2>
-        <ol>
-          <li><a href="{{ url('/') }}"> خانه </a></li>
-          <li><a href="{{ url('/products') }}"> محصولات </a></li>
-          <li> جزئیات محصول </li>
-        </ol>
+    <article class="max-w-5xl mx-auto px-6 py-12">
+        <div class="rounded-2xl border border-[#778da9]/15 bg-white shadow-sm p-6 sm:p-8 space-y-6
+                    [&_img]:max-w-full [&_img]:h-auto [&_video]:max-w-full [&_video]:h-auto [&_iframe]:max-w-full">
+            @if ($product->mainimg)
+                <img src="{{ asset($product->mainimg) }}" alt="" class="mx-auto max-h-72 w-auto object-contain">
+            @endif
 
-      </div>
-    </div><!-- End Breadcrumbs -->
+            <h2 class="text-xl sm:text-2xl font-bold" dir="auto">{{ $product->title }}</h2>
 
-    <!-- ======= Product Details Section ======= -->
-    <section id="blog" class="blog">
-      <div data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row g-5">
-          <div class="col-lg-2"></div>
-          <div class="col-lg-8">
-
-            <article class="blog-details" id="vidresponsive">
-
-             
-              <div class="d-flex justify-content-center">
-                <img src="{{ $product->mainimg }}" alt="" class="product-detail-image">
-              </div>
-
-              <div id="imgresponsive">
-              <h2 class="title"> {{ $product->title }} </h2> <br>
-              <span> دسته : </span><br>
-              @if($product->categories)
-                @foreach($product->categories as $cate)  
-                  <a href="/category/{{ $cate->id }}">{{ $cate->name }}</a>
-                @endforeach
-              @endif 
-
-              <div class="content removeal" dir="rtl">
-                {!! $product->description !!}
-                <h3>مـوارد کـاربرد</h3>
-                {!! $product->usage !!}
-
-                <section id="features" class="features">
-                <div data-aos="fade-up">
-                  <ul class="nav nav-tabs row g-2 p-0">
-                    <li class="nav-item col-3">
-                      <a class="nav-link active show" data-bs-toggle="tab" data-bs-target="#tab-1">
-                        <h4> روش مصرف </h4>
-                      </a>
-                    </li><!-- End tab nav item -->
-
-                    <li class="nav-item col-3">
-                    <a class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-2">
-                      <h4> خواص و اثرات </h4>
-                    </a>
-                    </li><!-- End tab nav item -->
-
-                    <li class="nav-item col-3">
-                    <a class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-3">
-                      <h4> حفاظت و ایمنی </h4>
-                    </a>
-                    </li><!-- End tab nav item -->
-
-                    <li class="nav-item col-3">
-                    <a class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-4">
-                    <h4> مـشخصات فیزیکـی و شیمیایی </h4>
-                    </a>
-                    </li><!-- End tab nav item -->
-                  </ul>
-
-                    <div class="tab-content">
-                    
-                    <div class="tab-pane active show" id="tab-1">
-                      <div class="row">
-                        <h3> مقدار مصرف: </h3>
-                        <p >{{ $product->value }}</p>
-                        <h3> نحوه مصرف: </h3>
-                        <p >{!! $product->howto !!}</p>
-                      </div>
-                    </div><!-- End tab content item -->
-
-                    <div class="tab-pane" id="tab-2">
-                        <p >{!! $product->benefits !!}</p>
-                    </div><!-- End tab content item -->
-
-                    <div class="tab-pane" id="tab-3">
-                      <p >{!! $product->safety !!}</p>
-                    </div><!-- End tab content item -->
-
-                    <div class="tab-pane" id="tab-4">
-                    <table class="table table-hover table-bordered text-center">
-                      <tbody>
-                        @foreach($product->attributes as $attr)
-                          <tr>
-                            <td>{{ $attr->pivot->attribute->name }}</td>
-                            <td>{{ $attr->pivot->value->value }}</td>
-                          </tr> 
-                        @endforeach
-                      </tbody>
-                    </table>
-                    </div><!-- End tab content item -->
-
-                  </div>
+            @if ($product->categories->isNotEmpty())
+                <div class="flex flex-wrap items-baseline gap-2 text-sm">
+                    <span class="font-semibold">{{ __('site.products.category') }}</span>
+                    @foreach ($product->categories as $category)
+                        <a href="{{ PublicSite::route('productcategory', ['category' => $category]) }}" dir="auto"
+                           class="rounded-lg bg-[#e0e1dd] px-3 py-1 hover:bg-[#778da9]/25">{{ $category->name }}</a>
+                    @endforeach
                 </div>
-                </section><!-- End Features Section -->
-                <hr>
-                <hr>
-                <h3> مـلاحظات </h3>
-                <ul>
-                  <li> شرایط نگه داری: </li><p>{{ $product->environment }}</p>
-                  <li> مدت نگه داری: </li><p>{{ $product->exprationtime }}</p>
-                  <li> بسته بندی: </li><p>{{ $product->bag }}</p>
-                </ul>
-                <hr>
-                <strong> جهت خرید <span class="text-primary">{{ $product->title }}</span> و دریافت اطلاعات بیشتر لطفا با دفتر تماس حاصل فرمایید. </strong>
-                <p class="mt-3">شماره تماس: <a href="tel:07136470048" class="text-dark" dir="ltr">07136470048_9</a></p>  
-              </div>
-              </div><!-- End post content -->
+            @endif
 
-            </article><!-- End blog post -->
-          </div>
-          <div class="col-lg-2"></div>
+            <div dir="auto" class="text-[#415a77] leading-relaxed">{!! $product->description !!}</div>
+
+            <section>
+                <h3 class="font-semibold mb-2">{{ __('site.products.applications') }}</h3>
+                <div dir="auto" class="text-[#415a77] leading-relaxed">{!! $product->usage !!}</div>
+            </section>
+
+            <section x-data="{ tab: 'directions' }">
+                <div class="flex flex-wrap gap-2">
+                    @foreach (['directions', 'benefits', 'safety', 'specifications'] as $section)
+                        <button type="button" @click="tab = @js($section)" :aria-pressed="tab === @js($section)"
+                                :class="tab === @js($section) ? 'bg-[#1b263b] text-white' : 'bg-[#e0e1dd] text-[#1b263b]'"
+                                class="rounded-lg px-3 py-2 text-sm font-semibold">
+                            {{ __('site.products.'.$section) }}
+                        </button>
+                    @endforeach
+                </div>
+
+                <div class="mt-4 rounded-lg border border-[#778da9]/20 p-4 text-sm">
+                    <div x-show="tab === 'directions'" class="space-y-3">
+                        <div>
+                            <h3 class="font-semibold">{{ __('site.products.dosage') }}</h3>
+                            <p dir="auto">{{ $product->value }}</p>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold">{{ __('site.products.method') }}</h3>
+                            <div dir="auto">{!! $product->howto !!}</div>
+                        </div>
+                    </div>
+                    <div x-show="tab === 'benefits'" x-cloak dir="auto">{!! $product->benefits !!}</div>
+                    <div x-show="tab === 'safety'" x-cloak dir="auto">{!! $product->safety !!}</div>
+                    <div x-show="tab === 'specifications'" x-cloak class="overflow-x-auto">
+                        <table class="w-full text-start">
+                            <tbody class="divide-y divide-[#778da9]/20">
+                                @foreach ($product->attributes as $attribute)
+                                    <tr>
+                                        <th scope="row" class="p-2 text-start" dir="auto">{{ $attribute->pivot->attribute->name }}</th>
+                                        <td class="p-2" dir="auto">{{ $attribute->pivot->value->value }}</td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h3 class="font-semibold mb-2">{{ __('site.products.notes') }}</h3>
+                <dl class="grid gap-3 sm:grid-cols-3 text-sm">
+                    <div>
+                        <dt class="font-semibold">{{ __('site.products.storage') }}</dt>
+                        <dd dir="auto">{{ $product->environment }}</dd>
+                    </div>
+                    <div>
+                        <dt class="font-semibold">{{ __('site.products.shelf_life') }}</dt>
+                        <dd dir="auto">{{ $product->exprationtime }}</dd>
+                    </div>
+                    <div>
+                        <dt class="font-semibold">{{ __('site.products.packaging') }}</dt>
+                        <dd dir="auto">{{ $product->bag }}</dd>
+                    </div>
+                </dl>
+            </section>
+
+            <div class="border-t border-[#778da9]/20 pt-6">
+                <p class="font-semibold">{{ __('site.products.contact', ['product' => $product->title]) }}</p>
+                <p class="mt-2">
+                    {{ __('site.common.phone') }}
+                    <a href="tel:07136470048" dir="ltr" class="text-[#415a77] hover:underline">07136470048 - 9</a>
+                </p>
+            </div>
         </div>
-
-      </div>
-    </section><!-- End Product Details Section -->
-    
-@endsection
-@section('javascript')
-  <script>
-    var el = document.querySelector('.removeal');
-    el.innerHTML = el.innerHTML.replace(/&nbsp;/g,' ');
-  </script>
-  <script>
-    $('#vidresponsive').find('video').addClass('w-100');
-    $('#vidresponsive').find('video').css('height', 'auto');
-    $('#imgresponsive').find('img').addClass('img-fluid');
-    $('#imgresponsive').find('img').css('height', 'auto');;
-  </script>
+    </article>
 @endsection

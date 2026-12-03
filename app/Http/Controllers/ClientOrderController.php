@@ -4,13 +4,16 @@ namespace App\Http\Controllers;
 
 use App\Models\ClientOrder;
 use App\Models\ProductForSale;
+use App\Support\PublicSite;
 use Illuminate\Http\Request;
 use Kavenegar;
 
 class ClientOrderController extends Controller
 {
-  public function create()
+    public function create()
     {
+        $this->seo()->setTitle(PublicSite::title(__('site.order.form')));
+
         $products = ProductForSale::all(); 
 
         return view('client_order' , compact('products'));
@@ -29,6 +32,13 @@ class ClientOrderController extends Controller
             'product_name' => 'required|string|max:255',
             'volume'       => 'nullable|string|max:255',
             'description'  => 'nullable|string',
+        ], [], [
+            'name' => __('site.order.name'),
+            'company_name' => __('site.order.company_name'),
+            'phone_number' => __('site.order.phone_number'),
+            'product_name' => __('site.order.product_name'),
+            'volume' => __('site.order.volume'),
+            'description' => __('site.common.description'),
         ]);
 
         // Create client order
@@ -80,6 +90,6 @@ class ClientOrderController extends Controller
         }
 
         // Redirect back with success message
-        return redirect()->back()->with('success', 'سفارش شما با موفقیت ثبت شد.');
+        return redirect(PublicSite::route('client_orders.create'))->with('success', __('site.order.success'));
     }
 }

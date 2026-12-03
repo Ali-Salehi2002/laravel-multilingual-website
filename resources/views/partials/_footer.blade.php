@@ -1,4 +1,6 @@
-<footer dir="rtl">
+@use('App\Support\PublicSite')
+
+<footer>
 
     <div class="relative bg-[#1b263b]">
 
@@ -14,12 +16,12 @@
                 {{-- COL 1 (right in RTL) — Logo + about + socials --}}
                 <div class="space-y-5">
                     <img src="/img/icon/prss-light.png"
-                         alt="پیشرو راه صنعت ساحل"
+                         alt="{{ __('site.company') }}"
                          loading="lazy"
                          class="h-11 w-auto object-contain">
 
                     <p class="text-[#a8b5c3] text-sm leading-7">
-                        تولیدکننده مواد افزودنی بتن و پیمانکار پروژه‌های عمرانی با بیش از ۱۰ سال تجربه در مناطق صنعتی ایران.
+                        {{ __('site.footer.about') }}
                     </p>
 
                     <div class="flex gap-2 pt-1">
@@ -39,7 +41,7 @@
                                 <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.117.554 4.107 1.523 5.832L.057 23.535a.75.75 0 00.937.917l5.938-1.557A11.944 11.944 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.718 9.718 0 01-4.964-1.362l-.356-.212-3.686.967.983-3.595-.232-.369A9.718 9.718 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/>
                             </svg>
                         </a>
-                        <a href="mailto:peshrorss@yahoo.com" aria-label="Email"
+                        <a href="mailto:peshrorss@yahoo.com" aria-label="{{ __('site.common.email') }}"
                            class="w-9 h-9 rounded-lg bg-[#415a77]/40 hover:bg-[#415a77] text-[#e0e1dd]
                                   flex items-center justify-center transition-all duration-200">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -51,7 +53,7 @@
 
                 {{-- COL 2 (middle) — Contact details --}}
                 <div>
-                    <h4 class="text-[#e0e1dd] text-xs font-bold uppercase tracking-[0.2em] mb-6">تماس با ما</h4>
+                    <h4 class="text-[#e0e1dd] text-xs font-bold uppercase tracking-[0.2em] mb-6">{{ __('site.nav.contact') }}</h4>
 
                     <ul class="space-y-4">
                         <li class="flex items-start gap-3">
@@ -74,6 +76,7 @@
                                 </svg>
                             </div>
                             <a href="mailto:peshrorss@yahoo.com"
+                               dir="ltr"
                                class="text-[#a8b5c3] hover:text-[#e0e1dd] transition-colors text-sm leading-6">
                                 peshrorss@yahoo.com
                             </a>
@@ -87,8 +90,8 @@
                                 </svg>
                             </div>
                             <span class="text-[#a8b5c3] text-sm leading-6">
-                                شیراز، بلوار ستارخان<br>
-                                مجتمع تجاری شیراز مال، واحد ۶۱۵
+                                {{ __('site.common.address_street') }}<br>
+                                {{ __('site.common.address_unit') }}
                             </span>
                         </li>
                     </ul>
@@ -96,23 +99,16 @@
 
                 {{-- COL 3 (left in RTL) — Nav links --}}
                 <div>
-                    <h4 class="text-[#e0e1dd] text-xs font-bold uppercase tracking-[0.2em] mb-6">لینک‌های مفید</h4>
+                    <h4 class="text-[#e0e1dd] text-xs font-bold uppercase tracking-[0.2em] mb-6">{{ __('site.footer.links') }}</h4>
                     <ul class="space-y-3">
-                        @foreach([
-                            ['href' => '/',        'label' => 'خانه'],
-                            ['href' => 'projects', 'label' => 'پروژه‌ها'],
-                            ['href' => 'blogs',    'label' => 'مقالات'],
-                            ['href' => 'concrete', 'label' => 'بتن'],
-                            ['href' => '/about',   'label' => 'درباره ما'],
-                            ['href' => 'contact',  'label' => 'تماس با ما'],
-                        ] as $link)
+                        @foreach (PublicSite::NAVIGATION as $route => $label)
                         <li>
-                            <a href="{{ url($link['href']) }}"
+                            <a href="{{ PublicSite::route($route) }}"
                                class="flex items-center gap-2.5 text-sm text-[#a8b5c3]
                                       hover:text-[#e0e1dd] transition-colors group w-fit">
                                 <span class="w-1 h-1 rounded-full bg-[#415a77]
                                              group-hover:bg-[#e0e1dd] transition-colors shrink-0"></span>
-                                {{ $link['label'] }}
+                                {{ __('site.nav.'.$label) }}
                             </a>
                         </li>
                         @endforeach
@@ -128,9 +124,7 @@
         <div class="max-w-7xl mx-auto px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2
                     text-xs text-[#415a77]">
             <p>
-                &copy; {{ date('Y') }} — تمامی حقوق برای شرکت
-                <strong class="text-[#778da9] font-semibold">پیشرو راه صنعت ساحل</strong>
-                محفوظ می‌باشد
+                &copy; {{ date('Y') }} — {{ __('site.footer.copyright', ['company' => __('site.company')]) }}
             </p>
             <a href="https://lordicon.com/" class="hover:text-[#778da9] transition-colors">
                 Icons by Lordicon.com

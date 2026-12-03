@@ -1,4 +1,19 @@
+@import url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-@import url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css');
+
+[x-cloak] {
+    display: none !important;
+}
+
+@layer components {
+    .recruitment-label {
+        @apply block mb-1.5 text-sm font-medium;
+    }
+
+    .recruitment-input {
+        @apply block w-full rounded-lg border border-[#778da9]/30 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#415a77]/40;
+    }
+}
