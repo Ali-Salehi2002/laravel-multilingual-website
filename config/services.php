@@ -27,6 +27,7 @@ return [
 
     'libretranslate' => [
         'url' => env('LIBRETRANSLATE_URL'),
+        'timeout' => env('LIBRETRANSLATE_TIMEOUT', 25),
     ],
 
     'google_translate' => [

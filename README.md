@@ -27,6 +27,8 @@ The public English pages are available under `/en`. To translate published proje
 
 Run `php artisan config:cache` and then `php artisan translation:check` on the server. The check sends a sample Persian greeting to the configured provider. When no LibreTranslate URL is set, Laravel can still use `GOOGLE_TRANSLATE_API_KEY` if configured. Translations are cached separately for each provider for 30 days. English pages show the original text when translation is unavailable.
 
+Use `php artisan translation:check --project=64` to test and cache an actual project. LibreTranslate requests allow 25 seconds per batch by default. Change `LIBRETRANSLATE_TIMEOUT` in the server's `.env` and rebuild the config cache if the deployment needs a different limit.
+
 ## Learning Laravel
 
 Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.

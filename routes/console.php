@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Projects;
 use App\Support\PublicContentTranslations;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Http\Client\ConnectionException;
@@ -20,12 +21,39 @@ Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
 
-Artisan::command('translation:check', function () {
+Artisan::command('translation:check {--project= : Check a published project and cache its translation}', function () {
     $translator = app(PublicContentTranslations::class);
     $provider = $translator->configuredProvider();
     if ($provider === null) {
         $this->error('Set LIBRETRANSLATE_URL in .env and refresh the Laravel configuration cache.');
         return 1;
+    }
+
+    if ($this->option('project') !== null) {
+        $project = Projects::query()
+            ->where('active', 1)
+            ->where('preview', 0)
+            ->where('recyclebin', 0)
+            ->find($this->option('project'));
+        if ($project === null) {
+            $this->error('Published project not found.');
+            return 1;
+        }
+
+        app()->setLocale('en');
+        $translation = $translator->details($project);
+        $titleTranslated = isset($translation['title']) && $translation['title'] !== $project->title;
+        $descriptionTranslated = isset($translation['description'])
+            && trim(strip_tags($translation['description'])) !== trim(strip_tags($project->description));
+
+        $this->line('Project title: '.($translation['title'] ?? $project->title));
+        if (!$titleTranslated || !$descriptionTranslated) {
+            $this->error('The project title or description did not translate. Check the Laravel translation warnings.');
+            return 1;
+        }
+
+        $this->info('Project title and description translated and cached.');
+        return 0;
     }
 
     $name = $provider === 'libretranslate' ? 'LibreTranslate' : 'Google Cloud Translation';

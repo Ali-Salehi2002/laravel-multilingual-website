@@ -33,7 +33,8 @@ class PublicContentTranslations
         if ($provider === 'libretranslate') {
             $url = rtrim(config('services.libretranslate.url'), '/');
 
-            return $request->timeout(10)->post($url.'/translate', $payload);
+            return $request->timeout((float) config('services.libretranslate.timeout', 25))
+                ->post($url.'/translate', $payload);
         }
 
         return $request->timeout(4)
@@ -76,6 +77,7 @@ class PublicContentTranslations
         }
 
         $texts = [];
+        $descriptionTexts = [];
         $documents = [];
         $plainFields = [];
         foreach ($records as $record) {
@@ -89,7 +91,7 @@ class PublicContentTranslations
                     [$root, $nodes] = $document;
                     $documents[] = [$record->id, $field, $root, $nodes];
                     foreach ($nodes as [$node, $original]) {
-                        $texts[$this->cacheKey($provider, $original)] = $original;
+                        $descriptionTexts[$this->cacheKey($provider, $original)] = $original;
                     }
                 }
             }
@@ -107,7 +109,16 @@ class PublicContentTranslations
             }
         }
 
-        $translations = $this->translateTexts($texts, $provider);
+        if ($provider === 'libretranslate') {
+            $translations = $this->translateTexts($texts, $provider);
+            $translations += $this->translateTexts(
+                array_diff_key($descriptionTexts, $translations),
+                $provider,
+                descriptions: true,
+            );
+        } else {
+            $translations = $this->translateTexts($descriptionTexts + $texts, $provider);
+        }
         $result = [];
         foreach ($plainFields as $id => $fieldKeys) {
             foreach ($fieldKeys as $field => $key) {
@@ -190,7 +201,7 @@ class PublicContentTranslations
         return 'project-translation:'.$provider.':fa:en:'.hash('sha256', $text);
     }
 
-    private function translateTexts(array $texts, string $provider): array
+    private function translateTexts(array $texts, string $provider, bool $descriptions = false): array
     {
         if ($texts === []) {
             return [];
@@ -201,10 +212,15 @@ class PublicContentTranslations
             ? config('services.libretranslate.url')
             : config('services.google_translate.key');
         $cooldownKey = 'project-translation:'.$provider.':cooldown:'.hash('sha256', $endpointSetting);
+        if ($provider === 'libretranslate') {
+            $cooldownKey .= $descriptions ? ':descriptions' : ':plain';
+        }
         if (Cache::has($cooldownKey)) {
             return $translated;
         }
 
+        $batchLimit = $provider === 'libretranslate' ? ($descriptions ? 3 : 8) : 100;
+        $batchBytes = $provider === 'libretranslate' ? 10_000 : 50_000;
         $batches = [];
         $batch = [];
         $bytes = 0;
@@ -213,7 +229,7 @@ class PublicContentTranslations
             if ($size > 50_000) {
                 continue;
             }
-            if (count($batch) >= 100 || $bytes + $size > 50_000) {
+            if ($batch !== [] && (count($batch) >= $batchLimit || $bytes + $size > $batchBytes)) {
                 $batches[] = $batch;
                 $batch = [];
                 $bytes = 0;

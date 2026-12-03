@@ -20,8 +20,9 @@ class ProjectTranslationsTest extends TestCase
         ]);
         app()->setLocale('en');
         Http::preventStrayRequests();
-        Http::fake([$url.'/translate' => Http::response([
-            'translatedText' => ['Concrete foundation', 'Foundation construction'],
+        $translatedTexts = ['فونداسیون بتنی' => 'Concrete foundation', 'اجرای فونداسیون' => 'Foundation construction'];
+        Http::fake([$url.'/translate' => fn (Request $request) => Http::response([
+            'translatedText' => array_map(fn ($text) => $translatedTexts[$text], $request['q']),
         ])]);
 
         $project = new Projects([
@@ -43,9 +44,35 @@ class ProjectTranslationsTest extends TestCase
                 'source' => 'fa',
                 'target' => 'en',
                 'format' => 'text',
-                'q' => ['فونداسیون بتنی', 'اجرای فونداسیون'],
+                'q' => ['اجرای فونداسیون'],
             ]);
-        Http::assertSentCount(1);
+        Http::assertSent(fn (Request $request) => $request['q'] === ['فونداسیون بتنی']);
+        Http::assertSentCount(2);
+    }
+
+    public function test_a_slow_description_does_not_block_project_titles(): void
+    {
+        $url = 'http://127.0.0.1:5000';
+        config(['services.libretranslate.url' => $url, 'cache.default' => 'array']);
+        app()->setLocale('en');
+        Http::preventStrayRequests();
+        Http::fake([$url.'/translate' => function (Request $request) {
+            if ($request['q'] === ['شرح پروژه']) {
+                return Http::response([], 504);
+            }
+
+            return Http::response(['translatedText' => ['Translated title']]);
+        }]);
+
+        $project = new Projects(['title' => 'اجرای فونداسیون', 'description' => '<p>شرح پروژه</p>', 'active' => true]);
+        $project->id = 1;
+        $anotherProject = new Projects(['title' => 'مرمت پل', 'active' => true]);
+        $anotherProject->id = 2;
+        $translator = app(PublicContentTranslations::class);
+
+        $this->assertSame(['title' => 'Translated title'], $translator->details($project));
+        $this->assertSame([2 => ['title' => 'Translated title']], $translator->cards([$anotherProject]));
+        Http::assertSentCount(3);
     }
 
     public function test_translation_check_queries_the_configured_libretranslate_server(): void
@@ -64,7 +91,7 @@ class ProjectTranslationsTest extends TestCase
 
     public function test_english_projects_reuse_translations_and_keep_the_original_description_markup(): void
     {
-        config(['services.google_translate.key' => 'test-key', 'cache.default' => 'array']);
+        config(['services.libretranslate.url' => null, 'services.google_translate.key' => 'test-key', 'cache.default' => 'array']);
         app()->setLocale('en');
         $translations = [
             'اجرای فونداسیون' => 'Foundation construction',
@@ -115,7 +142,7 @@ class ProjectTranslationsTest extends TestCase
 
     public function test_translation_is_skipped_for_persian_requests_and_unpublished_projects(): void
     {
-        config(['services.google_translate.key' => 'test-key', 'cache.default' => 'array']);
+        config(['services.libretranslate.url' => null, 'services.google_translate.key' => 'test-key', 'cache.default' => 'array']);
         Http::fake();
         $project = new Projects(['title' => 'اجرای فونداسیون', 'active' => true]);
         $project->id = 1;
@@ -132,7 +159,7 @@ class ProjectTranslationsTest extends TestCase
 
     public function test_an_api_failure_returns_the_original_content_fallback(): void
     {
-        config(['services.google_translate.key' => 'test-key', 'cache.default' => 'array']);
+        config(['services.libretranslate.url' => null, 'services.google_translate.key' => 'test-key', 'cache.default' => 'array']);
         app()->setLocale('en');
         Http::fake([PublicContentTranslations::ENDPOINT => Http::response([], 503)]);
         $project = new Projects(['title' => 'اجرای فونداسیون', 'active' => true]);
