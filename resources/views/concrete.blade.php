@@ -3,7 +3,7 @@
 @use('App\Support\PublicSite')
 
 @section('content')
-<div class="font-[vazirmatn,Vazirmatn,sans-serif]">
+<div>
 
     {{-- ===== BREADCRUMB ===== --}}
     <section class="relative py-16 bg-[#1b263b] overflow-hidden">

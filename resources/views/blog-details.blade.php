@@ -3,7 +3,7 @@
 @use('App\Support\PublicSite')
 
 @section('content')
-<div class="font-[vazirmatn,Vazirmatn,sans-serif]">
+<div>
 
     {{-- ===== BREADCRUMB / HERO ===== --}}
     <section class="py-8 sm:py-10 bg-[#1b263b]">

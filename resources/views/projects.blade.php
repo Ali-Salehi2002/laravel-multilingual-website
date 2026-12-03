@@ -11,7 +11,7 @@ $categoryLabels = [
 @endphp
 
 @section('content')
-<div class="font-[vazirmatn,Vazirmatn,sans-serif]" x-data="{ activeFilter: '*' }">
+<div x-data="{ activeFilter: '*' }">
 
     {{-- ===== BREADCRUMB ===== --}}
     <section class="relative py-16 bg-[#1b263b] overflow-hidden">
