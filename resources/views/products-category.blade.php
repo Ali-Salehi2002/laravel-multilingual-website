@@ -6,7 +6,5 @@
         'parentRoute' => 'product',
         'parentLabel' => __('site.nav.products'),
     ])
-    @include('partials._product_grid', [
-        'items' => $products->getCollection()->concat($subproduct1 ?? [])->concat($subproduct2 ?? []),
-    ])
+    @include('partials._product_grid')
 @endsection

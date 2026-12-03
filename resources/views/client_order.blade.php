@@ -82,7 +82,7 @@
                                     <option value="">{{ __('site.common.select') }}</option>
                                     @foreach($products as $product)
                                         <option value="{{ $product->id }}" {{ old('product_name') == $product->id ? 'selected' : '' }}>
-                                            {{ $product->name }}
+                                            {{ $productTranslations[$product->id]['name'] ?? $product->name }}
                                         </option>
                                     @endforeach
                                 </select>

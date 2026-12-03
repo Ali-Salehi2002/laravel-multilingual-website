@@ -409,7 +409,7 @@
                           hover:shadow-md hover:border-[#415a77]/30
                           transition-all duration-300">
                     <div class="overflow-hidden relative aspect-[16/10] bg-[#1b263b]">
-                        <img src="{{ asset($blog->mainimg) }}" alt="{{ $blog->title }}"
+                        <img src="{{ asset($blog->mainimg) }}" alt="{{ $blogTranslations[$blog->id]['title'] ?? $blog->title }}"
                              class="w-full h-full object-cover opacity-90
                                     group-hover:scale-105 group-hover:opacity-100 transition-all duration-500">
                         <span class="absolute bottom-3 start-3 px-2.5 py-1 rounded-lg text-xs font-medium
@@ -420,11 +420,11 @@
                     <div class="flex flex-col flex-1 p-5 gap-3">
                         <h3 class="font-bold text-[#1b263b] text-base leading-snug
                                    group-hover:text-[#415a77] transition-colors line-clamp-2" dir="auto">
-                            {{ $blog->title }}
+                            {{ $blogTranslations[$blog->id]['title'] ?? $blog->title }}
                         </h3>
                         @if($blog->minidescription)
                         <p class="text-[#778da9] text-xs leading-6 line-clamp-3 flex-1" dir="auto">
-                            {{ $blog->minidescription }}
+                            {{ $blogTranslations[$blog->id]['minidescription'] ?? $blog->minidescription }}
                         </p>
                         @endif
                         <div class="flex items-center gap-1.5 text-xs font-semibold

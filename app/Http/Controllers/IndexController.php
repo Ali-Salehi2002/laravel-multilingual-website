@@ -7,12 +7,12 @@ use Illuminate\Http\Request;
 use App\Models\Product;
 use App\Models\Projects;
 use App\Models\Blog;
-use App\Support\ProjectTranslations;
+use App\Support\PublicContentTranslations;
 
 
 class IndexController extends Controller
 {
-    public function index(ProjectTranslations $translator){
+    public function index(PublicContentTranslations $translator){
         
         $this
         ->seo()
@@ -23,7 +23,8 @@ class IndexController extends Controller
         $projects = Projects::where('recyclebin',0)->where('status', 1 )->latest()->take(4)->get();
         $blogs = Blog::where('recyclebin',0)->latest()->take(3)->get();
         $projectTranslations = $translator->cards($projects, withSummary: true);
+        $blogTranslations = $translator->records($blogs, ['title', 'minidescription']);
 
-        return view('index', compact('products', 'projects', 'blogs', 'projectTranslations'));
+        return view('index', compact('products', 'projects', 'blogs', 'projectTranslations', 'blogTranslations'));
     }
 }

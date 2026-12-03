@@ -21,11 +21,11 @@ Laravel is a web application framework with expressive, elegant syntax. We belie
 
 Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
-## English project translations
+## English content translations
 
-The public English pages are available under `/en`. To translate published projects, enable the Cloud Translation API in a billing-enabled Google Cloud project and set `GOOGLE_TRANSLATE_API_KEY` in the server's `.env`. Use a key restricted to the Cloud Translation API. Run `php artisan config:clear` locally or rebuild the configuration cache on the server after setting the key.
+The public English pages are available under `/en`. To translate published projects, articles, and catalog content, enable the Cloud Translation API in a billing-enabled Google Cloud project and set `GOOGLE_TRANSLATE_API_KEY` in the server's `.env`. Use a key restricted to the Cloud Translation API. Run `php artisan config:clear` locally or rebuild the configuration cache on the server after setting the key.
 
-Translations are cached per source text for 30 days. A change to the Persian text gets a new translation. English pages show the original project text when the key is absent or the service is unavailable.
+Run `php artisan translation:check` on the server to check the active credentials and connection. It sends a sample greeting and does not print the key. Translations are cached per source text for 30 days. English pages show the original text when the key is absent or the service is unavailable.
 
 ## Learning Laravel
 

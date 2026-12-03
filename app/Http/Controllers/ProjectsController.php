@@ -3,13 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Models\Projects;
-use App\Support\ProjectTranslations;
+use App\Support\PublicContentTranslations;
 use App\Support\PublicSite;
 use Illuminate\Http\Request;
 
 class ProjectsController extends Controller
 {
-    public function index(ProjectTranslations $translator){
+    public function index(PublicContentTranslations $translator){
         
         $this
         ->seo()
@@ -22,7 +22,7 @@ class ProjectsController extends Controller
         return view('projects', compact('projects', 'pinprojects', 'projectTranslations'));
     }
 
-    public function details(Projects $project, ProjectTranslations $translator){
+    public function details(Projects $project, PublicContentTranslations $translator){
         $translation = $translator->details($project);
         $projectTitle = $translation['title'] ?? $project->title;
         

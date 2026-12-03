@@ -10,11 +10,11 @@
                          class="w-full aspect-[4/3] object-contain">
                 @endif
                 <div class="p-5">
-                    <h2 class="font-bold group-hover:text-[#415a77] transition-colors" dir="auto">{{ $product->title }}</h2>
+                    <h2 class="font-bold group-hover:text-[#415a77] transition-colors" dir="auto">{{ $productTranslations[$product->id]['title'] ?? $product->title }}</h2>
                     @if ($product->categories->isNotEmpty())
                         <ul class="mt-2 flex flex-wrap gap-2 text-sm text-[#415a77]">
                             @foreach ($product->categories as $category)
-                                <li dir="auto">{{ $category->name }}</li>
+                                <li dir="auto">{{ $categoryTranslations[$category->id]['name'] ?? $category->name }}</li>
                             @endforeach
                         </ul>
                     @endif

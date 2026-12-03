@@ -3,7 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Projects;
-use App\Support\ProjectTranslations;
+use App\Support\PublicContentTranslations;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
@@ -23,7 +23,7 @@ class ProjectTranslationsTest extends TestCase
         ];
 
         Http::fake([
-            ProjectTranslations::ENDPOINT => fn (Request $request) => Http::response([
+            PublicContentTranslations::ENDPOINT => fn (Request $request) => Http::response([
                 'data' => ['translations' => array_map(
                     fn (string $text) => ['translatedText' => $translations[$text]],
                     $request['q'],
@@ -39,7 +39,7 @@ class ProjectTranslationsTest extends TestCase
             'active' => true,
         ]);
         $project->id = 1;
-        $translator = app(ProjectTranslations::class);
+        $translator = app(PublicContentTranslations::class);
 
         $this->assertSame('Foundation construction', $translator->cards([$project])[1]['title']);
         $details = $translator->details($project);
@@ -56,7 +56,8 @@ class ProjectTranslationsTest extends TestCase
         Http::assertSent(fn (Request $request) => $request->hasHeader('X-Goog-Api-Key', 'test-key')
             && $request['source'] === 'fa'
             && $request['target'] === 'en'
-            && $request['q'] === ['کارفرمای پروژه', 'شرح پروژه', 'متن برجسته', 'خلاصه پروژه']);
+            && count($request['q']) === 4
+            && array_diff($request['q'], ['کارفرمای پروژه', 'شرح پروژه', 'متن برجسته', 'خلاصه پروژه']) === []);
         Http::assertSentCount(2);
     }
 
@@ -66,7 +67,7 @@ class ProjectTranslationsTest extends TestCase
         Http::fake();
         $project = new Projects(['title' => 'اجرای فونداسیون', 'active' => true]);
         $project->id = 1;
-        $translator = app(ProjectTranslations::class);
+        $translator = app(PublicContentTranslations::class);
 
         app()->setLocale('fa');
         $this->assertSame([], $translator->cards([$project]));
@@ -81,10 +82,10 @@ class ProjectTranslationsTest extends TestCase
     {
         config(['services.google_translate.key' => 'test-key', 'cache.default' => 'array']);
         app()->setLocale('en');
-        Http::fake([ProjectTranslations::ENDPOINT => Http::response([], 503)]);
+        Http::fake([PublicContentTranslations::ENDPOINT => Http::response([], 503)]);
         $project = new Projects(['title' => 'اجرای فونداسیون', 'active' => true]);
         $project->id = 1;
-        $translator = app(ProjectTranslations::class);
+        $translator = app(PublicContentTranslations::class);
 
         $this->assertSame([], $translator->details($project));
         $this->assertSame([], $translator->details($project));

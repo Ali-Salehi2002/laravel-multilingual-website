@@ -4,19 +4,22 @@ namespace App\Http\Controllers;
 
 use App\Models\ClientOrder;
 use App\Models\ProductForSale;
+use App\Support\PublicContentTranslations;
 use App\Support\PublicSite;
 use Illuminate\Http\Request;
 use Kavenegar;
 
 class ClientOrderController extends Controller
 {
-    public function create()
+    public function create(PublicContentTranslations $translator)
     {
         $this->seo()->setTitle(PublicSite::title(__('site.order.form')));
 
         $products = ProductForSale::all(); 
 
-        return view('client_order' , compact('products'));
+        $productTranslations = $translator->records($products, ['name']);
+
+        return view('client_order', compact('products', 'productTranslations'));
     }
 
     /**

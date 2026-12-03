@@ -111,7 +111,7 @@
                 {{-- Image --}}
                 <div class="overflow-hidden relative aspect-[16/10] bg-[#1b263b]">
                     <img src="{{ asset($blog->mainimg) }}"
-                         alt="{{ $blog->title }}"
+                         alt="{{ $blogTranslations[$blog->id]['title'] ?? $blog->title }}"
                          class="w-full h-full object-cover opacity-90
                                 group-hover:scale-105 group-hover:opacity-100
                                 transition-all duration-500">
@@ -128,12 +128,12 @@
                 <div class="flex flex-col flex-1 p-5 gap-3">
                     <h3 class="font-bold text-[#1b263b] text-base leading-snug
                                group-hover:text-[#415a77] transition-colors line-clamp-2" dir="auto">
-                        {{ $blog->title }}
+                        {{ $blogTranslations[$blog->id]['title'] ?? $blog->title }}
                     </h3>
 
                     @if($blog->minidescription)
                     <p class="text-[#778da9] text-xs leading-6 line-clamp-3 flex-1" dir="auto">
-                        {{ $blog->minidescription }}
+                        {{ $blogTranslations[$blog->id]['minidescription'] ?? $blog->minidescription }}
                     </p>
                     @endif
 

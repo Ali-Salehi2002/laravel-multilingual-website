@@ -6,26 +6,41 @@ use App\Models\Projects;
 use DOMDocument;
 use DOMXPath;
 use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 
-class ProjectTranslations
+class PublicContentTranslations
 {
     public const ENDPOINT = 'https://translation.googleapis.com/language/translate/v2';
 
+    public function requestTranslations(string $apiKey, array $texts): Response
+    {
+        return Http::connectTimeout(2)->timeout(4)
+            ->acceptJson()
+            ->withHeader('X-Goog-Api-Key', $apiKey)
+            ->post(self::ENDPOINT, [
+                'source' => 'fa',
+                'target' => 'en',
+                'format' => 'text',
+                'model' => 'nmt',
+                'q' => $texts,
+            ]);
+    }
+
     public function cards(iterable $projects, bool $withSummary = false): array
     {
-        return $this->translate($projects, $withSummary ? ['title', 'summary'] : ['title']);
+        return $this->records($projects, $withSummary ? ['title', 'summary'] : ['title']);
     }
 
     public function details(Projects $project): array
     {
-        return $this->translate([$project], ['title', 'client', 'description', 'metadesc'])[$project->id] ?? [];
+        return $this->records([$project], ['title', 'client', 'metadesc'], ['description'])[$project->id] ?? [];
     }
 
-    private function translate(iterable $projects, array $fields): array
+    public function records(iterable $records, array $fields, array $htmlFields = []): array
     {
         $apiKey = config('services.google_translate.key');
         if (!app()->isLocale('en') || blank($apiKey)) {
@@ -35,32 +50,31 @@ class ProjectTranslations
         $texts = [];
         $documents = [];
         $plainFields = [];
-        foreach ($projects as $project) {
-            if (!$project->active || $project->preview || $project->recyclebin) {
+        foreach ($records as $record) {
+            if ($record->preview || $record->recyclebin || ($record instanceof Projects && !$record->active)) {
                 continue;
             }
 
-            foreach ($fields as $field) {
-                if ($field === 'description') {
-                    $document = $this->parseDescription((string) $project->description);
-                    if ($document) {
-                        [$root, $nodes] = $document;
-                        $documents[$project->id] = [$root, $nodes];
-                        foreach ($nodes as [$node, $original]) {
-                            $texts[$this->cacheKey($original)] = $original;
-                        }
+            foreach ($htmlFields as $field) {
+                $document = $this->parseDescription((string) $record->$field);
+                if ($document) {
+                    [$root, $nodes] = $document;
+                    $documents[] = [$record->id, $field, $root, $nodes];
+                    foreach ($nodes as [$node, $original]) {
+                        $texts[$this->cacheKey($original)] = $original;
                     }
-                    continue;
                 }
+            }
 
+            foreach ($fields as $field) {
                 $original = $field === 'summary'
-                    ? Str::limit(trim(html_entity_decode(strip_tags($project->description ?? ''), ENT_QUOTES | ENT_HTML5, 'UTF-8')), 400)
-                    : trim((string) $project->$field);
+                    ? Str::limit(trim(html_entity_decode(strip_tags($record->description ?? ''), ENT_QUOTES | ENT_HTML5, 'UTF-8')), 400)
+                    : trim((string) $record->$field);
 
                 if ($this->needsTranslation($original)) {
                     $key = $this->cacheKey($original);
                     $texts[$key] = $original;
-                    $plainFields[$project->id][$field] = $key;
+                    $plainFields[$record->id][$field] = $key;
                 }
             }
         }
@@ -75,7 +89,7 @@ class ProjectTranslations
             }
         }
 
-        foreach ($documents as $id => [$root, $nodes]) {
+        foreach ($documents as [$id, $field, $root, $nodes]) {
             if ($nodes === []) {
                 continue;
             }
@@ -87,9 +101,9 @@ class ProjectTranslations
             foreach ($nodes as [$node, $original]) {
                 $node->data = str_replace($original, $translations[$this->cacheKey($original)], $node->data);
             }
-            $result[$id]['description'] = '';
+            $result[$id][$field] = '';
             foreach ($root->childNodes as $child) {
-                $result[$id]['description'] .= $root->ownerDocument->saveHTML($child);
+                $result[$id][$field] .= $root->ownerDocument->saveHTML($child);
             }
         }
 
@@ -129,7 +143,7 @@ class ProjectTranslations
             if ($style !== '') {
                 $element->setAttribute('style', preg_replace(
                     ['/(\btext-align\s*:\s*)right\b/i', '/(\bdirection\s*:\s*)rtl\b/i'],
-                    ['1start', '1ltr'],
+                    ['$1start', '$1ltr'],
                     $style,
                 ));
             }
@@ -182,24 +196,15 @@ class ProjectTranslations
 
         foreach ($batches as $batch) {
             try {
-                $response = Http::connectTimeout(2)->timeout(4)
-                    ->acceptJson()
-                    ->withHeader('X-Goog-Api-Key', $apiKey)
-                    ->post(self::ENDPOINT, [
-                        'source' => 'fa',
-                        'target' => 'en',
-                        'format' => 'text',
-                        'model' => 'nmt',
-                        'q' => array_values($batch),
-                    ]);
+                $response = $this->requestTranslations($apiKey, array_values($batch));
                 $entries = $response->successful() ? $response->json('data.translations') : null;
                 if (!is_array($entries) || count($entries) !== count($batch)) {
-                    Log::warning('Project translation service returned an unexpected response.', ['status' => $response->status()]);
+                    Log::warning('Public translation service returned an unexpected response.', ['status' => $response->status()]);
                     Cache::put($cooldownKey, true, 60);
                     break;
                 }
             } catch (ConnectionException) {
-                Log::warning('Project translation service could not be reached.');
+                Log::warning('Public translation service could not be reached.');
                 Cache::put($cooldownKey, true, 60);
                 break;
             }

@@ -3,12 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Models\Blog;
+use App\Support\PublicContentTranslations;
 use App\Support\PublicSite;
 use Illuminate\Http\Request;
 
 class BlogController extends Controller
 {
-    public function index(Request $request)
+    public function index(Request $request, PublicContentTranslations $translator)
     {
         $this
             ->seo()
@@ -29,14 +30,17 @@ class BlogController extends Controller
         return view('blog', [
             'blogs'  => $blogs,
             'search' => $search ?? null,
+            'blogTranslations' => $translator->records($blogs, ['title', 'minidescription']),
         ]);
     }
 
-    public function details(Blog $blog){
+    public function details(Blog $blog, PublicContentTranslations $translator){
+        $translation = $translator->records([$blog], ['title', 'minidescription', 'metadesc'], ['description'])[$blog->id] ?? [];
+        $blogTitle = $translation['title'] ?? $blog->title;
         $this
         ->seo()
-        ->setTitle($blog->title)
-        ->setDescription($blog->metadesc);
+        ->setTitle($blogTitle)
+        ->setDescription($translation['metadesc'] ?? $blog->metadesc);
         
         $relatedBlogs = Blog::query()
             ->where('recyclebin', 0)
@@ -45,6 +49,8 @@ class BlogController extends Controller
             ->take(3)
             ->get();
 
-        return view('blog-details' , compact('blog', 'relatedBlogs'));
+        $relatedTranslations = $translator->records($relatedBlogs, ['title']);
+
+        return view('blog-details', compact('blog', 'blogTitle', 'relatedBlogs', 'translation', 'relatedTranslations'));
     }
 }

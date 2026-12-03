@@ -17,7 +17,7 @@
             </p>
 
             <h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-[#e0e1dd] leading-snug" dir="auto">
-                {{ $blog->title }}
+                {{ $blogTitle }}
             </h1>
 
             <div class="mt-3 flex items-center justify-center gap-3 text-[11px] sm:text-xs text-[#778da9] flex-wrap">
@@ -43,7 +43,7 @@
                     <div class="bg-white rounded-2xl shadow-sm border border-[#778da9]/15 overflow-hidden">
                         <div class="bg-[#1b263b] overflow-hidden max-h-[280px]">
                             <img src="{{ asset($blog->mainimg) }}"
-                                 alt="{{ $blog->title }}"
+                                 alt="{{ $blogTitle }}"
                                  class="w-full h-full object-cover opacity-95">
                         </div>
 
@@ -51,13 +51,13 @@
                             @if(!empty($blog->minidescription))
                                 <div class="mb-6 p-4 rounded-xl bg-[#d0d1cc]/50 border border-[#778da9]/20">
                                     <p class="text-[#415a77] leading-7 text-sm sm:text-base" dir="auto">
-                                        {{ $blog->minidescription }}
+                                        {{ $translation['minidescription'] ?? $blog->minidescription }}
                                     </p>
                                 </div>
                             @endif
 
                             <div class="prose prose-slate max-w-none removeal leading-8 prose-img:rounded-xl prose-table:border prose-table:border-[#778da9]/30" id="blogContent" dir="auto">
-                                {!! $blog->description !!}
+                                {!! $translation['description'] ?? $blog->description !!}
                             </div>
 
                             <div class="mt-10 pt-6 border-t border-[#778da9]/15"></div>
@@ -95,12 +95,12 @@
                                        class="group flex gap-3 rounded-xl p-2 hover:bg-[#d0d1cc]/40 transition-colors">
                                         <div class="w-20 h-16 rounded-lg overflow-hidden bg-[#1b263b] shrink-0">
                                             <img src="{{ asset($item->mainimg) }}"
-                                                 alt="{{ $item->title }}"
+                                                 alt="{{ $relatedTranslations[$item->id]['title'] ?? $item->title }}"
                                                  class="w-full h-full object-cover opacity-95 group-hover:opacity-100 transition-opacity">
                                         </div>
                                         <div class="min-w-0">
                                             <p class="text-sm font-bold text-[#1b263b] group-hover:text-[#415a77] transition-colors line-clamp-2" dir="auto">
-                                                {{ $item->title }}
+                                                {{ $relatedTranslations[$item->id]['title'] ?? $item->title }}
                                             </p>
                                             <p class="text-xs text-[#778da9] mt-1">
                                                 {{ PublicSite::articleDate($item->created_at) }}
