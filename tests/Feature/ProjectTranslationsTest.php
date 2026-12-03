@@ -10,6 +10,58 @@ use Tests\TestCase;
 
 class ProjectTranslationsTest extends TestCase
 {
+    public function test_libretranslate_is_used_for_project_content_when_configured(): void
+    {
+        $url = 'http://127.0.0.1:5000';
+        config([
+            'services.libretranslate.url' => $url.'/',
+            'services.google_translate.key' => 'unused-test-key',
+            'cache.default' => 'array',
+        ]);
+        app()->setLocale('en');
+        Http::preventStrayRequests();
+        Http::fake([$url.'/translate' => Http::response([
+            'translatedText' => ['Concrete foundation', 'Foundation construction'],
+        ])]);
+
+        $project = new Projects([
+            'title' => 'اجرای فونداسیون',
+            'description' => '<p dir="rtl">فونداسیون بتنی</p>',
+            'active' => true,
+        ]);
+        $project->id = 1;
+
+        $translator = app(PublicContentTranslations::class);
+        $translated = $translator->details($project);
+
+        $this->assertSame('Foundation construction', $translated['title']);
+        $this->assertSame('<p dir="auto">Concrete foundation</p>', $translated['description']);
+        $this->assertSame($translated, $translator->details($project));
+        Http::assertSent(fn (Request $request) => $request->url() === $url.'/translate'
+            && !$request->hasHeader('X-Goog-Api-Key')
+            && $request->data() === [
+                'source' => 'fa',
+                'target' => 'en',
+                'format' => 'text',
+                'q' => ['فونداسیون بتنی', 'اجرای فونداسیون'],
+            ]);
+        Http::assertSentCount(1);
+    }
+
+    public function test_translation_check_queries_the_configured_libretranslate_server(): void
+    {
+        $url = 'http://127.0.0.1:5000';
+        config(['services.libretranslate.url' => $url]);
+        Http::preventStrayRequests();
+        Http::fake([$url.'/translate' => Http::response(['translatedText' => ['Hello']])]);
+
+        $this->artisan('translation:check')
+            ->expectsOutput('LibreTranslate returned a Persian-to-English translation: Hello')
+            ->assertSuccessful();
+
+        Http::assertSent(fn (Request $request) => $request['q'] === ['سلام']);
+    }
+
     public function test_english_projects_reuse_translations_and_keep_the_original_description_markup(): void
     {
         config(['services.google_translate.key' => 'test-key', 'cache.default' => 'array']);

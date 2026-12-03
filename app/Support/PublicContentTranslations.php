@@ -16,18 +16,46 @@ class PublicContentTranslations
 {
     public const ENDPOINT = 'https://translation.googleapis.com/language/translate/v2';
 
-    public function requestTranslations(string $apiKey, array $texts): Response
+    public function configuredProvider(): ?string
     {
-        return Http::connectTimeout(2)->timeout(4)
-            ->acceptJson()
-            ->withHeader('X-Goog-Api-Key', $apiKey)
-            ->post(self::ENDPOINT, [
-                'source' => 'fa',
-                'target' => 'en',
-                'format' => 'text',
-                'model' => 'nmt',
-                'q' => $texts,
-            ]);
+        return match (true) {
+            filled(config('services.libretranslate.url')) => 'libretranslate',
+            filled(config('services.google_translate.key')) => 'google',
+            default => null,
+        };
+    }
+
+    public function requestTranslations(string $provider, array $texts): Response
+    {
+        $payload = ['source' => 'fa', 'target' => 'en', 'format' => 'text', 'q' => $texts];
+        $request = Http::connectTimeout(2)->acceptJson()->withoutRedirecting();
+
+        if ($provider === 'libretranslate') {
+            $url = rtrim(config('services.libretranslate.url'), '/');
+
+            return $request->timeout(10)->post($url.'/translate', $payload);
+        }
+
+        return $request->timeout(4)
+            ->withHeader('X-Goog-Api-Key', config('services.google_translate.key'))
+            ->post(self::ENDPOINT, $payload + ['model' => 'nmt']);
+    }
+
+    public function translatedTexts(string $provider, Response $response): ?array
+    {
+        if (!$response->successful()) {
+            return null;
+        }
+
+        if ($provider === 'libretranslate') {
+            $texts = $response->json('translatedText');
+
+            return is_array($texts) && array_is_list($texts) ? $texts : null;
+        }
+
+        $entries = $response->json('data.translations');
+
+        return is_array($entries) ? array_column($entries, 'translatedText') : null;
     }
 
     public function cards(iterable $projects, bool $withSummary = false): array
@@ -42,8 +70,8 @@ class PublicContentTranslations
 
     public function records(iterable $records, array $fields, array $htmlFields = []): array
     {
-        $apiKey = config('services.google_translate.key');
-        if (!app()->isLocale('en') || blank($apiKey)) {
+        $provider = $this->configuredProvider();
+        if (!app()->isLocale('en') || $provider === null) {
             return [];
         }
 
@@ -61,7 +89,7 @@ class PublicContentTranslations
                     [$root, $nodes] = $document;
                     $documents[] = [$record->id, $field, $root, $nodes];
                     foreach ($nodes as [$node, $original]) {
-                        $texts[$this->cacheKey($original)] = $original;
+                        $texts[$this->cacheKey($provider, $original)] = $original;
                     }
                 }
             }
@@ -72,14 +100,14 @@ class PublicContentTranslations
                     : trim((string) $record->$field);
 
                 if ($this->needsTranslation($original)) {
-                    $key = $this->cacheKey($original);
+                    $key = $this->cacheKey($provider, $original);
                     $texts[$key] = $original;
                     $plainFields[$record->id][$field] = $key;
                 }
             }
         }
 
-        $translations = $this->translateTexts($texts, $apiKey);
+        $translations = $this->translateTexts($texts, $provider);
         $result = [];
         foreach ($plainFields as $id => $fieldKeys) {
             foreach ($fieldKeys as $field => $key) {
@@ -94,12 +122,12 @@ class PublicContentTranslations
                 continue;
             }
             foreach ($nodes as [$node, $original]) {
-                if (!isset($translations[$this->cacheKey($original)])) {
+                if (!isset($translations[$this->cacheKey($provider, $original)])) {
                     continue 2;
                 }
             }
             foreach ($nodes as [$node, $original]) {
-                $node->data = str_replace($original, $translations[$this->cacheKey($original)], $node->data);
+                $node->data = str_replace($original, $translations[$this->cacheKey($provider, $original)], $node->data);
             }
             $result[$id][$field] = '';
             foreach ($root->childNodes as $child) {
@@ -157,19 +185,22 @@ class PublicContentTranslations
         return preg_match('/\p{Arabic}/u', $value) === 1;
     }
 
-    private function cacheKey(string $text): string
+    private function cacheKey(string $provider, string $text): string
     {
-        return 'project-translation:google:fa:en:'.hash('sha256', $text);
+        return 'project-translation:'.$provider.':fa:en:'.hash('sha256', $text);
     }
 
-    private function translateTexts(array $texts, string $apiKey): array
+    private function translateTexts(array $texts, string $provider): array
     {
         if ($texts === []) {
             return [];
         }
 
         $translated = array_filter(Cache::many(array_keys($texts)), 'is_string');
-        $cooldownKey = 'project-translation:google:cooldown:'.hash('sha256', $apiKey);
+        $endpointSetting = $provider === 'libretranslate'
+            ? config('services.libretranslate.url')
+            : config('services.google_translate.key');
+        $cooldownKey = 'project-translation:'.$provider.':cooldown:'.hash('sha256', $endpointSetting);
         if (Cache::has($cooldownKey)) {
             return $translated;
         }
@@ -196,24 +227,29 @@ class PublicContentTranslations
 
         foreach ($batches as $batch) {
             try {
-                $response = $this->requestTranslations($apiKey, array_values($batch));
-                $entries = $response->successful() ? $response->json('data.translations') : null;
-                if (!is_array($entries) || count($entries) !== count($batch)) {
-                    Log::warning('Public translation service returned an unexpected response.', ['status' => $response->status()]);
+                $response = $this->requestTranslations($provider, array_values($batch));
+                $entries = $this->translatedTexts($provider, $response);
+                if ($entries === null || count($entries) !== count($batch)) {
+                    Log::warning('Public translation service returned an unexpected response.', [
+                        'provider' => $provider,
+                        'status' => $response->status(),
+                    ]);
                     Cache::put($cooldownKey, true, 60);
                     break;
                 }
             } catch (ConnectionException) {
-                Log::warning('Public translation service could not be reached.');
+                Log::warning('Public translation service could not be reached.', ['provider' => $provider]);
                 Cache::put($cooldownKey, true, 60);
                 break;
             }
 
             $newTranslations = [];
             foreach (array_keys($batch) as $index => $key) {
-                $text = $entries[$index]['translatedText'] ?? null;
+                $text = $entries[$index] ?? null;
                 if (is_string($text) && trim($text) !== '') {
-                    $newTranslations[$key] = html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+                    $newTranslations[$key] = $provider === 'google'
+                        ? html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8')
+                        : $text;
                 }
             }
             Cache::putMany($newTranslations, now()->addDays(30));

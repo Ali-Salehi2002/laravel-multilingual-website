@@ -25,6 +25,10 @@ return [
         'token' => env('POSTMARK_TOKEN'),
     ],
 
+    'libretranslate' => [
+        'url' => env('LIBRETRANSLATE_URL'),
+    ],
+
     'google_translate' => [
         'key' => env('GOOGLE_TRANSLATE_API_KEY'),
     ],

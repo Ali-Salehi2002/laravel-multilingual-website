@@ -21,24 +21,28 @@ Artisan::command('inspire', function () {
 })->purpose('Display an inspiring quote');
 
 Artisan::command('translation:check', function () {
-    $apiKey = config('services.google_translate.key');
-    if (blank($apiKey)) {
-        $this->error('GOOGLE_TRANSLATE_API_KEY is missing from the active Laravel configuration.');
+    $translator = app(PublicContentTranslations::class);
+    $provider = $translator->configuredProvider();
+    if ($provider === null) {
+        $this->error('Set LIBRETRANSLATE_URL in .env and refresh the Laravel configuration cache.');
         return 1;
     }
 
+    $name = $provider === 'libretranslate' ? 'LibreTranslate' : 'Google Cloud Translation';
+    $sample = 'سلام';
     try {
-        $response = app(PublicContentTranslations::class)->requestTranslations($apiKey, ['سلام']);
+        $response = $translator->requestTranslations($provider, [$sample]);
     } catch (ConnectionException) {
-        $this->error('The server could not reach Google Cloud Translation.');
+        $this->error('The server could not reach '.$name.'.');
         return 1;
     }
 
-    if (!$response->successful() || blank($response->json('data.translations.0.translatedText'))) {
-        $this->error('Google Cloud Translation did not return a translation (HTTP '.$response->status().').');
+    $text = $translator->translatedTexts($provider, $response)[0] ?? null;
+    if (!is_string($text) || trim($text) === '' || trim($text) === $sample) {
+        $this->error($name.' did not return a translation (HTTP '.$response->status().').');
         return 1;
     }
 
-    $this->info('Google Cloud Translation returned a Persian-to-English translation.');
+    $this->info($name.' returned a Persian-to-English translation: '.$text);
     return 0;
 })->purpose('Check the configured Persian-to-English translation service');

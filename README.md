@@ -23,9 +23,9 @@ Laravel is accessible, powerful, and provides tools required for large, robust a
 
 ## English content translations
 
-The public English pages are available under `/en`. To translate published projects, articles, and catalog content, enable the Cloud Translation API in a billing-enabled Google Cloud project and set `GOOGLE_TRANSLATE_API_KEY` in the server's `.env`. Use a key restricted to the Cloud Translation API. Run `php artisan config:clear` locally or rebuild the configuration cache on the server after setting the key.
+The public English pages are available under `/en`. To translate published projects, articles, and catalog content, run LibreTranslate with Persian and English enabled and set `LIBRETRANSLATE_URL=http://127.0.0.1:5000` in the Laravel server's `.env`. Use the base URL without `/translate`. If LibreTranslate is on the same private Docker network as Laravel, use its container hostname instead of `127.0.0.1`.
 
-Run `php artisan translation:check` on the server to check the active credentials and connection. It sends a sample greeting and does not print the key. Translations are cached per source text for 30 days. English pages show the original text when the key is absent or the service is unavailable.
+Run `php artisan config:cache` and then `php artisan translation:check` on the server. The check sends a sample Persian greeting to the configured provider. When no LibreTranslate URL is set, Laravel can still use `GOOGLE_TRANSLATE_API_KEY` if configured. Translations are cached separately for each provider for 30 days. English pages show the original text when translation is unavailable.
 
 ## Learning Laravel
 
