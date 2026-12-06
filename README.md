@@ -23,17 +23,13 @@ I developed and maintained the corporate website as a Web Developer at PRSS from
 
 ## Screenshots
 
-Suggested captures for the portfolio. Use approved public pages and leave the order-request form empty.
-
-| Capture | Suggested filename |
+| English homepage (LTR) | Persian homepage (RTL) |
 | --- | --- |
-| Persian homepage at `/`, showing the RTL navigation | `docs/screenshots/home-fa-rtl.png` |
-| English homepage at `/en`, showing the LTR navigation | `docs/screenshots/home-en-ltr.png` |
-| English project catalogue at `/en/projects`, with a category selected | `docs/screenshots/projects-en-filter.png` |
-| English project detail at `/en/projects/{project}`, with photos approved for public use | `docs/screenshots/project-gallery-en.png` |
-| English concrete services page at `/en/concrete` | `docs/screenshots/concrete-services-en.png` |
-| English article listing at `/en/blogs` with public search results | `docs/screenshots/articles-en-search.png` |
-| Empty English order-request form at `/en/client_orders/create` | `docs/screenshots/order-request-en.png` |
+| ![English PRSS homepage with left-to-right navigation and a Persian language switch](public/docs/screenshots/Screenshot%202026-12-06%20155024.png) | ![Persian PRSS homepage with right-to-left navigation and an English language switch](public/docs/screenshots/Screenshot%202026-12-06%20154827.png) |
+
+| Persian project catalogue | Persian About Us page |
+| --- | --- |
+| ![Persian project catalogue with category filters and project cards](public/docs/screenshots/Screenshot%202026-12-06%20154857.png) | ![Persian About Us page with the company story and an exhibition photo](public/docs/screenshots/Screenshot%202026-12-06%20154920.png) |
 
 ## Technology Stack
 
