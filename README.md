@@ -1,76 +1,132 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# PRSS — Multilingual Corporate Website
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A commercial Laravel website for Pishro Rahe Sanat Sahel (PRSS), a construction materials and concrete company.
 
-## About Laravel
+[Live website](https://prssco.ir/) · [Developer portfolio](https://ali-salehi.me/)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Project Overview
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+The Persian and English site presents the company's concrete services, completed projects and technical content. An authenticated administration area supports content publishing and the review of customer enquiries and recruitment applications.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## My Responsibilities
 
-## English content translations
+I developed and maintained the corporate website as a Web Developer at PRSS from 2022 to 2025. I also independently developed most of the company's internal Management Information System (MIS) during that role. Alongside the corporate website, this checkout includes admin modules for sales, daily operations, tenders and machinery.
 
-The public English pages are available under `/en`. To translate published projects, articles, and catalog content, run LibreTranslate with Persian and English enabled and set `LIBRETRANSLATE_URL=http://127.0.0.1:5000` in the Laravel server's `.env`. Use the base URL without `/translate`. If LibreTranslate is on the same private Docker network as Laravel, use its container hostname instead of `127.0.0.1`.
+## Key Features
 
-Run `php artisan config:cache` and then `php artisan translation:check` on the server. The check sends a sample Persian greeting to the configured provider. When no LibreTranslate URL is set, Laravel can still use `GOOGLE_TRANSLATE_API_KEY` if configured. Translations are cached separately for each provider for 30 days. English pages show the original text when translation is unavailable.
+- Persian and English public pages with right-to-left (RTL) and left-to-right (LTR) layouts. The language switch links to the equivalent page and carries over search and pagination parameters.
+- Corporate homepage with selected projects, articles and products, alongside company, contact and concrete services pages.
+- Project catalogue with category filters, pinned projects and image galleries. A separate product catalogue has category pages and technical product details.
+- Searchable articles and technical content with individual article pages.
+- Localised customer order-request and recruitment forms, with submissions stored for administrative review.
+- Staff and superuser access to administration, with Laravel Gates for granular permissions. The content tools cover projects, products, categories and articles, including previews and a recycle bin.
 
-Use `php artisan translation:check --project=64` to test and cache an actual project. LibreTranslate requests allow 25 seconds per batch by default. Change `LIBRETRANSLATE_TIMEOUT` in the server's `.env` and rebuild the config cache if the deployment needs a different limit.
+## Screenshots
 
-On a slower server, run `php artisan translation:warm-projects` as the Laravel user to prepare the English project listing before visitors open it. This command gives each batch more time and reuses titles that are already cached.
+Suggested captures for the portfolio. Use approved public pages and leave the order-request form empty.
 
-## Learning Laravel
+| Capture | Suggested filename |
+| --- | --- |
+| Persian homepage at `/`, showing the RTL navigation | `docs/screenshots/home-fa-rtl.png` |
+| English homepage at `/en`, showing the LTR navigation | `docs/screenshots/home-en-ltr.png` |
+| English project catalogue at `/en/projects`, with a category selected | `docs/screenshots/projects-en-filter.png` |
+| English project detail at `/en/projects/{project}`, with photos approved for public use | `docs/screenshots/project-gallery-en.png` |
+| English concrete services page at `/en/concrete` | `docs/screenshots/concrete-services-en.png` |
+| English article listing at `/en/blogs` with public search results | `docs/screenshots/articles-en-search.png` |
+| Empty English order-request form at `/en/client_orders/create` | `docs/screenshots/order-request-en.png` |
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Technology Stack
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+| Area | Technologies |
+| --- | --- |
+| Application | PHP 8.2 for the locked dependencies, Laravel 10, Blade and Eloquent |
+| Database | MySQL by default, with Laravel schema migrations |
+| Public frontend | Vite 6, Tailwind CSS 3, daisyUI and Alpine.js |
+| Administration | Blade, Bootstrap-based assets and CKEditor 4 |
+| Integrations | LibreTranslate or Google Cloud Translation for public content, Kavenegar for order notifications, Laravel Excel for spreadsheet import and export |
+| Testing | PHPUnit 10 and Laravel's HTTP testing utilities |
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 2000 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Architecture
 
-## Laravel Sponsors
+- [Public routes](routes/web/public.php) define both language versions. [Web route registration](routes/web/userEnd.php) mounts the English routes under `/en`, with middleware setting the request locale.
+- [Controllers](app/Http/Controllers) use [Eloquent models](app/Models) to load content and process submissions. Public pages share a [Blade layout](resources/views/layouts/app.blade.php) and navigation partials.
+- [Admin routes](routes/web/adminEnd.php) are mounted under `/admin`. An authentication and staff-access middleware group covers admin routes, and controllers use Gates for individual permissions.
+- [Translation support](app/Support/PublicContentTranslations.php) batches translation requests, caches results, and preserves markup when translating text in rich content.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+## Local Development
 
-### Premium Partners
+Use PHP 8.2 with Composer 2 and a local MySQL database. The manifest declares PHP 8.1 or later. The locked packages raise the minimum to PHP 8.2. The PHP installation needs PDO MySQL and Composer's platform extensions, including cURL, DOM, GD, mbstring, XML and ZIP. Use Node.js 22+ with npm for the Vite build.
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
+1. In the repository root, create a local `.env`. Create an empty local MySQL database and replace the example database name, user and password with your own local credentials. The app checks the database during bootstrap, so have it ready before running Composer's Artisan hooks.
 
-## Contributing
+   ```dotenv
+   APP_NAME=PRSS
+   APP_ENV=local
+   APP_KEY=
+   APP_DEBUG=true
+   APP_URL=http://127.0.0.1:8000
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=prss_local
+   DB_USERNAME=prss_local
+   DB_PASSWORD=
+   ```
 
-## Code of Conduct
+2. Install dependencies, generate the local key and apply the migrations to the new local database.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+   ```sh
+   composer install
+   composer check-platform-reqs
+   php artisan key:generate
+   php artisan migrate
+   npm install
+   ```
 
-## Security Vulnerabilities
+3. Run `php artisan serve` and `npm run dev` in separate terminals. Open `http://127.0.0.1:8000/` or `http://127.0.0.1:8000/en`. Use `npm run build` to compile the assets for serving without a Vite dev server.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+The default seeder adds no sample content or admin account. Use approved demo records for a populated catalogue and a locally provisioned staff or superuser account for admin access. The frontend lockfile is ignored, so `npm install` resolves dependencies from `package.json`.
 
-## License
+## Multilingual Support
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Persian is the default at `/`, and English is under `/en`. The [Persian](lang/fa) and [English](lang/en) language files supply interface text. A configured provider can translate eligible database content, including project, article and catalogue text on English pages. English pages show the original text when a translation is unavailable.
+
+- **LibreTranslate.** Enable a Persian-to-English language pair on your LibreTranslate instance. Set `LIBRETRANSLATE_URL=http://127.0.0.1:5000` in `.env` using the base URL. Laravel appends `/translate`. If both services share a private Docker network, use the LibreTranslate container hostname. `LIBRETRANSLATE_TIMEOUT` defaults to 25 seconds per batch.
+- **Google Cloud Translation.** Leave `LIBRETRANSLATE_URL` unset and supply `GOOGLE_TRANSLATE_API_KEY` through the local environment. A configured LibreTranslate URL takes precedence.
+
+After changing provider settings, run `php artisan config:clear` locally. In an environment using cached configuration, rebuild it with `php artisan config:cache`.
+
+```sh
+php artisan translation:check
+php artisan translation:check --project=1
+php artisan translation:warm-projects
+```
+
+The first command sends a sample Persian greeting. For the second, replace `1` with the ID of a published project to check and cache its title and description. The warm-up command preloads published project titles with a longer LibreTranslate timeout and reuses cached translations. Successful translations are cached per provider for 30 days. Use a persistent cache driver if running warm-up separately from web requests.
+
+## Testing
+
+Use a dedicated local test database or set up `.env.testing` before running the suite. Some authentication and profile tests use Laravel's `RefreshDatabase` trait, so the test database must be disposable. The public feature tests expect the application schema. Use MySQL for the full suite. An initial SQLite migration stops when the daily-reports migration tries to drop a foreign key.
+
+```sh
+php artisan test
+php artisan test --filter PublicLanguageTest
+php artisan test --filter ProjectTranslationsTest
+```
+
+The public tests cover language switching, text direction, preservation of search state, localised order validation and the admin sign-in boundary. Translation tests mock provider HTTP responses and exercise caching, rich-text handling and fallback behaviour.
+
+## Security and Privacy
+
+Use synthetic order and recruitment records in demos. Keep environment files, credentials, database exports, application logs and submitted records out of version control. Mock outbound SMS before testing successful order submissions. Translation providers receive eligible public content. Send only material cleared for the selected provider. Review asset permissions and preserve applicable third-party notices when redistributing the project.
+
+## Project Status
+
+This project dates from my 2022–2025 employment at PRSS. The current checkout also includes later repository changes.
+
+## Author
+
+**Ali Salehi**, Web Developer
+
+[Portfolio](https://ali-salehi.me/) · [GitHub](https://github.com/Ali-Salehi2002) · [LinkedIn](https://www.linkedin.com/in/ali-salehi-web/) · [Email](mailto:ali.salehi.web@gmail.com)
