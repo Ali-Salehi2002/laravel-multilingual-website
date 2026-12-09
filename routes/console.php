@@ -98,15 +98,20 @@ Artisan::command('translation:warm-projects', function () {
         return false;
     };
 
-    $blogs = Blog::where('recyclebin', 0)->latest()->take(3)->get()->reject(fn (Blog $blog) => $blog->preview);
-    $blogFields = ['title', 'minidescription'];
-    $blogTranslations = $translator->records($blogs, $blogFields);
+    $blogFields = ['title', 'minidescription', 'metadesc'];
     $missingBlogs = [];
-    foreach ($blogs as $blog) {
-        if ($hasMissingTranslation($blog, $blogTranslations[$blog->id] ?? [], $blogFields)) {
-            $missingBlogs[] = $blog->id;
-        }
-    }
+    Blog::query()
+        ->where('preview', 0)
+        ->where('recyclebin', 0)
+        ->select('id', 'title', 'minidescription', 'metadesc', 'description', 'preview', 'recyclebin')
+        ->chunkByIdDesc(4, function ($blogs) use ($translator, $blogFields, $hasMissingTranslation, &$missingBlogs) {
+            $translations = $translator->records($blogs, $blogFields, ['description']);
+            foreach ($blogs as $blog) {
+                if ($hasMissingTranslation($blog, $translations[$blog->id] ?? [], [...$blogFields, 'description'])) {
+                    $missingBlogs[] = $blog->id;
+                }
+            }
+        });
 
     $projectFields = ['title', 'summary', 'client', 'metadesc'];
     $missingProjects = [];
@@ -126,7 +131,7 @@ Artisan::command('translation:warm-projects', function () {
         });
 
     if ($missingBlogs !== []) {
-        $this->warn('Incomplete translations for homepage articles '.implode(', ', $missingBlogs));
+        $this->warn('Incomplete translations for articles '.implode(', ', $missingBlogs));
     }
     if ($missingProjects !== []) {
         $this->warn('Incomplete translations for projects '.implode(', ', $missingProjects));
@@ -135,6 +140,6 @@ Artisan::command('translation:warm-projects', function () {
         return 1;
     }
 
-    $this->info('English project and homepage article translations are ready.');
+    $this->info('English project and article translations are ready.');
     return 0;
-})->purpose('Cache English translations for published projects and homepage articles');
+})->purpose('Cache English translations for published projects and articles');

@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use App\Models\Blog;
 use App\Models\Projects;
 use DOMDocument;
 use DOMXPath;
@@ -77,7 +78,6 @@ class PublicContentTranslations
         }
 
         $provider = $this->configuredProvider();
-        $projectTexts = Lang::get('project_content');
         $texts = [];
         $descriptionTexts = [];
         $documents = [];
@@ -87,7 +87,11 @@ class PublicContentTranslations
                 continue;
             }
 
-            $reviewed = $record instanceof Projects ? $projectTexts : [];
+            $reviewed = match (true) {
+                $record instanceof Blog => Lang::get('blog_content'),
+                $record instanceof Projects => Lang::get('project_content'),
+                default => [],
+            };
             foreach ($htmlFields as $field) {
                 $document = $this->parseDescription((string) $record->$field);
                 if ($document) {

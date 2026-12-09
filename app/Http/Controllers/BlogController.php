@@ -30,12 +30,17 @@ class BlogController extends Controller
         return view('blog', [
             'blogs'  => $blogs,
             'search' => $search ?? null,
-            'blogTranslations' => $translator->records($blogs, ['title', 'minidescription']),
+            'blogTranslations' => $translator->records($blogs, ['title', 'minidescription'], fetchMissing: false),
         ]);
     }
 
     public function details(Blog $blog, PublicContentTranslations $translator){
-        $translation = $translator->records([$blog], ['title', 'minidescription', 'metadesc'], ['description'])[$blog->id] ?? [];
+        $translation = $translator->records(
+            [$blog],
+            ['title', 'minidescription', 'metadesc'],
+            ['description'],
+            fetchMissing: false,
+        )[$blog->id] ?? [];
         $blogTitle = $translation['title'] ?? $blog->title;
         $this
         ->seo()
@@ -49,7 +54,7 @@ class BlogController extends Controller
             ->take(3)
             ->get();
 
-        $relatedTranslations = $translator->records($relatedBlogs, ['title']);
+        $relatedTranslations = $translator->records($relatedBlogs, ['title'], fetchMissing: false);
 
         return view('blog-details', compact('blog', 'blogTitle', 'relatedBlogs', 'translation', 'relatedTranslations'));
     }
