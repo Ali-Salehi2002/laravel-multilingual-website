@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Blog;
 use App\Models\Projects;
 use App\Support\PublicContentTranslations;
 use Illuminate\Foundation\Inspiring;
@@ -52,7 +53,7 @@ Artisan::command('translation:check {--project= : Check a published project and 
             return 1;
         }
 
-        $this->info('Project title and description translated and cached.');
+        $this->info('English project title and description are available.');
         return 0;
     }
 
@@ -84,35 +85,56 @@ Artisan::command('translation:warm-projects', function () {
 
     app()->setLocale('en');
     config(['services.libretranslate.timeout' => max(90, (float) config('services.libretranslate.timeout'))]);
-    $ready = 0;
-    $missing = 0;
+
+    $hasMissingTranslation = static function ($record, array $translations, array $fields): bool {
+        foreach ($fields as $field) {
+            $source = $field === 'summary' ? $record->description : $record->$field;
+            $plain = html_entity_decode(strip_tags((string) $source), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+            if (preg_match('/(?=\p{Arabic})\p{L}/u', $plain) && !isset($translations[$field])) {
+                return true;
+            }
+        }
+
+        return false;
+    };
+
+    $blogs = Blog::where('recyclebin', 0)->latest()->take(3)->get()->reject(fn (Blog $blog) => $blog->preview);
+    $blogFields = ['title', 'minidescription'];
+    $blogTranslations = $translator->records($blogs, $blogFields);
+    $missingBlogs = [];
+    foreach ($blogs as $blog) {
+        if ($hasMissingTranslation($blog, $blogTranslations[$blog->id] ?? [], $blogFields)) {
+            $missingBlogs[] = $blog->id;
+        }
+    }
+
+    $projectFields = ['title', 'summary', 'client', 'metadesc'];
+    $missingProjects = [];
 
     Projects::query()
         ->where('active', 1)
         ->where('preview', 0)
         ->where('recyclebin', 0)
-        ->select('id', 'title', 'active', 'preview', 'recyclebin')
-        ->chunkById(8, function ($projects) use ($translator, &$ready, &$missing) {
-            $translations = $translator->cards($projects);
+        ->select('id', 'title', 'description', 'client', 'metadesc', 'active', 'preview', 'recyclebin')
+        ->chunkByIdDesc(4, function ($projects) use ($translator, $projectFields, $hasMissingTranslation, &$missingProjects) {
+            $translations = $translator->records($projects, $projectFields, ['description']);
             foreach ($projects as $project) {
-                $title = $translations[$project->id]['title'] ?? $project->title;
-                if (!preg_match('/\p{Arabic}/u', $project->title) || trim($title) !== trim($project->title)) {
-                    $ready++;
-                } else {
-                    $missing++;
+                if ($hasMissingTranslation($project, $translations[$project->id] ?? [], [...$projectFields, 'description'])) {
+                    $missingProjects[] = $project->id;
                 }
             }
-
-            $this->line("Project titles ready: {$ready}");
-
-            return $missing === 0;
         });
 
-    if ($missing > 0) {
-        $this->error('Some titles in the last batch did not translate. Check the Laravel translation warnings before retrying.');
+    if ($missingBlogs !== []) {
+        $this->warn('Incomplete translations for homepage articles '.implode(', ', $missingBlogs));
+    }
+    if ($missingProjects !== []) {
+        $this->warn('Incomplete translations for projects '.implode(', ', $missingProjects));
+    }
+    if ($missingBlogs !== [] || $missingProjects !== []) {
         return 1;
     }
 
-    $this->info('Published project titles are ready for the English listing.');
+    $this->info('English project and homepage article translations are ready.');
     return 0;
-})->purpose('Cache English titles for all published projects without a web request');
+})->purpose('Cache English translations for published projects and homepage articles');

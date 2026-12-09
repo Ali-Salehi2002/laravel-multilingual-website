@@ -17,13 +17,16 @@ class ProjectsController extends Controller
 
         $projects = Projects::where('recyclebin',0) ->where('active', 1 )->where('preview', 0 )->where('pin', 0 )->latest()->simplepaginate(15);
         $pinprojects = Projects::where('recyclebin',0) ->where('active', 1 )->where('preview', 0 )->where('pin', 1 )->latest()->simplepaginate(15);
-        $projectTranslations = $translator->cards($pinprojects->getCollection()->concat($projects->getCollection()));
+        $projectTranslations = $translator->cards(
+            $pinprojects->getCollection()->concat($projects->getCollection()),
+            fetchMissing: false,
+        );
 
         return view('projects', compact('projects', 'pinprojects', 'projectTranslations'));
     }
 
     public function details(Projects $project, PublicContentTranslations $translator){
-        $translation = $translator->details($project);
+        $translation = $translator->details($project, fetchMissing: false);
         $projectTitle = $translation['title'] ?? $project->title;
         
         $this

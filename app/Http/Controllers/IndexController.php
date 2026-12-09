@@ -22,8 +22,8 @@ class IndexController extends Controller
         $products = Product::where('recyclebin',0)->where('topsale',1)->latest()->take(6)->get();
         $projects = Projects::where('recyclebin',0)->where('status', 1 )->latest()->take(4)->get();
         $blogs = Blog::where('recyclebin',0)->latest()->take(3)->get();
-        $projectTranslations = $translator->cards($projects, withSummary: true);
-        $blogTranslations = $translator->records($blogs, ['title', 'minidescription']);
+        $projectTranslations = $translator->cards($projects, withSummary: true, fetchMissing: false);
+        $blogTranslations = $translator->records($blogs, ['title', 'minidescription'], fetchMissing: false);
 
         return view('index', compact('products', 'projects', 'blogs', 'projectTranslations', 'blogTranslations'));
     }

@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Projects;
 use App\Support\PublicContentTranslations;
 use Illuminate\Http\Client\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
@@ -154,6 +155,58 @@ class ProjectTranslationsTest extends TestCase
         app()->setLocale('en');
         $project->preview = true;
         $this->assertSame([], $translator->details($project));
+        Http::assertNothingSent();
+    }
+
+    public function test_public_pages_can_read_cached_translations_without_requesting_missing_text(): void
+    {
+        $url = 'http://127.0.0.1:5000';
+        config(['services.libretranslate.url' => $url, 'cache.default' => 'array']);
+        app()->setLocale('en');
+        Http::fake([$url.'/translate' => Http::response(['translatedText' => ['Foundation construction', 'شرح پروژه']])]);
+
+        $project = new Projects([
+            'title' => 'اجرای فونداسیون',
+            'description' => '<p>شرح پروژه</p>',
+            'active' => true,
+        ]);
+        $project->id = 1;
+        $translator = app(PublicContentTranslations::class);
+
+        $this->assertSame([], $translator->cards([$project], withSummary: true, fetchMissing: false));
+        Http::assertNothingSent();
+
+        $expected = [1 => ['title' => 'Foundation construction']];
+        $this->assertSame($expected, $translator->cards([$project], withSummary: true));
+        $this->assertSame($expected, $translator->cards([$project], withSummary: true, fetchMissing: false));
+        $this->assertSame($expected[1], $translator->details($project, fetchMissing: false));
+        Http::assertSentCount(1);
+    }
+
+    public function test_reviewed_project_content_is_used_on_cards_and_details_without_a_provider(): void
+    {
+        config(['services.libretranslate.url' => null, 'services.google_translate.key' => null, 'cache.default' => 'array']);
+        app()->setLocale('en');
+        Http::fake();
+
+        $title = 'اجرای تعمیرات اوت فال پتروشیمی مبین';
+        $project = new Projects([
+            'title' => $title,
+            'description' => '<p dir="rtl">تعمیرات سازه های بتنی اوت فال و هدر بی واحد آبگیر مجتمع پتروشیمی مبین انرژی خلیج فارس</p>'
+                ."\n<p>&nbsp;</p>",
+            'active' => true,
+        ]);
+        $project->id = 63;
+        $translator = app(PublicContentTranslations::class);
+        $summary = 'Repairs to the concrete structures of the outfall and Header B at the Mobin Energy Persian Gulf Petrochemical Complex water intake unit.';
+        $expected = ['title' => 'Outfall Repairs at Mobin Petrochemical', 'summary' => $summary];
+
+        $this->assertSame($expected, $translator->cards([$project], withSummary: true, fetchMissing: false)[63]);
+        $this->assertStringContainsString('<p dir="auto">'.$summary.'</p>', $translator->details($project, fetchMissing: false)['description']);
+
+        config(['services.libretranslate.url' => 'http://127.0.0.1:5000']);
+        Cache::put('project-translation:libretranslate:fa:en:'.hash('sha256', $title), 'The implementation of the provisions');
+        $this->assertSame($expected, $translator->cards([$project], withSummary: true, fetchMissing: false)[63]);
         Http::assertNothingSent();
     }
 

@@ -86,7 +86,7 @@ The default seeder adds no sample content or admin account. Use approved demo re
 
 ## Multilingual Support
 
-Persian is the default at `/`, and English is under `/en`. The [Persian](lang/fa) and [English](lang/en) language files supply interface text. A configured provider can translate eligible database content, including project, article and catalogue text on English pages. English pages show the original text when a translation is unavailable.
+Persian is the default at `/`, and English is under `/en`. The [Persian](lang/fa) and [English](lang/en) language files supply interface text. The English homepage and project pages render reviewed project copy and cached translations. They show the original text for cache misses. A configured provider can also translate eligible article and catalogue content.
 
 - **LibreTranslate.** Enable a Persian-to-English language pair on your LibreTranslate instance. Set `LIBRETRANSLATE_URL=http://127.0.0.1:5000` in `.env` using the base URL. Laravel appends `/translate`. If both services share a private Docker network, use the LibreTranslate container hostname. `LIBRETRANSLATE_TIMEOUT` defaults to 25 seconds per batch.
 - **Google Cloud Translation.** Leave `LIBRETRANSLATE_URL` unset and supply `GOOGLE_TRANSLATE_API_KEY` through the local environment. A configured LibreTranslate URL takes precedence.
@@ -99,7 +99,7 @@ php artisan translation:check --project=1
 php artisan translation:warm-projects
 ```
 
-The first command sends a sample Persian greeting. For the second, replace `1` with the ID of a published project to check and cache its title and description. The warm-up command preloads published project titles with a longer LibreTranslate timeout and reuses cached translations. Successful translations are cached per provider for 30 days. Use a persistent cache driver if running warm-up separately from web requests.
+The first command sends a sample Persian greeting. For the second, replace `1` with the ID of a published project to check its title and description. Run the warm-up command after deployment to preload published project titles, summaries, descriptions, other project text and the latest homepage article cards. Laravel schedules the warm-up hourly when a provider is configured. Run `php artisan schedule:run` every minute on the server and use the same persistent cache for web requests and Artisan. Successful translations are cached per provider for 30 days.
 
 ## Testing
 

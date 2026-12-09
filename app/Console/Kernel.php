@@ -12,7 +12,8 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule): void
     {
-        // $schedule->command('inspire')->hourly();
+        $schedule->command('translation:warm-projects')->hourly()->withoutOverlapping()
+            ->when(fn () => filled(config('services.libretranslate.url')) || filled(config('services.google_translate.key')));
     }
 
     /**

@@ -9,6 +9,7 @@ use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Lang;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 
@@ -59,23 +60,24 @@ class PublicContentTranslations
         return is_array($entries) ? array_column($entries, 'translatedText') : null;
     }
 
-    public function cards(iterable $projects, bool $withSummary = false): array
+    public function cards(iterable $projects, bool $withSummary = false, bool $fetchMissing = true): array
     {
-        return $this->records($projects, $withSummary ? ['title', 'summary'] : ['title']);
+        return $this->records($projects, $withSummary ? ['title', 'summary'] : ['title'], fetchMissing: $fetchMissing);
     }
 
-    public function details(Projects $project): array
+    public function details(Projects $project, bool $fetchMissing = true): array
     {
-        return $this->records([$project], ['title', 'client', 'metadesc'], ['description'])[$project->id] ?? [];
+        return $this->records([$project], ['title', 'client', 'metadesc'], ['description'], $fetchMissing)[$project->id] ?? [];
     }
 
-    public function records(iterable $records, array $fields, array $htmlFields = []): array
+    public function records(iterable $records, array $fields, array $htmlFields = [], bool $fetchMissing = true): array
     {
-        $provider = $this->configuredProvider();
-        if (!app()->isLocale('en') || $provider === null) {
+        if (!app()->isLocale('en')) {
             return [];
         }
 
+        $provider = $this->configuredProvider();
+        $projectTexts = Lang::get('project_content');
         $texts = [];
         $descriptionTexts = [];
         $documents = [];
@@ -85,13 +87,14 @@ class PublicContentTranslations
                 continue;
             }
 
+            $reviewed = $record instanceof Projects ? $projectTexts : [];
             foreach ($htmlFields as $field) {
                 $document = $this->parseDescription((string) $record->$field);
                 if ($document) {
                     [$root, $nodes] = $document;
                     $documents[] = [$record->id, $field, $root, $nodes];
                     foreach ($nodes as [$node, $original]) {
-                        $descriptionTexts[$this->cacheKey($provider, $original)] = $original;
+                        $descriptionTexts[$original] = $reviewed[Str::squish($original)] ?? null;
                     }
                 }
             }
@@ -102,22 +105,22 @@ class PublicContentTranslations
                     : trim((string) $record->$field);
 
                 if ($this->needsTranslation($original)) {
-                    $key = $this->cacheKey($provider, $original);
-                    $texts[$key] = $original;
-                    $plainFields[$record->id][$field] = $key;
+                    $texts[$original] = $reviewed[Str::squish($original)] ?? null;
+                    $plainFields[$record->id][$field] = $original;
                 }
             }
         }
 
         if ($provider === 'libretranslate') {
-            $translations = $this->translateTexts($texts, $provider);
+            $translations = $this->translateTexts($texts, $provider, $fetchMissing);
             $translations += $this->translateTexts(
                 array_diff_key($descriptionTexts, $translations),
                 $provider,
+                $fetchMissing,
                 descriptions: true,
             );
         } else {
-            $translations = $this->translateTexts($descriptionTexts + $texts, $provider);
+            $translations = $this->translateTexts($descriptionTexts + $texts, $provider, $fetchMissing);
         }
         $result = [];
         foreach ($plainFields as $id => $fieldKeys) {
@@ -133,12 +136,12 @@ class PublicContentTranslations
                 continue;
             }
             foreach ($nodes as [$node, $original]) {
-                if (!isset($translations[$this->cacheKey($provider, $original)])) {
+                if (!isset($translations[$original])) {
                     continue 2;
                 }
             }
             foreach ($nodes as [$node, $original]) {
-                $node->data = str_replace($original, $translations[$this->cacheKey($provider, $original)], $node->data);
+                $node->data = str_replace($original, $translations[$original], $node->data);
             }
             $result[$id][$field] = '';
             foreach ($root->childNodes as $child) {
@@ -201,13 +204,41 @@ class PublicContentTranslations
         return 'project-translation:'.$provider.':fa:en:'.hash('sha256', $text);
     }
 
-    private function translateTexts(array $texts, string $provider, bool $descriptions = false): array
+    private function translateTexts(array $texts, ?string $provider, bool $fetchMissing, bool $descriptions = false): array
     {
-        if ($texts === []) {
-            return [];
+        $translations = array_filter($texts, 'is_string');
+        if ($provider === null) {
+            return $translations;
         }
 
-        $translated = array_filter(Cache::many(array_keys($texts)), 'is_string');
+        $originals = [];
+        foreach (array_diff_key($texts, $translations) as $original => $_) {
+            $originals[$this->cacheKey($provider, $original)] = $original;
+        }
+        if ($originals === []) {
+            return $translations;
+        }
+
+        $cached = array_filter(Cache::many(array_keys($originals)), $this->isUsableTranslation(...));
+        $pending = array_diff_key($originals, $cached);
+        if ($fetchMissing && $pending !== []) {
+            $cached += $this->fetchTranslations($pending, $provider, $descriptions);
+        }
+
+        foreach ($cached as $key => $translation) {
+            $translations[$originals[$key]] = $translation;
+        }
+
+        return $translations;
+    }
+
+    private function isUsableTranslation(mixed $text): bool
+    {
+        return is_string($text) && trim($text) !== '' && preg_match('/(?=\p{Arabic})\p{L}/u', $text) === 0;
+    }
+
+    private function fetchTranslations(array $texts, string $provider, bool $descriptions): array
+    {
         $endpointSetting = $provider === 'libretranslate'
             ? config('services.libretranslate.url')
             : config('services.google_translate.key');
@@ -217,7 +248,7 @@ class PublicContentTranslations
             $cooldownKey .= ':'.(float) config('services.libretranslate.timeout', 25);
         }
         if (Cache::has($cooldownKey)) {
-            return $translated;
+            return [];
         }
 
         $batchLimit = $provider === 'libretranslate' ? ($descriptions ? 3 : 8) : 100;
@@ -225,7 +256,7 @@ class PublicContentTranslations
         $batches = [];
         $batch = [];
         $bytes = 0;
-        foreach (array_diff_key($texts, $translated) as $key => $text) {
+        foreach ($texts as $key => $text) {
             $size = strlen(json_encode($text)) + 1;
             if ($size > 50_000) {
                 continue;
@@ -242,6 +273,7 @@ class PublicContentTranslations
             $batches[] = $batch;
         }
 
+        $translated = [];
         foreach ($batches as $batch) {
             try {
                 $response = $this->requestTranslations($provider, array_values($batch));
@@ -263,10 +295,11 @@ class PublicContentTranslations
             $newTranslations = [];
             foreach (array_keys($batch) as $index => $key) {
                 $text = $entries[$index] ?? null;
-                if (is_string($text) && trim($text) !== '') {
-                    $newTranslations[$key] = $provider === 'google'
-                        ? html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8')
-                        : $text;
+                if ($provider === 'google' && is_string($text)) {
+                    $text = html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+                }
+                if ($this->isUsableTranslation($text)) {
+                    $newTranslations[$key] = $text;
                 }
             }
             Cache::putMany($newTranslations, now()->addDays(30));
