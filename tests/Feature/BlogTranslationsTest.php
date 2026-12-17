@@ -45,6 +45,16 @@ class BlogTranslationsTest extends TestCase
             ]);
         }
 
+        $reviewedArticle = Blog::create([
+            'title' => 'قالب بتن چیست و چه نقشی در اجرای سازه‌های بتنی دارد؟',
+            'minidescription' => 'قالب بتن یکی از مهم‌ترین تجهیزات در اجرای سازه‌های بتنی است که وظیفه شکل‌دهی و حفظ بتن تا زمان سخت شدن را بر عهده دارد. انتخاب قالب مناسب می‌تواند کیفیت سطح بتن و دقت ابعاد سازه را افزایش دهد.',
+            'description' => '<h3 dir="rtl">انواع قالب بتن</h3>'
+                .'<p><strong>قالب فلزی</strong><br>قالب فلزی رایج‌ترین نوع قالب در پروژه‌های عمرانی است که به دلیل دوام بالا و امکان استفاده مجدد، محبوبیت زیادی دارد.</p>'
+                .'<ul><li>امکان استفاده مجدد</li></ul>',
+            'metadesc' => 'قالب بتن چیست؟ بررسی انواع قالب بتن، کاربردها و نکات اجرای قالب استاندارد در پروژه‌های ساختمانی و عمرانی.',
+            'mainimg' => 'images/blog.jpg',
+        ]);
+
         $english = ['شرح مقاله' => 'Article body', 'خلاصه مقاله' => 'Article metadata'];
         Http::preventStrayRequests();
         Http::fake([$url.'/translate' => fn ($request) => Http::response([
@@ -54,6 +64,18 @@ class BlogTranslationsTest extends TestCase
         $this->get('/en/blogs')->assertOk()->assertSee('Blinding Concrete and How to Use It');
         $this->get('/en/blogs/'.$article->id)->assertOk()->assertSee('شرح مقاله');
         $this->get('/blogs/'.$article->id)->assertOk()->assertSee('شرح مقاله');
+        $this->get('/en/blogs/'.$reviewedArticle->id)
+            ->assertOk()
+            ->assertSee('What Is Concrete Formwork and How Does It Work?')
+            ->assertSee('Formwork shapes fresh concrete and holds it in place until it hardens.')
+            ->assertSee('Learn about the types and uses of concrete formwork')
+            ->assertSee('<h3 dir="auto">Types of Concrete Formwork</h3>', false)
+            ->assertSee('<strong>Metal formwork</strong><br>Metal formwork is widely used', false)
+            ->assertSee('<li>Potential for reuse</li>', false)
+            ->assertDontSee('قالب');
+        $this->get('/blogs/'.$reviewedArticle->id)
+            ->assertOk()
+            ->assertSee('<h3 dir="rtl">انواع قالب بتن</h3>', false);
         Http::assertNothingSent();
 
         $this->artisan('translation:warm-projects')->assertSuccessful();
